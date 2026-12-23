@@ -24,18 +24,30 @@ import java.nio.charset.StandardCharsets;
  *
  * <p>The body is reused verbatim from an {@link OpenRouterMessagesRequest}
  * built with the ordinary messages builder - no duplicated typing.
+ *
+ * <p><b>Workspace scoping ({@code workspace_id}).</b> Sent as a URL-encoded
+ * query parameter when set via {@link Builder#workspaceId(String)}, never
+ * injected into the JSON body: although the shared parameter description says
+ * "also accepted as a {@code workspace_id} field in a JSON request body", the
+ * operation's {@code MessagesRequest} schema declares no {@code workspace_id}
+ * property, so the query parameter is the only spec-safe way to scope the
+ * upsert. Without {@code workspace_id}, the preset is created or updated in
+ * the key's workspace (for a single-workspace key) or the account's default
+ * workspace.
  */
 public final class OpenRouterPresetUpsertFromMessagesRequest extends OpenRouterRequest<OpenRouterPresetUpsertResponse<OpenRouterPresetUpsertFromMessagesRequest>> {
 
     private final OpenRouterClient client;
     private final String slug;
     private final OpenRouterMessagesRequest bodyRequest;
+    private final String workspaceId;
 
     private OpenRouterPresetUpsertFromMessagesRequest(Builder builder) {
         super(builder);
         this.client = builder.client;
         this.slug = builder.slug;
         this.bodyRequest = builder.bodyRequest;
+        this.workspaceId = builder.workspaceId;
     }
 
     /** @return the URL-encoded slug path segment */
@@ -43,9 +55,34 @@ public final class OpenRouterPresetUpsertFromMessagesRequest extends OpenRouterR
         return URLEncoder.encode(slug, StandardCharsets.UTF_8);
     }
 
+    /**
+     * Returns the wrapped {@link OpenRouterMessagesRequest} whose JSON body is
+     * sent verbatim.
+     *
+     * @return the wrapped messages request
+     */
+    public OpenRouterMessagesRequest bodyRequest() {
+        return bodyRequest;
+    }
+
+    /**
+     * Returns the configured {@code workspace_id} query parameter, or
+     * {@code null} when unset (the key's or account's default workspace
+     * applies).
+     *
+     * @return the workspace id, or {@code null} when unset
+     */
+    public String workspaceId() {
+        return workspaceId;
+    }
+
     @Override
     public String getRelativeUrl() {
-        return "/presets/" + URLEncoder.encode(slug, StandardCharsets.UTF_8) + "/messages";
+        String path = "/presets/" + URLEncoder.encode(slug, StandardCharsets.UTF_8) + "/messages";
+        if (workspaceId == null) {
+            return path;
+        }
+        return path + "?workspace_id=" + URLEncoder.encode(workspaceId, StandardCharsets.UTF_8);
     }
 
     @Override
@@ -74,6 +111,7 @@ public final class OpenRouterPresetUpsertFromMessagesRequest extends OpenRouterR
         private final OpenRouterClient client;
         private final String slug;
         private OpenRouterMessagesRequest bodyRequest;
+        private String workspaceId;
 
         /**
          * Creates a builder bound to the given client.
@@ -99,10 +137,39 @@ public final class OpenRouterPresetUpsertFromMessagesRequest extends OpenRouterR
             return this;
         }
 
+        /**
+         * Sets the {@code workspace_id} query parameter - the workspace in
+         * which to create or update the preset. Appended and URL-encoded on
+         * the request URL only when set (never added to the
+         * {@code MessagesRequest} JSON body, whose schema declares no
+         * {@code workspace_id} property despite the shared parameter
+         * description); passing {@code null} unsets the parameter so the
+         * default URL shape is preserved.
+         * <p>
+         * Default when omitted: the key's workspace for a key limited to one
+         * workspace, otherwise the account's default workspace. Trap: an
+         * unscoped upsert with a multi-workspace management key targets the
+         * default workspace rather than a non-default workspace.
+         *
+         * @param workspaceId the workspace id (UUID), or {@code null} to unset
+         * @return this builder
+         */
+        public Builder workspaceId(String workspaceId) {
+            if (workspaceId != null && workspaceId.isBlank()) {
+                throw new IllegalArgumentException("workspace_id must not be blank");
+            }
+            this.workspaceId = workspaceId;
+            return this;
+        }
+
         @Override
         public OpenRouterPresetUpsertFromMessagesRequest build() {
-            if (slug == null || slug.isEmpty()) {
+            if (slug == null || slug.isBlank()) {
                 throw new IllegalStateException("slug is required to upsert a preset");
+            }
+            if (".".equals(slug) || "..".equals(slug)) {
+                throw new IllegalStateException(
+                        "slug of \".\" or \"..\" cannot be addressed by path");
             }
             if (bodyRequest == null) {
                 throw new IllegalStateException(

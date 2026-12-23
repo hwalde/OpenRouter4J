@@ -9,6 +9,7 @@ import de.entwicklertraining.openrouter4j.OpenRouterCustomTool;
 import de.entwicklertraining.openrouter4j.OpenRouterFileSearchServerTool;
 import de.entwicklertraining.openrouter4j.OpenRouterImageConfig;
 import de.entwicklertraining.openrouter4j.OpenRouterMcpServerTool;
+import de.entwicklertraining.openrouter4j.OpenRouterNamespaceTool;
 import org.json.JSONObject;
 import de.entwicklertraining.openrouter4j.OpenRouterApplyPatchServerTool;
 import de.entwicklertraining.openrouter4j.OpenRouterWebSearchServerTool;
@@ -266,6 +267,21 @@ public class OpenRouterResponsesExample {
                 .addTool(OpenRouterFileSearchServerTool.builder("vs_abc123")
                         .maxNumResults(5)
                         .filter("author", "eq", "Alice")
+                        .build()
+                        .toJson())
+                .addTool(OpenRouterNamespaceTool.builder(
+                                "multi_agent_v1", "Tools for spawning and managing sub-agents.")
+                        .addFunctionTool(OpenRouterNamespaceTool.FunctionTool.builder("spawn_agent")
+                                .description("Spawn a sub-agent to handle a subtask")
+                                .parameters(new JSONObject()
+                                        .put("type", "object")
+                                        .put("properties", new JSONObject()
+                                                .put("goal", new JSONObject().put("type", "string"))))
+                                .strict(true)
+                                .async(true)
+                                .allowedCallers("direct", "programmatic")
+                                .build())
+                        .addCustomTool(OpenRouterCustomTool.text("emit_agent_note", "Freeform agent note"))
                         .build()
                         .toJson())
                 .build();

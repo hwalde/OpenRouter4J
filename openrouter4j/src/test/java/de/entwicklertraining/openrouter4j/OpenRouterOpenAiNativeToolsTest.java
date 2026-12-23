@@ -866,14 +866,345 @@ class OpenRouterOpenAiNativeToolsTest {
                 .addTool(OpenRouterCodeInterpreterServerTool.builder().containerAuto().build().toJson())
                 .addTool(OpenRouterComputerUseServerTool.builder(1, 1, "linux").build().toJson())
                 .addTool(OpenRouterFileSearchServerTool.builder("vs").build().toJson())
+                .addTool(OpenRouterNamespaceTool.builder("multi_agent_v1", "Sub-agent tools")
+                        .addFunctionTool(OpenRouterNamespaceTool.FunctionTool.of("spawn_agent"))
+                        .build()
+                        .toJson())
                 .build();
         JSONArray tools = new JSONObject(request.getBody()).getJSONArray("tools");
-        assertThat(tools.length()).isEqualTo(6);
+        assertThat(tools.length()).isEqualTo(7);
         assertThat(tools.getJSONObject(0).getString("name")).isEqualTo("get_weather");
         assertThat(tools.getJSONObject(1).getString("type")).isEqualTo("custom");
         assertThat(tools.getJSONObject(2).getString("type")).isEqualTo("mcp");
         assertThat(tools.getJSONObject(3).getString("type")).isEqualTo("code_interpreter");
         assertThat(tools.getJSONObject(4).getString("type")).isEqualTo("computer_use_preview");
         assertThat(tools.getJSONObject(5).getString("type")).isEqualTo("file_search");
+        assertThat(tools.getJSONObject(6).getString("type")).isEqualTo("namespace");
+    }
+
+    // ------------------------------------------------------------------
+    // Namespace tool (Responses-only)
+
+    @Test
+    void namespaceToolMinimalFormEmitsRequiredFourKeysWithFlatFunctionChild() {
+        OpenRouterNamespaceTool ns = OpenRouterNamespaceTool.builder("multi_agent_v1")
+                .description("Tools for spawning and managing sub-agents.")
+                .addFunctionTool(OpenRouterNamespaceTool.FunctionTool.of("spawn_agent"))
+                .build();
+
+        assertThat(ns.type()).isEqualTo("namespace");
+        assertThat(ns.name()).isEqualTo("multi_agent_v1");
+        assertThat(ns.description()).isEqualTo("Tools for spawning and managing sub-agents.");
+        assertThat(ns.tools()).hasSize(1);
+        assertThat(OpenRouterServerTool.class.isAssignableFrom(OpenRouterNamespaceTool.class)).isFalse();
+
+        JSONObject json = ns.toJson();
+        assertThat(json.keySet()).containsExactlyInAnyOrder("type", "name", "description", "tools");
+        assertThat(json.getString("type")).isEqualTo("namespace");
+        assertThat(json.getString("name")).isEqualTo("multi_agent_v1");
+        assertThat(json.getString("description")).isEqualTo("Tools for spawning and managing sub-agents.");
+
+        JSONArray childTools = json.getJSONArray("tools");
+        assertThat(childTools.length()).isEqualTo(1);
+        JSONObject child = childTools.getJSONObject(0);
+        // Flat child shape - no "function" wrapper
+        assertThat(child.keySet()).containsExactlyInAnyOrder("type", "name");
+        assertThat(child.getString("type")).isEqualTo("function");
+        assertThat(child.getString("name")).isEqualTo("spawn_agent");
+        assertThat(child.has("function")).isFalse();
+    }
+
+    @Test
+    void namespaceFunctionToolFullAndFalseBooleanFieldsEmitAndUnsetCleanly() {
+        JSONObject params = new JSONObject()
+                .put("type", "object")
+                .put("properties", new JSONObject().put("task", new JSONObject().put("type", "string")));
+        JSONObject outSchema = new JSONObject()
+                .put("type", "object")
+                .put("properties", new JSONObject().put("agent_id", new JSONObject().put("type", "string")));
+
+        OpenRouterNamespaceTool.FunctionTool full = OpenRouterNamespaceTool.FunctionTool.builder("spawn_agent")
+                .description("Spawn a sub-agent")
+                .parameters(params)
+                .strict(true)
+                .async(true)
+                .deferLoading(true)
+                .allowedCallers("direct", "programmatic")
+                .addAllowedCaller("custom_caller")
+                .outputSchema(outSchema)
+                .option("future_child_flag", "yes")
+                .build();
+
+        assertThat(full.type()).isEqualTo("function");
+        assertThat(full.name()).isEqualTo("spawn_agent");
+        assertThat(full.description()).isEqualTo("Spawn a sub-agent");
+        assertThat(full.parameters().toMap()).isEqualTo(params.toMap());
+        assertThat(full.strict()).isTrue();
+        assertThat(full.async()).isTrue();
+        assertThat(full.deferLoading()).isTrue();
+        assertThat(full.allowedCallers()).containsExactly("direct", "programmatic", "custom_caller");
+        assertThat(full.outputSchema().toMap()).isEqualTo(outSchema.toMap());
+
+        JSONObject fullJson = full.toJson();
+        assertThat(fullJson.keySet()).containsExactlyInAnyOrder(
+                "type", "name", "description", "parameters", "strict", "async",
+                "defer_loading", "allowed_callers", "output_schema", "future_child_flag");
+        assertThat(fullJson.getBoolean("strict")).isTrue();
+        assertThat(fullJson.getBoolean("async")).isTrue();
+        assertThat(fullJson.getBoolean("defer_loading")).isTrue();
+        assertThat(fullJson.getJSONArray("allowed_callers").toList())
+                .containsExactly("direct", "programmatic", "custom_caller");
+        assertThat(fullJson.getJSONObject("parameters").toMap()).isEqualTo(params.toMap());
+        assertThat(fullJson.getJSONObject("output_schema").toMap()).isEqualTo(outSchema.toMap());
+        assertThat(fullJson.getString("future_child_flag")).isEqualTo("yes");
+
+        // false is a set option and is emitted on strict, async, defer_loading
+        OpenRouterNamespaceTool.FunctionTool falseBooleans =
+                OpenRouterNamespaceTool.FunctionTool.builder("check_status")
+                        .strict(false)
+                        .async(false)
+                        .deferLoading(false)
+                        .build();
+        JSONObject falseJson = falseBooleans.toJson();
+        assertThat(falseJson.keySet()).containsExactlyInAnyOrder(
+                "type", "name", "strict", "async", "defer_loading");
+        assertThat(falseJson.getBoolean("strict")).isFalse();
+        assertThat(falseJson.getBoolean("async")).isFalse();
+        assertThat(falseJson.getBoolean("defer_loading")).isFalse();
+
+        // Set-then-null / empty unsets every optional field back to minimal {"type":"function","name":...}
+        OpenRouterNamespaceTool.FunctionTool unsetAll =
+                OpenRouterNamespaceTool.FunctionTool.builder("reset_agent")
+                        .description("desc")
+                        .description(null)
+                        .parameters(params)
+                        .parameters(null)
+                        .strict(true)
+                        .strict(null)
+                        .async(true)
+                        .async(null)
+                        .deferLoading(true)
+                        .deferLoading(null)
+                        .allowedCallers("direct")
+                        .allowedCallers((List<String>) null)
+                        .allowedCallers("programmatic")
+                        .allowedCallers((String[]) null)
+                        .allowedCallers("direct")
+                        .allowedCallers()
+                        .outputSchema(outSchema)
+                        .outputSchema(null)
+                        .build();
+        assertThat(unsetAll.toJson().keySet()).containsExactlyInAnyOrder("type", "name");
+        assertThat(unsetAll.description()).isNull();
+        assertThat(unsetAll.parameters()).isNull();
+        assertThat(unsetAll.strict()).isNull();
+        assertThat(unsetAll.async()).isNull();
+        assertThat(unsetAll.deferLoading()).isNull();
+        assertThat(unsetAll.allowedCallers()).isEmpty();
+        assertThat(unsetAll.outputSchema()).isNull();
+    }
+
+    @Test
+    void namespaceToolCombinesFunctionToolsCustomToolsAdaptedDefinitionsAndRawChildren() {
+        OpenRouterToolDefinition chatDef = OpenRouterToolDefinition.builder("lookup_agent")
+                .description("Look up an agent by id")
+                .parameter("id", OpenRouterJsonSchema.stringSchema("Agent id"), true)
+                .strict(true)
+                .deferLoading(true)
+                .cacheControl("5m")
+                .build();
+
+        JSONObject rawChild = new JSONObject()
+                .put("type", "function")
+                .put("name", "raw_helper")
+                .put("description", "Added via addToolRaw");
+
+        OpenRouterNamespaceTool ns = OpenRouterNamespaceTool.builder(
+                        "agent_suite", "Grouped tools for agent orchestration")
+                .addFunctionTool("ping_agent", "Ping an agent",
+                        new JSONObject().put("type", "object"))
+                .addFunctionTool(OpenRouterNamespaceTool.FunctionTool.from(chatDef))
+                .addCustomTool(OpenRouterCustomTool.grammar("emit_plan", "plan: \"STEP\"+", "lark"))
+                .addToolRaw(rawChild)
+                .build();
+
+        JSONArray children = ns.toJson().getJSONArray("tools");
+        assertThat(children.length()).isEqualTo(4);
+
+        // 1: convenience 3-arg addFunctionTool
+        assertThat(children.getJSONObject(0).getString("type")).isEqualTo("function");
+        assertThat(children.getJSONObject(0).getString("name")).isEqualTo("ping_agent");
+        assertThat(children.getJSONObject(0).getString("description")).isEqualTo("Ping an agent");
+
+        // 2: adapted from OpenRouterToolDefinition - flat shape, no "function" wrapper, no cache_control
+        JSONObject adapted = children.getJSONObject(1);
+        assertThat(adapted.keySet()).containsExactlyInAnyOrder(
+                "type", "name", "description", "parameters", "strict", "defer_loading");
+        assertThat(adapted.getString("name")).isEqualTo("lookup_agent");
+        assertThat(adapted.getBoolean("strict")).isTrue();
+        assertThat(adapted.getBoolean("defer_loading")).isTrue();
+        assertThat(adapted.has("function")).isFalse();
+        assertThat(adapted.has("cache_control")).isFalse();
+
+        // 3: OpenRouterCustomTool child
+        JSONObject custom = children.getJSONObject(2);
+        assertThat(custom.getString("type")).isEqualTo("custom");
+        assertThat(custom.getString("name")).isEqualTo("emit_plan");
+        assertThat(custom.getJSONObject("format").getString("type")).isEqualTo("grammar");
+
+        // 4: verbatim raw child
+        assertThat(children.getJSONObject(3).getString("name")).isEqualTo("raw_helper");
+    }
+
+    @Test
+    void namespaceToolToolsRawReplacesAndClearsAndDetachedCopiesPreventMutation() {
+        JSONObject callerParams = new JSONObject().put("type", "object");
+        JSONObject callerOutput = new JSONObject().put("type", "object");
+        JSONObject callerChildOption = new JSONObject().put("nested", "v1");
+
+        OpenRouterNamespaceTool.FunctionTool.Builder fnBuilder =
+                OpenRouterNamespaceTool.FunctionTool.builder("fn_one")
+                        .parameters(callerParams)
+                        .outputSchema(callerOutput)
+                        .option("ext", callerChildOption);
+        // Mutating caller objects before build() must not affect the built FunctionTool
+        callerParams.put("mutated", true);
+        callerOutput.put("mutated", true);
+        callerChildOption.put("nested", "mutated");
+
+        OpenRouterNamespaceTool.FunctionTool fn = fnBuilder.build();
+        // Mutating returned accessors must not affect the FunctionTool either
+        fn.parameters().put("after_build", true);
+        fn.outputSchema().put("after_build", true);
+        assertThat(fn.toJson().getJSONObject("parameters").has("mutated")).isFalse();
+        assertThat(fn.toJson().getJSONObject("parameters").has("after_build")).isFalse();
+        assertThat(fn.toJson().getJSONObject("output_schema").has("mutated")).isFalse();
+        assertThat(fn.toJson().getJSONObject("output_schema").has("after_build")).isFalse();
+        assertThat(fn.toJson().getJSONObject("ext").getString("nested")).isEqualTo("v1");
+
+        // toolsRaw replaces previously added children; mutating raw template after addToolRaw/toolsRaw is a no-op
+        JSONObject raw1 = new JSONObject().put("type", "function").put("name", "first");
+        JSONObject raw2 = new JSONObject().put("type", "function").put("name", "second");
+        JSONObject nsOptionObj = new JSONObject().put("k", "v");
+
+        OpenRouterNamespaceTool.Builder nsBuilder = OpenRouterNamespaceTool.builder("ns", "desc")
+                .addToolRaw(raw1)
+                .toolsRaw(List.of(raw2))
+                .option("extra_obj", nsOptionObj)
+                .option("extra_null", null);
+        raw1.put("name", "mutated1");
+        raw2.put("name", "mutated2");
+        nsOptionObj.put("k", "mutated");
+
+        OpenRouterNamespaceTool built = nsBuilder.build();
+        built.tools().get(0).put("name", "mutated_via_accessor");
+
+        JSONObject builtJson = built.toJson();
+        assertThat(builtJson.getJSONArray("tools").length()).isEqualTo(1);
+        assertThat(builtJson.getJSONArray("tools").getJSONObject(0).getString("name")).isEqualTo("second");
+        assertThat(builtJson.getJSONObject("extra_obj").getString("k")).isEqualTo("v");
+        assertThat(builtJson.isNull("extra_null")).isTrue();
+    }
+
+    @Test
+    void namespaceToolValidatesRequiredFieldsAndGuardsLoudly() {
+        // Missing/blank name or description or empty tools rejected loudly
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder(null))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder("   "))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder("ns")
+                .addFunctionTool(OpenRouterNamespaceTool.FunctionTool.of("fn"))
+                .build())
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("description");
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder("ns", "   ")
+                .addFunctionTool(OpenRouterNamespaceTool.FunctionTool.of("fn"))
+                .build())
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("description");
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder("ns", "Valid description").build())
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("child tool");
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder("ns", "Valid description")
+                .addFunctionTool(OpenRouterNamespaceTool.FunctionTool.of("fn"))
+                .toolsRaw(List.of())
+                .build())
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("child tool");
+
+        // Escape-hatch satisfaction of description and tools
+        OpenRouterNamespaceTool viaOption = OpenRouterNamespaceTool.builder("ns")
+                .option("description", "From option")
+                .option("tools", new JSONArray().put(new JSONObject().put("type", "function").put("name", "f")))
+                .build();
+        assertThat(viaOption.toJson().getString("description")).isEqualTo("From option");
+        assertThat(viaOption.toJson().getJSONArray("tools").length()).isEqualTo(1);
+
+        // Null/typed-key guards on NamespaceTool.Builder and FunctionTool.Builder
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder("ns", "d")
+                .addFunctionTool((OpenRouterNamespaceTool.FunctionTool) null))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder("ns", "d").addCustomTool(null))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder("ns", "d").addToolRaw(null))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder("ns", "d")
+                .toolsRaw(java.util.Collections.singletonList(null)))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder("ns", "d").option(null, "v"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder("ns", "d").option("type", "x"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.builder("ns", "d").option("name", "x"))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.FunctionTool.builder(null))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.FunctionTool.builder("  "))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.FunctionTool.from(null))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.FunctionTool.builder("f").allowedCallers("direct", ""))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.FunctionTool.builder("f").addAllowedCaller("  "))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.FunctionTool.builder("f").option(null, "v"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.FunctionTool.builder("f").option("type", "x"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNamespaceTool.FunctionTool.builder("f").option("name", "x"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void namespaceToolLandsInTheResponsesToolsArrayAndIsAbsentWhenNotAdded() {
+        OpenRouterResponsesRequest withNamespace = responsesBuilder()
+                .addTool(OpenRouterNamespaceTool.builder(
+                                "multi_agent_v1", "Tools for spawning and managing sub-agents.")
+                        .addFunctionTool(OpenRouterNamespaceTool.FunctionTool.builder("spawn_agent")
+                                .description("Spawn a sub-agent")
+                                .async(true)
+                                .allowedCallers("direct", "programmatic")
+                                .build())
+                        .addCustomTool(OpenRouterCustomTool.text("emit_note", "Freeform note"))
+                        .build()
+                        .toJson())
+                .build();
+
+        JSONObject body = new JSONObject(withNamespace.getBody());
+        JSONArray tools = body.getJSONArray("tools");
+        assertThat(tools.length()).isEqualTo(1);
+        JSONObject ns = tools.getJSONObject(0);
+        assertThat(ns.getString("type")).isEqualTo("namespace");
+        assertThat(ns.getString("name")).isEqualTo("multi_agent_v1");
+        assertThat(ns.getString("description")).isEqualTo("Tools for spawning and managing sub-agents.");
+        assertThat(ns.getJSONArray("tools").length()).isEqualTo(2);
+        assertThat(ns.getJSONArray("tools").getJSONObject(0).getBoolean("async")).isTrue();
+        assertThat(ns.getJSONArray("tools").getJSONObject(1).getString("type")).isEqualTo("custom");
+
+        // Absence when not added
+        JSONObject bareBody = new JSONObject(responsesBuilder().build().getBody());
+        assertThat(bareBody.has("tools")).isFalse();
     }
 }

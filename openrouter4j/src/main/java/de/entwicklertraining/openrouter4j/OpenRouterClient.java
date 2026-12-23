@@ -23,6 +23,8 @@ import de.entwicklertraining.openrouter4j.containers.OpenRouterContainerFileGetR
 import de.entwicklertraining.openrouter4j.containers.OpenRouterContainerFileListRequest;
 import de.entwicklertraining.openrouter4j.containers.OpenRouterContainerFilePromoteRequest;
 import de.entwicklertraining.openrouter4j.containers.OpenRouterContainers;
+import de.entwicklertraining.openrouter4j.credits.OpenRouterCreditPurchaseCreateRequest;
+import de.entwicklertraining.openrouter4j.credits.OpenRouterCreditPurchaseGetRequest;
 import de.entwicklertraining.openrouter4j.credits.OpenRouterCreditsRequest;
 import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionsRequest;
 import de.entwicklertraining.openrouter4j.systemone.OpenRouterSystemOneRequest;
@@ -102,7 +104,9 @@ import de.entwicklertraining.openrouter4j.publicdata.OpenRouterBenchmarksRequest
 import de.entwicklertraining.openrouter4j.publicdata.OpenRouterRankingsDailyRequest;
 import de.entwicklertraining.openrouter4j.publicdata.OpenRouterSessionCostRequest;
 import de.entwicklertraining.openrouter4j.publicdata.OpenRouterTaskClassificationsRequest;
+import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetDeleteRequest;
 import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetGetRequest;
+import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetRestoreRequest;
 import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetUpsertFromChatRequest;
 import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetUpsertFromMessagesRequest;
 import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetUpsertFromResponsesRequest;
@@ -171,6 +175,25 @@ public final class OpenRouterClient extends ApiClient {
 
     private static final String DEFAULT_BASE_URL = "https://openrouter.ai/api/v1";
 
+    private static final ThreadLocal<Boolean> SUPPRESS_GLOBAL_AUTHORIZATION =
+            ThreadLocal.withInitial(() -> Boolean.FALSE);
+
+    private static final class GlobalAuthRequestModifier
+            implements java.util.function.Consumer<java.net.http.HttpRequest.Builder> {
+        private final String authValue;
+
+        private GlobalAuthRequestModifier(String authValue) {
+            this.authValue = authValue;
+        }
+
+        @Override
+        public void accept(java.net.http.HttpRequest.Builder reqBuilder) {
+            if (!Boolean.TRUE.equals(SUPPRESS_GLOBAL_AUTHORIZATION.get())) {
+                reqBuilder.setHeader("Authorization", authValue);
+            }
+        }
+    }
+
     private volatile OpenRouterAppAttribution appAttribution;
 
     /**
@@ -226,29 +249,118 @@ public final class OpenRouterClient extends ApiClient {
     }
 
     /**
-     * Builds the HTTP configuration, adding the API key from environment variable if not already set.
+     * Builds the HTTP configuration, adding the API key from environment variable if not already set,
+     * and registering a request modifier that suppresses the client's global {@code Authorization}
+     * header on the current thread when a single request supplies its own {@code Authorization}
+     * header (see {@link #runRequest}).
      */
     private static ApiHttpConfiguration buildHttpConfig(ApiHttpConfiguration existingConfig) {
-        // Check if we already have an Authorization header
-        if (existingConfig != null && existingConfig.getGlobalHeaders().containsKey("Authorization")) {
-            return existingConfig;
+        String resolvedAuthHeader = null;
+        java.util.Map<String, String> nonAuthGlobals = new java.util.LinkedHashMap<>();
+        if (existingConfig != null) {
+            if (existingConfig.getRequestModifiers() != null) {
+                for (java.util.function.Consumer<java.net.http.HttpRequest.Builder> mod
+                        : existingConfig.getRequestModifiers()) {
+                    if (mod instanceof GlobalAuthRequestModifier) {
+                        // Already processed by buildHttpConfig (e.g. reused by alphaClient()).
+                        return existingConfig;
+                    }
+                }
+            }
+            for (java.util.Map.Entry<String, String> entry : existingConfig.getGlobalHeaders().entrySet()) {
+                if (entry.getKey() != null && entry.getKey().equalsIgnoreCase("Authorization")) {
+                    resolvedAuthHeader = entry.getValue();
+                } else {
+                    nonAuthGlobals.put(entry.getKey(), entry.getValue());
+                }
+            }
         }
-
-        // Try to get API key from environment variable
-        String apiKey = System.getenv("OPENROUTER_API_KEY");
-        if (apiKey == null || apiKey.isEmpty()) {
-            // No API key available - return existing config or empty config
+        if (resolvedAuthHeader == null) {
+            String apiKey = System.getenv("OPENROUTER_API_KEY");
+            if (apiKey != null && !apiKey.isEmpty()) {
+                resolvedAuthHeader = "Bearer " + apiKey;
+            }
+        }
+        if (resolvedAuthHeader == null) {
             return existingConfig != null ? existingConfig : new ApiHttpConfiguration();
         }
 
-        // Build new config with API key
-        ApiHttpConfiguration.Builder builder = existingConfig != null
-            ? existingConfig.toBuilder()
-            : ApiHttpConfiguration.builder();
+        // Emit the client's global Authorization header via the FIRST request modifier
+        // (matching global-header precedence before any caller-supplied request modifiers)
+        // rather than globalHeaders so a single request that supplies its own Authorization
+        // header (e.g. Authorization: Payment ... paired with X-Api-Key on
+        // POST /credits/purchases) can suppress it on the calling thread via
+        // SUPPRESS_GLOBAL_AUTHORIZATION without mutating the shared httpConfig field.
+        java.util.List<java.util.function.Consumer<java.net.http.HttpRequest.Builder>> modifiers =
+                new java.util.ArrayList<>();
+        modifiers.add(new GlobalAuthRequestModifier(resolvedAuthHeader));
+        if (existingConfig != null && existingConfig.getRequestModifiers() != null) {
+            modifiers.addAll(existingConfig.getRequestModifiers());
+        }
 
-        return builder
-            .header("Authorization", "Bearer " + apiKey)
-            .build();
+        ApiHttpConfiguration.Builder builder = ApiHttpConfiguration.builder()
+                .headers(nonAuthGlobals)
+                .requestModifiers(modifiers);
+        if (existingConfig != null) {
+            builder.streamingEnabled(existingConfig.isStreamingEnabled())
+                    .streamingFormat(existingConfig.getDefaultStreamingFormat())
+                    .streamingHeaders(existingConfig.getStreamingHeaders());
+        }
+        return builder.build();
+    }
+
+    /**
+     * Converts any 2xx HTTP response ({@code 201 Created}, {@code 202 Accepted},
+     * {@code 204 No Content}) into a normal {@code createResponse(...)} result
+     * with its response headers attached, working around {@code api-base}'s
+     * {@code statusCode == 200} check in {@code ApiClient.runRequest}.
+     * <p>
+     * Also suppresses the client's global {@code Authorization: Bearer ...}
+     * header on the current thread for the duration of a single exchange when
+     * the request supplies its own {@code Authorization} header via
+     * {@code getAdditionalHeaders()} (e.g. {@code Authorization: Payment ...}
+     * paired with {@code X-Api-Key} on {@code POST /credits/purchases}),
+     * because {@code api-base} applies per-request headers with
+     * {@code HttpRequest.Builder.header(...)} (which appends rather than
+     * replaces). Using a {@link ThreadLocal} flag checked by the request
+     * modifier keeps the shared {@code httpConfig} untouched and thread-safe
+     * across concurrent requests.
+     */
+    @Override
+    protected <T extends de.entwicklertraining.api.base.ApiRequest<U>, U extends de.entwicklertraining.api.base.ApiResponse<T>> U runRequest(
+            T request, de.entwicklertraining.api.base.ApiRequestExecutionContext<T, U> context) {
+        boolean suppressAuth = request != null
+                && request.getAdditionalHeaders() != null
+                && request.getAdditionalHeaders().keySet().stream()
+                        .anyMatch(k -> k != null && k.equalsIgnoreCase("Authorization"));
+        if (suppressAuth) {
+            SUPPRESS_GLOBAL_AUTHORIZATION.set(Boolean.TRUE);
+        }
+        try {
+            return super.runRequest(request, context);
+        } catch (ApiClientException ex) {
+            de.entwicklertraining.api.base.ApiErrorContext errorContext = ex.getApiErrorContext();
+            if (errorContext != null) {
+                int status = errorContext.statusCode();
+                if (status >= 200 && status < 300) {
+                    U response;
+                    if (request.isBinaryResponse()) {
+                        byte[] bytes = context.getResponseBytes();
+                        response = request.createResponse(bytes == null ? new byte[0] : bytes);
+                    } else {
+                        String body = errorContext.responseBody();
+                        response = request.createResponse(body == null ? "" : body);
+                    }
+                    response.setResponseHeaders(errorContext.responseHeaders());
+                    return response;
+                }
+            }
+            throw ex;
+        } finally {
+            if (suppressAuth) {
+                SUPPRESS_GLOBAL_AUTHORIZATION.remove();
+            }
+        }
     }
 
     public OpenRouterChat chat() {
@@ -256,13 +368,30 @@ public final class OpenRouterClient extends ApiClient {
     }
 
     /**
-     * Reads the credit balance of the account:
-     * GET /credits (management key required).
+     * Reads the credit balance of the account ({@code GET /credits},
+     * management key required), and exposes the agent credit purchase surface
+     * via {@link OpenRouterCreditsRequest.Builder#purchases()}
+     * ({@code POST /credits/purchases} and
+     * {@code GET /credits/purchases/{id}}).
      *
-     * @return the starting point for the request
+     * @return the starting point for the credit balance request (or
+     *         {@code .purchases()} for agent credit purchases)
      */
     public OpenRouterCreditsRequest.Builder credits() {
         return new OpenRouterCreditsRequest.Builder(this);
+    }
+
+    /**
+     * Entry point for the agent credit purchase endpoints
+     * ({@code POST /credits/purchases} and
+     * {@code GET /credits/purchases/{id}}, Machine Payments Protocol;
+     * management key required) - equivalent to
+     * {@code client.credits().purchases()}.
+     *
+     * @return the credit purchases facade
+     */
+    public OpenRouterCreditPurchases creditPurchases() {
+        return new OpenRouterCreditPurchases(this);
     }
 
     /**
@@ -635,10 +764,13 @@ public final class OpenRouterClient extends ApiClient {
     /**
      * Reads and manages the presets of the account:
      * GET /presets, GET /presets/{slug}, the version endpoints under
-     * /presets/{slug}/versions and the create/update routes
-     * POST /presets/{slug}/chat/completions, /messages and /responses
-     * (create routes require a management key; they are NOT inference
-     * routes).
+     * /presets/{slug}/versions, the create/update routes
+     * POST /presets/{slug}/chat/completions, /messages and /responses, and
+     * the archive/restore lifecycle routes DELETE /presets/{slug} and
+     * POST /presets/{slug}/restore (management routes require a management
+     * key; they are NOT inference routes). All operations accept the optional
+     * {@code workspace_id} scoping query parameter via
+     * {@code workspaceId(String)}.
      *
      * @return the starting point for the preset requests
      */
@@ -2435,6 +2567,136 @@ public final class OpenRouterClient extends ApiClient {
          */
         public OpenRouterPresetUpsertFromResponsesRequest.Builder upsertFromResponses(String slug) {
             return new OpenRouterPresetUpsertFromResponsesRequest.Builder(client, slug);
+        }
+
+        /**
+         * Soft-archives a preset by slug:
+         * DELETE /presets/{slug} (management key required). The preset no
+         * longer resolves for inference and is hidden from {@code get} and
+         * {@code list}, while its versions are kept and the slug stays taken;
+         * re-activate it with {@link #restore(String)}. Deleting an already
+         * archived preset succeeds again; a disabled preset returns HTTP 409.
+         *
+         * @param slug the preset slug to archive
+         * @return the starting point for the request
+         */
+        public OpenRouterPresetDeleteRequest.Builder delete(String slug) {
+            return new OpenRouterPresetDeleteRequest.Builder(client, slug);
+        }
+
+        /**
+         * Re-activates an archived preset by slug:
+         * POST /presets/{slug}/restore (management key required). No new
+         * version is created and the designated version is unchanged.
+         * Restoring an already active preset returns it unchanged; a disabled
+         * preset returns HTTP 409.
+         *
+         * @param slug the preset slug to restore
+         * @return the starting point for the request
+         */
+        public OpenRouterPresetRestoreRequest.Builder restore(String slug) {
+            return new OpenRouterPresetRestoreRequest.Builder(client, slug);
+        }
+    }
+
+    /**
+     * Facade for the agent credit purchase endpoints (Machine Payments
+     * Protocol, management key required):
+     * {@code POST /credits/purchases} ({@link #buy(String)},
+     * {@link #buy(java.math.BigDecimal)}, {@link #buy(double)}, {@link #buy()})
+     * and {@code GET /credits/purchases/{id}} ({@link #get(String)}).
+     *
+     * <p>Flow: the first unpaid {@code buy(...)} call with a fresh
+     * {@code Idempotency-Key} answers HTTP {@code 402} with a
+     * {@code WWW-Authenticate: Payment ...} challenge (inspectable via
+     * {@link de.entwicklertraining.openrouter4j.credits.OpenRouterCreditPurchasePaymentRequired#of(Throwable)});
+     * retry the <em>same</em> request with the <em>same</em>
+     * {@code Idempotency-Key} and the signed credential in
+     * {@code Payment-Authorization: Payment ...} (or in
+     * {@code Authorization: Payment ...} when the management key is sent in
+     * {@code X-Api-Key}). A paid request answers HTTP {@code 202}; poll
+     * {@link #get(String)} using the purchase id from
+     * {@code response.purchase().id()} or the {@code Location} header until
+     * {@code status} is {@code "credited"} or {@code "failed"}.
+     *
+     * <p>The OpenAPI spec also lists three unauthenticated
+     * {@code text/markdown} agent setup/skill documents at
+     * {@code GET /credits/purchases},
+     * {@code GET /credits/purchases/SKILL.md} and
+     * {@code GET /credits/purchases/setup}.
+     */
+    public static class OpenRouterCreditPurchases {
+        private final OpenRouterClient client;
+
+        /**
+         * Creates the credit purchases facade bound to the given client;
+         * normally obtained via {@link OpenRouterClient#creditPurchases()} or
+         * {@code client.credits().purchases()}.
+         *
+         * @param client the client used to send the requests
+         */
+        public OpenRouterCreditPurchases(OpenRouterClient client) {
+            this.client = client;
+        }
+
+        /**
+         * Starts an agent credit purchase for the given USD amount string
+         * (at most two decimal places, e.g. {@code "25.00"}):
+         * {@code POST /credits/purchases}.
+         *
+         * @param creditAmountUsd credits to buy in USD (validated loudly)
+         * @return the starting point for the request
+         */
+        public OpenRouterCreditPurchaseCreateRequest.Builder buy(String creditAmountUsd) {
+            return new OpenRouterCreditPurchaseCreateRequest.Builder(client, creditAmountUsd);
+        }
+
+        /**
+         * Starts an agent credit purchase for the given USD amount
+         * (formatted to two decimal places, e.g. {@code "25.00"}):
+         * {@code POST /credits/purchases}.
+         *
+         * @param creditAmountUsd credits to buy in USD (validated loudly)
+         * @return the starting point for the request
+         */
+        public OpenRouterCreditPurchaseCreateRequest.Builder buy(java.math.BigDecimal creditAmountUsd) {
+            return new OpenRouterCreditPurchaseCreateRequest.Builder(client, creditAmountUsd);
+        }
+
+        /**
+         * Starts an agent credit purchase for the given USD amount
+         * (formatted to two decimal places, e.g. {@code "25.00"}):
+         * {@code POST /credits/purchases}.
+         *
+         * @param creditAmountUsd credits to buy in USD (validated loudly)
+         * @return the starting point for the request
+         */
+        public OpenRouterCreditPurchaseCreateRequest.Builder buy(double creditAmountUsd) {
+            return new OpenRouterCreditPurchaseCreateRequest.Builder(client, creditAmountUsd);
+        }
+
+        /**
+         * Starts a builder for {@code POST /credits/purchases}; set the USD
+         * amount via {@code creditAmountUsd(...)} before calling
+         * {@code build()}.
+         *
+         * @return the starting point for the request
+         */
+        public OpenRouterCreditPurchaseCreateRequest.Builder buy() {
+            return new OpenRouterCreditPurchaseCreateRequest.Builder(client);
+        }
+
+        /**
+         * Reads one agent credit purchase by its Stripe PaymentIntent ID:
+         * {@code GET /credits/purchases/{id}}. Poll this after a {@code 202}
+         * until {@code status} is {@code "credited"} or {@code "failed"}.
+         *
+         * @param id the purchase id (Stripe PaymentIntent ID, e.g.
+         *           {@code "pi_3PqXyZ2eZvKYlo2C0abc1234"})
+         * @return the starting point for the request
+         */
+        public OpenRouterCreditPurchaseGetRequest.Builder get(String id) {
+            return new OpenRouterCreditPurchaseGetRequest.Builder(client, id);
         }
     }
 

@@ -66,6 +66,18 @@ public final class OpenRouterCreditsRequest extends OpenRouterRequest<OpenRouter
             this.client = client;
         }
 
+        /**
+         * Entry point for the agent credit purchase endpoints
+         * ({@code POST /credits/purchases} and
+         * {@code GET /credits/purchases/{id}}, Machine Payments Protocol;
+         * management key required).
+         *
+         * @return the credit purchases facade
+         */
+        public OpenRouterClient.OpenRouterCreditPurchases purchases() {
+            return new OpenRouterClient.OpenRouterCreditPurchases(client);
+        }
+
         @Override
         public OpenRouterCreditsRequest build() {
             return new OpenRouterCreditsRequest(this);

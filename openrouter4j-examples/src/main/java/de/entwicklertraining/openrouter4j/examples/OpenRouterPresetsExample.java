@@ -2,13 +2,17 @@ package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
 import de.entwicklertraining.openrouter4j.presets.OpenRouterPreset;
+import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetDeleteRequest;
+import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetRestoreRequest;
 import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetUpsertFromChatRequest;
 import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetUpsertResponse;
 import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetsListResponse;
 
 /**
- * Demonstrates the preset read and management surface: GET /presets,
- * GET /presets/{slug} and POST /presets/{slug}/chat/completions.
+ * Demonstrates the preset read and management surface: {@code GET /presets},
+ * {@code GET /presets/{slug}}, {@code POST /presets/{slug}/chat/completions},
+ * {@code DELETE /presets/{slug}} (soft archive), {@code POST /presets/{slug}/restore}
+ * and {@code workspace_id} scoping across preset operations.
  *
  * <p>The read endpoints are the documented way to check a preset slug's
  * existence before sending an inference request: an unknown slug in the
@@ -63,6 +67,32 @@ public class OpenRouterPresetsExample {
             System.out.println("Stored version " + stored.designatedVersion().version()
                     + " with config " + stored.designatedVersion().config());
         }
+
+        // Workspace scoping (workspace_id query parameter) and soft-archive /
+        // restore lifecycle routes - built without executing to show the URL
+        // and method shapes across operations:
+        // - workspaceId(...) scopes any preset operation to a non-default
+        //   workspace (without it, a multi-workspace management key only sees
+        //   the default workspace and answers 404 for presets elsewhere).
+        // - delete(slug) soft-archives a preset (slug stays taken, hidden from
+        //   get/list, inference fails until restored; 409 on disabled presets).
+        // - restore(slug) re-activates an archived preset without creating a
+        //   new version or changing designated_version_id (409 on disabled).
+        String workspaceId = "750e8400-e29b-41d4-a716-446655440002";
+        OpenRouterPresetDeleteRequest archiveReq = client.presets()
+                .delete(slug)
+                .workspaceId(workspaceId)
+                .build();
+        System.out.println("Archive preset request: " + archiveReq.getHttpMethod()
+                + " " + archiveReq.getRelativeUrl());
+
+        OpenRouterPresetRestoreRequest restoreReq = client.presets()
+                .restore(slug)
+                .workspaceId(workspaceId)
+                .build();
+        System.out.println("Restore preset request: " + restoreReq.getHttpMethod()
+                + " " + restoreReq.getRelativeUrl()
+                + " body=" + restoreReq.getBody());
 
         // Inference with the preset afterwards (see the 1.15.0 preset field):
         // client.chat().completion().model("@preset/my-preset").addMessage("user", "Hi").execute()

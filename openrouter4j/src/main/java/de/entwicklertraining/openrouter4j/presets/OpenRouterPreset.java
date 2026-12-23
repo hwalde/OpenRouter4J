@@ -48,7 +48,11 @@ public final class OpenRouterPreset {
         return json.optString("description", null);
     }
 
-    /** @return the JSON field {@code status} (e.g. {@code active}) */
+    /**
+     * @return the JSON field {@code status} (documented {@code PresetStatus}
+     *         values: {@code "active"}, {@code "disabled"},
+     *         {@code "archived"}; unknown values allowed)
+     */
     public String status() {
         return json.optString("status", null);
     }
