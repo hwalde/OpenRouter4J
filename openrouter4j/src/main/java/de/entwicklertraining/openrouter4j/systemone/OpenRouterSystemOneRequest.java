@@ -2,6 +2,7 @@ package de.entwicklertraining.openrouter4j.systemone;
 
 import de.entwicklertraining.api.base.ApiRequestBuilderBase;
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
+import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionImageAsset;
 import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionQuestion;
 import de.entwicklertraining.openrouter4j.OpenRouterRequest;
 import de.entwicklertraining.openrouter4j.OpenRouterTraceConfig;
@@ -9,6 +10,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -45,6 +47,7 @@ public final class OpenRouterSystemOneRequest
     private final JSONObject stateObject;
     private final JSONArray stateArray;
     private final Map<String, OpenRouterDecisionQuestion> questions;
+    private final Map<String, OpenRouterDecisionImageAsset> assets;
     private final String user;
     private final String sessionId;
     private final OpenRouterTraceConfig trace;
@@ -62,6 +65,7 @@ public final class OpenRouterSystemOneRequest
         this.stateObject = builder.stateObject == null ? null : new JSONObject(builder.stateObject.toString());
         this.stateArray = builder.stateArray == null ? null : new JSONArray(builder.stateArray.toString());
         this.questions = builder.questions == null ? null : new LinkedHashMap<>(builder.questions);
+        this.assets = builder.assets == null ? null : new LinkedHashMap<>(builder.assets);
         this.user = builder.user;
         this.sessionId = builder.sessionId;
         this.trace = builder.trace;
@@ -95,6 +99,17 @@ public final class OpenRouterSystemOneRequest
     /** @return the configured questions keyed as they will be emitted, empty when none were set */
     public Map<String, OpenRouterDecisionQuestion> questions() {
         return questions == null ? Map.of() : questions;
+    }
+
+    /**
+     * The configured {@code assets} image map keyed by caller-chosen reference
+     * string, empty when none were set (in which case the {@code assets} key
+     * is omitted from the JSON body).
+     *
+     * @return an unmodifiable map of reference strings to image assets
+     */
+    public Map<String, OpenRouterDecisionImageAsset> assets() {
+        return assets == null ? Map.of() : Collections.unmodifiableMap(assets);
     }
 
     /**
@@ -143,9 +158,9 @@ public final class OpenRouterSystemOneRequest
      * JSON path: the request body - {@code model} (required), {@code state}
      * (required; exactly one of the string, object or array form),
      * {@code questions} (required, keyed by the caller-chosen keys),
-     * {@code user}, {@code session_id} and {@code trace} (all omitted when
-     * unset) and the {@code provider} object (omitted unless any provider
-     * routing option is set).
+     * {@code assets} (omitted when empty), {@code user}, {@code session_id}
+     * and {@code trace} (all omitted when unset) and the {@code provider}
+     * object (omitted unless any provider routing option is set).
      *
      * @return the JSON body of this request
      */
@@ -165,6 +180,13 @@ public final class OpenRouterSystemOneRequest
             questionsObj.put(entry.getKey(), entry.getValue().toJson());
         }
         root.put("questions", questionsObj);
+        if (assets != null && !assets.isEmpty()) {
+            JSONObject assetsObj = new JSONObject();
+            for (Map.Entry<String, OpenRouterDecisionImageAsset> entry : assets.entrySet()) {
+                assetsObj.put(entry.getKey(), entry.getValue().toJson());
+            }
+            root.put("assets", assetsObj);
+        }
         if (user != null) {
             root.put("user", user);
         }
@@ -221,6 +243,7 @@ public final class OpenRouterSystemOneRequest
         private JSONObject stateObject;
         private JSONArray stateArray;
         private Map<String, OpenRouterDecisionQuestion> questions;
+        private Map<String, OpenRouterDecisionImageAsset> assets;
         private String user;
         private String sessionId;
         private OpenRouterTraceConfig trace;
@@ -332,6 +355,76 @@ public final class OpenRouterSystemOneRequest
          */
         public Builder question(String key, JSONObject rawQuestion) {
             return question(key, OpenRouterDecisionQuestion.raw(rawQuestion));
+        }
+
+        /**
+         * Adds an image asset to the JSON field {@code assets} under a
+         * caller-chosen reference string. Repeated calls with the same
+         * reference replace the previous asset. Emitted only when at least one
+         * asset is configured.
+         *
+         * <p>Traps: write the reference wherever the image belongs in
+         * {@code state}, {@code instructions} or {@code criteria}; every asset
+         * must be referenced at least once or the request fails with HTTP 400
+         * naming the unused key. TypeSafe Jev endpoints receive {@code assets}
+         * as written; every other provider resolves each whole-string
+         * reference to an {@code image_url} part (accepted only on top-level
+         * {@code state} items; a reference inside longer text fails with 400).
+         * {@code image_url} parts and {@code assets} can be mixed in one
+         * request.
+         *
+         * @param reference the caller-chosen reference string (non-null, non-empty)
+         * @param asset     the image asset (build with {@link OpenRouterDecisionImageAsset#of})
+         * @return this builder
+         */
+        public Builder asset(String reference, OpenRouterDecisionImageAsset asset) {
+            if (reference == null || reference.isEmpty()) {
+                throw new IllegalArgumentException("asset reference must not be null or empty");
+            }
+            if (asset == null) {
+                throw new IllegalArgumentException("asset must not be null");
+            }
+            ensureAssets().put(reference, asset);
+            return this;
+        }
+
+        /**
+         * Replaces the JSON field {@code assets} with the entries of the given
+         * map. Passing {@code null} or an empty map clears any previously
+         * configured assets so the {@code assets} key is omitted from the
+         * request body. (Note: unlike
+         * {@link de.entwicklertraining.openrouter4j.extractions.OpenRouterExtractionsRequest.Builder#assets(Map)},
+         * which merges into existing entries and rejects {@code null}, this
+         * setter replaces the map and treats {@code null} or an empty map as
+         * unset.)
+         *
+         * <p>Every entry is validated loudly (non-null, non-empty reference
+         * key and non-null asset). See {@link #asset} and
+         * {@link OpenRouterDecisionImageAsset} for the reference-usage and
+         * non-TypeSafe provider resolution traps.
+         *
+         * @param assets the reference-to-asset map, or {@code null} / empty to unset
+         * @return this builder
+         */
+        public Builder assets(Map<String, OpenRouterDecisionImageAsset> assets) {
+            if (assets == null || assets.isEmpty()) {
+                this.assets = null;
+                return this;
+            }
+            Map<String, OpenRouterDecisionImageAsset> copy = new LinkedHashMap<>();
+            for (Map.Entry<String, OpenRouterDecisionImageAsset> entry : assets.entrySet()) {
+                String ref = entry.getKey();
+                OpenRouterDecisionImageAsset value = entry.getValue();
+                if (ref == null || ref.isEmpty()) {
+                    throw new IllegalArgumentException("asset reference must not be null or empty");
+                }
+                if (value == null) {
+                    throw new IllegalArgumentException("asset must not be null");
+                }
+                copy.put(ref, value);
+            }
+            this.assets = copy;
+            return this;
         }
 
         /**
@@ -447,6 +540,13 @@ public final class OpenRouterSystemOneRequest
                 questions = new LinkedHashMap<>();
             }
             return questions;
+        }
+
+        private Map<String, OpenRouterDecisionImageAsset> ensureAssets() {
+            if (assets == null) {
+                assets = new LinkedHashMap<>();
+            }
+            return assets;
         }
 
         private List<String> toNonEmptyList(String... values) {

@@ -48,6 +48,7 @@ class OpenRouterDecisionsTest {
                 .containsExactlyInAnyOrderEntriesOf(java.util.Map.of(
                         "type", "noul", "instructions", "Is this a defect?"));
         // Unset optional fields stay out of the JSON.
+        assertThat(body.has("assets")).isFalse();
         assertThat(body.has("user")).isFalse();
         assertThat(body.has("session_id")).isFalse();
         assertThat(body.has("trace")).isFalse();
@@ -244,5 +245,151 @@ class OpenRouterDecisionsTest {
         assertThat(response.inputTokens()).isNull();
         assertThat(response.outputTokens()).isNull();
         assertThat(response.cost()).isNull();
+    }
+
+    @Test
+    void assetsEmitWhenConfiguredAndOmitWhenUnsetOrCleared() {
+        OpenRouterDecisionImageAsset png = OpenRouterDecisionImageAsset.of("png", "iVBORw0K");
+        OpenRouterDecisionImageAsset jpeg = OpenRouterDecisionImageAsset.of("jpeg", "/9j/4AAQ", "image");
+        OpenRouterDecisionImageAsset unknownFormat = OpenRouterDecisionImageAsset.of("heic", "AAAA");
+
+        assertThat(png.format()).isEqualTo("png");
+        assertThat(png.dataBase64()).isEqualTo("iVBORw0K");
+        assertThat(png.type()).isNull();
+        assertThat(jpeg.type()).isEqualTo("image");
+        assertThat(unknownFormat.format()).isEqualTo("heic");
+
+        // toJson() returns a detached copy
+        JSONObject detached = png.toJson();
+        detached.put("format", "mutated");
+        assertThat(png.format()).isEqualTo("png");
+        assertThat(png.toJson().getString("format")).isEqualTo("png");
+
+        OpenRouterDecisionsRequest req = client().decisions()
+                .model("typesafe/jev-1.13")
+                .state("Check receipt_a and receipt_b")
+                .question("is_bug", OpenRouterDecisionQuestion.noul("Is the receipt legible?"))
+                .asset("receipt_a", png)
+                .asset("receipt_b", jpeg)
+                .build();
+
+        assertThat(req.assets()).containsOnlyKeys("receipt_a", "receipt_b");
+        assertThatThrownBy(() -> req.assets().put("x", png))
+                .isInstanceOf(UnsupportedOperationException.class);
+
+        JSONObject body = new JSONObject(req.getBody());
+        assertThat(body.getJSONObject("assets").toMap())
+                .containsExactlyInAnyOrderEntriesOf(java.util.Map.of(
+                        "receipt_a", java.util.Map.of(
+                                "format", "png",
+                                "data_base64", "iVBORw0K"),
+                        "receipt_b", java.util.Map.of(
+                                "format", "jpeg",
+                                "data_base64", "/9j/4AAQ",
+                                "type", "image")));
+
+        // Repeating asset(ref, ...) with the same reference replaces the earlier entry
+        JSONObject sameKeyReplaced = new JSONObject(baseBuilder()
+                .asset("a", png)
+                .asset("a", jpeg)
+                .build()
+                .getBody());
+        assertThat(sameKeyReplaced.getJSONObject("assets").toMap())
+                .containsExactlyInAnyOrderEntriesOf(java.util.Map.of(
+                        "a", java.util.Map.of(
+                                "format", "jpeg",
+                                "data_base64", "/9j/4AAQ",
+                                "type", "image")));
+
+        // assets(Map) replaces previously accumulated assets, and a subsequent asset() adds to it
+        OpenRouterDecisionsRequest replaced = baseBuilder()
+                .asset("old_ref", png)
+                .assets(java.util.Map.of("new_ref", unknownFormat))
+                .asset("added_ref", jpeg)
+                .build();
+        JSONObject replacedBody = new JSONObject(replaced.getBody());
+        assertThat(replacedBody.getJSONObject("assets").toMap())
+                .containsExactlyInAnyOrderEntriesOf(java.util.Map.of(
+                        "new_ref", java.util.Map.of(
+                                "format", "heic",
+                                "data_base64", "AAAA"),
+                        "added_ref", java.util.Map.of(
+                                "format", "jpeg",
+                                "data_base64", "/9j/4AAQ",
+                                "type", "image")));
+
+        // Builder reuse after build() does not mutate the already-built request
+        OpenRouterDecisionsRequest.Builder reusable = baseBuilder().asset("a", png);
+        OpenRouterDecisionsRequest snapshot = reusable.build();
+        reusable.asset("b", jpeg);
+        assertThat(new JSONObject(snapshot.getBody()).getJSONObject("assets").toMap())
+                .containsOnlyKeys("a");
+
+        // assets(null) and assets(Map.of()) unset and omit the key
+        OpenRouterDecisionsRequest clearedByNull = baseBuilder()
+                .asset("receipt_a", png)
+                .assets(null)
+                .build();
+        assertThat(clearedByNull.assets()).isEmpty();
+        assertThat(new JSONObject(clearedByNull.getBody()).has("assets")).isFalse();
+
+        OpenRouterDecisionsRequest clearedByEmpty = baseBuilder()
+                .asset("receipt_a", png)
+                .assets(java.util.Map.of())
+                .build();
+        assertThat(clearedByEmpty.assets()).isEmpty();
+        assertThat(new JSONObject(clearedByEmpty.getBody()).has("assets")).isFalse();
+    }
+
+    @Test
+    void decisionImageAssetAndAssetMapRejectInvalidInputsLoudly() {
+        // Valid padded base64 payloads are accepted and round-trip cleanly
+        assertThat(OpenRouterDecisionImageAsset.of("png", "AA==").dataBase64()).isEqualTo("AA==");
+        assertThat(OpenRouterDecisionImageAsset.of("png", "AAA=").dataBase64()).isEqualTo("AAA=");
+
+        assertThatThrownBy(() -> OpenRouterDecisionImageAsset.of(null, "AAAA"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterDecisionImageAsset.of("", "AAAA"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterDecisionImageAsset.of("png", null))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterDecisionImageAsset.of("png", ""))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterDecisionImageAsset.of("png", "data:image/png;base64,AAAA"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterDecisionImageAsset.of("png", "not-base64!"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterDecisionImageAsset.of("png", "AAA"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterDecisionImageAsset.of("png", "AA=A"))
+                .isInstanceOf(IllegalArgumentException.class);
+        // Closed enum: only "image" is accepted for type
+        assertThatThrownBy(() -> OpenRouterDecisionImageAsset.of("png", "AAAA", "document"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterDecisionImageAsset.of("png", "AAAA", ""))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        OpenRouterDecisionImageAsset valid = OpenRouterDecisionImageAsset.of("png", "AAAA");
+        assertThatThrownBy(() -> baseBuilder().asset(null, valid))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> baseBuilder().asset("", valid))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> baseBuilder().asset("img", null))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        java.util.Map<String, OpenRouterDecisionImageAsset> badNullKey = new java.util.LinkedHashMap<>();
+        badNullKey.put(null, valid);
+        assertThatThrownBy(() -> baseBuilder().assets(badNullKey))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        java.util.Map<String, OpenRouterDecisionImageAsset> badKey = new java.util.LinkedHashMap<>();
+        badKey.put("", valid);
+        assertThatThrownBy(() -> baseBuilder().assets(badKey))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        java.util.Map<String, OpenRouterDecisionImageAsset> badVal = new java.util.LinkedHashMap<>();
+        badVal.put("img", null);
+        assertThatThrownBy(() -> baseBuilder().assets(badVal))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }

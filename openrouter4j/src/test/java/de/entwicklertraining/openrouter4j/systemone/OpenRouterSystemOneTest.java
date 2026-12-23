@@ -1,6 +1,7 @@
 package de.entwicklertraining.openrouter4j.systemone;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
+import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionImageAsset;
 import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionQuestion;
 import org.json.JSONObject;
 import org.junit.jupiter.api.Test;
@@ -44,6 +45,7 @@ class OpenRouterSystemOneTest {
         assertThat(questions.getJSONObject("is_bug").toMap())
                 .containsExactlyInAnyOrderEntriesOf(java.util.Map.of(
                         "type", "noul", "instructions", "Is this a defect?"));
+        assertThat(body.has("assets")).isFalse();
         assertThat(body.has("user")).isFalse();
         assertThat(body.has("session_id")).isFalse();
         assertThat(body.has("trace")).isFalse();
@@ -535,5 +537,105 @@ class OpenRouterSystemOneTest {
         assertThat(response.inputTokens()).isNull();
         assertThat(response.outputTokens()).isNull();
         assertThat(response.cost()).isNull();
+    }
+
+    @Test
+    void assetsEmitWhenConfiguredReplaceAndOmitWhenCleared() {
+        OpenRouterDecisionImageAsset png = OpenRouterDecisionImageAsset.of("png", "iVBORw0K");
+        OpenRouterDecisionImageAsset jpg = OpenRouterDecisionImageAsset.of("jpg", "/9j/4AAQ", "image");
+
+        OpenRouterSystemOneRequest req = client().systemOne()
+                .model("jev-1.13")
+                .state("Evaluate screenshot_a and screenshot_b")
+                .question("is_bug", OpenRouterDecisionQuestion.noul("Is a crash dialog visible?"))
+                .asset("screenshot_a", png)
+                .asset("screenshot_b", jpg)
+                .build();
+
+        assertThat(req.assets()).containsOnlyKeys("screenshot_a", "screenshot_b");
+        assertThatThrownBy(() -> req.assets().put("x", png))
+                .isInstanceOf(UnsupportedOperationException.class);
+
+        JSONObject body = new JSONObject(req.getBody());
+        assertThat(body.getJSONObject("assets").toMap())
+                .containsExactlyInAnyOrderEntriesOf(java.util.Map.of(
+                        "screenshot_a", java.util.Map.of(
+                                "format", "png",
+                                "data_base64", "iVBORw0K"),
+                        "screenshot_b", java.util.Map.of(
+                                "format", "jpg",
+                                "data_base64", "/9j/4AAQ",
+                                "type", "image")));
+
+        // Repeating asset(ref, ...) with the same reference replaces the earlier entry
+        JSONObject sameKeyReplaced = new JSONObject(baseBuilder()
+                .asset("a", png)
+                .asset("a", jpg)
+                .build()
+                .getBody());
+        assertThat(sameKeyReplaced.getJSONObject("assets").toMap())
+                .containsExactlyInAnyOrderEntriesOf(java.util.Map.of(
+                        "a", java.util.Map.of(
+                                "format", "jpg",
+                                "data_base64", "/9j/4AAQ",
+                                "type", "image")));
+
+        // Replace via assets(Map) and mix with subsequent asset(...)
+        OpenRouterSystemOneRequest replaced = baseBuilder()
+                .asset("old_ref", png)
+                .assets(java.util.Map.of("only_ref", jpg))
+                .asset("extra_ref", png)
+                .build();
+        assertThat(new JSONObject(replaced.getBody()).getJSONObject("assets").toMap())
+                .containsExactlyInAnyOrderEntriesOf(java.util.Map.of(
+                        "only_ref", java.util.Map.of(
+                                "format", "jpg",
+                                "data_base64", "/9j/4AAQ",
+                                "type", "image"),
+                        "extra_ref", java.util.Map.of(
+                                "format", "png",
+                                "data_base64", "iVBORw0K")));
+
+        // Builder reuse after build() does not mutate the already-built request
+        OpenRouterSystemOneRequest.Builder reusable = baseBuilder().asset("a", png);
+        OpenRouterSystemOneRequest snapshot = reusable.build();
+        reusable.asset("b", jpg);
+        assertThat(new JSONObject(snapshot.getBody()).getJSONObject("assets").toMap())
+                .containsOnlyKeys("a");
+
+        // Clear via null and empty map
+        OpenRouterSystemOneRequest clearedNull = baseBuilder()
+                .asset("screenshot_a", png)
+                .assets(null)
+                .build();
+        assertThat(clearedNull.assets()).isEmpty();
+        assertThat(new JSONObject(clearedNull.getBody()).has("assets")).isFalse();
+
+        OpenRouterSystemOneRequest clearedEmpty = baseBuilder()
+                .asset("screenshot_a", png)
+                .assets(java.util.Map.of())
+                .build();
+        assertThat(clearedEmpty.assets()).isEmpty();
+        assertThat(new JSONObject(clearedEmpty.getBody()).has("assets")).isFalse();
+
+        // Loud guards
+        assertThatThrownBy(() -> baseBuilder().asset(null, png))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> baseBuilder().asset("", png))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> baseBuilder().asset("img", null))
+                .isInstanceOf(IllegalArgumentException.class);
+        java.util.Map<String, OpenRouterDecisionImageAsset> badNullKey = new java.util.LinkedHashMap<>();
+        badNullKey.put(null, png);
+        assertThatThrownBy(() -> baseBuilder().assets(badNullKey))
+                .isInstanceOf(IllegalArgumentException.class);
+        java.util.Map<String, OpenRouterDecisionImageAsset> badEmptyKey = new java.util.LinkedHashMap<>();
+        badEmptyKey.put("", png);
+        assertThatThrownBy(() -> baseBuilder().assets(badEmptyKey))
+                .isInstanceOf(IllegalArgumentException.class);
+        java.util.Map<String, OpenRouterDecisionImageAsset> badNullVal = new java.util.LinkedHashMap<>();
+        badNullVal.put("img", null);
+        assertThatThrownBy(() -> baseBuilder().assets(badNullVal))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }

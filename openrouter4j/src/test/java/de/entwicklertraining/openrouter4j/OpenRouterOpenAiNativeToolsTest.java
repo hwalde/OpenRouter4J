@@ -1207,4 +1207,300 @@ class OpenRouterOpenAiNativeToolsTest {
         JSONObject bareBody = new JSONObject(responsesBuilder().build().getBody());
         assertThat(bareBody.has("tools")).isFalse();
     }
+
+    // ------------------------------------------------------------------
+    // OpenAI-native bare tool forms: local_shell, shell, apply_patch, image_generation
+
+    @Test
+    void bareNativeToolsEmitExactSingleKeyBodiesAndSupportEscapeHatch() {
+        OpenRouterLocalShellTool localShell = OpenRouterLocalShellTool.of();
+        assertThat(localShell.type()).isEqualTo("local_shell");
+        assertThat(localShell.toJson().toMap())
+                .containsExactlyInAnyOrderEntriesOf(Map.of("type", "local_shell"));
+
+        OpenRouterNativeShellTool shell = OpenRouterNativeShellTool.of();
+        assertThat(shell.type()).isEqualTo("shell");
+        assertThat(shell.toJson().toMap())
+                .containsExactlyInAnyOrderEntriesOf(Map.of("type", "shell"));
+
+        OpenRouterNativeApplyPatchTool applyPatch = OpenRouterNativeApplyPatchTool.of();
+        assertThat(applyPatch.type()).isEqualTo("apply_patch");
+        assertThat(applyPatch.toJson().toMap())
+                .containsExactlyInAnyOrderEntriesOf(Map.of("type", "apply_patch"));
+
+        // Responses-only posture: deliberately not OpenRouterServerTool
+        assertThat(localShell).isNotInstanceOf(OpenRouterServerTool.class);
+        assertThat(shell).isNotInstanceOf(OpenRouterServerTool.class);
+        assertThat(applyPatch).isNotInstanceOf(OpenRouterServerTool.class);
+
+        // Escape hatch with detached JSONObject/JSONArray copies and reserved "type" rejection on all three
+        JSONObject nestedObj = new JSONObject().put("k", "v");
+        JSONArray localArr = new JSONArray().put(1);
+        OpenRouterLocalShellTool localWithOpt = OpenRouterLocalShellTool.builder()
+                .option("extra_obj", nestedObj)
+                .option("extra_arr", localArr)
+                .option("nullable", null)
+                .build();
+        nestedObj.put("k", "mutated");
+        localArr.put(2);
+        JSONObject localWithOptJson = localWithOpt.toJson();
+        assertThat(localWithOptJson.getJSONObject("extra_obj").getString("k")).isEqualTo("v");
+        assertThat(localWithOptJson.getJSONArray("extra_arr").toList()).containsExactly(1);
+        assertThat(localWithOptJson.isNull("nullable")).isTrue();
+
+        JSONArray shellArr = new JSONArray().put(1);
+        OpenRouterNativeShellTool shellWithOpt = OpenRouterNativeShellTool.builder()
+                .option("future", shellArr)
+                .option("n", null)
+                .build();
+        shellArr.put(2);
+        JSONObject shellWithOptJson = shellWithOpt.toJson();
+        assertThat(shellWithOptJson.keySet()).containsExactlyInAnyOrder("type", "future", "n");
+        assertThat(shellWithOptJson.getString("type")).isEqualTo("shell");
+        assertThat(shellWithOptJson.getJSONArray("future").toList()).containsExactly(1);
+        assertThat(shellWithOptJson.isNull("n")).isTrue();
+
+        JSONArray patchArr = new JSONArray().put(1);
+        OpenRouterNativeApplyPatchTool patchWithOpt = OpenRouterNativeApplyPatchTool.builder()
+                .option("future", patchArr)
+                .option("n", null)
+                .build();
+        patchArr.put(2);
+        JSONObject patchWithOptJson = patchWithOpt.toJson();
+        assertThat(patchWithOptJson.keySet()).containsExactlyInAnyOrder("type", "future", "n");
+        assertThat(patchWithOptJson.getString("type")).isEqualTo("apply_patch");
+        assertThat(patchWithOptJson.getJSONArray("future").toList()).containsExactly(1);
+        assertThat(patchWithOptJson.isNull("n")).isTrue();
+
+        // Nested mutation of a toJson() result does not leak into subsequent toJson() calls
+        localWithOpt.toJson().getJSONObject("extra_obj").put("k", "leaked");
+        localWithOpt.toJson().getJSONArray("extra_arr").put(99);
+        assertThat(localWithOpt.toJson().getJSONObject("extra_obj").getString("k")).isEqualTo("v");
+        assertThat(localWithOpt.toJson().getJSONArray("extra_arr").toList()).containsExactly(1);
+
+        shellWithOpt.toJson().getJSONArray("future").put(99);
+        assertThat(shellWithOpt.toJson().getJSONArray("future").toList()).containsExactly(1);
+
+        patchWithOpt.toJson().getJSONArray("future").put(99);
+        assertThat(patchWithOpt.toJson().getJSONArray("future").toList()).containsExactly(1);
+
+        // Builder reuse after build() does not mutate an already-built tool
+        OpenRouterLocalShellTool.Builder localReusable = OpenRouterLocalShellTool.builder().option("a", 1);
+        OpenRouterLocalShellTool localSnapshot = localReusable.build();
+        localReusable.option("b", 2);
+        assertThat(localSnapshot.toJson().keySet()).containsExactlyInAnyOrder("type", "a");
+
+        OpenRouterNativeShellTool.Builder shellReusable = OpenRouterNativeShellTool.builder().option("a", 1);
+        OpenRouterNativeShellTool shellSnapshot = shellReusable.build();
+        shellReusable.option("b", 2);
+        assertThat(shellSnapshot.toJson().keySet()).containsExactlyInAnyOrder("type", "a");
+
+        OpenRouterNativeApplyPatchTool.Builder patchReusable = OpenRouterNativeApplyPatchTool.builder().option("a", 1);
+        OpenRouterNativeApplyPatchTool patchSnapshot = patchReusable.build();
+        patchReusable.option("b", 2);
+        assertThat(patchSnapshot.toJson().keySet()).containsExactlyInAnyOrder("type", "a");
+
+        assertThatThrownBy(() -> OpenRouterLocalShellTool.builder().option("type", "x"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterLocalShellTool.builder().option(" ", "x"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNativeShellTool.builder().option("type", "x"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNativeShellTool.builder().option(null, "x"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNativeApplyPatchTool.builder().option("type", "x"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNativeApplyPatchTool.builder().option("", "x"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void nativeImageGenerationToolEmitsMinimalAndAllTenFlatFields() {
+        OpenRouterNativeImageGenerationTool minimal = OpenRouterNativeImageGenerationTool.of();
+        assertThat(minimal.type()).isEqualTo("image_generation");
+        assertThat(minimal).isNotInstanceOf(OpenRouterServerTool.class);
+        assertThat(minimal.toJson().toMap())
+                .containsExactlyInAnyOrderEntriesOf(Map.of("type", "image_generation"));
+        assertThat(minimal.background()).isNull();
+        assertThat(minimal.inputFidelity()).isNull();
+        assertThat(minimal.isInputFidelityExplicitNull()).isFalse();
+        assertThat(minimal.inputImageMask()).isNull();
+        assertThat(minimal.model()).isNull();
+        assertThat(minimal.moderation()).isNull();
+        assertThat(minimal.outputCompression()).isNull();
+        assertThat(minimal.outputFormat()).isNull();
+        assertThat(minimal.partialImages()).isNull();
+        assertThat(minimal.quality()).isNull();
+        assertThat(minimal.size()).isNull();
+
+        JSONObject mask = new JSONObject()
+                .put("file_id", "file-abc")
+                .put("image_url", "https://example.com/mask.png");
+        JSONObject extraObj = new JSONObject().put("k", "v");
+        JSONArray extraArr = new JSONArray().put(1);
+        OpenRouterNativeImageGenerationTool full = OpenRouterNativeImageGenerationTool.builder()
+                .background("transparent")
+                .inputFidelity("high")
+                .inputImageMask(mask)
+                .model("gpt-image-1")
+                .moderation("low")
+                .outputCompression(85)
+                .outputFormat("webp")
+                .partialImages(2)
+                .quality("high")
+                .size("1024x1024")
+                .option("future_flag", true)
+                .option("extra_obj", extraObj)
+                .option("extra_arr", extraArr)
+                .option("nullable", null)
+                .build();
+        // Pre-build / post-build detached-copy checks on input_image_mask and option() values
+        mask.put("file_id", "mutated");
+        extraObj.put("k", "mutated");
+        extraArr.put(2);
+
+        assertThat(full.background()).isEqualTo("transparent");
+        assertThat(full.inputFidelity()).isEqualTo("high");
+        assertThat(full.isInputFidelityExplicitNull()).isFalse();
+        assertThat(full.inputImageMask().getString("file_id")).isEqualTo("file-abc");
+        assertThat(full.model()).isEqualTo("gpt-image-1");
+        assertThat(full.moderation()).isEqualTo("low");
+        assertThat(full.outputCompression()).isEqualTo(85);
+        assertThat(full.outputFormat()).isEqualTo("webp");
+        assertThat(full.partialImages()).isEqualTo(2);
+        assertThat(full.quality()).isEqualTo("high");
+        assertThat(full.size()).isEqualTo("1024x1024");
+
+        // Read-back detached-copy check
+        full.inputImageMask().put("file_id", "mutated-again");
+        assertThat(full.inputImageMask().getString("file_id")).isEqualTo("file-abc");
+
+        JSONObject json = full.toJson();
+        assertThat(json.has("parameters")).isFalse();
+        assertThat(json.isNull("nullable")).isTrue();
+        assertThat(json.getJSONObject("extra_obj").getString("k")).isEqualTo("v");
+        assertThat(json.getJSONArray("extra_arr").toList()).containsExactly(1);
+        json.remove("nullable");
+        assertThat(json.toMap()).containsExactlyInAnyOrderEntriesOf(Map.ofEntries(
+                Map.entry("type", "image_generation"),
+                Map.entry("background", "transparent"),
+                Map.entry("input_fidelity", "high"),
+                Map.entry("input_image_mask", Map.of(
+                        "file_id", "file-abc",
+                        "image_url", "https://example.com/mask.png")),
+                Map.entry("model", "gpt-image-1"),
+                Map.entry("moderation", "low"),
+                Map.entry("output_compression", 85),
+                Map.entry("output_format", "webp"),
+                Map.entry("partial_images", 2),
+                Map.entry("quality", "high"),
+                Map.entry("size", "1024x1024"),
+                Map.entry("future_flag", true),
+                Map.entry("extra_obj", Map.of("k", "v")),
+                Map.entry("extra_arr", List.of(1))));
+
+        // Nested mutation of a toJson() result does not leak into subsequent toJson() calls
+        JSONObject toMutate = full.toJson();
+        toMutate.getJSONObject("input_image_mask").put("file_id", "leaked");
+        toMutate.getJSONObject("extra_obj").put("k", "leaked");
+        toMutate.getJSONArray("extra_arr").put(99);
+        JSONObject freshAfterMutate = full.toJson();
+        assertThat(freshAfterMutate.getJSONObject("input_image_mask").getString("file_id"))
+                .isEqualTo("file-abc");
+        assertThat(freshAfterMutate.getJSONObject("extra_obj").getString("k")).isEqualTo("v");
+        assertThat(freshAfterMutate.getJSONArray("extra_arr").toList()).containsExactly(1);
+
+        // Builder reuse after build() does not mutate an already-built tool
+        OpenRouterNativeImageGenerationTool.Builder imgReusable =
+                OpenRouterNativeImageGenerationTool.builder().quality("high").option("a", 1);
+        OpenRouterNativeImageGenerationTool imgSnapshot = imgReusable.build();
+        imgReusable.quality("low").option("b", 2);
+        assertThat(imgSnapshot.quality()).isEqualTo("high");
+        assertThat(imgSnapshot.toJson().keySet()).containsExactlyInAnyOrder("type", "quality", "a");
+    }
+
+    @Test
+    void nativeImageGenerationToolHandlesInputFidelityTriStateNullUnsetsAndReservedOptions() {
+        // Explicit JSON null for input_fidelity
+        OpenRouterNativeImageGenerationTool explicitNull = OpenRouterNativeImageGenerationTool.builder()
+                .inputFidelity("high")
+                .inputFidelityExplicitNull()
+                .build();
+        assertThat(explicitNull.inputFidelity()).isNull();
+        assertThat(explicitNull.isInputFidelityExplicitNull()).isTrue();
+        JSONObject explicitNullJson = explicitNull.toJson();
+        assertThat(explicitNullJson.has("input_fidelity")).isTrue();
+        assertThat(explicitNullJson.isNull("input_fidelity")).isTrue();
+
+        // Set then null unsets every optional field back to minimal single-key body
+        OpenRouterNativeImageGenerationTool unsetAll = OpenRouterNativeImageGenerationTool.builder()
+                .background("opaque").background(null)
+                .inputFidelityExplicitNull().inputFidelity(null)
+                .inputImageMask(new JSONObject().put("file_id", "f")).inputImageMask(null)
+                .model("m").model(null)
+                .moderation("auto").moderation(null)
+                .outputCompression(50).outputCompression(null)
+                .outputFormat("png").outputFormat(null)
+                .partialImages(1).partialImages(null)
+                .quality("medium").quality(null)
+                .size("512x512").size(null)
+                .build();
+        assertThat(unsetAll.toJson().toMap())
+                .containsExactlyInAnyOrderEntriesOf(Map.of("type", "image_generation"));
+
+        // Unknown open-enum spellings pass through verbatim
+        JSONObject customEnums = OpenRouterNativeImageGenerationTool.builder()
+                .background("custom_bg")
+                .inputFidelity("ultra")
+                .moderation("strict")
+                .outputFormat("avif")
+                .quality("ultra")
+                .build()
+                .toJson();
+        assertThat(customEnums.getString("background")).isEqualTo("custom_bg");
+        assertThat(customEnums.getString("input_fidelity")).isEqualTo("ultra");
+        assertThat(customEnums.getString("moderation")).isEqualTo("strict");
+        assertThat(customEnums.getString("output_format")).isEqualTo("avif");
+        assertThat(customEnums.getString("quality")).isEqualTo("ultra");
+
+        // Reserved keys rejected on option()
+        for (String reserved : List.of("type", "background", "input_fidelity", "input_image_mask",
+                "model", "moderation", "output_compression", "output_format",
+                "partial_images", "quality", "size")) {
+            assertThatThrownBy(() -> OpenRouterNativeImageGenerationTool.builder().option(reserved, "x"))
+                    .isInstanceOf(IllegalArgumentException.class);
+        }
+        assertThatThrownBy(() -> OpenRouterNativeImageGenerationTool.builder().option(null, "x"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> OpenRouterNativeImageGenerationTool.builder().option("  ", "x"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void bareNativeToolsLandInTheResponsesToolsArray() {
+        OpenRouterResponsesRequest req = responsesBuilder()
+                .addTool(OpenRouterLocalShellTool.of().toJson())
+                .addTool(OpenRouterNativeShellTool.of().toJson())
+                .addTool(OpenRouterNativeApplyPatchTool.of().toJson())
+                .addTool(OpenRouterNativeImageGenerationTool.builder()
+                        .quality("high")
+                        .outputFormat("png")
+                        .build()
+                        .toJson())
+                .build();
+
+        JSONArray tools = new JSONObject(req.getBody()).getJSONArray("tools");
+        assertThat(tools.length()).isEqualTo(4);
+        assertThat(tools.getJSONObject(0).toMap())
+                .containsExactlyInAnyOrderEntriesOf(Map.of("type", "local_shell"));
+        assertThat(tools.getJSONObject(1).toMap())
+                .containsExactlyInAnyOrderEntriesOf(Map.of("type", "shell"));
+        assertThat(tools.getJSONObject(2).toMap())
+                .containsExactlyInAnyOrderEntriesOf(Map.of("type", "apply_patch"));
+        assertThat(tools.getJSONObject(3).toMap())
+                .containsExactlyInAnyOrderEntriesOf(Map.of(
+                        "type", "image_generation",
+                        "quality", "high",
+                        "output_format", "png"));
+    }
 }

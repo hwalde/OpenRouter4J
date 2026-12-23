@@ -1,7 +1,9 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
+import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionImageAsset;
 import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionQuestion;
+import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionsRequest;
 import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionsResponse;
 import org.json.JSONObject;
 
@@ -64,5 +66,21 @@ public class OpenRouterDecisionsExample {
                 default -> System.out.println(key + ": " + answer.json());
             }
         }
+
+        // Multimodal Decisions request with image assets (built without
+        // executing to show the wire shape). Every key in assets must be
+        // referenced in state, instructions or criteria (400 otherwise).
+        // Note: referencing checkout_screenshot inside longer text works on
+        // TypeSafe Jev endpoints; other providers only accept whole-string
+        // references on top-level state items.
+        OpenRouterDecisionsRequest multimodal = client.decisions()
+                .model("typesafe/jev-1.13")
+                .state("Inspect checkout_screenshot for a blank screen error.")
+                .question("is_blank", OpenRouterDecisionQuestion.noul(
+                        "Does checkout_screenshot show a blank checkout page?"))
+                .asset("checkout_screenshot",
+                        OpenRouterDecisionImageAsset.of("png", "iVBORw0K", "image"))
+                .build();
+        System.out.println("Multimodal decisions body: " + multimodal.getBody());
     }
 }

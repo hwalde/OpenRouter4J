@@ -8,8 +8,12 @@ import de.entwicklertraining.openrouter4j.OpenRouterComputerUseServerTool;
 import de.entwicklertraining.openrouter4j.OpenRouterCustomTool;
 import de.entwicklertraining.openrouter4j.OpenRouterFileSearchServerTool;
 import de.entwicklertraining.openrouter4j.OpenRouterImageConfig;
+import de.entwicklertraining.openrouter4j.OpenRouterLocalShellTool;
 import de.entwicklertraining.openrouter4j.OpenRouterMcpServerTool;
 import de.entwicklertraining.openrouter4j.OpenRouterNamespaceTool;
+import de.entwicklertraining.openrouter4j.OpenRouterNativeApplyPatchTool;
+import de.entwicklertraining.openrouter4j.OpenRouterNativeImageGenerationTool;
+import de.entwicklertraining.openrouter4j.OpenRouterNativeShellTool;
 import org.json.JSONObject;
 import de.entwicklertraining.openrouter4j.OpenRouterApplyPatchServerTool;
 import de.entwicklertraining.openrouter4j.OpenRouterWebSearchServerTool;
@@ -282,6 +286,16 @@ public class OpenRouterResponsesExample {
                                 .allowedCallers("direct", "programmatic")
                                 .build())
                         .addCustomTool(OpenRouterCustomTool.text("emit_agent_note", "Freeform agent note"))
+                        .build()
+                        .toJson())
+                .addTool(OpenRouterLocalShellTool.of().toJson())
+                .addTool(OpenRouterNativeShellTool.of().toJson())
+                .addTool(OpenRouterNativeApplyPatchTool.of().toJson())
+                .addTool(OpenRouterNativeImageGenerationTool.builder()
+                        .quality("high")
+                        .outputFormat("png")
+                        .background("transparent")
+                        .inputFidelity("high")
                         .build()
                         .toJson())
                 .build();
