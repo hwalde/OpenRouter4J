@@ -6,6 +6,8 @@ import de.entwicklertraining.api.base.streaming.StreamingResponseHandler;
 import de.entwicklertraining.openrouter4j.OpenRouterAppAttribution;
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
 import de.entwicklertraining.openrouter4j.OpenRouterNotFoundException;
+import de.entwicklertraining.openrouter4j.OpenRouterToolDefinition;
+import de.entwicklertraining.openrouter4j.OpenRouterToolResult;
 import de.entwicklertraining.openrouter4j.api.model.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -32,6 +34,7 @@ class GeneratedApiTest {
     private String seenType;
     private byte[] seenBody;
     private int status = 200;
+    private volatile long delay;
     private String answerType = "application/json";
     private byte[] answer = "{}".getBytes(StandardCharsets.UTF_8);
 
@@ -43,6 +46,13 @@ class GeneratedApiTest {
             seenUri = exchange.getRequestURI().toString();
             seenType = exchange.getRequestHeaders().getFirst("Content-Type");
             seenBody = exchange.getRequestBody().readAllBytes();
+            if (delay > 0) {
+                try {
+                    Thread.sleep(delay);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
             exchange.getResponseHeaders().set("Content-Type", answerType);
             exchange.sendResponseHeaders(status, answer.length == 0 ? -1 : answer.length);
             if (answer.length > 0) {
@@ -292,6 +302,38 @@ class GeneratedApiTest {
     }
 
     @Test
+    void setReplacesThePresetModelAndAddsMessages() {
+        JSONObject body = new JSONObject(client.chat().completion().set("model", "m").addMessage("user", "a")
+                .set("messages", List.of(new JSONObject().put("role", "user").put("content", "b"))).build().getBody());
+        assertThat(body.getString("model")).isEqualTo("m");
+        assertThat(body.getJSONArray("messages").length()).isEqualTo(2);
+        assertThat(new JSONObject(client.responses().set("model", "m").input("a").build().getBody()).getString("model"))
+                .isEqualTo("m");
+        JSONObject anthropic = new JSONObject(client.messages().set("model", "m").set("max_tokens", 5)
+                .addMessage("user", "a").build().getBody());
+        assertThat(anthropic.getString("model")).isEqualTo("m");
+        assertThat(anthropic.getInt("max_tokens")).isEqualTo(5);
+    }
+
+    @Test
+    void streamingTimeoutIsTheSameExceptionWithAndWithoutTools() {
+        delay = 2500;
+        answerType = "text/event-stream";
+        for (boolean withTool : new boolean[]{false, true}) {
+            var chat = client.chat().completion().model("m").addMessage("user", "x").maxExecutionTimeInSeconds(1)
+                    .stream(recorder(new ArrayList<>()));
+            if (withTool) {
+                chat.addTool(tool());
+            }
+            assertThatThrownBy(chat::execute).isInstanceOf(OpenRouterClient.ApiTimeoutException.class);
+        }
+    }
+
+    private static OpenRouterToolDefinition tool() {
+        return OpenRouterToolDefinition.builder("t").description("d").callback(c -> OpenRouterToolResult.of(new JSONObject())).build();
+    }
+
+    @Test
     void streamingThrowsTheSameExceptions() {
         status = 404;
         answer = "{\"error\":{\"message\":\"no\",\"code\":404}}".getBytes(StandardCharsets.UTF_8);
@@ -299,6 +341,11 @@ class GeneratedApiTest {
                 .stream(recorder(new ArrayList<>())).execute()).isInstanceOf(OpenRouterNotFoundException.class);
         assertThatThrownBy(() -> client.chat().completion().model("m").addMessage("user", "x")
                 .stream(recorder(new ArrayList<>())).execute()).isInstanceOf(OpenRouterNotFoundException.class);
+        assertThatThrownBy(() -> client.chat().completion().model("m").addMessage("user", "x").addTool(tool())
+                .stream(recorder(new ArrayList<>())).execute()).isInstanceOf(OpenRouterNotFoundException.class);
+        assertThatThrownBy(() -> client.chat().completion().model("m").addMessage("user", "x").addTool(tool())
+                .stream(recorder(new ArrayList<>())).executeWithExponentialBackoff())
+                .isInstanceOf(OpenRouterNotFoundException.class);
     }
 
     @Test

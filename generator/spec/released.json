@@ -59589,8 +59589,7 @@
         "summary" : "Get user activity grouped by endpoint",
         "tags" : [ "Analytics" ],
         "x-speakeasy-max-method-params" : 5
-      },
-      "parameters" : [ ]
+      }
     },
     "/analytics/meta" : {
       "get" : {
@@ -59799,8 +59798,7 @@
         "summary" : "Get available analytics metrics and dimensions",
         "tags" : [ "Analytics" ],
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/analytics/query" : {
       "post" : {
@@ -60159,8 +60157,7 @@
         "summary" : "Query analytics data",
         "tags" : [ "Analytics" ],
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/api-key-tags" : {
       "get" : {
@@ -60391,8 +60388,7 @@
         "tags" : [ "API Key Tags" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/api-key-tags/{key}" : {
       "delete" : {
@@ -60742,8 +60738,7 @@
         "summary" : "Update an API key tag key",
         "tags" : [ "API Key Tags" ],
         "x-speakeasy-name-override" : "update"
-      },
-      "parameters" : [ ]
+      }
     },
     "/api/alpha/decisions" : {
       "post" : {
@@ -61042,8 +61037,7 @@
         "tags" : [ "alpha.decisions" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/api/alpha/extractions" : {
       "post" : {
@@ -61351,8 +61345,7 @@
         "tags" : [ "alpha.extractions" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/audio/speech" : {
       "post" : {
@@ -61604,8 +61597,7 @@
         "x-speakeasy-max-method-params" : 1,
         "x-speakeasy-name-override" : "createSpeech",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/audio/speech/jobs" : {
       "post" : {
@@ -61836,8 +61828,7 @@
         "summary" : "Create a speech generation job",
         "tags" : [ "TTS" ],
         "x-speakeasy-name-override" : "createSpeechJob"
-      },
-      "parameters" : [ ]
+      }
     },
     "/audio/speech/jobs/{jobId}" : {
       "get" : {
@@ -61941,8 +61932,7 @@
         "summary" : "Poll a speech generation job",
         "tags" : [ "TTS" ],
         "x-speakeasy-name-override" : "getSpeechJob"
-      },
-      "parameters" : [ ]
+      }
     },
     "/audio/speech/models" : {
       "get" : {
@@ -62073,8 +62063,7 @@
         "tags" : [ "TTS" ],
         "x-speakeasy-name-override" : "listModels",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/audio/speech/models/{author}/{slug}" : {
       "get" : {
@@ -62239,8 +62228,7 @@
         "summary" : "Get a text-to-speech model",
         "tags" : [ "TTS" ],
         "x-speakeasy-name-override" : "getModel"
-      },
-      "parameters" : [ ]
+      }
     },
     "/audio/transcriptions" : {
       "post" : {
@@ -62604,8 +62592,7 @@
         "x-speakeasy-max-method-params" : 1,
         "x-speakeasy-name-override" : "createTranscription",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/audio/transcriptions/models" : {
       "get" : {
@@ -62726,8 +62713,7 @@
         "tags" : [ "STT" ],
         "x-speakeasy-name-override" : "listModels",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/audio/transcriptions/models/{author}/{slug}" : {
       "get" : {
@@ -62882,8 +62868,7 @@
         "summary" : "Get a speech-to-text model",
         "tags" : [ "STT" ],
         "x-speakeasy-name-override" : "getModel"
-      },
-      "parameters" : [ ]
+      }
     },
     "/auth/keys" : {
       "post" : {
@@ -63020,8 +63005,7 @@
         "summary" : "Exchange authorization code for API key",
         "tags" : [ "OAuth" ],
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/auth/keys/code" : {
       "post" : {
@@ -63270,8 +63254,7 @@
         "tags" : [ "OAuth" ],
         "x-speakeasy-name-override" : "createAuthCode",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/batches" : {
       "get" : {
@@ -63713,8 +63696,7 @@
           "strategy" : "backoff"
         },
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/batches/{id}" : {
       "delete" : {
@@ -64011,8 +63993,7 @@
         },
         "summary" : "Get a batch",
         "tags" : [ "Batch" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/batches/{id}/cancel" : {
       "post" : {
@@ -64189,8 +64170,7 @@
         "summary" : "Cancel a batch",
         "tags" : [ "Batch" ],
         "x-speakeasy-name-override" : "cancel"
-      },
-      "parameters" : [ ]
+      }
     },
     "/batches/{id}/results" : {
       "get" : {
@@ -64427,8 +64407,7 @@
           },
           "type" : "cursor"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/benchmarks" : {
       "get" : {
@@ -64660,8 +64639,7 @@
         },
         "summary" : "List Benchmarks",
         "tags" : [ "Benchmarks" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/byok" : {
       "get" : {
@@ -64953,8 +64931,7 @@
         "tags" : [ "BYOK" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/byok/{id}" : {
       "delete" : {
@@ -65332,8 +65309,7 @@
         "summary" : "Update a BYOK provider credential",
         "tags" : [ "BYOK" ],
         "x-speakeasy-name-override" : "update"
-      },
-      "parameters" : [ ]
+      }
     },
     "/chat/completions" : {
       "post" : {
@@ -65700,8 +65676,7 @@
         "x-speakeasy-group" : "chat",
         "x-speakeasy-name-override" : "send",
         "x-speakeasy-stream-request-field" : "stream"
-      },
-      "parameters" : [ ]
+      }
     },
     "/classifications/task" : {
       "get" : {
@@ -65824,8 +65799,7 @@
         },
         "summary" : "Task classification market share",
         "tags" : [ "Classifications" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/containers/{container_id}/files" : {
       "get" : {
@@ -65990,8 +65964,7 @@
         },
         "summary" : "List container files",
         "tags" : [ "Containers" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/containers/{container_id}/files/{file_id}" : {
       "get" : {
@@ -66153,8 +66126,7 @@
         },
         "summary" : "Retrieve a container file",
         "tags" : [ "Containers" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/containers/{container_id}/files/{file_id}/content" : {
       "get" : {
@@ -66310,8 +66282,7 @@
         },
         "summary" : "Download container file content",
         "tags" : [ "Containers" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/containers/{container_id}/files/{file_id}/promote" : {
       "post" : {
@@ -66506,8 +66477,7 @@
         },
         "summary" : "Promote a container file into workspace documents",
         "tags" : [ "Containers" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/credits" : {
       "get" : {
@@ -66633,8 +66603,7 @@
         "tags" : [ "Credits" ],
         "x-speakeasy-name-override" : "getCredits",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/credits/coinbase" : {
       "post" : {
@@ -66669,8 +66638,7 @@
         "x-speakeasy-ignore" : true,
         "x-speakeasy-name-override" : "createCoinbaseCharge",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/credits/purchases" : {
       "get" : {
@@ -66944,8 +66912,7 @@
             "method" : "stripe"
           } ]
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/credits/purchases/{id}" : {
       "get" : {
@@ -67089,8 +67056,7 @@
         } ],
         "summary" : "Get a credit purchase",
         "tags" : [ "Credits" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/credits/purchases/setup" : {
       "get" : {
@@ -67112,8 +67078,7 @@
         "summary" : "Agent setup guide for buying credits with a machine payment",
         "tags" : [ "Credits" ],
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/credits/purchases/SKILL.md" : {
       "get" : {
@@ -67135,8 +67100,7 @@
         "summary" : "Agent skill for buying OpenRouter credits",
         "tags" : [ "Credits" ],
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/datasets/app-rankings" : {
       "get" : {
@@ -67343,8 +67307,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/datasets/rankings-daily" : {
       "get" : {
@@ -67532,8 +67495,7 @@
         },
         "summary" : "Daily token totals for top 50 models",
         "tags" : [ "Datasets" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/datasets/session-cost" : {
       "get" : {
@@ -67707,8 +67669,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/decisions" : {
       "post" : {
@@ -68064,8 +68025,7 @@
           "strategy" : "backoff"
         },
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/embeddings" : {
       "post" : {
@@ -68686,8 +68646,7 @@
         "tags" : [ "Embeddings" ],
         "x-speakeasy-name-override" : "generate",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/embeddings/models" : {
       "get" : {
@@ -68839,8 +68798,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/endpoints/zdr" : {
       "get" : {
@@ -69022,8 +68980,7 @@
         "tags" : [ "Endpoints" ],
         "x-speakeasy-name-override" : "listZdrEndpoints",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/external-users" : {
       "get" : {
@@ -69320,8 +69277,7 @@
         "tags" : [ "External Users", "End Users" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/external-users/{user}" : {
       "delete" : {
@@ -69652,8 +69608,7 @@
         "summary" : "Update a registered external user",
         "tags" : [ "External Users", "End Users" ],
         "x-speakeasy-name-override" : "update"
-      },
-      "parameters" : [ ]
+      }
     },
     "/feedback" : {
       "post" : {
@@ -69790,8 +69745,7 @@
         "summary" : "Submit product feedback",
         "tags" : [ "Feedback" ],
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/files" : {
       "get" : {
@@ -70251,8 +70205,7 @@
         "summary" : "Upload a file",
         "tags" : [ "Files" ],
         "x-speakeasy-name-override" : "upload"
-      },
-      "parameters" : [ ]
+      }
     },
     "/files/{file_id}" : {
       "delete" : {
@@ -70593,8 +70546,7 @@
         "summary" : "Get file metadata",
         "tags" : [ "Files" ],
         "x-speakeasy-name-override" : "retrieve"
-      },
-      "parameters" : [ ]
+      }
     },
     "/files/{file_id}/content" : {
       "get" : {
@@ -70778,8 +70730,7 @@
         "summary" : "Download file content",
         "tags" : [ "Files" ],
         "x-speakeasy-name-override" : "download"
-      },
-      "parameters" : [ ]
+      }
     },
     "/files/usage" : {
       "get" : {
@@ -70958,8 +70909,7 @@
         "summary" : "Get storage usage",
         "tags" : [ "Files" ],
         "x-speakeasy-name-override" : "usage"
-      },
-      "parameters" : [ ]
+      }
     },
     "/generation" : {
       "get" : {
@@ -71198,8 +71148,7 @@
         },
         "summary" : "Get request & usage metadata for a generation",
         "tags" : [ "Generations" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/generation/content" : {
       "get" : {
@@ -71406,8 +71355,7 @@
         },
         "summary" : "Get stored prompt, completion, and error content for a generation",
         "tags" : [ "Generations" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/generation/feedback" : {
       "post" : {
@@ -71577,8 +71525,7 @@
         "tags" : [ "Generations" ],
         "x-speakeasy-name-override" : "submitFeedback",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails" : {
       "get" : {
@@ -71868,8 +71815,7 @@
         "tags" : [ "Guardrails" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/{id}" : {
       "delete" : {
@@ -72280,8 +72226,7 @@
         "summary" : "Update a guardrail",
         "tags" : [ "Guardrails" ],
         "x-speakeasy-name-override" : "update"
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/{id}/assignments/keys" : {
       "get" : {
@@ -72558,8 +72503,7 @@
         "summary" : "Bulk assign keys to a guardrail",
         "tags" : [ "Guardrails" ],
         "x-speakeasy-name-override" : "bulkAssignKeys"
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/{id}/assignments/keys/remove" : {
       "post" : {
@@ -72688,8 +72632,7 @@
         "summary" : "Bulk unassign keys from a guardrail",
         "tags" : [ "Guardrails" ],
         "x-speakeasy-name-override" : "bulkUnassignKeys"
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/{id}/assignments/members" : {
       "get" : {
@@ -72965,8 +72908,7 @@
         "summary" : "Bulk assign members to a guardrail",
         "tags" : [ "Guardrails" ],
         "x-speakeasy-name-override" : "bulkAssignMembers"
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/{id}/assignments/members/remove" : {
       "post" : {
@@ -73095,8 +73037,7 @@
         "summary" : "Bulk unassign members from a guardrail",
         "tags" : [ "Guardrails" ],
         "x-speakeasy-name-override" : "bulkUnassignMembers"
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/assignments/keys" : {
       "get" : {
@@ -73262,8 +73203,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/assignments/members" : {
       "get" : {
@@ -73428,8 +73368,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/account" : {
       "get" : {
@@ -73695,8 +73634,7 @@
         "tags" : [ "Guardrail Policies" ],
         "x-speakeasy-name-override" : "createAccountPolicy",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/account/{id}" : {
       "delete" : {
@@ -73962,8 +73900,7 @@
         "summary" : "Update a workspace-wide policy",
         "tags" : [ "Guardrail Policies" ],
         "x-speakeasy-name-override" : "updateAccountPolicy"
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/assignments/api-keys/{hash}" : {
       "get" : {
@@ -74236,8 +74173,7 @@
         "summary" : "Change an API key policy assignment",
         "tags" : [ "Guardrail Policies" ],
         "x-speakeasy-name-override" : "changeApiKeyPolicyAssignment"
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/assignments/members/{member_id}" : {
       "get" : {
@@ -74510,8 +74446,7 @@
         "summary" : "Change a member policy assignment",
         "tags" : [ "Guardrail Policies" ],
         "x-speakeasy-name-override" : "changeMemberPolicyAssignment"
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/assignments/scim-groups" : {
       "get" : {
@@ -74628,8 +74563,7 @@
         "summary" : "List SCIM group policy assignments",
         "tags" : [ "Guardrail Policies" ],
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/assignments/scim-groups/{mapping_id}" : {
       "get" : {
@@ -74887,8 +74821,7 @@
         },
         "summary" : "Update a SCIM group policy assignment",
         "tags" : [ "Guardrail Policies" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs" : {
       "delete" : {
@@ -75154,8 +75087,7 @@
         },
         "summary" : "List opt-outs from a SCIM group policy assignment",
         "tags" : [ "Guardrail Policies" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/budget" : {
       "get" : {
@@ -75432,8 +75364,7 @@
         "tags" : [ "Guardrail Policies" ],
         "x-speakeasy-name-override" : "createBudgetPolicy",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/budget/{id}" : {
       "delete" : {
@@ -75832,8 +75763,7 @@
         "summary" : "Update a budget policy",
         "tags" : [ "Guardrail Policies" ],
         "x-speakeasy-name-override" : "updateBudgetPolicy"
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/capacity" : {
       "get" : {
@@ -76110,8 +76040,7 @@
         "tags" : [ "Guardrail Policies" ],
         "x-speakeasy-name-override" : "createCapacityPolicy",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/capacity/{id}" : {
       "delete" : {
@@ -76510,8 +76439,7 @@
         "summary" : "Update a capacity policy",
         "tags" : [ "Guardrail Policies" ],
         "x-speakeasy-name-override" : "updateCapacityPolicy"
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/model-availability" : {
       "get" : {
@@ -76788,8 +76716,7 @@
         "tags" : [ "Guardrail Policies" ],
         "x-speakeasy-name-override" : "createModelAvailabilityPolicy",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/model-availability/{id}" : {
       "delete" : {
@@ -77188,8 +77115,7 @@
         "summary" : "Update a model availability policy",
         "tags" : [ "Guardrail Policies" ],
         "x-speakeasy-name-override" : "updateModelAvailabilityPolicy"
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/moderation" : {
       "get" : {
@@ -77466,8 +77392,7 @@
         "tags" : [ "Guardrail Policies" ],
         "x-speakeasy-name-override" : "createModerationPolicy",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/guardrails/policies/moderation/{id}" : {
       "delete" : {
@@ -77866,8 +77791,7 @@
         "summary" : "Update a moderation policy",
         "tags" : [ "Guardrail Policies" ],
         "x-speakeasy-name-override" : "updateModerationPolicy"
-      },
-      "parameters" : [ ]
+      }
     },
     "/images" : {
       "post" : {
@@ -78107,8 +78031,7 @@
         "tags" : [ "Images" ],
         "x-speakeasy-name-override" : "generate",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/images/jobs" : {
       "post" : {
@@ -78385,8 +78308,7 @@
         "summary" : "Create an image generation job",
         "tags" : [ "Images" ],
         "x-speakeasy-name-override" : "createJob"
-      },
-      "parameters" : [ ]
+      }
     },
     "/images/jobs/{jobId}" : {
       "get" : {
@@ -78495,8 +78417,7 @@
         "summary" : "Poll an image generation job",
         "tags" : [ "Images" ],
         "x-speakeasy-name-override" : "getJob"
-      },
-      "parameters" : [ ]
+      }
     },
     "/images/models" : {
       "get" : {
@@ -78587,8 +78508,7 @@
         "tags" : [ "Images" ],
         "x-speakeasy-name-override" : "listModels",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/images/models/{author}/{slug}/endpoints" : {
       "get" : {
@@ -78716,8 +78636,7 @@
         "summary" : "List endpoints for an image model",
         "tags" : [ "Images" ],
         "x-speakeasy-name-override" : "listModelEndpoints"
-      },
-      "parameters" : [ ]
+      }
     },
     "/key" : {
       "get" : {
@@ -79190,8 +79109,7 @@
         "tags" : [ "API Keys" ],
         "x-speakeasy-name-override" : "getCurrentKeyMetadata",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/keys" : {
       "get" : {
@@ -80168,8 +80086,7 @@
         "tags" : [ "API Keys" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/keys/{hash}" : {
       "delete" : {
@@ -81224,8 +81141,7 @@
         "summary" : "Update an API key",
         "tags" : [ "API Keys" ],
         "x-speakeasy-name-override" : "update"
-      },
-      "parameters" : [ ]
+      }
     },
     "/messages" : {
       "post" : {
@@ -81485,8 +81401,7 @@
         "x-speakeasy-ignore" : true,
         "x-speakeasy-name-override" : "create",
         "x-speakeasy-stream-request-field" : "stream"
-      },
-      "parameters" : [ ]
+      }
     },
     "/model/{author}/{slug}" : {
       "get" : {
@@ -81576,8 +81491,7 @@
         "summary" : "Get a model by its slug",
         "tags" : [ "Models" ],
         "x-speakeasy-name-override" : "get"
-      },
-      "parameters" : [ ]
+      }
     },
     "/models" : {
       "get" : {
@@ -82412,8 +82326,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/models/{author}/{slug}/endpoints" : {
       "get" : {
@@ -82609,8 +82522,7 @@
         "summary" : "List all endpoints for a model",
         "tags" : [ "Endpoints" ],
         "x-speakeasy-name-override" : "list"
-      },
-      "parameters" : [ ]
+      }
     },
     "/models/count" : {
       "get" : {
@@ -82774,8 +82686,7 @@
         "summary" : "Get total count of available models",
         "tags" : [ "Models" ],
         "x-speakeasy-name-override" : "count"
-      },
-      "parameters" : [ ]
+      }
     },
     "/models/user" : {
       "get" : {
@@ -83042,8 +82953,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/oauth/jwks" : {
       "get" : {
@@ -83074,8 +82984,7 @@
         "summary" : "OpenRouter access token signing keys",
         "tags" : [ "OAuth" ],
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/oauth/token" : {
       "post" : {
@@ -83146,8 +83055,7 @@
         "summary" : "Exchange a workload identity token",
         "tags" : [ "OAuth" ],
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/observability/destinations" : {
       "get" : {
@@ -83455,8 +83363,7 @@
         "tags" : [ "Observability" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/observability/destinations/{id}" : {
       "delete" : {
@@ -83842,8 +83749,7 @@
         "summary" : "Update an observability destination",
         "tags" : [ "Observability" ],
         "x-speakeasy-name-override" : "update"
-      },
-      "parameters" : [ ]
+      }
     },
     "/organization/members" : {
       "get" : {
@@ -84041,8 +83947,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/organization/settings" : {
       "get" : {
@@ -84277,8 +84182,7 @@
         "tags" : [ "Organization" ],
         "x-speakeasy-name-override" : "updateSettings",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/presets" : {
       "get" : {
@@ -84467,8 +84371,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/presets/{slug}" : {
       "delete" : {
@@ -84780,8 +84683,7 @@
         "summary" : "Get a preset",
         "tags" : [ "Presets" ],
         "x-speakeasy-name-override" : "get"
-      },
-      "parameters" : [ ]
+      }
     },
     "/presets/{slug}/chat/completions" : {
       "post" : {
@@ -84972,8 +84874,7 @@
         } ],
         "summary" : "Create a preset from a chat-completions request body",
         "tags" : [ "Presets" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/presets/{slug}/messages" : {
       "post" : {
@@ -85162,8 +85063,7 @@
         } ],
         "summary" : "Create a preset from a messages request body",
         "tags" : [ "Presets" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/presets/{slug}/responses" : {
       "post" : {
@@ -85347,8 +85247,7 @@
         } ],
         "summary" : "Create a preset from a responses request body",
         "tags" : [ "Presets" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/presets/{slug}/restore" : {
       "post" : {
@@ -85491,8 +85390,7 @@
         "summary" : "Restore a preset",
         "tags" : [ "Presets" ],
         "x-speakeasy-name-override" : "restore"
-      },
-      "parameters" : [ ]
+      }
     },
     "/presets/{slug}/versions" : {
       "get" : {
@@ -85692,8 +85590,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/presets/{slug}/versions/{version}" : {
       "get" : {
@@ -85862,8 +85759,7 @@
         "summary" : "Get a specific version of a preset",
         "tags" : [ "Presets" ],
         "x-speakeasy-name-override" : "getVersion"
-      },
-      "parameters" : [ ]
+      }
     },
     "/private-endpoints" : {
       "get" : {
@@ -86130,8 +86026,7 @@
         "summary" : "Create a private endpoint",
         "tags" : [ "Private Endpoints" ],
         "x-speakeasy-name-override" : "create"
-      },
-      "parameters" : [ ]
+      }
     },
     "/private-endpoints/{id}" : {
       "delete" : {
@@ -86615,8 +86510,7 @@
         "summary" : "Update a private endpoint",
         "tags" : [ "Private Endpoints" ],
         "x-speakeasy-name-override" : "update"
-      },
-      "parameters" : [ ]
+      }
     },
     "/private-endpoints/{id}/activate" : {
       "post" : {
@@ -86793,8 +86687,7 @@
         "summary" : "Activate a validated private endpoint",
         "tags" : [ "Private Endpoints" ],
         "x-speakeasy-name-override" : "activate"
-      },
-      "parameters" : [ ]
+      }
     },
     "/private-endpoints/{id}/disable" : {
       "post" : {
@@ -86971,8 +86864,7 @@
         "summary" : "Disable a private endpoint",
         "tags" : [ "Private Endpoints" ],
         "x-speakeasy-name-override" : "disable"
-      },
-      "parameters" : [ ]
+      }
     },
     "/private-endpoints/{id}/enable" : {
       "post" : {
@@ -87149,8 +87041,7 @@
         "summary" : "Enable a private endpoint",
         "tags" : [ "Private Endpoints" ],
         "x-speakeasy-name-override" : "enable"
-      },
-      "parameters" : [ ]
+      }
     },
     "/private-endpoints/{id}/validate" : {
       "post" : {
@@ -87337,8 +87228,7 @@
         "summary" : "Validate a draft private endpoint",
         "tags" : [ "Private Endpoints" ],
         "x-speakeasy-name-override" : "validate"
-      },
-      "parameters" : [ ]
+      }
     },
     "/private-providers" : {
       "get" : {
@@ -87616,8 +87506,7 @@
         "tags" : [ "Private Providers" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/private-providers/{slug}" : {
       "delete" : {
@@ -88128,8 +88017,7 @@
         "summary" : "Update a private provider",
         "tags" : [ "Private Providers" ],
         "x-speakeasy-name-override" : "update"
-      },
-      "parameters" : [ ]
+      }
     },
     "/providers" : {
       "get" : {
@@ -88262,8 +88150,7 @@
         "tags" : [ "Providers" ],
         "x-speakeasy-name-override" : "list",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/rerank" : {
       "post" : {
@@ -88711,8 +88598,7 @@
         "tags" : [ "Rerank" ],
         "x-speakeasy-name-override" : "rerank",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/rerank/models" : {
       "get" : {
@@ -88864,8 +88750,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/responses" : {
       "post" : {
@@ -89257,8 +89142,7 @@
         "tags" : [ "Responses", "beta.responses" ],
         "x-speakeasy-name-override" : "send",
         "x-speakeasy-stream-request-field" : "stream"
-      },
-      "parameters" : [ ]
+      }
     },
     "/routing/provider-configs" : {
       "get" : {
@@ -89378,8 +89262,7 @@
         "tags" : [ "Provider Routing" ],
         "x-speakeasy-name-override" : "list",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/routing/provider-configs/{workspace_id}" : {
       "delete" : {
@@ -89839,8 +89722,7 @@
         "summary" : "Create or update a workspace provider routing configuration",
         "tags" : [ "Provider Routing" ],
         "x-speakeasy-name-override" : "update"
-      },
-      "parameters" : [ ]
+      }
     },
     "/routing/shadow-rules" : {
       "get" : {
@@ -90113,8 +89995,7 @@
         "tags" : [ "Shadow Routing" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/routing/shadow-rules/{id}" : {
       "delete" : {
@@ -90510,8 +90391,7 @@
         "summary" : "Update a shadow rule",
         "tags" : [ "Shadow Routing" ],
         "x-speakeasy-name-override" : "update"
-      },
-      "parameters" : [ ]
+      }
     },
     "/routing/shadow-rules/targets" : {
       "get" : {
@@ -90636,8 +90516,7 @@
         "summary" : "List shadow rule targets",
         "tags" : [ "Shadow Routing" ],
         "x-speakeasy-name-override" : "listTargets"
-      },
-      "parameters" : [ ]
+      }
     },
     "/scim/group-mappings" : {
       "get" : {
@@ -90890,8 +90769,7 @@
         "tags" : [ "SCIM" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/scim/group-mappings/{id}" : {
       "delete" : {
@@ -91227,8 +91105,7 @@
         "summary" : "Update a SCIM group mapping",
         "tags" : [ "SCIM" ],
         "x-speakeasy-name-override" : "update"
-      },
-      "parameters" : [ ]
+      }
     },
     "/scim/groups" : {
       "get" : {
@@ -91375,8 +91252,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/scim/organization-role-mappings" : {
       "get" : {
@@ -91588,8 +91464,7 @@
         "tags" : [ "SCIM" ],
         "x-speakeasy-name-override" : "createOrganizationRoleMapping",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/scim/organization-role-mappings/{id}" : {
       "delete" : {
@@ -91716,8 +91591,7 @@
         "summary" : "Delete a SCIM organization role mapping",
         "tags" : [ "SCIM" ],
         "x-speakeasy-name-override" : "deleteOrganizationRoleMapping"
-      },
-      "parameters" : [ ]
+      }
     },
     "/scim/sync-jobs" : {
       "post" : {
@@ -91813,8 +91687,7 @@
         "tags" : [ "SCIM" ],
         "x-speakeasy-name-override" : "createSyncJob",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/scim/sync-jobs/{id}" : {
       "get" : {
@@ -91908,8 +91781,7 @@
         "summary" : "Get SCIM directory sync status",
         "tags" : [ "SCIM" ],
         "x-speakeasy-name-override" : "getSyncJob"
-      },
-      "parameters" : [ ]
+      }
     },
     "/systemone" : {
       "post" : {
@@ -92205,8 +92077,7 @@
         "tags" : [ "SystemOne" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/tools" : {
       "get" : {
@@ -92332,8 +92203,7 @@
         } ],
         "summary" : "List server tools",
         "tags" : [ "Tools" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/tools/{name}" : {
       "get" : {
@@ -92443,8 +92313,7 @@
         } ],
         "summary" : "Get a server tool",
         "tags" : [ "Tools" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/vault/interns/{internId}/connections" : {
       "get" : {
@@ -92819,8 +92688,7 @@
         } ],
         "summary" : "List the connections an intern can use",
         "tags" : [ "Vault" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/vault/interns/{internId}/effective-secrets" : {
       "get" : {
@@ -93149,8 +93017,7 @@
         } ],
         "summary" : "List the secrets an intern receives",
         "tags" : [ "Vault" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/vault/interns/{internId}/secrets" : {
       "get" : {
@@ -93471,8 +93338,7 @@
         } ],
         "summary" : "List intern secrets",
         "tags" : [ "Vault" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/vault/interns/{internId}/secrets/{name}" : {
       "delete" : {
@@ -94135,8 +94001,7 @@
         } ],
         "summary" : "Store an intern secret",
         "tags" : [ "Vault" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/vault/interns/{internId}/secrets/copy" : {
       "post" : {
@@ -94480,8 +94345,7 @@
         } ],
         "summary" : "Copy workspace secrets to an intern",
         "tags" : [ "Vault" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/vault/secrets" : {
       "get" : {
@@ -94791,8 +94655,7 @@
         } ],
         "summary" : "List workspace secrets",
         "tags" : [ "Vault" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/vault/secrets/{name}" : {
       "delete" : {
@@ -95433,8 +95296,7 @@
         } ],
         "summary" : "Store a workspace secret",
         "tags" : [ "Vault" ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/videos" : {
       "post" : {
@@ -95682,8 +95544,7 @@
         "summary" : "Submit a video generation request",
         "tags" : [ "Video Generation" ],
         "x-speakeasy-name-override" : "generate"
-      },
-      "parameters" : [ ]
+      }
     },
     "/videos/{jobId}" : {
       "get" : {
@@ -95788,8 +95649,7 @@
         "summary" : "Poll video generation status",
         "tags" : [ "Video Generation" ],
         "x-speakeasy-name-override" : "getGeneration"
-      },
-      "parameters" : [ ]
+      }
     },
     "/videos/{jobId}/content" : {
       "get" : {
@@ -95965,8 +95825,7 @@
         "summary" : "Download generated video content",
         "tags" : [ "Video Generation" ],
         "x-speakeasy-name-override" : "getVideoContent"
-      },
-      "parameters" : [ ]
+      }
     },
     "/videos/models" : {
       "get" : {
@@ -96088,8 +95947,7 @@
         "summary" : "List all video generation models",
         "tags" : [ "Video Generation" ],
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/workspaces" : {
       "get" : {
@@ -96347,8 +96205,7 @@
         "tags" : [ "Workspaces" ],
         "x-speakeasy-name-override" : "create",
         "parameters" : [ ]
-      },
-      "parameters" : [ ]
+      }
     },
     "/workspaces/{id}" : {
       "delete" : {
@@ -96741,8 +96598,7 @@
         "summary" : "Update a workspace",
         "tags" : [ "Workspaces" ],
         "x-speakeasy-name-override" : "update"
-      },
-      "parameters" : [ ]
+      }
     },
     "/workspaces/{id}/members" : {
       "get" : {
@@ -96890,8 +96746,7 @@
           },
           "type" : "offsetLimit"
         }
-      },
-      "parameters" : [ ]
+      }
     },
     "/workspaces/{id}/members/add" : {
       "post" : {
@@ -97027,8 +96882,7 @@
         "summary" : "Bulk add members to a workspace",
         "tags" : [ "Workspaces" ],
         "x-speakeasy-name-override" : "bulkAddMembers"
-      },
-      "parameters" : [ ]
+      }
     },
     "/workspaces/{id}/members/remove" : {
       "post" : {
@@ -97157,8 +97011,7 @@
         "summary" : "Bulk remove members from a workspace",
         "tags" : [ "Workspaces" ],
         "x-speakeasy-name-override" : "bulkRemoveMembers"
-      },
-      "parameters" : [ ]
+      }
     },
     "/workspaces/{workspace_ref}/budgets" : {
       "get" : {
@@ -97266,8 +97119,7 @@
         "summary" : "List workspace budgets",
         "tags" : [ "Workspaces" ],
         "x-speakeasy-name-override" : "listBudgets"
-      },
-      "parameters" : [ ]
+      }
     },
     "/workspaces/{workspace_ref}/budgets/{interval}" : {
       "delete" : {
@@ -97668,8 +97520,7 @@
         "summary" : "Create or update a workspace budget",
         "tags" : [ "Workspaces" ],
         "x-speakeasy-name-override" : "setBudget"
-      },
-      "parameters" : [ ]
+      }
     }
   },
   "security" : [ {

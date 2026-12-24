@@ -2079,10 +2079,10 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
 
         @Override
         public OpenRouterMessagesRequest build() {
-            if (model == null || model.isEmpty()) {
+            if ((model == null || model.isEmpty()) && !specFields.has("model")) {
                 throw new IllegalStateException("model is required for a messages request");
             }
-            if (maxTokens == null) {
+            if (maxTokens == null && !specFields.has("max_tokens")) {
                 throw new IllegalStateException(
                         "maxTokens is required for a messages request (Anthropic semantics)");
             }

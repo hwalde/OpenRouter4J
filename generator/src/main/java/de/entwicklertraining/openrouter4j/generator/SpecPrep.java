@@ -49,6 +49,7 @@ public final class SpecPrep {
             apply(spec, change);
         }
         checkNames(spec, "");
+        sharedParameters(spec);
         dropClientHeaders(spec);
         ObjectNode schemas = (ObjectNode) spec.at("/components/schemas");
         for (Map.Entry<String, JsonNode> e : schemas.properties()) {
@@ -135,11 +136,32 @@ public final class SpecPrep {
         }
     }
 
+    /** Parameters declared for a whole path are copied into its operations, where every later step looks for them. */
+    private static void sharedParameters(ObjectNode spec) {
+        for (JsonNode path : spec.path("paths")) {
+            if (!(((ObjectNode) path).remove("parameters") instanceof ArrayNode shared)) {
+                continue;
+            }
+            for (JsonNode op : path) {
+                if (!op.has("operationId")) {
+                    continue;
+                }
+                ArrayNode own = ((ObjectNode) op).withArrayProperty("parameters");
+                Set<String> names = new HashSet<>();
+                own.forEach(p -> names.add(Retain.name(Retain.resolve(p, spec))));
+                for (JsonNode p : shared) {
+                    if (names.add(Retain.name(Retain.resolve(p, spec)))) {
+                        own.add(p.deepCopy());
+                    }
+                }
+            }
+        }
+    }
+
     private static void dropClientHeaders(ObjectNode spec) {
         for (JsonNode path : spec.path("paths")) {
             for (JsonNode op : path) {
-                JsonNode parameters = op.isArray() ? op : op.path("parameters");
-                if (parameters instanceof ArrayNode list) {
+                if (op.path("parameters") instanceof ArrayNode list) {
                     for (int i = list.size() - 1; i >= 0; i--) {
                         JsonNode p = list.get(i);
                         if (p.has("$ref")) {

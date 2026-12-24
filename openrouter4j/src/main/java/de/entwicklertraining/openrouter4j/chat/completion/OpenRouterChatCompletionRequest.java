@@ -3471,6 +3471,26 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
             return this;
         }
 
+        /**
+         * Sets any body field, for options newer than this library. {@code model} replaces the preset model and
+         * {@code messages} joins the messages added so far, like the methods of the same names.
+         */
+        @Override
+        public Builder set(String field, Object value) {
+            if (field.equals("model") && value instanceof String name) {
+                return model(name);
+            }
+            JSONObject plain = new JSONObject();
+            Json.put(plain, field, value);
+            if (field.equals("messages") && plain.opt(field) instanceof JSONArray list) {
+                for (int i = 0; i < list.length(); i++) {
+                    messages.add(list.getJSONObject(i));
+                }
+                return this;
+            }
+            return super.set(field, value);
+        }
+
         /** See {@link #messages(List)}. */
         @Override
         public Builder messages(ChatMessages... values) {
@@ -4062,7 +4082,7 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
             OpenRouterChatCompletionRequest req = build();
             var handler = new OpenRouterChatCompletionCallHandler(client);
             if (!req.tools().isEmpty() && req.isStreamingEnabled()) {
-                return handler.handleStreamingRequest(req, extractStreamingHandler(), false).join();
+                return joined(handler.handleStreamingRequest(req, extractStreamingHandler(), false));
             }
             return handler.handleRequest(req, false);
         }
@@ -4072,9 +4092,19 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
             OpenRouterChatCompletionRequest req = build();
             var handler = new OpenRouterChatCompletionCallHandler(client);
             if (!req.tools().isEmpty() && req.isStreamingEnabled()) {
-                return handler.handleStreamingRequest(req, extractStreamingHandler(), true).join();
+                return joined(handler.handleStreamingRequest(req, extractStreamingHandler(), true));
             }
             return handler.handleRequest(req, true);
+        }
+
+        /** The loop runs on another thread, which wraps errors: callers get the exception itself. */
+        private static OpenRouterChatCompletionResponse joined(
+                java.util.concurrent.CompletableFuture<OpenRouterChatCompletionResponse> loop) {
+            try {
+                return loop.join();
+            } catch (java.util.concurrent.CompletionException e) {
+                throw e.getCause() instanceof RuntimeException cause ? cause : e;
+            }
         }
 
         @SuppressWarnings("unchecked")

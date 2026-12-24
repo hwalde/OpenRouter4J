@@ -123,13 +123,7 @@ def newly_required() -> list[str]:
         was = before[op_id][1]
 
         def mandatory(spec: dict, o: dict) -> set[str]:
-            found_here = set()
-            for p in o.get("parameters", []):
-                if "$ref" in p:
-                    p = spec["components"]["parameters"][p["$ref"].split("/")[-1]]
-                if p.get("required"):
-                    found_here.add(p["name"])
-            return found_here
+            return {p["name"] for p in inputs(spec, o) if p.get("required")}
 
         for name in mandatory(new, op) - mandatory(old, was):
             found.append(f"{where}: parameter {name} became mandatory")
@@ -212,11 +206,26 @@ def properties(schema: dict, at: str, found: set[str]) -> None:
             properties(schema.get(part), at, found)
 
 
+def inputs(spec: dict, op: dict) -> list[dict]:
+    return [spec["components"]["parameters"][p["$ref"].split("/")[-1]] if "$ref" in p else p
+            for p in op.get("parameters", [])]
+
+
 def changelog(new_version: str) -> str:
     new = json.loads(NEW.read_text(encoding="utf-8"))
     old = json.loads(RELEASED.read_text(encoding="utf-8")) if RELEASED.exists() else {"paths": {}, "components": {"schemas": {}}}
     names = json.loads((GENERATOR / "endpoints.json").read_text(encoding="utf-8"))
     before, now = operations(old), operations(new)
+    dead = [f"- `client.{names[i].replace('.', '().')}()`: `{now[i][0]}`" for i in sorted(now)
+            if now[i][1].get("deprecated") and i in before and not before[i][1].get("deprecated")]
+    parameters = []
+    for i in sorted(now):
+        known = {p["name"]: p for p in inputs(old, before[i][1])} if i in before else None
+        for p in inputs(new, now[i][1]) if known is not None else ():
+            if p["name"] not in known:
+                parameters.append(f"- `{now[i][0]}`: `{p['name']}`")
+            elif p.get("deprecated") and not known[p["name"]].get("deprecated"):
+                dead.append(f"- `{now[i][0]}`: parameter `{p['name']}`")
     added = [f"- `client.{names[i].replace('.', '().')}()`: `{now[i][0]}`" for i in sorted(now) if i not in before]
     a, b = set(), set()
     for spec, into in ((old, a), (new, b)):
@@ -234,12 +243,14 @@ def changelog(new_version: str) -> str:
     text = f"## [{new_version}] - {dt.date.today().isoformat()}\n\nFollows the OpenRouter specification of this date.\n"
     if added:
         text += "\n### Added operations\n\n" + "\n".join(added) + "\n"
+    if parameters:
+        text += "\n### Added parameters\n\n" + "\n".join(parameters) + "\n"
     if fields:
         text += "\n### Added fields\n\n" + "\n".join(f"- `{f}`" for f in fields[:60]) + "\n"
         if len(fields) > 60:
             text += f"- and {len(fields) - 60} more\n"
-    if gone:
-        text += "\n### Deprecated: removed by OpenRouter\n\n" + "\n".join(f"- `{f}`" for f in gone[:60]) + "\n"
+    if dead or gone:
+        text += "\n### Deprecated\n\n" + "\n".join(dead + [f"- `{f}`" for f in gone[:60]]) + "\n"
     return text
 
 

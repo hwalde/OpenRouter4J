@@ -14,6 +14,7 @@ need no change at all.
 | classes in one package per endpoint, `OpenRouterRerankRequest` | `de.entwicklertraining.openrouter4j.api`, `CreateRerankRequest`; value types in `api.model` |
 | `client.keys().create()`, `client.rerank()` and nearly all other entry points | the same names |
 | `client.externalUsers().register(user)`, `.update(user, active)` | `.register().user(user)`, `.update(user).isActive(active)` |
+| `client.organization().settings().update(enabled)` | `.update().isFilteredModelCatalogEnabled(enabled)` |
 | `client.privateEndpoints().validate(id, workspaceId)` | `.validate(id).workspaceId(workspaceId)` |
 | `client.creditPurchases().buy(amount)` | `.buy()` with the amount set on the builder |
 | `.providerOrder("Cohere").allowFallbacks(false)` | `.provider(p -> p.order("Cohere").allowFallbacks(false))` |

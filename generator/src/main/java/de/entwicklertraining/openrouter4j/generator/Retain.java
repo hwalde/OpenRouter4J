@@ -100,11 +100,11 @@ final class Retain {
         }
     }
 
-    private static JsonNode resolve(JsonNode parameter, JsonNode spec) {
+    static JsonNode resolve(JsonNode parameter, JsonNode spec) {
         return parameter.has("$ref") ? spec.at(parameter.get("$ref").asText().substring(1)) : parameter;
     }
 
-    private static String name(JsonNode parameter) {
+    static String name(JsonNode parameter) {
         return parameter.path("in").asText() + ":" + parameter.path("name").asText();
     }
 

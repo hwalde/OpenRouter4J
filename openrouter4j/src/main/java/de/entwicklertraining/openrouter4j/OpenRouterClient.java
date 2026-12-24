@@ -228,10 +228,15 @@ public final class OpenRouterClient extends OpenRouterEndpoints {
     private static <X> X unwrapped(java.util.function.Supplier<X> call) {
         try {
             return call.get();
+        } catch (StreamingTimeoutException e) {
+            throw new ApiTimeoutException(e.getMessage(), e);
         } catch (java.util.concurrent.CompletionException e) {
             RuntimeException best = e;
             Throwable cause = e.getCause();
             for (int depth = 0; cause != null && depth < 20; depth++, cause = cause.getCause()) {
+                if (cause instanceof StreamingTimeoutException) {
+                    throw new ApiTimeoutException(cause.getMessage(), cause);
+                }
                 if (cause instanceof RuntimeException r) {
                     best = r;
                 }

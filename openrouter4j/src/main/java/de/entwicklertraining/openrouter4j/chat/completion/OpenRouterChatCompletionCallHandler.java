@@ -160,9 +160,9 @@ public final class OpenRouterChatCompletionCallHandler {
 
                 de.entwicklertraining.api.base.ApiResponse<?> completedTurnResponse;
                 if (useRetry) {
-                    completedTurnResponse = client.executeWithRetry(streamingRequest);
+                    completedTurnResponse = client.sendRequestWithRetry(streamingRequest);
                 } else {
-                    completedTurnResponse = client.execute(streamingRequest);
+                    completedTurnResponse = client.sendRequest(streamingRequest);
                 }
                 // The synthesized response below carries the response headers of this
                 // (last completed) turn - the last turn's X-Generation-Id identifies the

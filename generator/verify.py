@@ -33,7 +33,7 @@ JAVA = {"string": {"String"}, "boolean": {"Boolean"}, "integer": {"Long", "Doubl
 ops = {f.stem: f.read_text(encoding="utf-8") for f in API.glob("*.java")}
 models = {f.stem: f.read_text(encoding="utf-8") for f in (API / "model").glob("*.java")}
 problems: list[str] = []
-counts = dict(operations=0, parameters=0, fields=0, setters=0, required=0, variants=0, types=0)
+counts = dict(operations=0, parameters=0, fields=0, setters=0, required=0, variants=0, types=0, nested=0)
 
 
 def pascal(text: str) -> str:
@@ -111,6 +111,89 @@ def check_fields(where: str, schema: dict, source: str, reads: bool) -> None:
                 problems.append(f"{where}: no getter for {name}")
             else:
                 check_type(f"{where}.{name}", getter.group(1), value)
+                check_nested(f"{where}.{name}", value, [getter.group(1)])
+
+
+def is_enum(schema: dict) -> bool:
+    """An open enumeration (known values or any text) is one text type, not a union."""
+    schema = follow(schema)
+    return "enum" in schema or "const" in schema or kinds(schema) == {"string"} or bool(
+        variants(schema)) and all(is_enum(v) for v in variants(schema))
+
+
+def accessors(source: str) -> list[str]:
+    return re.findall(r"public (\S.*?) as\w+\(\)", source)
+
+
+def uncovered(schema: dict, returns: list[str]) -> list[str]:
+    missing = []
+    for v in variants(schema):
+        found, wanted = False, kinds(v)
+        if "$ref" in v:
+            target = pascal(v["$ref"].split("/")[-1]).lower()
+            found = any(r.lower() == target for r in returns)
+        for r in returns:
+            if r.startswith("List<"):
+                found |= wanted == {"array"} and ("$ref" in v or shape(r) in wanted_shapes(v))
+            elif r.startswith("Map<") or r in models or r == "Object":
+                found |= "$ref" not in v and (wanted == {"object"} or r in models and "of(Object" in models[r])
+            else:
+                found |= any(r in JAVA.get(w, ()) for w in wanted)
+        if not found:
+            missing.append(str(v.get("$ref", sorted(wanted))))
+    return missing
+
+
+def check_union(where: str, schema: dict, returns: list[str]) -> None:
+    counts["variants"] += len(variants(schema))
+    problems.extend(f"{where}: no access to variant {v}" for v in uncovered(schema, returns))
+    for v in variants(schema):
+        if "$ref" not in v and fields(v):
+            holders = [r for r in returns if r in models and all(f'"{f}"' in models[r] for f in fields(v))]
+            if not holders and "Map<String, Object>" not in returns:
+                problems.append(f"{where}: no variant holds {sorted(fields(v))}")
+            check_nested(where, v, holders[:1])
+
+
+visited: set[str] = set()
+SHARED = {pascal(name).lower() for name in SCHEMAS}
+
+
+def check_nested(where: str, schema: dict, types: list[str]) -> None:
+    """Types declared in place have no name in the specification: they are found through the method that uses them."""
+    while "$ref" not in schema and not variants(schema):
+        if kinds(schema) == {"array"} and "items" in schema:
+            schema = schema["items"]
+        elif not fields(schema) and isinstance(schema.get("additionalProperties"), dict):
+            schema = schema["additionalProperties"]
+        else:
+            break
+    if "$ref" in schema:
+        return
+    found = {w for t in types for w in re.findall(r"\w+", t) if w in models and w.lower() not in SHARED}
+    if len(variants(schema)) > 1:
+        # overloads may offer single variants next to the union type
+        unions = {w for w in found if accessors(models[w])}
+        silent = {w for w in found - unions if "extends JsonValue" in models[w] and "return get" not in models[w]}
+        if silent and not unions and not all(is_enum(v) for v in variants(schema)):
+            problems.append(f"{where}: {sorted(silent)} offers no variant for reading")
+        if not unions and not all(is_enum(v) for v in variants(schema)):
+            check_union(where, schema, [t.split(".")[-1] if "<" not in t else t for t in types])
+        # the union type is the one that covers most: other overloads take the type of an item or of one variant
+        found = {min(sorted(unions), key=lambda w: len(uncovered(schema, accessors(models[w]))))} if unions else set()
+    for key in sorted(found - visited):
+        visited.add(key)
+        counts["nested"] += 1
+        check_class(f"{where} ({key})", schema, models[key])
+
+
+def check_class(where: str, schema: dict, source: str) -> None:
+    check_fields(where, schema, source, reads=True)
+    check_setters(where, schema, source)
+    if len(variants(schema)) > 1 and " as" in source:
+        check_union(where, schema, accessors(source))
+    elif len(variants(schema)) > 1 and not all(is_enum(v) for v in variants(schema)):
+        problems.append(f"{where}: union without variants")
 
 
 def check_setters(where: str, schema: dict, source: str, by_hand: str = "", aliases: dict = {}) -> None:
@@ -126,6 +209,7 @@ def check_setters(where: str, schema: dict, source: str, by_hand: str = "", alia
             if f'"{name}"' not in by_hand and name not in aliases:
                 problems.append(f"{where}: no setter for {name}")
             continue
+        check_nested(f"{where}.{name}", value, types)
         allowed, ok = kinds(value), False
         for java in types:
             java = java.split(".")[-1] if "<" not in java else java
@@ -216,7 +300,7 @@ for path, item in SPEC["paths"].items():
                 problems.append(f"{where}: wrong route {route}")
             if f"return {name}Request.builder(" not in ops["OpenRouterEndpoints"]:
                 problems.append(f"{where}: no entry point on the client")
-        for p in op.get("parameters", []):
+        for p in item.get("parameters", []) + op.get("parameters", []):
             if "$ref" in p:
                 p = SPEC["components"]["parameters"][p["$ref"].split("/")[-1]]
             if hand or p["in"] == "path" or p["name"].lower() in CLIENT_HEADERS:
@@ -254,27 +338,6 @@ FORMS = {content["schema"]["$ref"].split("/")[-1] for item in SPEC["paths"].valu
 by_name = {k.lower(): k for k in models}
 
 
-def check_union(where: str, schema: dict, source: str) -> None:
-    returns = re.findall(r"public (\S.*?) as\w+\(\)", source)
-    for v in variants(schema):
-        counts["variants"] += 1
-        if "$ref" in v:
-            target = pascal(v["$ref"].split("/")[-1]).lower()
-            found = any(r.lower() == target for r in returns)
-            wanted = kinds(v)
-        else:
-            found, wanted = False, kinds(v)
-        for r in returns:
-            if r.startswith("List<"):
-                found |= wanted == {"array"} and ("$ref" in v or shape(r) in wanted_shapes(v))
-            elif r.startswith("Map<") or r in models or r == "Object":
-                found |= "$ref" not in v and (wanted == {"object"} or r in models and "of(Object" in models[r])
-            else:
-                found |= any(r in JAVA.get(w, ()) for w in wanted)
-        if not found:
-            problems.append(f"{where}: no access to variant {v.get('$ref', sorted(wanted))}")
-
-
 for name, schema in SCHEMAS.items():
     key = by_name.get(pascal(name).lower())
     if key is None:
@@ -282,13 +345,8 @@ for name, schema in SCHEMAS.items():
             problems.append(f"schema {name}: no class")
         continue
     source = models[key]
-    check_fields(f"schema {name}", schema, source, reads=True)
-    check_setters(f"schema {name}", schema, source)
+    check_class(f"schema {name}", schema, source)
     check_required(f"schema {name}", schema, (RELEASED or {}).get("components", {}).get("schemas", {}).get(name), source)
-    if len(variants(schema)) > 1 and " as" in source:
-        check_union(f"schema {name}", schema, source)
-    elif len(variants(schema)) > 1 and "enum" not in json.dumps(schema):
-        problems.append(f"schema {name}: union without variants")
 
 print(", ".join(f"{v} {k}" for k, v in counts.items()) + f": {len(problems)} problems")
 print("\n".join(problems[:60]))

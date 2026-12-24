@@ -2400,7 +2400,8 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
 
         @Override
         public OpenRouterResponsesRequest build() {
-            if ((model == null || model.isEmpty()) && (models == null || models.isEmpty())) {
+            if ((model == null || model.isEmpty()) && (models == null || models.isEmpty())
+                    && !specFields.has("model") && !specFields.has("models")) {
                 throw new IllegalStateException("model (or models) is required for a Responses request");
             }
             if (inputText == null && (inputItems == null || inputItems.isEmpty()) && !specFields.has("input")) {
