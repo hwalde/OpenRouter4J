@@ -69,6 +69,9 @@ public abstract class {{vendorExtensions.x-fields}}<B extends {{vendorExtensions
  *
  * <p>Generated from the OpenRouter specification, do not edit.
  */
+{{#isDeprecated}}
+@Deprecated
+{{/isDeprecated}}
 public final class {{vendorExtensions.x-class}}Request extends OpenRouterRequest<{{vendorExtensions.x-class}}Response> {
 
     private final String url;
@@ -224,14 +227,14 @@ public final class {{vendorExtensions.x-class}}Request extends OpenRouterRequest
 
         /** Query parameter {@code {{{key}}}}. {{{doc}}} */
         public Builder {{name}}({{{type}}} value) {
-            query.put("{{{key}}}", value);
+            query.{{#repeat}}repeat{{/repeat}}{{^repeat}}put{{/repeat}}("{{{key}}}", value);
             return this;
         }
 {{#overload}}
 
         /** Query parameter {@code {{{key}}}}. {{{doc}}} */
         public Builder {{name}}({{{overload}}}) {
-            query.put("{{{key}}}", {{{overloadValue}}});
+            query.{{#repeat}}repeat{{/repeat}}{{^repeat}}put{{/repeat}}("{{{key}}}", {{{overloadValue}}});
             return this;
         }
 {{/overload}}

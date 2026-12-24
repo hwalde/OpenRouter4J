@@ -32,7 +32,7 @@ public final class McpServerToolParametersAllowedTools extends JsonValue {
 
     /** @return this value as {@code List<String>}, or {@code null} when it has another form */
     public List<String> asListString() {
-        return Json.<List<String>>as(raw(), raw -> true, Json.list(Json::string));
+        return Json.<List<String>>as(raw(), Json.isList(Json::isString), Json.list(Json::string));
     }
 
     /** Creates this value from its {@code McpServerToolParametersAllowedToolsObject} form. */

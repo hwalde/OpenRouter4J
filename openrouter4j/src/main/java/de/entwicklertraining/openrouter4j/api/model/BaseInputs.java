@@ -32,7 +32,7 @@ public final class BaseInputs extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code List<BaseInputsObjectListItem>} form. */
@@ -42,6 +42,6 @@ public final class BaseInputs extends JsonValue {
 
     /** @return this value as {@code List<BaseInputsObjectListItem>}, or {@code null} when it has another form */
     public List<BaseInputsObjectListItem> asListBaseInputsObjectListItem() {
-        return Json.<List<BaseInputsObjectListItem>>as(raw(), raw -> true, Json.list(BaseInputsObjectListItem::of));
+        return Json.<List<BaseInputsObjectListItem>>as(raw(), Json.isList(BaseInputsObjectListItem::matches), Json.list(BaseInputsObjectListItem::of));
     }
 }

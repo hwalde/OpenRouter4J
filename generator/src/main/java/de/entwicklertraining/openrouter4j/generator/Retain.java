@@ -69,6 +69,18 @@ final class Retain {
 
     private void operation(JsonNode old, ObjectNode now) {
         ArrayNode parameters = now.withArrayProperty("parameters");
+        Set<String> mandatory = new HashSet<>();
+        old.path("parameters").forEach(p -> {
+            if (resolve(p, released).path("required").asBoolean()) {
+                mandatory.add(name(resolve(p, released)));
+            }
+        });
+        for (int i = 0; i < parameters.size(); i++) {
+            JsonNode p = resolve(parameters.get(i), spec);
+            if (p.path("required").asBoolean() && !"path".equals(p.path("in").asText()) && !mandatory.contains(name(p))) {
+                parameters.set(i, ((ObjectNode) p.deepCopy()).put("required", false));
+            }
+        }
         Set<String> names = new HashSet<>();
         parameters.forEach(p -> names.add(name(resolve(p, spec))));
         for (JsonNode p : old.path("parameters")) {
@@ -102,6 +114,7 @@ final class Retain {
         }
         nullable(old, now);
         values(old, now);
+        optional(old, now);
         for (Map.Entry<String, JsonNode> p : old.path("properties").properties()) {
             inline(p.getValue(), now.path("properties"), p.getKey());
             JsonNode present = now.path("properties").get(p.getKey());
@@ -160,6 +173,22 @@ final class Retain {
         return variant.has("$ref") ? variant.get("$ref").asText()
                 : variant.has("title") ? variant.get("title").asText()
                 : "null".equals(variant.path("type").asText()) ? "null" : "";
+    }
+
+    /**
+     * A field that became mandatory is still sent when set, but its absence is left to the API: a check in the builder
+     * would break code that compiled and ran with the last release.
+     */
+    private static void optional(JsonNode old, ObjectNode now) {
+        if (now.get("required") instanceof ArrayNode required) {
+            Set<JsonNode> before = new HashSet<>();
+            old.path("required").forEach(before::add);
+            for (int i = required.size() - 1; i >= 0; i--) {
+                if (!before.contains(required.get(i))) {
+                    required.remove(i);
+                }
+            }
+        }
     }
 
     /** A field that could be null keeps its explicit-null setter. */

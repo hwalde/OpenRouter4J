@@ -12,7 +12,10 @@ need no change at all.
 | 1.x | 2.0 |
 |---|---|
 | classes in one package per endpoint, `OpenRouterRerankRequest` | `de.entwicklertraining.openrouter4j.api`, `CreateRerankRequest`; value types in `api.model` |
-| `client.keys().create()`, `client.rerank()` and all other entry points | the same names |
+| `client.keys().create()`, `client.rerank()` and nearly all other entry points | the same names |
+| `client.externalUsers().register(user)`, `.update(user, active)` | `.register().user(user)`, `.update(user).isActive(active)` |
+| `client.privateEndpoints().validate(id, workspaceId)` | `.validate(id).workspaceId(workspaceId)` |
+| `client.creditPurchases().buy(amount)` | `.buy()` with the amount set on the builder |
 | `.providerOrder("Cohere").allowFallbacks(false)` | `.provider(p -> p.order("Cohere").allowFallbacks(false))` |
 | `.addDocument("text")` | the same, or all at once: `.documents("a", "b")` |
 | `.fileByPath(path)` | `.file(Upload.of(path))` |
@@ -31,6 +34,8 @@ Every generated value reads fields it does not know with `field("name")`, every 
 * `client.decisions()` now calls `POST /decisions`. The alpha route of 1.x is `client.alphaDecisions()`.
 * `client.interns()` is gone: OpenRouter withdrew these endpoints. Vault secrets and connections of interns are under
   `client.vault()`.
+* The typed setters on the chat, messages and responses builders are new. A value that is set both ways, for example
+  `.temperatureNull().temperature(0.5)`, is reported by `build()` instead of one of them silently winning.
 * `null` passed to an overloaded setter needs a cast, for example `.stop((String) null)`. To send an explicit JSON
   `null` use the `...Null()` method.
 
@@ -38,5 +43,5 @@ Every generated value reads fields it does not know with `field("name")`, every 
 
 * Updates (`PATCH`, `PUT`) reach the API. They failed with "Unsupported HTTP method" in every 1.x version.
 * `messages()` and `responses()` with a streaming handler deliver events from `execute()`, and `onComplete` is called
-  exactly once.
+  exactly once. Errors arrive as the same exceptions as without streaming.
 * `client.appAttribution(...)` applies to every request, not only to chat.

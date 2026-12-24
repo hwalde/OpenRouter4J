@@ -32,7 +32,7 @@ public final class MessagesMcpToolResultBlockContent extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code List<AnthropicTextBlockParam>} form. */
@@ -42,6 +42,6 @@ public final class MessagesMcpToolResultBlockContent extends JsonValue {
 
     /** @return this value as {@code List<AnthropicTextBlockParam>}, or {@code null} when it has another form */
     public List<AnthropicTextBlockParam> asListAnthropicTextBlockParam() {
-        return Json.<List<AnthropicTextBlockParam>>as(raw(), raw -> true, Json.list(AnthropicTextBlockParam::of));
+        return Json.<List<AnthropicTextBlockParam>>as(raw(), Json.isList(AnthropicTextBlockParam::matches), Json.list(AnthropicTextBlockParam::of));
     }
 }

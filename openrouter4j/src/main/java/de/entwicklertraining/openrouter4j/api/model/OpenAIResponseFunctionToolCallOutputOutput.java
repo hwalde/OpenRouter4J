@@ -32,7 +32,7 @@ public final class OpenAIResponseFunctionToolCallOutputOutput extends JsonValue 
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code List<OpenAIResponseFunctionToolCallOutputOutputObjectListItem>} form. */
@@ -42,6 +42,6 @@ public final class OpenAIResponseFunctionToolCallOutputOutput extends JsonValue 
 
     /** @return this value as {@code List<OpenAIResponseFunctionToolCallOutputOutputObjectListItem>}, or {@code null} when it has another form */
     public List<OpenAIResponseFunctionToolCallOutputOutputObjectListItem> asListOpenAIResponseFunctionToolCallOutputOutputObjectListItem() {
-        return Json.<List<OpenAIResponseFunctionToolCallOutputOutputObjectListItem>>as(raw(), raw -> true, Json.list(OpenAIResponseFunctionToolCallOutputOutputObjectListItem::of));
+        return Json.<List<OpenAIResponseFunctionToolCallOutputOutputObjectListItem>>as(raw(), Json.isList(OpenAIResponseFunctionToolCallOutputOutputObjectListItem::matches), Json.list(OpenAIResponseFunctionToolCallOutputOutputObjectListItem::of));
     }
 }

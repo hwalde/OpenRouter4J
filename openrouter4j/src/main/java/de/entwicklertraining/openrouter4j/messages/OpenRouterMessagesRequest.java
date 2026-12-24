@@ -2099,7 +2099,11 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
                         "thinkingDisplay and thinkingBlockBinding require thinking to be enabled"
                                 + " via thinking(budgetTokens) or thinkingMode(\"adaptive\")");
             }
-            return new OpenRouterMessagesRequest(this);
+            OpenRouterMessagesRequest request = new OpenRouterMessagesRequest(this);
+            if (!specFields.isEmpty()) {
+                request.getBody(); // reports values that were set twice
+            }
+            return request;
         }
 
         @Override

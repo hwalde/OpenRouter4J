@@ -32,7 +32,7 @@ public final class MessagesRequestContextManagementEditsItemClearToolUses2025091
 
     /** @return this value as {@code Boolean}, or {@code null} when it has another form */
     public Boolean asBoolean() {
-        return Json.<Boolean>as(raw(), raw -> true, Json::bool);
+        return Json.<Boolean>as(raw(), Json::isBoolean, Json::bool);
     }
 
     /** Creates this value from its {@code List<String>} form. */
@@ -42,6 +42,6 @@ public final class MessagesRequestContextManagementEditsItemClearToolUses2025091
 
     /** @return this value as {@code List<String>}, or {@code null} when it has another form */
     public List<String> asListString() {
-        return Json.<List<String>>as(raw(), raw -> true, Json.list(Json::string));
+        return Json.<List<String>>as(raw(), Json.isList(Json::isString), Json.list(Json::string));
     }
 }

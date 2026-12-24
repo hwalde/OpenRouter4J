@@ -32,7 +32,7 @@ public final class DeleteScimGroupMappingKeepMembersParameter extends JsonValue 
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code Boolean} form. */
@@ -42,6 +42,6 @@ public final class DeleteScimGroupMappingKeepMembersParameter extends JsonValue 
 
     /** @return this value as {@code Boolean}, or {@code null} when it has another form */
     public Boolean asBoolean() {
-        return Json.<Boolean>as(raw(), raw -> true, Json::bool);
+        return Json.<Boolean>as(raw(), Json::isBoolean, Json::bool);
     }
 }

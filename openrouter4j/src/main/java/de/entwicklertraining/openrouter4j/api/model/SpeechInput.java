@@ -32,7 +32,7 @@ public final class SpeechInput extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code List<SpeechTurn>} form. */
@@ -42,6 +42,6 @@ public final class SpeechInput extends JsonValue {
 
     /** @return this value as {@code List<SpeechTurn>}, or {@code null} when it has another form */
     public List<SpeechTurn> asListSpeechTurn() {
-        return Json.<List<SpeechTurn>>as(raw(), raw -> true, Json.list(SpeechTurn::of));
+        return Json.<List<SpeechTurn>>as(raw(), Json.isList(SpeechTurn::matches), Json.list(SpeechTurn::of));
     }
 }

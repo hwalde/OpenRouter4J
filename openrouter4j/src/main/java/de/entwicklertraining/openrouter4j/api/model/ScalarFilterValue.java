@@ -32,7 +32,7 @@ public final class ScalarFilterValue extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code Double} form. */
@@ -42,6 +42,6 @@ public final class ScalarFilterValue extends JsonValue {
 
     /** @return this value as {@code Double}, or {@code null} when it has another form */
     public Double asDouble() {
-        return Json.<Double>as(raw(), raw -> true, Json::number);
+        return Json.<Double>as(raw(), Json::isNumber, Json::number);
     }
 }

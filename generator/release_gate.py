@@ -3,7 +3,7 @@
 
     release_gate.py update     regenerate from generator/spec/openapi.json, naming new operations
     release_gate.py check      compare the built library with the last release on Maven Central
-    release_gate.py pending    was this version tagged but not published?
+    release_gate.py pending    print the tag that never reached Maven Central, if any
     release_gate.py version    print the current version
     release_gate.py prepare    after a successful check: bump the version, write the CHANGELOG entry
 
@@ -76,6 +76,10 @@ def update() -> int:
     names_file = GENERATOR / "endpoints.json"
     names = json.loads(names_file.read_text(encoding="utf-8"))
     spec = json.loads((GENERATOR / "spec" / "openapi.json").read_text(encoding="utf-8"))
+    for change in json.loads((GENERATOR / "overlay.json").read_text(encoding="utf-8")):
+        parts = [p.replace("~1", "/").replace("~0", "~") for p in change["at"].split("/")[1:]]
+        if len(parts) == 4 and parts[0] == "paths" and parts[3] == "operationId":
+            spec["paths"][parts[1]][parts[2]]["operationId"] = change["value"]
     for op_id, (where, op) in operations(spec).items():
         if op_id not in names:
             names[op_id] = f"{camel((op.get('tags') or ['misc'])[0])}.{camel(op_id)}"
@@ -87,6 +91,51 @@ def update() -> int:
         print("generation failed")
         return 1
     return 0
+
+
+def newly_required() -> list[str]:
+    """Checks a builder makes now and did not make in the last release. The API comparison cannot see these."""
+    if not RELEASED.exists():
+        return ["generator/spec/released.json is missing, nothing to compare with"]
+    old, new = (json.loads(f.read_text(encoding="utf-8")) for f in (RELEASED, NEW))
+    found = []
+
+    def compare(where: str, a: object, b: object) -> None:
+        if not isinstance(a, dict) or not isinstance(b, dict):
+            return
+        for name in set(b.get("required") or []) - set(a.get("required") or []) if isinstance(b.get("required"), list) else ():
+            found.append(f"{where}: {name} became mandatory")
+        for name, schema in (b.get("properties") or {}).items():
+            compare(f"{where}.{name}", (a.get("properties") or {}).get(name), schema)
+        for part in ("items", "additionalProperties"):
+            compare(where, a.get(part), b.get(part))
+        for part in ("allOf", "oneOf", "anyOf"):
+            for x, y in zip(a.get(part) or [], b.get(part) or []):
+                if x.get("title") == y.get("title") and x.get("$ref") == y.get("$ref"):
+                    compare(where, x, y)
+
+    for name, schema in new["components"]["schemas"].items():
+        compare(name, old["components"]["schemas"].get(name), schema)
+    before = operations(old)
+    for op_id, (where, op) in operations(new).items():
+        if op_id not in before:
+            continue
+        was = before[op_id][1]
+
+        def mandatory(spec: dict, o: dict) -> set[str]:
+            found_here = set()
+            for p in o.get("parameters", []):
+                if "$ref" in p:
+                    p = spec["components"]["parameters"][p["$ref"].split("/")[-1]]
+                if p.get("required"):
+                    found_here.add(p["name"])
+            return found_here
+
+        for name in mandatory(new, op) - mandatory(old, was):
+            found.append(f"{where}: parameter {name} became mandatory")
+        for kind, content in op.get("requestBody", {}).get("content", {}).items():
+            compare(where, was.get("requestBody", {}).get("content", {}).get(kind, {}).get("schema"), content.get("schema"))
+    return found
 
 
 def check() -> int:
@@ -119,6 +168,12 @@ def check() -> int:
         print("\n".join(lines[:40]))
         print("breaking")
         return 3
+    stricter = newly_required()
+    if stricter:
+        print("calls that worked with the last release would fail:")
+        print("\n".join(stricter[:40]))
+        print("breaking")
+        return 3
     changed = re.search(r"^\s*(\*\*\*|\+\+\+)", report.stdout, re.M)
     print(f"compared with {last}")
     print("additive" if changed else "unchanged")
@@ -126,12 +181,17 @@ def check() -> int:
 
 
 def pending() -> int:
-    """0 when this version was tagged but never reached Maven Central: the upload is repeated."""
-    current = version()
-    tagged = run("git", "tag", "--points-at", "HEAD", f"v{current}").stdout.strip()
-    waiting = bool(tagged) and as_tuple(current) > as_tuple(last_release())
-    print("pending" if waiting else "nothing pending")
-    return 0 if waiting else 1
+    """Prints the newest tag of the current major version that never reached Maven Central, if there is one.
+
+    Only this workflow tags minor versions. A new major version is uploaded by a human, never by this repetition.
+    """
+    last = as_tuple(last_release())
+    tags = [t[1:] for t in run("git", "tag", "--list", "v*").stdout.split() if VERSION.fullmatch(t[1:])]
+    waiting = [t for t in tags if as_tuple(t) > last and as_tuple(t)[0] == last[0]]
+    if not waiting:
+        return 1
+    print("v" + max(waiting, key=as_tuple))
+    return 0
 
 
 def show_version() -> int:
@@ -162,8 +222,15 @@ def changelog(new_version: str) -> str:
     for spec, into in ((old, a), (new, b)):
         for name, schema in spec["components"]["schemas"].items():
             properties(schema, name, into)
-    fields = sorted(f for f in b - a if f.split(" ")[0] not in a)
-    gone = sorted(f.split(" ")[0] for f in b - a if f.endswith(")") and f.split(" ")[0] in a)
+        for where, op in operations(spec).values():
+            for content in op.get("requestBody", {}).get("content", {}).values():
+                properties(content.get("schema"), where, into)
+            for answer in op.get("responses", {}).values():
+                for content in answer.get("content", {}).values():
+                    properties(content.get("schema"), f"{where} response", into)
+    mark = " (removed by OpenRouter)"
+    fields = sorted(f for f in b - a if f.removesuffix(mark) not in a)
+    gone = sorted(f.removesuffix(mark) for f in b - a if f.endswith(mark) and f.removesuffix(mark) in a)
     text = f"## [{new_version}] - {dt.date.today().isoformat()}\n\nFollows the OpenRouter specification of this date.\n"
     if added:
         text += "\n### Added operations\n\n" + "\n".join(added) + "\n"
@@ -178,10 +245,13 @@ def changelog(new_version: str) -> str:
 
 def prepare() -> int:
     current, last = version(), last_release()
-    if as_tuple(current) > as_tuple(last):
-        new_version = current  # a prepared version that was not published yet
+    if as_tuple(current)[0] != as_tuple(last)[0]:
+        sys.exit("a new major version is not prepared automatically")
+    tagged = run("git", "tag", "--list", f"v{current}").stdout.strip()
+    if as_tuple(current) > as_tuple(last) and not tagged:
+        new_version = current  # bumped by hand, never released
     else:
-        major, minor, _ = as_tuple(last)
+        major, minor, _ = max(as_tuple(current), as_tuple(last))
         new_version = f"{major}.{minor + 1}.0"
         for pom in (ROOT / "pom.xml", ROOT / "openrouter4j" / "pom.xml", ROOT / "openrouter4j-examples" / "pom.xml"):
             text = pom.read_text(encoding="utf-8")

@@ -18,6 +18,7 @@ import org.json.JSONObject;
  *
  * <p>Generated from the OpenRouter specification, do not edit.
  */
+@Deprecated
 public final class CreateCoinbaseChargeRequest extends OpenRouterRequest<CreateCoinbaseChargeResponse> {
 
     private final String url;

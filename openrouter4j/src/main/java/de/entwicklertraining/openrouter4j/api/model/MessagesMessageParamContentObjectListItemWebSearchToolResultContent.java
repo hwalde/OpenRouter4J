@@ -32,7 +32,7 @@ public final class MessagesMessageParamContentObjectListItemWebSearchToolResultC
 
     /** @return this value as {@code List<AnthropicWebSearchResultBlockParam>}, or {@code null} when it has another form */
     public List<AnthropicWebSearchResultBlockParam> asListAnthropicWebSearchResultBlockParam() {
-        return Json.<List<AnthropicWebSearchResultBlockParam>>as(raw(), raw -> true, Json.list(AnthropicWebSearchResultBlockParam::of));
+        return Json.<List<AnthropicWebSearchResultBlockParam>>as(raw(), Json.isList(AnthropicWebSearchResultBlockParam::matches), Json.list(AnthropicWebSearchResultBlockParam::of));
     }
 
     /** Creates this value from its {@code MessagesMessageParamContentObjectListItemWebSearchToolResultContentWebSearchToolResultError} form. */

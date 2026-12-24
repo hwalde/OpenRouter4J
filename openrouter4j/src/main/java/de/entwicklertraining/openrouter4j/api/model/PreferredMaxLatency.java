@@ -32,7 +32,7 @@ public final class PreferredMaxLatency extends JsonValue {
 
     /** @return this value as {@code Double}, or {@code null} when it has another form */
     public Double asDouble() {
-        return Json.<Double>as(raw(), raw -> true, Json::number);
+        return Json.<Double>as(raw(), Json::isNumber, Json::number);
     }
 
     /** Creates this value from its {@code PercentileLatencyCutoffs} form. */

@@ -86,13 +86,13 @@ public final class ListBatchesRequest extends OpenRouterRequest<ListBatchesRespo
 
         /** Query parameter {@code status}. Repeat this parameter to include more than one status. */
         public Builder status(List<String> value) {
-            query.put("status", value);
+            query.repeat("status", value);
             return this;
         }
 
         /** Query parameter {@code status}. Repeat this parameter to include more than one status. */
         public Builder status(String... values) {
-            query.put("status", java.util.Arrays.asList(values));
+            query.repeat("status", java.util.Arrays.asList(values));
             return this;
         }
 

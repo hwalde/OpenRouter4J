@@ -32,7 +32,7 @@ public final class ResponsesBadRequestResponseErrorDataCode extends JsonValue {
 
     /** @return this value as {@code Long}, or {@code null} when it has another form */
     public Long asLong() {
-        return Json.<Long>as(raw(), raw -> true, Json::integer);
+        return Json.<Long>as(raw(), Json::isNumber, Json::integer);
     }
 
     /** Creates this value from its {@code String} form. */
@@ -42,6 +42,6 @@ public final class ResponsesBadRequestResponseErrorDataCode extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 }

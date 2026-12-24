@@ -42,6 +42,6 @@ public final class AlignmentRejected extends JsonValue {
 
     /** @return this value as {@code List<AlignmentResponsesRejectedItem>}, or {@code null} when it has another form */
     public List<AlignmentResponsesRejectedItem> asListAlignmentResponsesRejectedItem() {
-        return Json.<List<AlignmentResponsesRejectedItem>>as(raw(), raw -> true, Json.list(AlignmentResponsesRejectedItem::of));
+        return Json.<List<AlignmentResponsesRejectedItem>>as(raw(), Json.isList(AlignmentResponsesRejectedItem::matches), Json.list(AlignmentResponsesRejectedItem::of));
     }
 }

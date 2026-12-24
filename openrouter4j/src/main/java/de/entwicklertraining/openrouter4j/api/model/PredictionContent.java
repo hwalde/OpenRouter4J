@@ -32,7 +32,7 @@ public final class PredictionContent extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code List<PredictionContentText>} form. */
@@ -42,6 +42,6 @@ public final class PredictionContent extends JsonValue {
 
     /** @return this value as {@code List<PredictionContentText>}, or {@code null} when it has another form */
     public List<PredictionContentText> asListPredictionContentText() {
-        return Json.<List<PredictionContentText>>as(raw(), raw -> true, Json.list(PredictionContentText::of));
+        return Json.<List<PredictionContentText>>as(raw(), Json.isList(PredictionContentText::matches), Json.list(PredictionContentText::of));
     }
 }

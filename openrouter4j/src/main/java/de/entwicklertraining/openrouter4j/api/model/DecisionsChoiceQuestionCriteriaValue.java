@@ -32,7 +32,7 @@ public final class DecisionsChoiceQuestionCriteriaValue extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code Map<String, Object>} form. */
@@ -42,7 +42,7 @@ public final class DecisionsChoiceQuestionCriteriaValue extends JsonValue {
 
     /** @return this value as {@code Map<String, Object>}, or {@code null} when it has another form */
     public Map<String, Object> asMapStringObject() {
-        return Json.<Map<String, Object>>as(raw(), raw -> true, Json.map(Json::any));
+        return Json.<Map<String, Object>>as(raw(), Json::isObject, Json.map(Json::any));
     }
 
     /** Creates this value from its {@code List<Object>} form. */
@@ -52,6 +52,6 @@ public final class DecisionsChoiceQuestionCriteriaValue extends JsonValue {
 
     /** @return this value as {@code List<Object>}, or {@code null} when it has another form */
     public List<Object> asListObject() {
-        return Json.<List<Object>>as(raw(), raw -> true, Json.list(Json::any));
+        return Json.<List<Object>>as(raw(), Json.isList(Json::anything), Json.list(Json::any));
     }
 }

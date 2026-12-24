@@ -409,7 +409,9 @@ public abstract class OpenRouterEndpoints extends ApiClient {
             return CreateCreditsPurchasesRequest.builder(client());
         }
 
-        /** Deprecated Coinbase Commerce charge endpoint. {@code POST /credits/coinbase} */
+        /** Deprecated Coinbase Commerce charge endpoint. {@code POST /credits/coinbase}
+     * @deprecated Deprecated. The Coinbase APIs used by this endpoint have been deprecated, so Coinbase Commerce charges have been removed. Use the web credits purchase flow instead. */
+        @Deprecated
         public final CreateCoinbaseChargeRequest.Builder coinbaseCharge() {
             return CreateCoinbaseChargeRequest.builder(client());
         }
@@ -924,19 +926,30 @@ public abstract class OpenRouterEndpoints extends ApiClient {
         private OrganizationEndpoints() {
         }
 
-        /** Get organization settings. {@code GET /organization/settings} */
-        public final GetOrganizationSettingsRequest.Builder get() {
-            return GetOrganizationSettingsRequest.builder(client());
-        }
-
         /** List organization members. {@code GET /organization/members} */
         public final ListOrganizationMembersRequest.Builder members() {
             return ListOrganizationMembersRequest.builder(client());
         }
 
-        /** Update organization settings. {@code PATCH /organization/settings} */
-        public final UpdateOrganizationSettingsRequest.Builder update() {
-            return UpdateOrganizationSettingsRequest.builder(client());
+        /** @return the {@code organization.settings} operations */
+        public final SettingsEndpoints settings() {
+            return new SettingsEndpoints();
+        }
+
+        /** The {@code organization.settings} operations. */
+        public final class SettingsEndpoints {
+            private SettingsEndpoints() {
+            }
+
+            /** Get organization settings. {@code GET /organization/settings} */
+            public final GetOrganizationSettingsRequest.Builder get() {
+                return GetOrganizationSettingsRequest.builder(client());
+            }
+
+            /** Update organization settings. {@code PATCH /organization/settings} */
+            public final UpdateOrganizationSettingsRequest.Builder update() {
+                return UpdateOrganizationSettingsRequest.builder(client());
+            }
         }
     }
 

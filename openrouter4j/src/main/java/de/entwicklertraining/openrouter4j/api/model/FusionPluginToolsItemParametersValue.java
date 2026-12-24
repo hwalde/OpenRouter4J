@@ -32,7 +32,7 @@ public final class FusionPluginToolsItemParametersValue extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code Double} form. */
@@ -42,7 +42,7 @@ public final class FusionPluginToolsItemParametersValue extends JsonValue {
 
     /** @return this value as {@code Double}, or {@code null} when it has another form */
     public Double asDouble() {
-        return Json.<Double>as(raw(), raw -> true, Json::number);
+        return Json.<Double>as(raw(), Json::isNumber, Json::number);
     }
 
     /** Creates this value from its {@code Boolean} form. */
@@ -52,7 +52,7 @@ public final class FusionPluginToolsItemParametersValue extends JsonValue {
 
     /** @return this value as {@code Boolean}, or {@code null} when it has another form */
     public Boolean asBoolean() {
-        return Json.<Boolean>as(raw(), raw -> true, Json::bool);
+        return Json.<Boolean>as(raw(), Json::isBoolean, Json::bool);
     }
 
     /** Creates this value from its {@code List<FusionPluginToolsItemParametersValueObjectListItem>} form. */
@@ -62,7 +62,7 @@ public final class FusionPluginToolsItemParametersValue extends JsonValue {
 
     /** @return this value as {@code List<FusionPluginToolsItemParametersValueObjectListItem>}, or {@code null} when it has another form */
     public List<FusionPluginToolsItemParametersValueObjectListItem> asListFusionPluginToolsItemParametersValueObjectListItem() {
-        return Json.<List<FusionPluginToolsItemParametersValueObjectListItem>>as(raw(), raw -> true, Json.list(FusionPluginToolsItemParametersValueObjectListItem::of));
+        return Json.<List<FusionPluginToolsItemParametersValueObjectListItem>>as(raw(), Json.isList(FusionPluginToolsItemParametersValueObjectListItem::matches), Json.list(FusionPluginToolsItemParametersValueObjectListItem::of));
     }
 
     /** Creates this value from its {@code Map<String, FusionPluginToolsItemParametersValueObjectValue>} form. */
@@ -72,6 +72,6 @@ public final class FusionPluginToolsItemParametersValue extends JsonValue {
 
     /** @return this value as {@code Map<String, FusionPluginToolsItemParametersValueObjectValue>}, or {@code null} when it has another form */
     public Map<String, FusionPluginToolsItemParametersValueObjectValue> asMapStringFusionPluginToolsItemParametersValueObjectValue() {
-        return Json.<Map<String, FusionPluginToolsItemParametersValueObjectValue>>as(raw(), raw -> true, Json.map(FusionPluginToolsItemParametersValueObjectValue::of));
+        return Json.<Map<String, FusionPluginToolsItemParametersValueObjectValue>>as(raw(), Json::isObject, Json.map(FusionPluginToolsItemParametersValueObjectValue::of));
     }
 }

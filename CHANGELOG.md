@@ -14,7 +14,7 @@ Every endpoint except Chat Completions, Messages and Responses is now generated 
 - Fields OpenRouter removes stay available and are marked deprecated until the next major version.
 
 ### Changed
-- Classes of the generated endpoints moved to `api` and `api.model`; the entry points on the client keep their names.
+- Classes of the generated endpoints moved to `api` and `api.model`; nearly all entry points on the client keep their names.
 - `client.decisions()` calls `POST /decisions`; the alpha route is `client.alphaDecisions()`.
 - Requires api-base 2.3.0.
 

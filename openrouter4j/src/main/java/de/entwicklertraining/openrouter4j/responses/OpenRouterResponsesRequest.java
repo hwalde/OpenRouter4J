@@ -2410,7 +2410,11 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
                 throw new IllegalStateException(
                         "prompt variables require a prompt id - call prompt(String) first");
             }
-            return new OpenRouterResponsesRequest(this);
+            OpenRouterResponsesRequest request = new OpenRouterResponsesRequest(this);
+            if (!specFields.isEmpty()) {
+                request.getBody(); // reports values that were set twice
+            }
+            return request;
         }
 
         @Override

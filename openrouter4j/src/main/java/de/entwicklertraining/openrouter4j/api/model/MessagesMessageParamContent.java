@@ -32,7 +32,7 @@ public final class MessagesMessageParamContent extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code List<MessagesMessageParamContentObjectListItem>} form. */
@@ -42,6 +42,6 @@ public final class MessagesMessageParamContent extends JsonValue {
 
     /** @return this value as {@code List<MessagesMessageParamContentObjectListItem>}, or {@code null} when it has another form */
     public List<MessagesMessageParamContentObjectListItem> asListMessagesMessageParamContentObjectListItem() {
-        return Json.<List<MessagesMessageParamContentObjectListItem>>as(raw(), raw -> true, Json.list(MessagesMessageParamContentObjectListItem::of));
+        return Json.<List<MessagesMessageParamContentObjectListItem>>as(raw(), Json.isList(MessagesMessageParamContentObjectListItem::matches), Json.list(MessagesMessageParamContentObjectListItem::of));
     }
 }

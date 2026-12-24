@@ -119,12 +119,6 @@ public abstract class ChatCompletionFields<B extends ChatCompletionFields<B, R>,
     }
 
     /** Sets {@code messages}. List of messages for the conversation */
-    public B messages(List<ChatMessages> value) {
-        Json.put(specFields, "messages", value);
-        return self();
-    }
-
-    /** Sets {@code messages}. List of messages for the conversation */
     public B messages(ChatMessages... values) {
         Json.put(specFields, "messages", java.util.Arrays.asList(values));
         return self();

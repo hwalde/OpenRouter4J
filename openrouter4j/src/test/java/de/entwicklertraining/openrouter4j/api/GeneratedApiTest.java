@@ -5,6 +5,7 @@ import de.entwicklertraining.api.base.ApiClientSettings;
 import de.entwicklertraining.api.base.streaming.StreamingResponseHandler;
 import de.entwicklertraining.openrouter4j.OpenRouterAppAttribution;
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
+import de.entwicklertraining.openrouter4j.OpenRouterNotFoundException;
 import de.entwicklertraining.openrouter4j.api.model.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -250,6 +251,54 @@ class GeneratedApiTest {
     @Test
     void absentListsReadAsEmpty() {
         assertThat(client.models().execute().data()).isEmpty();
+    }
+
+    @Test
+    void repeatedQueryParametersAreSentOncePerValue() {
+        assertThat(client.batches().list().status("completed", "failed").build().getRelativeUrl())
+                .isEqualTo("/batches?status=completed&status=failed");
+    }
+
+    @Test
+    void unionReadsOnlyTheFormItHas() {
+        EmbeddingsInput tokens = EmbeddingsInput.of((Object) List.of(1.5, 2));
+        assertThat(tokens.asListString()).isNull();
+        assertThat(tokens.asString()).isNull();
+        assertThat(tokens.asListDouble()).containsExactly(1.5, 2.0);
+    }
+
+    @Test
+    void messagesKeepTheOrderOfTheCalls() {
+        String body = client.chat().completion().model("m")
+                .messages(ChatMessages.of(ChatSystemMessage.builder().content("FIRST").build()))
+                .addMessage("user", "SECOND").build().getBody();
+        JSONArray messages = new JSONObject(body).getJSONArray("messages");
+        assertThat(messages.getJSONObject(0).getString("content")).isEqualTo("FIRST");
+        assertThat(messages.getJSONObject(1).getString("content")).isEqualTo("SECOND");
+    }
+
+    @Test
+    void valuesSetTwiceAreReportedInsteadOfGuessed() {
+        assertThatThrownBy(() -> client.chat().completion().model("m").addMessage("user", "x")
+                .temperatureNull().temperature(0.5).build())
+                .isInstanceOf(IllegalStateException.class).hasMessageContaining("temperature is set twice");
+        assertThatThrownBy(() -> client.chat().completion().model("m").addMessage("user", "x")
+                .provider(p -> p.order("A")).provider("B").build()).hasMessageContaining("provider.order is set twice");
+        assertThatThrownBy(() -> client.responses().model("m").input(Inputs.of("a")).input("b").build())
+                .hasMessageContaining("input is set twice");
+        assertThatThrownBy(() -> client.messages().model("m").maxTokens(1).addMessage("user", "a")
+                .messages(MessagesMessageParam.builder().role("user").content("b").build()).build())
+                .hasMessageContaining("messages is set twice");
+    }
+
+    @Test
+    void streamingThrowsTheSameExceptions() {
+        status = 404;
+        answer = "{\"error\":{\"message\":\"no\",\"code\":404}}".getBytes(StandardCharsets.UTF_8);
+        assertThatThrownBy(() -> client.messages().model("m").maxTokens(1).addMessage("user", "x")
+                .stream(recorder(new ArrayList<>())).execute()).isInstanceOf(OpenRouterNotFoundException.class);
+        assertThatThrownBy(() -> client.chat().completion().model("m").addMessage("user", "x")
+                .stream(recorder(new ArrayList<>())).execute()).isInstanceOf(OpenRouterNotFoundException.class);
     }
 
     @Test

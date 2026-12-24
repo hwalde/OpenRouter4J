@@ -32,7 +32,7 @@ public final class EasyInputMessageContent extends JsonValue {
 
     /** @return this value as {@code List<EasyInputMessageContentObjectListItem>}, or {@code null} when it has another form */
     public List<EasyInputMessageContentObjectListItem> asListEasyInputMessageContentObjectListItem() {
-        return Json.<List<EasyInputMessageContentObjectListItem>>as(raw(), raw -> true, Json.list(EasyInputMessageContentObjectListItem::of));
+        return Json.<List<EasyInputMessageContentObjectListItem>>as(raw(), Json.isList(EasyInputMessageContentObjectListItem::matches), Json.list(EasyInputMessageContentObjectListItem::of));
     }
 
     /** Creates this value from its {@code String} form. */
@@ -42,6 +42,6 @@ public final class EasyInputMessageContent extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 }

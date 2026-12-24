@@ -1,7 +1,10 @@
 {
   "sendChatCompletionRequest": {
     "class": "ChatCompletionFields",
-    "builder": "chat/completion/OpenRouterChatCompletionRequest.java"
+    "builder": "chat/completion/OpenRouterChatCompletionRequest.java",
+    "aliases": {
+      "reasoning_effort": "reasoningEffort() sends the equivalent reasoning.effort"
+    }
   },
   "createMessages": {
     "class": "MessagesFields",

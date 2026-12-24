@@ -32,7 +32,7 @@ public final class FileSearchServerToolFiltersWithKeyValue extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code Double} form. */
@@ -42,7 +42,7 @@ public final class FileSearchServerToolFiltersWithKeyValue extends JsonValue {
 
     /** @return this value as {@code Double}, or {@code null} when it has another form */
     public Double asDouble() {
-        return Json.<Double>as(raw(), raw -> true, Json::number);
+        return Json.<Double>as(raw(), Json::isNumber, Json::number);
     }
 
     /** Creates this value from its {@code Boolean} form. */
@@ -52,7 +52,7 @@ public final class FileSearchServerToolFiltersWithKeyValue extends JsonValue {
 
     /** @return this value as {@code Boolean}, or {@code null} when it has another form */
     public Boolean asBoolean() {
-        return Json.<Boolean>as(raw(), raw -> true, Json::bool);
+        return Json.<Boolean>as(raw(), Json::isBoolean, Json::bool);
     }
 
     /** Creates this value from its {@code List<FileSearchServerToolFiltersWithKeyValueObjectListItem>} form. */
@@ -62,6 +62,6 @@ public final class FileSearchServerToolFiltersWithKeyValue extends JsonValue {
 
     /** @return this value as {@code List<FileSearchServerToolFiltersWithKeyValueObjectListItem>}, or {@code null} when it has another form */
     public List<FileSearchServerToolFiltersWithKeyValueObjectListItem> asListFileSearchServerToolFiltersWithKeyValueObjectListItem() {
-        return Json.<List<FileSearchServerToolFiltersWithKeyValueObjectListItem>>as(raw(), raw -> true, Json.list(FileSearchServerToolFiltersWithKeyValueObjectListItem::of));
+        return Json.<List<FileSearchServerToolFiltersWithKeyValueObjectListItem>>as(raw(), Json.isList(FileSearchServerToolFiltersWithKeyValueObjectListItem::matches), Json.list(FileSearchServerToolFiltersWithKeyValueObjectListItem::of));
     }
 }

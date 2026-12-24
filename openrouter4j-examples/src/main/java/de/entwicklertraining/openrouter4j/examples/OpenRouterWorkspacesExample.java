@@ -75,9 +75,9 @@ public class OpenRouterWorkspacesExample {
         //    and update one of them. The setting controls the
         //    model list of the signed-in dashboard only - GET /api/v1/models
         //    with an API key always answers just the models that key can use.
-        OrganizationSettings orgSettings = client.organization().get().execute().data();
+        OrganizationSettings orgSettings = client.organization().settings().get().execute().data();
         System.out.println("Filtered model catalog enabled: "
                 + (orgSettings != null ? orgSettings.isFilteredModelCatalogEnabled() : null));
-        client.organization().update().isFilteredModelCatalogEnabled(true).execute();
+        client.organization().settings().update().isFilteredModelCatalogEnabled(true).execute();
     }
 }

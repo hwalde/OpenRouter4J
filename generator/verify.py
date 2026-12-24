@@ -33,7 +33,7 @@ JAVA = {"string": {"String"}, "boolean": {"Boolean"}, "integer": {"Long", "Doubl
 ops = {f.stem: f.read_text(encoding="utf-8") for f in API.glob("*.java")}
 models = {f.stem: f.read_text(encoding="utf-8") for f in (API / "model").glob("*.java")}
 problems: list[str] = []
-counts = dict(operations=0, parameters=0, fields=0, variants=0, types=0)
+counts = dict(operations=0, parameters=0, fields=0, setters=0, required=0, variants=0, types=0)
 
 
 def pascal(text: str) -> str:
@@ -113,9 +113,86 @@ def check_fields(where: str, schema: dict, source: str, reads: bool) -> None:
                 check_type(f"{where}.{name}", getter.group(1), value)
 
 
+def check_setters(where: str, schema: dict, source: str, by_hand: str = "", aliases: dict = {}) -> None:
+    """Every field can be set, by at least one overload that takes a documented type."""
+    if "class Builder" not in source and "public B " not in source:
+        return
+    source = source[source.index("class Builder"):] if "class Builder" in source else source
+    for name, value in fields(schema).items():
+        counts["setters"] += 1
+        setter = r"public (?:Builder|B) \w+\(([^)]*)\) \{\s*Json\.(?:put|add|entry)\(\w+, " + re.escape(f'"{name}"')
+        types = [m.group(1).rsplit(" ", 1)[0] for m in re.finditer(setter, source)]
+        if not types:
+            if f'"{name}"' not in by_hand and name not in aliases:
+                problems.append(f"{where}: no setter for {name}")
+            continue
+        allowed, ok = kinds(value), False
+        for java in types:
+            java = java.split(".")[-1] if "<" not in java else java
+            simple = {"long": "Long", "double": "Double", "boolean": "Boolean"}.get(java, java)
+            ok |= (simple in models or simple in ("Object", "Upload", "JSONObject") or not allowed
+                   or simple.startswith("UnaryOperator") or simple.endswith("...")
+                   or simple.startswith("List<") and "array" in allowed or simple.startswith("Map<") and "object" in allowed
+                   or any(simple in JAVA.get(k, ()) for k in allowed))
+        if not ok and not by_hand:
+            problems.append(f"{where}: no setter of {name} takes {sorted(allowed)}, only {types}")
+
+
+def check_required(where: str, schema: dict, before: dict | None, source: str) -> None:
+    """Mandatory fields are checked, except those that became mandatory after the last release."""
+    if "Json.require(" not in source and "class Builder" not in source:
+        return
+    now, was = required(schema), None if before is None else required(before)
+    for name in now if was is None else now & was:
+        counts["required"] += 1
+        if f'Json.require(json, "{name}")' not in source and f'form.require("{name}")' not in source:
+            problems.append(f"{where}: mandatory {name} is not checked")
+
+
+def required(schema: dict, seen: tuple = ()) -> set[str]:
+    if "$ref" in schema:
+        name = schema["$ref"]
+        return set() if name in seen else required(follow(schema), seen + (name,))
+    result = set(schema.get("required", []))
+    for part in schema.get("allOf", []):
+        result |= required(part, seen)
+    return result & set(fields(schema))
+
+
+def shape(java: str) -> str:
+    """List<List<Double>> -> [[number]]"""
+    if java.startswith("List<"):
+        return "[" + shape(java[5:-1]) + "]"
+    if java.startswith("Map<") or java == "Object":
+        return "object"
+    return {"String": "string", "Boolean": "boolean", "Long": "number", "Double": "number"}.get(java, "model")
+
+
+def wanted_shapes(schema: dict) -> set[str]:
+    if "$ref" in schema:
+        return {"model"}
+    if kinds(schema) == {"array"}:
+        return {"[" + s + "]" for s in wanted_shapes(schema.get("items", {}))}
+    if schema.get("oneOf") or schema.get("anyOf") or schema.get("enum"):
+        return {"model", "string", "number", "boolean"}
+    return {{"integer": "number", "object": "model"}.get(k, k) for k in kinds(schema)} or {"object"}
+
+
 def class_name(op_id: str) -> str:
     name = pascal(op_id)
     return name.removesuffix("Request")
+
+
+RELEASED_FILE = GENERATOR / "spec/released.json"
+RELEASED = json.loads(RELEASED_FILE.read_text(encoding="utf-8")) if RELEASED_FILE.exists() else None
+
+
+def released_body(op_id: str, kind: str) -> dict | None:
+    for item in RELEASED["paths"].values() if RELEASED else ():
+        for op in item.values():
+            if isinstance(op, dict) and op.get("operationId") == op_id:
+                return op.get("requestBody", {}).get("content", {}).get(kind, {}).get("schema")
+    return None
 
 
 for path, item in SPEC["paths"].items():
@@ -130,8 +207,15 @@ for path, item in SPEC["paths"].items():
         if request is None:
             problems.append(f"{where}: no request class")
             continue
-        if not hand and f'return "{method.upper()}"' not in request:
-            problems.append(f"{where}: wrong method")
+        if not hand:
+            if f'return "{method.upper()}"' not in request:
+                problems.append(f"{where}: wrong method")
+            url = re.search(r"this\.url = (.*) \+ b\.query;", request)
+            route = re.sub(r'" \+ Json\.segment\(b\.\w+\)(?: \+ ")?', "{}", url.group(1) if url else "").strip('"')
+            if route != re.sub(r"\{[^}]*\}", "{}", path.removeprefix("/api/alpha")):
+                problems.append(f"{where}: wrong route {route}")
+            if f"return {name}Request.builder(" not in ops["OpenRouterEndpoints"]:
+                problems.append(f"{where}: no entry point on the client")
         for p in op.get("parameters", []):
             if "$ref" in p:
                 p = SPEC["components"]["parameters"][p["$ref"].split("/")[-1]]
@@ -141,9 +225,16 @@ for path, item in SPEC["paths"].items():
             if f'"{p["name"]}"' not in request:
                 problems.append(f"{where}: parameter {p['name']} is missing")
         contents = op.get("requestBody", {}).get("content", {})
+        by_hand = (API.parent / hand["builder"]).read_text(encoding="utf-8") if hand else ""
+        for kind, content in contents.items():
+            if kind == "application/json":
+                check_setters(where, content["schema"], request, by_hand, (hand or {}).get("aliases", {}))
+                if not hand:
+                    before = released_body(op["operationId"], kind)
+                    check_required(where, content["schema"], before, request)
         if hand:
             # the handwritten builder adds its own setters: look at both sources
-            request += (API.parent / hand["builder"]).read_text(encoding="utf-8")
+            request += by_hand
         for kind, content in contents.items():
             if kind == "application/json" or len(contents) == 1:
                 check_fields(where, content["schema"], request, reads=False)
@@ -175,7 +266,7 @@ def check_union(where: str, schema: dict, source: str) -> None:
             found, wanted = False, kinds(v)
         for r in returns:
             if r.startswith("List<"):
-                found |= wanted == {"array"}
+                found |= wanted == {"array"} and ("$ref" in v or shape(r) in wanted_shapes(v))
             elif r.startswith("Map<") or r in models or r == "Object":
                 found |= "$ref" not in v and (wanted == {"object"} or r in models and "of(Object" in models[r])
             else:
@@ -192,6 +283,8 @@ for name, schema in SCHEMAS.items():
         continue
     source = models[key]
     check_fields(f"schema {name}", schema, source, reads=True)
+    check_setters(f"schema {name}", schema, source)
+    check_required(f"schema {name}", schema, (RELEASED or {}).get("components", {}).get("schemas", {}).get(name), source)
     if len(variants(schema)) > 1 and " as" in source:
         check_union(f"schema {name}", schema, source)
     elif len(variants(schema)) > 1 and "enum" not in json.dumps(schema):

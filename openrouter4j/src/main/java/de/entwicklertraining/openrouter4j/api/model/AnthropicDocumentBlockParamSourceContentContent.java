@@ -32,7 +32,7 @@ public final class AnthropicDocumentBlockParamSourceContentContent extends JsonV
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code List<AnthropicDocumentBlockParamSourceContentContentObjectListItem>} form. */
@@ -42,6 +42,6 @@ public final class AnthropicDocumentBlockParamSourceContentContent extends JsonV
 
     /** @return this value as {@code List<AnthropicDocumentBlockParamSourceContentContentObjectListItem>}, or {@code null} when it has another form */
     public List<AnthropicDocumentBlockParamSourceContentContentObjectListItem> asListAnthropicDocumentBlockParamSourceContentContentObjectListItem() {
-        return Json.<List<AnthropicDocumentBlockParamSourceContentContentObjectListItem>>as(raw(), raw -> true, Json.list(AnthropicDocumentBlockParamSourceContentContentObjectListItem::of));
+        return Json.<List<AnthropicDocumentBlockParamSourceContentContentObjectListItem>>as(raw(), Json.isList(AnthropicDocumentBlockParamSourceContentContentObjectListItem::matches), Json.list(AnthropicDocumentBlockParamSourceContentContentObjectListItem::of));
     }
 }

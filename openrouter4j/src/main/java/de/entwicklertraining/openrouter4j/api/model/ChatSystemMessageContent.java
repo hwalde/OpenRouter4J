@@ -32,7 +32,7 @@ public final class ChatSystemMessageContent extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code List<ChatContentText>} form. */
@@ -42,6 +42,6 @@ public final class ChatSystemMessageContent extends JsonValue {
 
     /** @return this value as {@code List<ChatContentText>}, or {@code null} when it has another form */
     public List<ChatContentText> asListChatContentText() {
-        return Json.<List<ChatContentText>>as(raw(), raw -> true, Json.list(ChatContentText::of));
+        return Json.<List<ChatContentText>>as(raw(), Json.isList(ChatContentText::matches), Json.list(ChatContentText::of));
     }
 }

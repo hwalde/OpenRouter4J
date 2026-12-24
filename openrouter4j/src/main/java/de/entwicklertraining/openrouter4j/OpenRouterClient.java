@@ -213,14 +213,34 @@ public final class OpenRouterClient extends OpenRouterEndpoints {
     @Override
     @SuppressWarnings("unchecked")
     public <T extends ApiRequest<U>, U extends ApiResponse<T>> U sendRequest(T request) {
-        return request.isStreamingEnabled() ? (U) execute(request) : super.sendRequest(request);
+        return request.isStreamingEnabled() ? (U) unwrapped(() -> execute(request)) : super.sendRequest(request);
     }
 
     /** See {@link #sendRequest}. */
     @Override
     @SuppressWarnings("unchecked")
     public <T extends ApiRequest<U>, U extends ApiResponse<T>> U sendRequestWithRetry(T request) {
-        return request.isStreamingEnabled() ? (U) executeWithRetry(request) : super.sendRequestWithRetry(request);
+        return request.isStreamingEnabled() ? (U) unwrapped(() -> executeWithRetry(request))
+                : super.sendRequestWithRetry(request);
+    }
+
+    /** Streaming runs on another thread, which wraps errors: callers get the same exceptions as without streaming. */
+    private static <X> X unwrapped(java.util.function.Supplier<X> call) {
+        try {
+            return call.get();
+        } catch (java.util.concurrent.CompletionException e) {
+            RuntimeException best = e;
+            Throwable cause = e.getCause();
+            for (int depth = 0; cause != null && depth < 20; depth++, cause = cause.getCause()) {
+                if (cause instanceof RuntimeException r) {
+                    best = r;
+                }
+                if (cause instanceof ApiClientException && !(cause instanceof StreamingException)) {
+                    break;
+                }
+            }
+            throw best;
+        }
     }
 
     public OpenRouterChat chat() {

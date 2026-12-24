@@ -32,7 +32,7 @@ public final class CustomToolCallOutputItemOutput extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code List<CustomToolCallOutputItemOutputObjectListItem>} form. */
@@ -42,6 +42,6 @@ public final class CustomToolCallOutputItemOutput extends JsonValue {
 
     /** @return this value as {@code List<CustomToolCallOutputItemOutputObjectListItem>}, or {@code null} when it has another form */
     public List<CustomToolCallOutputItemOutputObjectListItem> asListCustomToolCallOutputItemOutputObjectListItem() {
-        return Json.<List<CustomToolCallOutputItemOutputObjectListItem>>as(raw(), raw -> true, Json.list(CustomToolCallOutputItemOutputObjectListItem::of));
+        return Json.<List<CustomToolCallOutputItemOutputObjectListItem>>as(raw(), Json.isList(CustomToolCallOutputItemOutputObjectListItem::matches), Json.list(CustomToolCallOutputItemOutputObjectListItem::of));
     }
 }

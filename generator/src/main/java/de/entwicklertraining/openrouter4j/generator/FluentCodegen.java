@@ -370,7 +370,7 @@ public final class FluentCodegen extends JavaClientCodegen {
         return result;
     }
 
-    private record Variant(Type type, String factory, String accessor) {
+    private record Variant(Type type, String factory, String accessor, String match) {
     }
 
     private List<CodegenProperty> alternatives(CodegenModel m) {
@@ -392,10 +392,33 @@ public final class FluentCodegen extends JavaClientCodegen {
             Type t = type(p);
             String label = SpecPrep.pascal(t.name);
             boolean plain = !t.name.contains("<") && !t.name.equals("Object");
-            result.putIfAbsent(t.name, new Variant(t, plain ? "of" : "of" + label, "as" + label));
+            result.putIfAbsent(t.name, new Variant(t, plain ? "of" : "of" + label, "as" + label, match(p)));
         }
         result.remove(m.classname);
         return new ArrayList<>(result.values());
+    }
+
+    /** An expression that tells whether a JSON value has the form of this property. */
+    private String match(CodegenProperty p) {
+        if (p == null) {
+            return "Json::anything";
+        }
+        if (p.isArray) {
+            return "Json.isList(" + match(p.items) + ")";
+        }
+        String type = type(p).name;
+        if (p.isMap) {
+            return "Json::isObject";
+        }
+        if (models.containsKey(type)) {
+            return type + "::matches";
+        }
+        return switch (type) {
+            case "String" -> "Json::isString";
+            case "Boolean" -> "Json::isBoolean";
+            case "Long", "Double" -> "Json::isNumber";
+            default -> "Json::anything";
+        };
     }
 
     private static boolean isEnum(CodegenModel m) {
@@ -448,9 +471,8 @@ public final class FluentCodegen extends JavaClientCodegen {
             x.put("x-builder", hasBuilder(m));
             List<Map<String, Object>> variants = new ArrayList<>();
             for (Variant v : variants(m)) {
-                String match = models.containsKey(v.type.name) ? v.type.name + "::matches" : "raw -> true";
                 variants.add(Map.of("type", v.type.name, "reader", v.type.reader, "factory", v.factory,
-                        "accessor", v.accessor, "match", match));
+                        "accessor", v.accessor, "match", v.match));
             }
             x.put("x-variants", variants);
             x.put("x-constants", members.stream().filter(p -> p.vendorExtensions.containsKey("x-constant")).toList());
@@ -579,6 +601,9 @@ public final class FluentCodegen extends JavaClientCodegen {
         }
         if (fields == null) {
             String summary = doc(o.summary) + ". {@code " + o.httpMethod.toUpperCase() + " " + o.path + "}";
+            if (o.isDeprecated) {
+                summary += "\n     * @deprecated " + doc(o.unescapedNotes);
+            }
             entryPoints.computeIfAbsent(dot < 0 ? "" : call.substring(0, dot), k -> new ArrayList<>())
                     .add(new String[]{call.substring(dot + 1), name, params.toString(), args + ")", summary});
             List<String[]> group = entryPoints.get(dot < 0 ? "" : call.substring(0, dot));
@@ -654,6 +679,9 @@ public final class FluentCodegen extends JavaClientCodegen {
                 && values.size() == 1 && type.equals("String")) {
             result.put("constant", "\"" + values.iterator().next() + "\"");
         }
+        if (type.equals("List<String>") && p.isExplode) {
+            result.put("repeat", true);
+        }
         if (type.equals("List<String>")) {
             result.put("overload", "String... values");
             result.put("overloadValue", "java.util.Arrays.asList(values)");
@@ -703,7 +731,8 @@ public final class FluentCodegen extends JavaClientCodegen {
         List<String[]> own = new ArrayList<>(all.getOrDefault(group, List.of()));
         own.sort((x, y) -> (x[0] + "(" + x[2]).compareTo(y[0] + "(" + y[2]));
         for (String[] e : own) {
-            b.append("\n").append(in).append("/** ").append(e[4]).append(" */\n").append(in).append("public final ")
+            b.append("\n").append(in).append("/** ").append(e[4]).append(" */\n").append(in)
+                    .append(e[4].contains("@deprecated") ? "@Deprecated\n" + in : "").append("public final ")
                     .append(e[1]).append("Request.Builder ").append(e[0]).append("(").append(e[2])
                     .append(") {\n").append(in).append("    return ").append(e[1]).append("Request.builder(")
                     .append(e[3]).append(";\n").append(in).append("}\n");

@@ -32,7 +32,7 @@ public final class DecisionsV1ExtractEstimateAnswerP90 extends JsonValue {
 
     /** @return this value as {@code Double}, or {@code null} when it has another form */
     public Double asDouble() {
-        return Json.<Double>as(raw(), raw -> true, Json::number);
+        return Json.<Double>as(raw(), Json::isNumber, Json::number);
     }
 
     /** Creates this value from its {@code String} form. */
@@ -42,6 +42,6 @@ public final class DecisionsV1ExtractEstimateAnswerP90 extends JsonValue {
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 }

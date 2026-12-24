@@ -32,7 +32,7 @@ public final class MessagesMessageParamContentObjectListItemToolResultContent ex
 
     /** @return this value as {@code String}, or {@code null} when it has another form */
     public String asString() {
-        return Json.<String>as(raw(), raw -> true, Json::string);
+        return Json.<String>as(raw(), Json::isString, Json::string);
     }
 
     /** Creates this value from its {@code List<MessagesMessageParamContentObjectListItemToolResultContentObjectListItem>} form. */
@@ -42,6 +42,6 @@ public final class MessagesMessageParamContentObjectListItemToolResultContent ex
 
     /** @return this value as {@code List<MessagesMessageParamContentObjectListItemToolResultContentObjectListItem>}, or {@code null} when it has another form */
     public List<MessagesMessageParamContentObjectListItemToolResultContentObjectListItem> asListMessagesMessageParamContentObjectListItemToolResultContentObjectListItem() {
-        return Json.<List<MessagesMessageParamContentObjectListItemToolResultContentObjectListItem>>as(raw(), raw -> true, Json.list(MessagesMessageParamContentObjectListItemToolResultContentObjectListItem::of));
+        return Json.<List<MessagesMessageParamContentObjectListItemToolResultContentObjectListItem>>as(raw(), Json.isList(MessagesMessageParamContentObjectListItemToolResultContentObjectListItem::matches), Json.list(MessagesMessageParamContentObjectListItemToolResultContentObjectListItem::of));
     }
 }

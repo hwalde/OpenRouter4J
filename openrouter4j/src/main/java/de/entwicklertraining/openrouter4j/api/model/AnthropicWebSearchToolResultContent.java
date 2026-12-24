@@ -32,7 +32,7 @@ public final class AnthropicWebSearchToolResultContent extends JsonValue {
 
     /** @return this value as {@code List<AnthropicWebSearchResult>}, or {@code null} when it has another form */
     public List<AnthropicWebSearchResult> asListAnthropicWebSearchResult() {
-        return Json.<List<AnthropicWebSearchResult>>as(raw(), raw -> true, Json.list(AnthropicWebSearchResult::of));
+        return Json.<List<AnthropicWebSearchResult>>as(raw(), Json.isList(AnthropicWebSearchResult::matches), Json.list(AnthropicWebSearchResult::of));
     }
 
     /** Creates this value from its {@code AnthropicWebSearchToolResultError} form. */

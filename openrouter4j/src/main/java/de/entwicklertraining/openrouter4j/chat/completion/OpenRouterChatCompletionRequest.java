@@ -2,6 +2,7 @@ package de.entwicklertraining.openrouter4j.chat.completion;
 
 import de.entwicklertraining.openrouter4j.api.ChatCompletionFields;
 import de.entwicklertraining.openrouter4j.api.OnceCompleteHandler;
+import de.entwicklertraining.openrouter4j.api.model.ChatMessages;
 import de.entwicklertraining.openrouter4j.api.model.Json;
 import de.entwicklertraining.api.base.ApiRequestBuilderBase;
 import de.entwicklertraining.api.base.streaming.SSEStreamProcessor;
@@ -3457,6 +3458,26 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
         }
 
         /**
+         * Adds typed messages to the conversation, in the order of the calls and together with those of
+         * {@link #addMessage(String, String)}.
+         *
+         * @param values the messages, {@code null} is ignored
+         * @return This builder instance
+         */
+        public Builder messages(List<ChatMessages> values) {
+            if (values != null) {
+                values.forEach(message -> messages.add((JSONObject) message.raw()));
+            }
+            return this;
+        }
+
+        /** See {@link #messages(List)}. */
+        @Override
+        public Builder messages(ChatMessages... values) {
+            return messages(Arrays.asList(values));
+        }
+
+        /**
          * Streams the answer to a handler, which is told exactly once that the stream is complete. A
          * {@link StreamingToolCallHandler} is passed on unchanged, because the tool-call loop talks to it directly.
          *
@@ -3901,7 +3922,6 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
 
         public OpenRouterChatCompletionRequest build() {
             // If streaming is enabled via api-base StreamingInfo, also set the stream flag
-            Json.drain(specFields, "messages", messages);
             boolean shouldStream = streamEnabled || (getStreamingInfo() != null && getStreamingInfo().isEnabled());
 
             OpenRouterChatCompletionRequest request = new OpenRouterChatCompletionRequest(
@@ -3989,6 +4009,9 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
                     deferredTools
             );
             applyHeaders(request);
+            if (!specFields.isEmpty()) {
+                request.getBody(); // reports values that were set twice
+            }
             return request;
         }
 

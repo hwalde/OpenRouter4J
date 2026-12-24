@@ -18,6 +18,9 @@ import org.json.JSONObject;
 /** Runtime support of the generated classes. Not meant to be called by applications. */
 public final class Json {
 
+    /** Lists whose order carries meaning cannot be joined from two sources. */
+    private static final java.util.Set<String> ORDERED = java.util.Set.of("messages", "input", "models", "stop");
+
     private Json() {
     }
 
@@ -94,6 +97,40 @@ public final class Json {
 
     static boolean is(Object raw, String field, String... values) {
         return raw instanceof JSONObject o && java.util.Arrays.asList(values).contains(o.opt(field));
+    }
+
+    static boolean anything(Object raw) {
+        return true;
+    }
+
+    static boolean isString(Object raw) {
+        return raw instanceof String;
+    }
+
+    static boolean isBoolean(Object raw) {
+        return raw instanceof Boolean;
+    }
+
+    static boolean isNumber(Object raw) {
+        return raw instanceof Number;
+    }
+
+    static boolean isObject(Object raw) {
+        return raw instanceof JSONObject;
+    }
+
+    static Predicate<Object> isList(Predicate<Object> item) {
+        return raw -> {
+            if (!(raw instanceof JSONArray array)) {
+                return false;
+            }
+            for (Object o : array) {
+                if (o != JSONObject.NULL && !item.test(o)) {
+                    return false;
+                }
+            }
+            return true;
+        };
     }
 
     static boolean has(Object raw, String field) {
@@ -200,37 +237,34 @@ public final class Json {
     }
 
     /**
-     * Combines a handwritten body with typed fields: lists are appended, objects merged, other values replaced.
-     * Neither argument is changed.
+     * Combines a handwritten body with typed fields: objects are merged and lists such as tools and plugins appended.
+     * A value set both ways is an error, because which one was meant cannot be known. Neither argument is changed.
+     *
+     * @throws IllegalStateException when both sides set the same value
      */
     public static String merged(JSONObject body, JSONObject fields) {
         if (fields.isEmpty()) {
             return body.toString();
         }
         JSONObject result = new JSONObject(body.toString());
-        merge(result, new JSONObject(fields.toString()));
+        merge(result, new JSONObject(fields.toString()), "");
         return result.toString();
     }
 
-    private static void merge(JSONObject into, JSONObject from) {
+    private static void merge(JSONObject into, JSONObject from, String path) {
         for (String key : from.keySet()) {
             Object value = from.get(key);
             Object present = into.opt(key);
             if (present instanceof JSONObject a && value instanceof JSONObject b) {
-                merge(a, b);
-            } else if (present instanceof JSONArray a && value instanceof JSONArray b) {
+                merge(a, b, path + key + ".");
+            } else if (path.isEmpty() && !ORDERED.contains(key) && present instanceof JSONArray a
+                    && value instanceof JSONArray b) {
                 b.forEach(a::put);
+            } else if (present != null) {
+                throw new IllegalStateException(path + key + " is set twice, through the handwritten and the typed "
+                        + "methods of this builder: use one of them");
             } else {
                 into.put(key, value);
-            }
-        }
-    }
-
-    /** Moves the objects of a typed list field into a handwritten list, so that both keep one order and one owner. */
-    public static void drain(JSONObject fields, String field, List<JSONObject> into) {
-        if (fields.remove(field) instanceof JSONArray array) {
-            for (Object o : array) {
-                into.add((JSONObject) o);
             }
         }
     }
@@ -269,14 +303,23 @@ public final class Json {
     /** Query parameters in insertion order. */
     public static final class Query {
 
-        private final Map<String, String> values = new LinkedHashMap<>();
+        private final Map<String, List<String>> values = new LinkedHashMap<>();
 
         public void put(String key, Object value) {
             if (value == null) {
                 values.remove(key);
             } else {
-                values.put(key, value instanceof Collection<?> c
-                        ? String.join(",", c.stream().map(String::valueOf).toList()) : String.valueOf(value));
+                values.put(key, List.of(value instanceof Collection<?> c
+                        ? String.join(",", c.stream().map(String::valueOf).toList()) : String.valueOf(value)));
+            }
+        }
+
+        /** Sends the parameter once per value: {@code status=a&status=b}. */
+        public void repeat(String key, List<String> list) {
+            if (list == null || list.isEmpty()) {
+                values.remove(key);
+            } else {
+                values.put(key, List.copyOf(list));
             }
         }
 
@@ -289,7 +332,8 @@ public final class Json {
         @Override
         public String toString() {
             StringBuilder b = new StringBuilder();
-            values.forEach((k, v) -> b.append(b.isEmpty() ? '?' : '&').append(encode(k)).append('=').append(encode(v)));
+            values.forEach((k, list) -> list.forEach(v ->
+                    b.append(b.isEmpty() ? '?' : '&').append(encode(k)).append('=').append(encode(v))));
             return b.toString();
         }
     }

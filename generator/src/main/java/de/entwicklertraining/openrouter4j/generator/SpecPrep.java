@@ -33,7 +33,11 @@ public final class SpecPrep {
     private static final Set<String> CLIENT_HEADERS =
             Set.of("http-referer", "x-openrouter-title", "x-openrouter-categories", "authorization");
 
-    private static final Pattern PLAIN = Pattern.compile("[\\p{L}\\p{N} _.,:;/$#@+*%&=()\\[\\]{}<>|~!?'-]*(?<!\\*/)");
+    /** Containers whose keys are names chosen by the author of the specification. */
+    private static final Set<String> NAMED = Set.of("properties", "schemas", "parameters", "responses", "requestBodies",
+            "headers", "paths", "content", "patternProperties", "components", "");
+
+    private static final Pattern PLAIN = Pattern.compile("(?!.*(?:\\*/|/\\*))[\\p{L}\\p{N} _.,:;/$#@+*%&=()\\[\\]{}<>|~!?'-]*");
 
     private SpecPrep() {
     }
@@ -70,12 +74,14 @@ public final class SpecPrep {
      */
     private static void checkNames(JsonNode node, String at) {
         for (Map.Entry<String, JsonNode> e : node.properties()) {
-            if (!PLAIN.matcher(e.getKey()).matches()) {
+            // "audio/*" looks like a comment, but media types are only compared, never written
+            boolean mediaType = at.endsWith("/content") && e.getKey().matches("[a-z]+/(\\*|[a-z0-9.+-]+)");
+            if (!mediaType && !PLAIN.matcher(e.getKey()).matches()) {
                 throw new IllegalStateException("suspicious name in the specification at " + at + ": " + e.getKey());
             }
-            // examples and descriptions never become code
-            if (!Set.of("example", "examples", "description", "summary").contains(e.getKey())
-                    || at.endsWith("/properties")) {
+            // examples and descriptions never become code - unless this is not the keyword but a type or field so named
+            if (!Set.of("example", "examples", "description", "summary").contains(e.getKey()) || NAMED.contains(
+                    at.substring(at.lastIndexOf('/') + 1))) {
                 checkNames(e.getValue(), at + "/" + e.getKey());
             }
         }
