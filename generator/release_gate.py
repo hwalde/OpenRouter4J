@@ -3,7 +3,6 @@
 
     release_gate.py update     regenerate from generator/spec/openapi.json, naming new operations
     release_gate.py check      compare the built library with the last release on Maven Central
-    release_gate.py pending    print the tag that never reached Maven Central, if any
     release_gate.py version    print the current version
     release_gate.py prepare    after a successful check: bump the version, write the CHANGELOG entry
 
@@ -174,20 +173,6 @@ def check() -> int:
     return 0
 
 
-def pending() -> int:
-    """Prints the newest tag of the current major version that never reached Maven Central, if there is one.
-
-    Only this workflow tags minor versions. A new major version is uploaded by a human, never by this repetition.
-    """
-    last = as_tuple(last_release())
-    tags = [t[1:] for t in run("git", "tag", "--list", "v*").stdout.split() if VERSION.fullmatch(t[1:])]
-    waiting = [t for t in tags if as_tuple(t) > last and as_tuple(t)[0] == last[0]]
-    if not waiting:
-        return 1
-    print("v" + max(waiting, key=as_tuple))
-    return 0
-
-
 def show_version() -> int:
     print(version())
     return 0
@@ -279,7 +264,7 @@ def prepare() -> int:
 
 
 if __name__ == "__main__":
-    stages = {"update": update, "check": check, "prepare": prepare, "pending": pending, "version": show_version}
+    stages = {"update": update, "check": check, "prepare": prepare, "version": show_version}
     if len(sys.argv) != 2 or sys.argv[1] not in stages:
         print(__doc__)
         sys.exit(2)
