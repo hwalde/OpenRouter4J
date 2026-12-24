@@ -20,6 +20,6 @@ mvn verify && python3 generator/release_gate.py check   # additive, unchanged or
 | `src/main/runtime` | support classes copied next to the generated code |
 | `src/main/resources/fluent` | the templates |
 
-The maintainers run this every day and publish pure additions automatically. A removed or retyped member stops
+The maintainers run this every week and publish pure additions automatically. A removed or retyped member stops
 it: decide whether to repair it with an overlay entry or to release a new major version (delete `spec/released.json`
 for that, regenerate, and copy the result back). Major versions are never published automatically.
