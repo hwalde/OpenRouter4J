@@ -44,5 +44,6 @@ Every generated value reads fields it does not know with `field("name")`, every 
 
 * Updates (`PATCH`, `PUT`) reach the API. They failed with "Unsupported HTTP method" in every 1.x version.
 * `messages()` and `responses()` with a streaming handler deliver events from `execute()`, and `onComplete` is called
-  exactly once. Errors arrive as the same exceptions as without streaming.
+  exactly once. Errors arrive as the same exceptions as without streaming. Only when
+  all retries are used up do they differ: a stream reports the last error itself, not an `ApiTimeoutException`.
 * `client.appAttribution(...)` applies to every request, not only to chat.
