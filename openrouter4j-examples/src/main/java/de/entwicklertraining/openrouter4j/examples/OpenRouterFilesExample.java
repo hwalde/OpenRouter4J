@@ -1,6 +1,7 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
+import de.entwicklertraining.openrouter4j.api.GetFilesUsageResponse;
 import de.entwicklertraining.openrouter4j.api.model.OpenRouterFile;
 import de.entwicklertraining.openrouter4j.api.model.OpenRouterFileDeleted;
 import de.entwicklertraining.openrouter4j.api.model.OpenRouterFileList;
@@ -12,7 +13,7 @@ import java.nio.charset.StandardCharsets;
  * Demonstrates the Files API: upload a file (POST /files, multipart form,
  * max 100 MB), list the workspace files (GET /files), read the metadata of
  * one file (GET /files/{file_id}), download its content
- * (GET /files/{file_id}/content) and delete it again
+ * (GET /files/{file_id}/content), read the storage usage (GET /files/usage) and delete the file again
  * (DELETE /files/{file_id} - irreversible). The document shape is
  * negotiated per request via the {@code _shape} field
  * (openrouter / openai / anthropic), so {@code body()} is a union:
@@ -67,7 +68,13 @@ public class OpenRouterFilesExample {
                 .bytes();
         System.out.println("Downloaded " + content.length + " bytes");
 
-        // 5. Delete the file again (irreversible).
+        // 5. Read the storage usage. limitBytes() is null when there is no cap; the
+        //    breakdown covers the default workspace, workspaceId(...) selects another.
+        GetFilesUsageResponse usage = client.files().usage().execute();
+        System.out.println("Storage: used=" + usage.usedBytes() + " limit=" + usage.limitBytes()
+                + " workspaceFiles=" + usage.workspace().fileBytes());
+
+        // 6. Delete the file again (irreversible).
         OpenRouterFileDeleted deleted = client.files().delete(uploaded.id())
                 .provider("openai")
                 .execute()
