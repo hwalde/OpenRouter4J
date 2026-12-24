@@ -80,7 +80,7 @@ public class OpenRouterResponsesExample {
         // show the wire shape: stopSequences(...)/addStopSequence(...) emit
         // the array form (at most 4 - the API enforces the bound with HTTP
         // 400, the builder does not pre-validate it), stop(String) the
-        // single-string form, and stop(null) an explicit JSON null - a
+        // single-string form, and stop((String) null) an explicit JSON null - a
         // third wire state distinct from leaving the key unset, e.g. to
         // override a preset's stop. accessPrograms is BYOK-only beyond
         // "standard": a non-standard program is rejected with HTTP 400

@@ -12,9 +12,8 @@ import org.json.JSONObject;
  * no traffic in the window, and it is only visible when authenticated with
  * an API key or cookie - unauthenticated requests read {@code null}.
  *
- * <p>Shared by the two views over the {@code PublicEndpoint} schema:
- * {@code OpenRouterModelEndpoint} (GET /models/{author}/{slug}/endpoints)
- * and {@code OpenRouterZdrEndpoint} (GET /endpoints/zdr).
+ * <p>Describes a {@code PublicEndpoint} (GET /models/{author}/{slug}/endpoints
+ * and GET /endpoints/zdr).
  *
  * <p>All accessors follow the swallow-and-return-{@code null} convention;
  * use {@link #json()} for fields without a typed accessor.

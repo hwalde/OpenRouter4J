@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [2.0.0] - 2026-12-24
 
 Every endpoint except Chat Completions, Messages and Responses is now generated from the OpenRouter specification. See
-[MIGRATION.md](MIGRATION.md) for the renamed classes.
+[MIGRATION.md](MIGRATION.md) for the renamed classes. Includes 1.40.0 to 1.44.0, which were not published on Maven Central.
 
 ### Added
 - All 216 operations of the specification, 41 of them new: API key tags, provider and shadow routing, capacity policies, SCIM role mappings and policy assignments, image and speech jobs, batch results and cancellation, file usage, rerank models, feedback and more.

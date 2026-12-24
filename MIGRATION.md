@@ -20,14 +20,14 @@ need no change at all.
 | `.providerOrder("Cohere").allowFallbacks(false)` | `.provider(p -> p.order("Cohere").allowFallbacks(false))` |
 | `.addDocument("text")` | the same, or all at once: `.documents("a", "b")` |
 | `.fileByPath(path)` | `.file(Upload.of(path))` |
-| `.audioByPath(path)` for transcriptions | `.inputAudio(...)` with `Upload.of(path).base64()` |
+| `.audioByPath(path)` for transcriptions | `.inputAudio(STTInlineInputAudio.builder().data(Upload.of(path).base64()).format("wav").build())` |
 | `Integer` in getters | `Long` |
 | `null` for a missing list | an empty list |
 | `awaitCompletion(client)` for videos | `OpenRouterPolling.await(...)`, for every kind of job |
 | response helpers such as `isTerminal()` | compare `status()` |
 | argument checks beyond required fields | left to the API, which knows the current limits |
 
-Every generated value reads fields it does not know with `field("name")`, every builder sends them with
+Every generated value reads fields it does not know with `field("name")` (on an answer: `body().field("name")`), every builder sends them with
 `set("name", value)`.
 
 ## Behaviour to check
@@ -42,7 +42,7 @@ Every generated value reads fields it does not know with `field("name")`, every 
 
 ## Fixed on the way
 
-* Updates (`PATCH`, `PUT`) reach the API. They failed with "Unsupported HTTP method" in every 1.x version.
+* Updates (`PATCH`, `PUT`) reach the API. They failed with "Unsupported HTTP method" in every 1.x version on Maven Central.
 * `messages()` and `responses()` with a streaming handler deliver events from `execute()`, and `onComplete` is called
   exactly once. Errors arrive as the same exceptions as without streaming. Only when
   all retries are used up do they differ: a stream reports the last error itself, not an `ApiTimeoutException`.

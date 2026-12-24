@@ -11,9 +11,8 @@ import org.json.JSONObject;
  * testing. Check them before relying on a specific {@code tool_choice}
  * form against an endpoint.
  *
- * <p>Shared by the two views over the {@code PublicEndpoint} schema:
- * {@code OpenRouterModelEndpoint} (GET /models/{author}/{slug}/endpoints)
- * and {@code OpenRouterZdrEndpoint} (GET /endpoints/zdr).
+ * <p>Describes a {@code PublicEndpoint} (GET /models/{author}/{slug}/endpoints
+ * and GET /endpoints/zdr).
  *
  * <p>All accessors follow the swallow-and-return-{@code null} convention;
  * use {@link #json()} for fields without a typed accessor.

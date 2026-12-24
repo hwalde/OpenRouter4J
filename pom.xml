@@ -57,7 +57,7 @@
     <jackson.version>2.19.0</jackson.version>
     <jtokkit.version>1.1.0</jtokkit.version>
     <api-base.version>2.3.0</api-base.version>
-    <json-java.version>20240303</json-java.version>
+    <json-java.version>20250517</json-java.version>
 
     <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
     <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>

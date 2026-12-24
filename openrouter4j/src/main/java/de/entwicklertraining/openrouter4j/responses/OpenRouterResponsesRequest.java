@@ -1314,7 +1314,7 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
          * and an explicit {@code null}). The three states of {@code stop}:
          * never calling any stop method omits the key (a preset's
          * {@code stop} or the API default applies); a value emits that
-         * value; {@code stop(null)} emits an explicit JSON {@code null} -
+         * value; {@code stop((String) null)} emits an explicit JSON {@code null} -
          * a different wire state ("no stop sequences", e.g. overriding a
          * preset's {@code stop}), not the same as unset. Exactly one form
          * is emitted: this method replaces the array form, and the array
@@ -1343,7 +1343,7 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
          * the chat-completions builder, whose {@code stopSequences(List)}
          * accumulates instead of replacing). The three states of
          * {@code stop}: never calling any stop method omits the key; a
-         * value emits that value; {@code stop(null)} emits an explicit
+         * value emits that value; {@code stop((String) null)} emits an explicit
          * JSON {@code null} - while {@code stopSequences(null)} or an empty
          * list <b>unsets</b> the key again (omit). Trap: the API accepts at
          * most 4 stop sequences and rejects an oversized list with HTTP
@@ -1369,7 +1369,7 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
          * form if one was set. The three states of {@code stop}: never
          * calling any stop method omits the key; a value emits that value
          * (at most 4 entries - not pre-validated, the API answers HTTP 400
-         * beyond that); {@code stop(null)} emits an explicit JSON
+         * beyond that); {@code stop((String) null)} emits an explicit JSON
          * {@code null}.
          *
          * @param stop one stop sequence
