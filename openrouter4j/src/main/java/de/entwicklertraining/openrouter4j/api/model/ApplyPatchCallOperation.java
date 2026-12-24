@@ -54,4 +54,14 @@ public final class ApplyPatchCallOperation extends JsonValue {
     public ApplyPatchDeleteFileOperation asApplyPatchDeleteFileOperation() {
         return Json.<ApplyPatchDeleteFileOperation>as(raw(), ApplyPatchDeleteFileOperation::matches, ApplyPatchDeleteFileOperation::of);
     }
+
+    /** @return JSON field {@code path}, which every form has, or {@code null} when absent */
+    public String path() {
+        return get("path", Json::string);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

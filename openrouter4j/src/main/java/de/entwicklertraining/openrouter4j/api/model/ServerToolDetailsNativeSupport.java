@@ -22,13 +22,13 @@ public final class ServerToolDetailsNativeSupport extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "endpoint_count") && Json.has(raw, "model_count") && Json.has(raw, "models") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code endpoint_count}, or {@code null} when absent
+     * @return JSON field {@code endpoint_count}, {@code null} (a list or map: empty) when absent
      */
     public Long endpointCount() {
         return get("endpoint_count", Json::integer);
@@ -37,7 +37,7 @@ public final class ServerToolDetailsNativeSupport extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model_count}, or {@code null} when absent
+     * @return JSON field {@code model_count}, {@code null} (a list or map: empty) when absent
      */
     public Long modelCount() {
         return get("model_count", Json::integer);
@@ -46,10 +46,10 @@ public final class ServerToolDetailsNativeSupport extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code models}, or {@code null} when absent
+     * @return JSON field {@code models}, {@code null} (a list or map: empty) when absent
      */
     public List<ServerToolNativeModel> models() {
-        return get("models", Json.list(ServerToolNativeModel::of));
+        return getList("models", Json.list(ServerToolNativeModel::of));
     }
 
     public static Builder builder() {
@@ -100,6 +100,18 @@ public final class ServerToolDetailsNativeSupport extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code models}.  */
+        public Builder addModel(ServerToolNativeModel value) {
+            Json.add(json, "models", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code models}.  */
+        public Builder addModel(UnaryOperator<ServerToolNativeModel.Builder> spec) {
+            Json.add(json, "models", spec.apply(ServerToolNativeModel.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -114,7 +126,7 @@ public final class ServerToolDetailsNativeSupport extends JsonValue {
 
             Json.require(json, "models");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class BashServerToolConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code engine}, or {@code null} when absent
+     * @return JSON field {@code engine}, {@code null} (a list or map: empty) when absent
      */
     public BashServerToolEngine engine() {
         return get("engine", BashServerToolEngine::of);
@@ -37,7 +37,7 @@ public final class BashServerToolConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code environment}, or {@code null} when absent
+     * @return JSON field {@code environment}, {@code null} (a list or map: empty) when absent
      */
     public BashServerToolEnvironment environment() {
         return get("environment", BashServerToolEnvironment::of);
@@ -93,7 +93,7 @@ public final class BashServerToolConfig extends JsonValue {
 
         public BashServerToolConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

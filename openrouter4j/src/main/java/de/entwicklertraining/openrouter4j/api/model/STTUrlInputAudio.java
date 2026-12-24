@@ -22,13 +22,13 @@ public final class STTUrlInputAudio extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "url") && raw != null;
     }
 
     /**
      * Audio format of the file at the URL. Defaults to the extension of the URL path; required when the path has no extension.
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public String format() {
         return get("format", Json::string);
@@ -37,7 +37,7 @@ public final class STTUrlInputAudio extends JsonValue {
     /**
      * Publicly reachable http(s) URL of the audio file. The provider downloads it directly, so the inline upload size limit does not apply. Only supported by some providers.
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -77,7 +77,7 @@ public final class STTUrlInputAudio extends JsonValue {
 
             Json.require(json, "url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class OutputAdvisorServerToolItem extends JsonValue {
     /**
      * The advisor model's response (the advice text returned to the executor).
      *
-     * @return JSON field {@code advice}, or {@code null} when absent
+     * @return JSON field {@code advice}, {@code null} (a list or map: empty) when absent
      */
     public String advice() {
         return get("advice", Json::string);
@@ -37,7 +37,7 @@ public final class OutputAdvisorServerToolItem extends JsonValue {
     /**
      * Error message when the advisor call did not produce advice. Set together with `status: 'failed'` on the terminal item.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -46,7 +46,7 @@ public final class OutputAdvisorServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class OutputAdvisorServerToolItem extends JsonValue {
     /**
      * Provider-safe function name of the specific advisor instance that produced this item (e.g. `openrouter_advisor__1`). Present only when more than one advisor tool is configured; omitted for the default single advisor. Echo this field back unchanged so the advisor's cross-request memory stays namespaced to the correct instance. This identity is positional: it is derived from the index of the advisor entry in the request `tools` array, so clients must keep the order of advisor tool entries stable across requests in a conversation. Reordering or inserting advisor entries shifts these names and causes each advisor's cross-request memory to be attributed to the wrong instance.
      *
-     * @return JSON field {@code instance_name}, or {@code null} when absent
+     * @return JSON field {@code instance_name}, {@code null} (a list or map: empty) when absent
      */
     public String instanceName() {
         return get("instance_name", Json::string);
@@ -64,7 +64,7 @@ public final class OutputAdvisorServerToolItem extends JsonValue {
     /**
      * Slug of the advisor model that was consulted.
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -73,7 +73,7 @@ public final class OutputAdvisorServerToolItem extends JsonValue {
     /**
      * The prompt the executor sent to the advisor.
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public String prompt() {
         return get("prompt", Json::string);
@@ -82,7 +82,7 @@ public final class OutputAdvisorServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public FailableToolCallStatus status() {
         return get("status", FailableToolCallStatus::of);
@@ -91,7 +91,7 @@ public final class OutputAdvisorServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -176,7 +176,7 @@ public final class OutputAdvisorServerToolItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

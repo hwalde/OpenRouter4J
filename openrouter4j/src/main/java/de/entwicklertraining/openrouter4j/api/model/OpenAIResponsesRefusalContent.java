@@ -28,7 +28,7 @@ public final class OpenAIResponsesRefusalContent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code refusal}, or {@code null} when absent
+     * @return JSON field {@code refusal}, {@code null} (a list or map: empty) when absent
      */
     public String refusal() {
         return get("refusal", Json::string);
@@ -37,7 +37,7 @@ public final class OpenAIResponsesRefusalContent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -80,7 +80,7 @@ public final class OpenAIResponsesRefusalContent extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

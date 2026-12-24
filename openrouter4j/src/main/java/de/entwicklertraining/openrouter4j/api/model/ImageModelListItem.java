@@ -22,13 +22,13 @@ public final class ImageModelListItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "architecture") && Json.has(raw, "created") && Json.has(raw, "description") && Json.has(raw, "endpoints") && Json.has(raw, "id") && Json.has(raw, "name") && Json.has(raw, "supported_parameters") && Json.has(raw, "supports_streaming") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code architecture}, or {@code null} when absent
+     * @return JSON field {@code architecture}, {@code null} (a list or map: empty) when absent
      */
     public ImageModelArchitecture architecture() {
         return get("architecture", ImageModelArchitecture::of);
@@ -37,7 +37,7 @@ public final class ImageModelListItem extends JsonValue {
     /**
      * Unix timestamp (seconds) of when the model was created
      *
-     * @return JSON field {@code created}, or {@code null} when absent
+     * @return JSON field {@code created}, {@code null} (a list or map: empty) when absent
      */
     public Long created() {
         return get("created", Json::integer);
@@ -46,7 +46,7 @@ public final class ImageModelListItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -55,7 +55,7 @@ public final class ImageModelListItem extends JsonValue {
     /**
      * Relative URL to the full per-endpoint records for this model
      *
-     * @return JSON field {@code endpoints}, or {@code null} when absent
+     * @return JSON field {@code endpoints}, {@code null} (a list or map: empty) when absent
      */
     public String endpoints() {
         return get("endpoints", Json::string);
@@ -64,7 +64,7 @@ public final class ImageModelListItem extends JsonValue {
     /**
      * Model slug
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -73,16 +73,16 @@ public final class ImageModelListItem extends JsonValue {
     /**
      * Typed inputs the model accepts, following the Models API V2 document.
      *
-     * @return JSON field {@code input_modalities}, or {@code null} when absent
+     * @return JSON field {@code input_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<ModelInputModalityV2> inputModalities() {
-        return get("input_modalities", Json.list(ModelInputModalityV2::of));
+        return getList("input_modalities", Json.list(ModelInputModalityV2::of));
     }
 
     /**
      * Display name
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -91,25 +91,25 @@ public final class ImageModelListItem extends JsonValue {
     /**
      * Typed outputs with the request fields each accepts, following the Models API V2 document.
      *
-     * @return JSON field {@code output_modalities}, or {@code null} when absent
+     * @return JSON field {@code output_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<ModelOutputModalityV2> outputModalities() {
-        return get("output_modalities", Json.list(ModelOutputModalityV2::of));
+        return getList("output_modalities", Json.list(ModelOutputModalityV2::of));
     }
 
     /**
      * Union of supported parameters across every endpoint of this model. Coarse discovery aid; the definitive per-endpoint set is behind the endpoints URL.
      *
-     * @return JSON field {@code supported_parameters}, or {@code null} when absent
+     * @return JSON field {@code supported_parameters}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, CapabilityDescriptor> supportedParameters() {
-        return get("supported_parameters", Json.map(CapabilityDescriptor::of));
+        return getMap("supported_parameters", Json.map(CapabilityDescriptor::of));
     }
 
     /**
      * Whether any endpoint of this model supports native SSE streaming on the dedicated Image API (i.e. `stream: true` in the request). OR across endpoints.
      *
-     * @return JSON field {@code supports_streaming}, or {@code null} when absent
+     * @return JSON field {@code supports_streaming}, {@code null} (a list or map: empty) when absent
      */
     public Boolean supportsStreaming() {
         return get("supports_streaming", Json::bool);
@@ -181,6 +181,48 @@ public final class ImageModelListItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2 value) {
+            Json.add(json, "input_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2Text value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2Image value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2Video value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2Audio value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2File value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2Decisions value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
         /** Sets {@code name}. Display name */
         public Builder name(String value) {
             Json.put(json, "name", value);
@@ -199,9 +241,93 @@ public final class ImageModelListItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2 value) {
+            Json.add(json, "output_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Text value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Image value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Video value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Speech value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Transcription value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Embeddings value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Rerank value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Decisions value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Audio value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
         /** Sets {@code supported_parameters}. Union of supported parameters across every endpoint of this model. Coarse discovery aid; the definitive per-endpoint set is behind the endpoints URL. */
         public Builder supportedParameters(Map<String, CapabilityDescriptor> value) {
             Json.put(json, "supported_parameters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_parameters}. Union of supported parameters across every endpoint of this model. Coarse discovery aid; the definitive per-endpoint set is behind the endpoints URL. */
+        public Builder addSupportedParameter(String key, CapabilityDescriptor value) {
+            Json.entry(json, "supported_parameters", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_parameters}. Union of supported parameters across every endpoint of this model. Coarse discovery aid; the definitive per-endpoint set is behind the endpoints URL. */
+        public Builder addSupportedParameter(String key, EnumCapability value) {
+            Json.entry(json, "supported_parameters", key, CapabilityDescriptor.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_parameters}. Union of supported parameters across every endpoint of this model. Coarse discovery aid; the definitive per-endpoint set is behind the endpoints URL. */
+        public Builder addSupportedParameter(String key, RangeCapability value) {
+            Json.entry(json, "supported_parameters", key, CapabilityDescriptor.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_parameters}. Union of supported parameters across every endpoint of this model. Coarse discovery aid; the definitive per-endpoint set is behind the endpoints URL. */
+        public Builder addSupportedParameter(String key, BooleanCapability value) {
+            Json.entry(json, "supported_parameters", key, CapabilityDescriptor.of(value));
             return this;
         }
 
@@ -241,7 +367,7 @@ public final class ImageModelListItem extends JsonValue {
 
             Json.require(json, "supports_streaming");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class ProviderRoutingProblemWithCode5 extends JsonValue {
     /**
      * An allowed model in the workspace guardrail has no per-model list and no matching entry in default.
      *
-     * @return JSON field {@code code}, or {@code null} when absent
+     * @return JSON field {@code code}, {@code null} (a list or map: empty) when absent
      */
     public String code() {
         return get("code", Json::string);
@@ -37,7 +37,7 @@ public final class ProviderRoutingProblemWithCode5 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code list}, or {@code null} when absent
+     * @return JSON field {@code list}, {@code null} (a list or map: empty) when absent
      */
     public ProviderRoutingProblemWithCode5List list() {
         return get("list", ProviderRoutingProblemWithCode5List::of);
@@ -46,7 +46,7 @@ public final class ProviderRoutingProblemWithCode5 extends JsonValue {
     /**
      * Allowed model ID from the workspace guardrail
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -103,7 +103,7 @@ public final class ProviderRoutingProblemWithCode5 extends JsonValue {
 
             Json.require(json, "model");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

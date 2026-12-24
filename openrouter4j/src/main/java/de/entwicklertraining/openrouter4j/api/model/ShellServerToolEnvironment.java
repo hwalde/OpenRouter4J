@@ -44,4 +44,19 @@ public final class ShellServerToolEnvironment extends JsonValue {
     public ContainerReferenceEnvironment asContainerReferenceEnvironment() {
         return Json.<ContainerReferenceEnvironment>as(raw(), ContainerReferenceEnvironment::matches, ContainerReferenceEnvironment::of);
     }
+
+    /** @return JSON field {@code file_ids}, which every form has, or {@code null} when absent */
+    public List<String> fileIds() {
+        return getList("file_ids", Json.list(Json::string));
+    }
+
+    /** @return JSON field {@code network_policy}, which every form has, or {@code null} when absent */
+    public ContainerNetworkPolicy networkPolicy() {
+        return get("network_policy", ContainerNetworkPolicy::of);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

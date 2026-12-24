@@ -22,22 +22,22 @@ public final class ImageGenerationLayerTextRecognition extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "text") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code lines}, or {@code null} when absent
+     * @return JSON field {@code lines}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageGenerationLayerTextRecognitionLinesItem> lines() {
-        return get("lines", Json.list(ImageGenerationLayerTextRecognitionLinesItem::of));
+        return getList("lines", Json.list(ImageGenerationLayerTextRecognitionLinesItem::of));
     }
 
     /**
      * Full text recognized in the layer
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -67,6 +67,18 @@ public final class ImageGenerationLayerTextRecognition extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code lines}.  */
+        public Builder addLine(ImageGenerationLayerTextRecognitionLinesItem value) {
+            Json.add(json, "lines", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code lines}.  */
+        public Builder addLine(UnaryOperator<ImageGenerationLayerTextRecognitionLinesItem.Builder> spec) {
+            Json.add(json, "lines", spec.apply(ImageGenerationLayerTextRecognitionLinesItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code text}. Full text recognized in the layer */
         public Builder text(String value) {
             Json.put(json, "text", value);
@@ -83,7 +95,7 @@ public final class ImageGenerationLayerTextRecognition extends JsonValue {
 
             Json.require(json, "text");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

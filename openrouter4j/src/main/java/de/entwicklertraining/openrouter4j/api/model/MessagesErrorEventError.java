@@ -22,13 +22,13 @@ public final class MessagesErrorEventError extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "message") && Json.has(raw, "type") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code error_type}, or {@code null} when absent
+     * @return JSON field {@code error_type}, {@code null} (a list or map: empty) when absent
      */
     public ApiErrorType errorType() {
         return get("error_type", ApiErrorType::of);
@@ -37,7 +37,7 @@ public final class MessagesErrorEventError extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public String message() {
         return get("message", Json::string);
@@ -46,7 +46,7 @@ public final class MessagesErrorEventError extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -100,7 +100,7 @@ public final class MessagesErrorEventError extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class ChatContentVideo extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -37,7 +37,7 @@ public final class ChatContentVideo extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code video_url}, or {@code null} when absent
+     * @return JSON field {@code video_url}, {@code null} (a list or map: empty) when absent
      */
     public ChatContentVideoInput videoUrl() {
         return get("video_url", ChatContentVideoInput::of);
@@ -86,7 +86,7 @@ public final class ChatContentVideo extends JsonValue {
 
             Json.require(json, "video_url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

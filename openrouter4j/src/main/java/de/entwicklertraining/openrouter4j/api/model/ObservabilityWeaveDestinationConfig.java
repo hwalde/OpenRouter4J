@@ -22,13 +22,13 @@ public final class ObservabilityWeaveDestinationConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "apiKey") && Json.has(raw, "entity") && Json.has(raw, "project") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code apiKey}, or {@code null} when absent
+     * @return JSON field {@code apiKey}, {@code null} (a list or map: empty) when absent
      */
     public String apiKey() {
         return get("apiKey", Json::string);
@@ -37,7 +37,7 @@ public final class ObservabilityWeaveDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code baseUrl}, or {@code null} when absent
+     * @return JSON field {@code baseUrl}, {@code null} (a list or map: empty) when absent
      */
     public String baseUrl() {
         return get("baseUrl", Json::string);
@@ -46,7 +46,7 @@ public final class ObservabilityWeaveDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code entity}, or {@code null} when absent
+     * @return JSON field {@code entity}, {@code null} (a list or map: empty) when absent
      */
     public String entity() {
         return get("entity", Json::string);
@@ -55,16 +55,16 @@ public final class ObservabilityWeaveDestinationConfig extends JsonValue {
     /**
      * Custom HTTP headers to include in requests to this destination.
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code project}, or {@code null} when absent
+     * @return JSON field {@code project}, {@code null} (a list or map: empty) when absent
      */
     public String project() {
         return get("project", Json::string);
@@ -106,6 +106,12 @@ public final class ObservabilityWeaveDestinationConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code headers}. Custom HTTP headers to include in requests to this destination. */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
+            return this;
+        }
+
         /** Sets {@code project}.  */
         public Builder project(String value) {
             Json.put(json, "project", value);
@@ -126,7 +132,7 @@ public final class ObservabilityWeaveDestinationConfig extends JsonValue {
 
             Json.require(json, "project");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

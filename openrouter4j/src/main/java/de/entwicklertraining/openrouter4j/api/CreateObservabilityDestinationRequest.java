@@ -81,6 +81,12 @@ public final class CreateObservabilityDestinationRequest extends OpenRouterReque
             return this;
         }
 
+        /** Adds one entry to {@code api_key_hashes}. Optional allowlist of OpenRouter API key hashes whose traffic is forwarded. `null` or omitted means all keys. Must contain at least one hash if provided. Every hash must belong to an API key in the destination's workspace; any other hash returns 400. */
+        public Builder addApiKeyHash(String value) {
+            Json.add(json, "api_key_hashes", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code api_key_hashes}. */
         public Builder apiKeyHashesNull() {
             json.put("api_key_hashes", JSONObject.NULL);
@@ -147,6 +153,12 @@ public final class CreateObservabilityDestinationRequest extends OpenRouterReque
             return this;
         }
 
+        /** Adds one entry to {@code config}. Provider-specific configuration. The shape depends on `type` and is validated server-side. */
+        public Builder addConfig(String key, Object value) {
+            Json.entry(json, "config", key, value);
+            return this;
+        }
+
         /** Sets {@code enabled}. Whether this destination should be enabled immediately. */
         public Builder enabled(Boolean value) {
             Json.put(json, "enabled", value);
@@ -210,6 +222,18 @@ public final class CreateObservabilityDestinationRequest extends OpenRouterReque
         /** Sets {@code regions}. Data regions this destination applies to. `eu` is accepted as an alias for `europe` and normalizes to `europe`. Omitting this field defaults to ['global']; the array must be non-empty. */
         public Builder regions(String... values) {
             Json.put(json, "regions", java.util.Arrays.stream(values).map(ObservabilityDataRegionInput::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code regions}. Data regions this destination applies to. `eu` is accepted as an alias for `europe` and normalizes to `europe`. Omitting this field defaults to ['global']; the array must be non-empty. */
+        public Builder addRegion(ObservabilityDataRegionInput value) {
+            Json.add(json, "regions", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code regions}. Data regions this destination applies to. `eu` is accepted as an alias for `europe` and normalizes to `europe`. Omitting this field defaults to ['global']; the array must be non-empty. */
+        public Builder addRegion(String value) {
+            Json.add(json, "regions", ObservabilityDataRegionInput.of(value));
             return this;
         }
 

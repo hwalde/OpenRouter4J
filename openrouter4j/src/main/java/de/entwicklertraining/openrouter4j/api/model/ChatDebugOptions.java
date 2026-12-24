@@ -28,7 +28,7 @@ public final class ChatDebugOptions extends JsonValue {
     /**
      * If true, includes the transformed upstream request body in a debug chunk at the start of the stream. Only works with streaming mode.
      *
-     * @return JSON field {@code echo_upstream_body}, or {@code null} when absent
+     * @return JSON field {@code echo_upstream_body}, {@code null} (a list or map: empty) when absent
      */
     public Boolean echoUpstreamBody() {
         return get("echo_upstream_body", Json::bool);
@@ -66,7 +66,7 @@ public final class ChatDebugOptions extends JsonValue {
 
         public ChatDebugOptions build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

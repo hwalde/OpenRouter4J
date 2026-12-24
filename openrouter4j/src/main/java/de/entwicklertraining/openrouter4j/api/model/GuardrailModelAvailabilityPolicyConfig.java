@@ -28,7 +28,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code allow_provisional_providers}, or {@code null} when absent
+     * @return JSON field {@code allow_provisional_providers}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowProvisionalProviders() {
         return get("allow_provisional_providers", Json::bool);
@@ -37,7 +37,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code allow_safety_retention_google}, or {@code null} when absent
+     * @return JSON field {@code allow_safety_retention_google}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowSafetyRetentionGoogle() {
         return get("allow_safety_retention_google", Json::bool);
@@ -46,7 +46,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code allow_safety_retention_openai}, or {@code null} when absent
+     * @return JSON field {@code allow_safety_retention_openai}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowSafetyRetentionOpenai() {
         return get("allow_safety_retention_openai", Json::bool);
@@ -55,7 +55,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code allow_safety_retention_other}, or {@code null} when absent
+     * @return JSON field {@code allow_safety_retention_other}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowSafetyRetentionOther() {
         return get("allow_safety_retention_other", Json::bool);
@@ -64,34 +64,34 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code allowed_data_regions}, or {@code null} when absent
+     * @return JSON field {@code allowed_data_regions}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedDataRegions() {
-        return get("allowed_data_regions", Json.list(Json::string));
+        return getList("allowed_data_regions", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code allowed_models}, or {@code null} when absent
+     * @return JSON field {@code allowed_models}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedModels() {
-        return get("allowed_models", Json.list(Json::string));
+        return getList("allowed_models", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code allowed_providers}, or {@code null} when absent
+     * @return JSON field {@code allowed_providers}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedProviders() {
-        return get("allowed_providers", Json.list(Json::string));
+        return getList("allowed_providers", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code enable_free_model_publication}, or {@code null} when absent
+     * @return JSON field {@code enable_free_model_publication}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enableFreeModelPublication() {
         return get("enable_free_model_publication", Json::bool);
@@ -100,7 +100,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code enable_free_model_training}, or {@code null} when absent
+     * @return JSON field {@code enable_free_model_training}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enableFreeModelTraining() {
         return get("enable_free_model_training", Json::bool);
@@ -109,7 +109,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code enable_paid_model_training}, or {@code null} when absent
+     * @return JSON field {@code enable_paid_model_training}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enablePaidModelTraining() {
         return get("enable_paid_model_training", Json::bool);
@@ -118,7 +118,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code enforce_first_party_harness_models}, or {@code null} when absent
+     * @return JSON field {@code enforce_first_party_harness_models}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceFirstPartyHarnessModels() {
         return get("enforce_first_party_harness_models", Json::bool);
@@ -127,7 +127,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code enforce_verified_zdr}, or {@code null} when absent
+     * @return JSON field {@code enforce_verified_zdr}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceVerifiedZdr() {
         return get("enforce_verified_zdr", Json::bool);
@@ -136,7 +136,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code enforce_zdr}, or {@code null} when absent
+     * @return JSON field {@code enforce_zdr}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceZdr() {
         return get("enforce_zdr", Json::bool);
@@ -145,7 +145,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code enforce_zdr_anthropic}, or {@code null} when absent
+     * @return JSON field {@code enforce_zdr_anthropic}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceZdrAnthropic() {
         return get("enforce_zdr_anthropic", Json::bool);
@@ -154,7 +154,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code enforce_zdr_google}, or {@code null} when absent
+     * @return JSON field {@code enforce_zdr_google}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceZdrGoogle() {
         return get("enforce_zdr_google", Json::bool);
@@ -163,7 +163,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code enforce_zdr_openai}, or {@code null} when absent
+     * @return JSON field {@code enforce_zdr_openai}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceZdrOpenai() {
         return get("enforce_zdr_openai", Json::bool);
@@ -172,7 +172,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code enforce_zdr_other}, or {@code null} when absent
+     * @return JSON field {@code enforce_zdr_other}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceZdrOther() {
         return get("enforce_zdr_other", Json::bool);
@@ -181,7 +181,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code enforce_zdr_xai}, or {@code null} when absent
+     * @return JSON field {@code enforce_zdr_xai}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceZdrXai() {
         return get("enforce_zdr_xai", Json::bool);
@@ -190,52 +190,52 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
     /**
      * Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
      *
-     * @return JSON field {@code ignored_models}, or {@code null} when absent
+     * @return JSON field {@code ignored_models}, {@code null} (a list or map: empty) when absent
      */
     public List<String> ignoredModels() {
-        return get("ignored_models", Json.list(Json::string));
+        return getList("ignored_models", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code ignored_providers}, or {@code null} when absent
+     * @return JSON field {@code ignored_providers}, {@code null} (a list or map: empty) when absent
      */
     public List<String> ignoredProviders() {
-        return get("ignored_providers", Json.list(Json::string));
+        return getList("ignored_providers", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code platform_banned_authors}, or {@code null} when absent
+     * @return JSON field {@code platform_banned_authors}, {@code null} (a list or map: empty) when absent
      */
     public List<String> platformBannedAuthors() {
-        return get("platform_banned_authors", Json.list(Json::string));
+        return getList("platform_banned_authors", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code platform_banned_models}, or {@code null} when absent
+     * @return JSON field {@code platform_banned_models}, {@code null} (a list or map: empty) when absent
      */
     public List<String> platformBannedModels() {
-        return get("platform_banned_models", Json.list(Json::string));
+        return getList("platform_banned_models", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code platform_banned_providers}, or {@code null} when absent
+     * @return JSON field {@code platform_banned_providers}, {@code null} (a list or map: empty) when absent
      */
     public List<String> platformBannedProviders() {
-        return get("platform_banned_providers", Json.list(Json::string));
+        return getList("platform_banned_providers", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code require_eu_data_region}, or {@code null} when absent
+     * @return JSON field {@code require_eu_data_region}, {@code null} (a list or map: empty) when absent
      */
     public Boolean requireEuDataRegion() {
         return get("require_eu_data_region", Json::bool);
@@ -337,6 +337,12 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_data_regions}.  */
+        public Builder addAllowedDataRegion(String value) {
+            Json.add(json, "allowed_data_regions", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code allowed_data_regions}. */
         public Builder allowedDataRegionsNull() {
             json.put("allowed_data_regions", JSONObject.NULL);
@@ -355,6 +361,12 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_models}.  */
+        public Builder addAllowedModel(String value) {
+            Json.add(json, "allowed_models", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code allowed_models}. */
         public Builder allowedModelsNull() {
             json.put("allowed_models", JSONObject.NULL);
@@ -370,6 +382,12 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
         /** Sets {@code allowed_providers}.  */
         public Builder allowedProviders(String... values) {
             Json.put(json, "allowed_providers", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_providers}.  */
+        public Builder addAllowedProvider(String value) {
+            Json.add(json, "allowed_providers", value);
             return this;
         }
 
@@ -589,6 +607,12 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code ignored_models}. Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry. */
+        public Builder addIgnoredModel(String value) {
+            Json.add(json, "ignored_models", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code ignored_models}. */
         public Builder ignoredModelsNull() {
             json.put("ignored_models", JSONObject.NULL);
@@ -604,6 +628,12 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
         /** Sets {@code ignored_providers}.  */
         public Builder ignoredProviders(String... values) {
             Json.put(json, "ignored_providers", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code ignored_providers}.  */
+        public Builder addIgnoredProvider(String value) {
+            Json.add(json, "ignored_providers", value);
             return this;
         }
 
@@ -625,6 +655,12 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code platform_banned_authors}.  */
+        public Builder addPlatformBannedAuthor(String value) {
+            Json.add(json, "platform_banned_authors", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code platform_banned_authors}. */
         public Builder platformBannedAuthorsNull() {
             json.put("platform_banned_authors", JSONObject.NULL);
@@ -643,6 +679,12 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code platform_banned_models}.  */
+        public Builder addPlatformBannedModel(String value) {
+            Json.add(json, "platform_banned_models", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code platform_banned_models}. */
         public Builder platformBannedModelsNull() {
             json.put("platform_banned_models", JSONObject.NULL);
@@ -658,6 +700,12 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
         /** Sets {@code platform_banned_providers}.  */
         public Builder platformBannedProviders(String... values) {
             Json.put(json, "platform_banned_providers", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code platform_banned_providers}.  */
+        public Builder addPlatformBannedProvider(String value) {
+            Json.add(json, "platform_banned_providers", value);
             return this;
         }
 
@@ -693,7 +741,7 @@ public final class GuardrailModelAvailabilityPolicyConfig extends JsonValue {
 
         public GuardrailModelAvailabilityPolicyConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

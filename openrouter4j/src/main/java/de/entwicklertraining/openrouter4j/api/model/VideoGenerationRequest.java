@@ -22,13 +22,13 @@ public final class VideoGenerationRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "model") && raw != null;
     }
 
     /**
      * Aspect ratio of the generated video. Omit it to use the model default, which on models with adaptive aspect ratio (e.g. BytePlus Seedance) follows the input image or video.
      *
-     * @return JSON field {@code aspect_ratio}, or {@code null} when absent
+     * @return JSON field {@code aspect_ratio}, {@code null} (a list or map: empty) when absent
      */
     public String aspectRatio() {
         return get("aspect_ratio", Json::string);
@@ -37,7 +37,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * URL to receive a webhook notification when the video generation job completes. Overrides the workspace-level default callback URL if set. Must be HTTPS.
      *
-     * @return JSON field {@code callback_url}, or {@code null} when absent
+     * @return JSON field {@code callback_url}, {@code null} (a list or map: empty) when absent
      */
     public String callbackUrl() {
         return get("callback_url", Json::string);
@@ -46,7 +46,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * Creativity level for video upscaling models only. This parameter is not supported by video generation models.
      *
-     * @return JSON field {@code creativity}, or {@code null} when absent
+     * @return JSON field {@code creativity}, {@code null} (a list or map: empty) when absent
      */
     public Long creativity() {
         return get("creativity", Json::integer);
@@ -55,7 +55,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * Duration of the generated video in seconds, or -1 to let the provider choose the length (e.g. following an input video). -1 is only accepted by models that list it in supported_durations.
      *
-     * @return JSON field {@code duration}, or {@code null} when absent
+     * @return JSON field {@code duration}, {@code null} (a list or map: empty) when absent
      */
     public Long duration() {
         return get("duration", Json::integer);
@@ -64,16 +64,16 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * Images to use as the first and/or last frame of the generated video. Each image must specify a frame_type of first_frame or last_frame, and each frame_type may appear at most once. Combining frame_images with input_references is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors).
      *
-     * @return JSON field {@code frame_images}, or {@code null} when absent
+     * @return JSON field {@code frame_images}, {@code null} (a list or map: empty) when absent
      */
     public List<FrameImage> frameImages() {
-        return get("frame_images", Json.list(FrameImage::of));
+        return getList("frame_images", Json.list(FrameImage::of));
     }
 
     /**
      * Whether to generate audio alongside the video. For endpoints where audio is optional, omitting this field uses the endpoint's declared default. If none is declared, audio defaults to off unless the provider applies its own default, as xAI does. Set false to request a silent video; this excludes endpoints that always generate audio. Set true to request audio; this excludes endpoints that explicitly disable audio generation. POST /videos returns 400 if no otherwise eligible endpoint accepts the requested value.
      *
-     * @return JSON field {@code generate_audio}, or {@code null} when absent
+     * @return JSON field {@code generate_audio}, {@code null} (a list or map: empty) when absent
      */
     public Boolean generateAudio() {
         return get("generate_audio", Json::bool);
@@ -82,16 +82,16 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors).
      *
-     * @return JSON field {@code input_references}, or {@code null} when absent
+     * @return JSON field {@code input_references}, {@code null} (a list or map: empty) when absent
      */
     public List<InputReference> inputReferences() {
-        return get("input_references", Json.list(InputReference::of));
+        return getList("input_references", Json.list(InputReference::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -100,7 +100,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * ID of a completed video job to edit or extend, as returned by the submit response. The new job runs on the same model and endpoint that produced the previous one. Only models that support continuation accept this field.
      *
-     * @return JSON field {@code previous_job_id}, or {@code null} when absent
+     * @return JSON field {@code previous_job_id}, {@code null} (a list or map: empty) when absent
      */
     public String previousJobId() {
         return get("previous_job_id", Json::string);
@@ -109,7 +109,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * Text prompt describing the video to generate. Optional for models that support generating a video from image input alone; required by all other models.
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public String prompt() {
         return get("prompt", Json::string);
@@ -118,7 +118,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public VideoGenerationRequestProvider provider() {
         return get("provider", VideoGenerationRequestProvider::of);
@@ -127,7 +127,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
      *
-     * @return JSON field {@code quality}, or {@code null} when absent
+     * @return JSON field {@code quality}, {@code null} (a list or map: empty) when absent
      */
     public String quality() {
         return get("quality", Json::string);
@@ -136,7 +136,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * Resolution of the generated video
      *
-     * @return JSON field {@code resolution}, or {@code null} when absent
+     * @return JSON field {@code resolution}, {@code null} (a list or map: empty) when absent
      */
     public String resolution() {
         return get("resolution", Json::string);
@@ -145,7 +145,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * If specified, the generation will sample deterministically, such that repeated requests with the same seed and parameters should return the same result. Determinism is not guaranteed for all providers. POST /videos returns 400 if every otherwise eligible endpoint explicitly declares seed unsupported.
      *
-     * @return JSON field {@code seed}, or {@code null} when absent
+     * @return JSON field {@code seed}, {@code null} (a list or map: empty) when absent
      */
     public Long seed() {
         return get("seed", Json::integer);
@@ -154,7 +154,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
      *
-     * @return JSON field {@code session_id}, or {@code null} when absent
+     * @return JSON field {@code session_id}, {@code null} (a list or map: empty) when absent
      */
     public String sessionId() {
         return get("session_id", Json::string);
@@ -163,7 +163,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * Exact pixel dimensions of the generated video in "WIDTHxHEIGHT" format (e.g. "1280x720"). Interchangeable with resolution + aspect_ratio.
      *
-     * @return JSON field {@code size}, or {@code null} when absent
+     * @return JSON field {@code size}, {@code null} (a list or map: empty) when absent
      */
     public String size() {
         return get("size", Json::string);
@@ -172,7 +172,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.
      *
-     * @return JSON field {@code task}, or {@code null} when absent
+     * @return JSON field {@code task}, {@code null} (a list or map: empty) when absent
      */
     public String task() {
         return get("task", Json::string);
@@ -181,7 +181,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code trace}, or {@code null} when absent
+     * @return JSON field {@code trace}, {@code null} (a list or map: empty) when absent
      */
     public TraceConfig trace() {
         return get("trace", TraceConfig::of);
@@ -190,7 +190,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * Upscale factor for video upscaling models only. This parameter is not supported by video generation models.
      *
-     * @return JSON field {@code upscale_factor}, or {@code null} when absent
+     * @return JSON field {@code upscale_factor}, {@code null} (a list or map: empty) when absent
      */
     public Double upscaleFactor() {
         return get("upscale_factor", Json::number);
@@ -199,7 +199,7 @@ public final class VideoGenerationRequest extends JsonValue {
     /**
      * A unique identifier representing your end-user. Forwarded to Broadcast and private logging as the end-user id; never sent to the provider.
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -265,6 +265,18 @@ public final class VideoGenerationRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code frame_images}. Images to use as the first and/or last frame of the generated video. Each image must specify a frame_type of first_frame or last_frame, and each frame_type may appear at most once. Combining frame_images with input_references is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
+        public Builder addFrameImage(FrameImage value) {
+            Json.add(json, "frame_images", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code frame_images}. Images to use as the first and/or last frame of the generated video. Each image must specify a frame_type of first_frame or last_frame, and each frame_type may appear at most once. Combining frame_images with input_references is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
+        public Builder addFrameImage(UnaryOperator<FrameImage.Builder> spec) {
+            Json.add(json, "frame_images", spec.apply(FrameImage.builder()).build());
+            return this;
+        }
+
         /** Sets {@code generate_audio}. Whether to generate audio alongside the video. For endpoints where audio is optional, omitting this field uses the endpoint's declared default. If none is declared, audio defaults to off unless the provider applies its own default, as xAI does. Set false to request a silent video; this excludes endpoints that always generate audio. Set true to request audio; this excludes endpoints that explicitly disable audio generation. POST /videos returns 400 if no otherwise eligible endpoint accepts the requested value. */
         public Builder generateAudio(Boolean value) {
             Json.put(json, "generate_audio", value);
@@ -286,6 +298,30 @@ public final class VideoGenerationRequest extends JsonValue {
         /** Sets {@code input_references}. Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
         public Builder inputReferences(InputReference... values) {
             Json.put(json, "input_references", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_references}. Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
+        public Builder addInputReference(InputReference value) {
+            Json.add(json, "input_references", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_references}. Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
+        public Builder addInputReference(ContentPartImage value) {
+            Json.add(json, "input_references", InputReference.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_references}. Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
+        public Builder addInputReference(ContentPartAudio value) {
+            Json.add(json, "input_references", InputReference.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_references}. Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
+        public Builder addInputReference(ContentPartVideo value) {
+            Json.add(json, "input_references", InputReference.of(value));
             return this;
         }
 
@@ -401,7 +437,7 @@ public final class VideoGenerationRequest extends JsonValue {
 
             Json.require(json, "model");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

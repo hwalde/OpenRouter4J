@@ -22,16 +22,16 @@ public final class ListProviderRoutingConfigsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && raw != null;
     }
 
     /**
      * Routing configurations that the management key can access
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ProviderRoutingConfigSummary> data() {
-        return get("data", Json.list(ProviderRoutingConfigSummary::of));
+        return getList("data", Json.list(ProviderRoutingConfigSummary::of));
     }
 
     public static Builder builder() {
@@ -58,6 +58,18 @@ public final class ListProviderRoutingConfigsResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}. Routing configurations that the management key can access */
+        public Builder addData(ProviderRoutingConfigSummary value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. Routing configurations that the management key can access */
+        public Builder addData(UnaryOperator<ProviderRoutingConfigSummary.Builder> spec) {
+            Json.add(json, "data", spec.apply(ProviderRoutingConfigSummary.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +80,7 @@ public final class ListProviderRoutingConfigsResponse extends JsonValue {
 
             Json.require(json, "data");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,16 +28,16 @@ public final class ModelInputModalityV2Video extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code passthrough_parameters}, or {@code null} when absent
+     * @return JSON field {@code passthrough_parameters}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, ParameterDescriptor> passthroughParameters() {
-        return get("passthrough_parameters", Json.map(ParameterDescriptor::of));
+        return getMap("passthrough_parameters", Json.map(ParameterDescriptor::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code supported_inputs}, or {@code null} when absent
+     * @return JSON field {@code supported_inputs}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2VideoSupportedInputs supportedInputs() {
         return get("supported_inputs", ModelInputModalityV2VideoSupportedInputs::of);
@@ -46,7 +46,7 @@ public final class ModelInputModalityV2Video extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -68,6 +68,18 @@ public final class ModelInputModalityV2Video extends JsonValue {
         /** Sets {@code passthrough_parameters}.  */
         public Builder passthroughParameters(Map<String, ParameterDescriptor> value) {
             Json.put(json, "passthrough_parameters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code passthrough_parameters}.  */
+        public Builder addPassthroughParameter(String key, ParameterDescriptor value) {
+            Json.entry(json, "passthrough_parameters", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code passthrough_parameters}.  */
+        public Builder addPassthroughParameter(String key, UnaryOperator<ParameterDescriptor.Builder> spec) {
+            Json.entry(json, "passthrough_parameters", key, spec.apply(ParameterDescriptor.builder()).build());
             return this;
         }
 
@@ -99,7 +111,7 @@ public final class ModelInputModalityV2Video extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

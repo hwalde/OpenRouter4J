@@ -28,7 +28,7 @@ public final class OpenAIFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code _shape}, or {@code null} when absent
+     * @return JSON field {@code _shape}, {@code null} (a list or map: empty) when absent
      */
     public String shape() {
         return get("_shape", Json::string);
@@ -37,7 +37,7 @@ public final class OpenAIFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code bytes}, or {@code null} when absent
+     * @return JSON field {@code bytes}, {@code null} (a list or map: empty) when absent
      */
     public Long bytes() {
         return get("bytes", Json::integer);
@@ -46,7 +46,7 @@ public final class OpenAIFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public Long createdAt() {
         return get("created_at", Json::integer);
@@ -55,7 +55,7 @@ public final class OpenAIFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code filename}, or {@code null} when absent
+     * @return JSON field {@code filename}, {@code null} (a list or map: empty) when absent
      */
     public String filename() {
         return get("filename", Json::string);
@@ -64,7 +64,7 @@ public final class OpenAIFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -73,7 +73,7 @@ public final class OpenAIFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -82,7 +82,7 @@ public final class OpenAIFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code purpose}, or {@code null} when absent
+     * @return JSON field {@code purpose}, {@code null} (a list or map: empty) when absent
      */
     public String purpose() {
         return get("purpose", Json::string);
@@ -91,7 +91,7 @@ public final class OpenAIFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -196,7 +196,7 @@ public final class OpenAIFile extends JsonValue {
 
             Json.require(json, "status");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

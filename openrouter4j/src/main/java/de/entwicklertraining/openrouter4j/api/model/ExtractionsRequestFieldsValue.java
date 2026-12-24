@@ -114,4 +114,24 @@ public final class ExtractionsRequestFieldsValue extends JsonValue {
     public ExtractionForecastField asExtractionForecastField() {
         return Json.<ExtractionForecastField>as(raw(), ExtractionForecastField::matches, ExtractionForecastField::of);
     }
+
+    /** @return JSON field {@code instructions}, which every form has, or {@code null} when absent */
+    public String instructions() {
+        return get("instructions", Json::string);
+    }
+
+    /** @return JSON field {@code null_threshold}, which every form has, or {@code null} when absent */
+    public Double nullThreshold() {
+        return get("null_threshold", Json::number);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
+
+    /** @return JSON field {@code unit}, which every form has, or {@code null} when absent */
+    public String unit() {
+        return get("unit", Json::string);
+    }
 }

@@ -22,13 +22,13 @@ public final class TaskClassificationResponseData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "as_of") && Json.has(raw, "classifications") && Json.has(raw, "macro_categories") && Json.has(raw, "window_days") && raw != null;
     }
 
     /**
      * UTC date (YYYY-MM-DD) of the window upper bound (yesterday). Data is exclusive of the current incomplete UTC day. This is the expected latest date in the snapshot; it does not confirm data presence for that date.
      *
-     * @return JSON field {@code as_of}, or {@code null} when absent
+     * @return JSON field {@code as_of}, {@code null} (a list or map: empty) when absent
      */
     public String asOf() {
         return get("as_of", Json::string);
@@ -37,25 +37,25 @@ public final class TaskClassificationResponseData extends JsonValue {
     /**
      * Per-task classification market-share data, sorted by usage_share descending.
      *
-     * @return JSON field {@code classifications}, or {@code null} when absent
+     * @return JSON field {@code classifications}, {@code null} (a list or map: empty) when absent
      */
     public List<TaskClassificationItem> classifications() {
-        return get("classifications", Json.list(TaskClassificationItem::of));
+        return getList("classifications", Json.list(TaskClassificationItem::of));
     }
 
     /**
      * Aggregate market-share data per macro-category (code, data, agent, general).
      *
-     * @return JSON field {@code macro_categories}, or {@code null} when absent
+     * @return JSON field {@code macro_categories}, {@code null} (a list or map: empty) when absent
      */
     public List<TaskClassificationMacroCategory> macroCategories() {
-        return get("macro_categories", Json.list(TaskClassificationMacroCategory::of));
+        return getList("macro_categories", Json.list(TaskClassificationMacroCategory::of));
     }
 
     /**
      * Number of trailing days covered by this snapshot.
      *
-     * @return JSON field {@code window_days}, or {@code null} when absent
+     * @return JSON field {@code window_days}, {@code null} (a list or map: empty) when absent
      */
     public Long windowDays() {
         return get("window_days", Json::integer);
@@ -91,6 +91,18 @@ public final class TaskClassificationResponseData extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code classifications}. Per-task classification market-share data, sorted by usage_share descending. */
+        public Builder addClassification(TaskClassificationItem value) {
+            Json.add(json, "classifications", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code classifications}. Per-task classification market-share data, sorted by usage_share descending. */
+        public Builder addClassification(UnaryOperator<TaskClassificationItem.Builder> spec) {
+            Json.add(json, "classifications", spec.apply(TaskClassificationItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code macro_categories}. Aggregate market-share data per macro-category (code, data, agent, general). */
         public Builder macroCategories(List<TaskClassificationMacroCategory> value) {
             Json.put(json, "macro_categories", value);
@@ -100,6 +112,18 @@ public final class TaskClassificationResponseData extends JsonValue {
         /** Sets {@code macro_categories}. Aggregate market-share data per macro-category (code, data, agent, general). */
         public Builder macroCategories(TaskClassificationMacroCategory... values) {
             Json.put(json, "macro_categories", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code macro_categories}. Aggregate market-share data per macro-category (code, data, agent, general). */
+        public Builder addMacroCategory(TaskClassificationMacroCategory value) {
+            Json.add(json, "macro_categories", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code macro_categories}. Aggregate market-share data per macro-category (code, data, agent, general). */
+        public Builder addMacroCategory(UnaryOperator<TaskClassificationMacroCategory.Builder> spec) {
+            Json.add(json, "macro_categories", spec.apply(TaskClassificationMacroCategory.builder()).build());
             return this;
         }
 
@@ -131,7 +155,7 @@ public final class TaskClassificationResponseData extends JsonValue {
 
             Json.require(json, "window_days");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class UpdatePrivateEndpointSettingsRequestReasoning extends JsonVal
     /**
      *
      *
-     * @return JSON field {@code return_mechanism}, or {@code null} when absent
+     * @return JSON field {@code return_mechanism}, {@code null} (a list or map: empty) when absent
      */
     public PrivateEndpointReasoningReturnMechanism returnMechanism() {
         return get("return_mechanism", PrivateEndpointReasoningReturnMechanism::of);
@@ -37,7 +37,7 @@ public final class UpdatePrivateEndpointSettingsRequestReasoning extends JsonVal
     /**
      * Whether requests with `reasoning` route to this endpoint.
      *
-     * @return JSON field {@code supported}, or {@code null} when absent
+     * @return JSON field {@code supported}, {@code null} (a list or map: empty) when absent
      */
     public Boolean supported() {
         return get("supported", Json::bool);
@@ -93,7 +93,7 @@ public final class UpdatePrivateEndpointSettingsRequestReasoning extends JsonVal
 
         public UpdatePrivateEndpointSettingsRequestReasoning build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

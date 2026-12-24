@@ -22,22 +22,22 @@ public final class ServerToolDetails extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "aliases") && Json.has(raw, "default_engine") && Json.has(raw, "docs_url") && Json.has(raw, "engines") && Json.has(raw, "fallback_engine") && Json.has(raw, "id") && Json.has(raw, "input_schema") && Json.has(raw, "name") && Json.has(raw, "native_support") && Json.has(raw, "output_schema") && Json.has(raw, "parameters_schema") && Json.has(raw, "status") && Json.has(raw, "summary") && Json.has(raw, "supported_api_formats") && Json.has(raw, "tool_description") && raw != null;
     }
 
     /**
      * Every spelling accepted in `tools[].type` for this tool, including the canonical `id`, and what the call surfaces as under each
      *
-     * @return JSON field {@code aliases}, or {@code null} when absent
+     * @return JSON field {@code aliases}, {@code null} (a list or map: empty) when absent
      */
     public List<ServerToolInputName> aliases() {
-        return get("aliases", Json.list(ServerToolInputName::of));
+        return getList("aliases", Json.list(ServerToolInputName::of));
     }
 
     /**
      * The engine a request without `parameters.engine` (or with `engine: "auto"`) runs on; `native` applies where the endpoint runs the tool itself, otherwise `fallback_engine`. A request pinned to a data region skips either engine when its `data_regions` does not list that region. Null for a tool without an engine parameter
      *
-     * @return JSON field {@code default_engine}, or {@code null} when absent
+     * @return JSON field {@code default_engine}, {@code null} (a list or map: empty) when absent
      */
     public String defaultEngine() {
         return get("default_engine", Json::string);
@@ -46,7 +46,7 @@ public final class ServerToolDetails extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code docs_url}, or {@code null} when absent
+     * @return JSON field {@code docs_url}, {@code null} (a list or map: empty) when absent
      */
     public String docsUrl() {
         return get("docs_url", Json::string);
@@ -55,16 +55,16 @@ public final class ServerToolDetails extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code engines}, or {@code null} when absent
+     * @return JSON field {@code engines}, {@code null} (a list or map: empty) when absent
      */
     public List<ServerToolEngine> engines() {
-        return get("engines", Json.list(ServerToolEngine::of));
+        return getList("engines", Json.list(ServerToolEngine::of));
     }
 
     /**
      * The engine an unpinned request runs on when `default_engine` is `native` and the endpoint does not run the tool itself; null when there is no fallback
      *
-     * @return JSON field {@code fallback_engine}, or {@code null} when absent
+     * @return JSON field {@code fallback_engine}, {@code null} (a list or map: empty) when absent
      */
     public String fallbackEngine() {
         return get("fallback_engine", Json::string);
@@ -73,7 +73,7 @@ public final class ServerToolDetails extends JsonValue {
     /**
      * Canonical `openrouter:*` name; the stable `tools[].type` on every API format in `supported_api_formats`
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -82,16 +82,16 @@ public final class ServerToolDetails extends JsonValue {
     /**
      * JSON Schema of the arguments the model emits when calling the tool
      *
-     * @return JSON field {@code input_schema}, or {@code null} when absent
+     * @return JSON field {@code input_schema}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> inputSchema() {
-        return get("input_schema", Json.map(Json::any));
+        return getMap("input_schema", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -100,7 +100,7 @@ public final class ServerToolDetails extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code native_support}, or {@code null} when absent
+     * @return JSON field {@code native_support}, {@code null} (a list or map: empty) when absent
      */
     public ServerToolDetailsNativeSupport nativeSupport() {
         return get("native_support", ServerToolDetailsNativeSupport::of);
@@ -109,25 +109,25 @@ public final class ServerToolDetails extends JsonValue {
     /**
      * JSON Schema of the result returned to the model; null when undeclared
      *
-     * @return JSON field {@code output_schema}, or {@code null} when absent
+     * @return JSON field {@code output_schema}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> outputSchema() {
-        return get("output_schema", Json.map(Json::any));
+        return getMap("output_schema", Json.map(Json::any));
     }
 
     /**
      * JSON Schema for the caller-side `tools[].parameters` object
      *
-     * @return JSON field {@code parameters_schema}, or {@code null} when absent
+     * @return JSON field {@code parameters_schema}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> parametersSchema() {
-        return get("parameters_schema", Json.map(Json::any));
+        return getMap("parameters_schema", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -136,7 +136,7 @@ public final class ServerToolDetails extends JsonValue {
     /**
      * One sentence for cards and search results; never sent to a model
      *
-     * @return JSON field {@code summary}, or {@code null} when absent
+     * @return JSON field {@code summary}, {@code null} (a list or map: empty) when absent
      */
     public String summary() {
         return get("summary", Json::string);
@@ -145,16 +145,16 @@ public final class ServerToolDetails extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code supported_api_formats}, or {@code null} when absent
+     * @return JSON field {@code supported_api_formats}, {@code null} (a list or map: empty) when absent
      */
     public List<String> supportedApiFormats() {
-        return get("supported_api_formats", Json.list(Json::string));
+        return getList("supported_api_formats", Json.list(Json::string));
     }
 
     /**
      * The description sent upstream as the function tool description
      *
-     * @return JSON field {@code tool_description}, or {@code null} when absent
+     * @return JSON field {@code tool_description}, {@code null} (a list or map: empty) when absent
      */
     public String toolDescription() {
         return get("tool_description", Json::string);
@@ -181,6 +181,18 @@ public final class ServerToolDetails extends JsonValue {
         /** Sets {@code aliases}. Every spelling accepted in `tools[].type` for this tool, including the canonical `id`, and what the call surfaces as under each */
         public Builder aliases(ServerToolInputName... values) {
             Json.put(json, "aliases", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code aliases}. Every spelling accepted in `tools[].type` for this tool, including the canonical `id`, and what the call surfaces as under each */
+        public Builder addAliase(ServerToolInputName value) {
+            Json.add(json, "aliases", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code aliases}. Every spelling accepted in `tools[].type` for this tool, including the canonical `id`, and what the call surfaces as under each */
+        public Builder addAliase(UnaryOperator<ServerToolInputName.Builder> spec) {
+            Json.add(json, "aliases", spec.apply(ServerToolInputName.builder()).build());
             return this;
         }
 
@@ -214,6 +226,18 @@ public final class ServerToolDetails extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code engines}.  */
+        public Builder addEngine(ServerToolEngine value) {
+            Json.add(json, "engines", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code engines}.  */
+        public Builder addEngine(UnaryOperator<ServerToolEngine.Builder> spec) {
+            Json.add(json, "engines", spec.apply(ServerToolEngine.builder()).build());
+            return this;
+        }
+
         /** Sets {@code fallback_engine}. The engine an unpinned request runs on when `default_engine` is `native` and the endpoint does not run the tool itself; null when there is no fallback */
         public Builder fallbackEngine(String value) {
             Json.put(json, "fallback_engine", value);
@@ -241,6 +265,12 @@ public final class ServerToolDetails extends JsonValue {
         /** Sets {@code input_schema}. JSON Schema of the arguments the model emits when calling the tool */
         public Builder inputSchema(org.json.JSONObject value) {
             Json.put(json, "input_schema", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_schema}. JSON Schema of the arguments the model emits when calling the tool */
+        public Builder addInputSchema(String key, Object value) {
+            Json.entry(json, "input_schema", key, value);
             return this;
         }
 
@@ -274,6 +304,12 @@ public final class ServerToolDetails extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code output_schema}. JSON Schema of the result returned to the model; null when undeclared */
+        public Builder addOutputSchema(String key, Object value) {
+            Json.entry(json, "output_schema", key, value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code output_schema}. */
         public Builder outputSchemaNull() {
             json.put("output_schema", JSONObject.NULL);
@@ -289,6 +325,12 @@ public final class ServerToolDetails extends JsonValue {
         /** Sets {@code parameters_schema}. JSON Schema for the caller-side `tools[].parameters` object */
         public Builder parametersSchema(org.json.JSONObject value) {
             Json.put(json, "parameters_schema", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code parameters_schema}. JSON Schema for the caller-side `tools[].parameters` object */
+        public Builder addParametersSchema(String key, Object value) {
+            Json.entry(json, "parameters_schema", key, value);
             return this;
         }
 
@@ -313,6 +355,12 @@ public final class ServerToolDetails extends JsonValue {
         /** Sets {@code supported_api_formats}.  */
         public Builder supportedApiFormats(String... values) {
             Json.put(json, "supported_api_formats", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_api_formats}.  */
+        public Builder addSupportedApiFormat(String value) {
+            Json.add(json, "supported_api_formats", value);
             return this;
         }
 
@@ -360,7 +408,7 @@ public final class ServerToolDetails extends JsonValue {
 
             Json.require(json, "tool_description");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

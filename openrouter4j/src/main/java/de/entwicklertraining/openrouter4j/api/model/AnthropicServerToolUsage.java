@@ -22,13 +22,13 @@ public final class AnthropicServerToolUsage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "web_fetch_requests") && Json.has(raw, "web_search_requests") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code web_fetch_requests}, or {@code null} when absent
+     * @return JSON field {@code web_fetch_requests}, {@code null} (a list or map: empty) when absent
      */
     public Long webFetchRequests() {
         return get("web_fetch_requests", Json::integer);
@@ -37,7 +37,7 @@ public final class AnthropicServerToolUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code web_search_requests}, or {@code null} when absent
+     * @return JSON field {@code web_search_requests}, {@code null} (a list or map: empty) when absent
      */
     public Long webSearchRequests() {
         return get("web_search_requests", Json::integer);
@@ -91,7 +91,7 @@ public final class AnthropicServerToolUsage extends JsonValue {
 
             Json.require(json, "web_search_requests");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

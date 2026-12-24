@@ -22,22 +22,22 @@ public final class RerankModelsListResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "links") && Json.has(raw, "total_count") && raw != null;
     }
 
     /**
      * List of available rerank models
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<RerankModel> data() {
-        return get("data", Json.list(RerankModel::of));
+        return getList("data", Json.list(RerankModel::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code links}, or {@code null} when absent
+     * @return JSON field {@code links}, {@code null} (a list or map: empty) when absent
      */
     public ModelsListResponseLinks links() {
         return get("links", ModelsListResponseLinks::of);
@@ -46,7 +46,7 @@ public final class RerankModelsListResponse extends JsonValue {
     /**
      * Total number of models matching the query
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return get("total_count", Json::integer);
@@ -73,6 +73,18 @@ public final class RerankModelsListResponse extends JsonValue {
         /** Sets {@code data}. List of available rerank models */
         public Builder data(RerankModel... values) {
             Json.put(json, "data", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of available rerank models */
+        public Builder addData(RerankModel value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of available rerank models */
+        public Builder addData(UnaryOperator<RerankModel.Builder> spec) {
+            Json.add(json, "data", spec.apply(RerankModel.builder()).build());
             return this;
         }
 
@@ -114,7 +126,7 @@ public final class RerankModelsListResponse extends JsonValue {
 
             Json.require(json, "total_count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

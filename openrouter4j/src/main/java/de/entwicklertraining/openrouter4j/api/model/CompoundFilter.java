@@ -22,22 +22,22 @@ public final class CompoundFilter extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.is(raw, "type", "and", "or") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code filters}, or {@code null} when absent
+     * @return JSON field {@code filters}, {@code null} (a list or map: empty) when absent
      */
     public List<Map<String, Object>> filters() {
-        return get("filters", Json.list(Json.map(Json::any)));
+        return getList("filters", Json.list(Json.map(Json::any)));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -61,6 +61,12 @@ public final class CompoundFilter extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code filters}.  */
+        public Builder addFilter(Map<String, Object> value) {
+            Json.add(json, "filters", value);
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -79,7 +85,7 @@ public final class CompoundFilter extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

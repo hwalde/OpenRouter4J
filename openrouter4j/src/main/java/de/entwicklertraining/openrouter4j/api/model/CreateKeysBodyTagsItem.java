@@ -22,13 +22,13 @@ public final class CreateKeysBodyTagsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "key") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code key}, or {@code null} when absent
+     * @return JSON field {@code key}, {@code null} (a list or map: empty) when absent
      */
     public String key() {
         return get("key", Json::string);
@@ -37,7 +37,7 @@ public final class CreateKeysBodyTagsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code value}, or {@code null} when absent
+     * @return JSON field {@code value}, {@code null} (a list or map: empty) when absent
      */
     public String value() {
         return get("value", Json::string);
@@ -83,7 +83,7 @@ public final class CreateKeysBodyTagsItem extends JsonValue {
 
             Json.require(json, "key");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ObservabilitySentryDestinationConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "dsn") && Json.has(raw, "otlpEndpoint") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code dsn}, or {@code null} when absent
+     * @return JSON field {@code dsn}, {@code null} (a list or map: empty) when absent
      */
     public String dsn() {
         return get("dsn", Json::string);
@@ -37,16 +37,16 @@ public final class ObservabilitySentryDestinationConfig extends JsonValue {
     /**
      * Custom HTTP headers to include in requests to this destination.
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code otlpEndpoint}, or {@code null} when absent
+     * @return JSON field {@code otlpEndpoint}, {@code null} (a list or map: empty) when absent
      */
     public String otlpEndpoint() {
         return get("otlpEndpoint", Json::string);
@@ -76,6 +76,12 @@ public final class ObservabilitySentryDestinationConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code headers}. Custom HTTP headers to include in requests to this destination. */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
+            return this;
+        }
+
         /** Sets {@code otlpEndpoint}.  */
         public Builder otlpEndpoint(String value) {
             Json.put(json, "otlpEndpoint", value);
@@ -94,7 +100,7 @@ public final class ObservabilitySentryDestinationConfig extends JsonValue {
 
             Json.require(json, "otlpEndpoint");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ChatToolCallFunction extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "arguments") && Json.has(raw, "name") && raw != null;
     }
 
     /**
      * Function arguments as JSON string
      *
-     * @return JSON field {@code arguments}, or {@code null} when absent
+     * @return JSON field {@code arguments}, {@code null} (a list or map: empty) when absent
      */
     public String arguments() {
         return get("arguments", Json::string);
@@ -37,7 +37,7 @@ public final class ChatToolCallFunction extends JsonValue {
     /**
      * Function name to call
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -79,7 +79,7 @@ public final class ChatToolCallFunction extends JsonValue {
 
             Json.require(json, "name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

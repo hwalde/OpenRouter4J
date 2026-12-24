@@ -22,16 +22,16 @@ public final class PersistentConfigurationUpdateTools extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "add") && raw != null;
     }
 
     /**
      * Tools added from this point in the conversation onward.
      *
-     * @return JSON field {@code add}, or {@code null} when absent
+     * @return JSON field {@code add}, {@code null} (a list or map: empty) when absent
      */
     public List<PersistentUpdateAddedTool> add() {
-        return get("add", Json.list(PersistentUpdateAddedTool::of));
+        return getList("add", Json.list(PersistentUpdateAddedTool::of));
     }
 
     public static Builder builder() {
@@ -58,6 +58,18 @@ public final class PersistentConfigurationUpdateTools extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code add}. Tools added from this point in the conversation onward. */
+        public Builder addAdd(PersistentUpdateAddedTool value) {
+            Json.add(json, "add", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code add}. Tools added from this point in the conversation onward. */
+        public Builder addAdd(UnaryOperator<PersistentUpdateAddedTool.Builder> spec) {
+            Json.add(json, "add", spec.apply(PersistentUpdateAddedTool.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +80,7 @@ public final class PersistentConfigurationUpdateTools extends JsonValue {
 
             Json.require(json, "add");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,16 +22,16 @@ public final class GenerationContentDataInputWithMessages extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "messages") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code messages}, or {@code null} when absent
+     * @return JSON field {@code messages}, {@code null} (a list or map: empty) when absent
      */
     public List<Object> messages() {
-        return get("messages", Json.list(Json::any));
+        return getList("messages", Json.list(Json::any));
     }
 
     public static Builder builder() {
@@ -58,6 +58,12 @@ public final class GenerationContentDataInputWithMessages extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code messages}.  */
+        public Builder addMessage(Object value) {
+            Json.add(json, "messages", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +74,7 @@ public final class GenerationContentDataInputWithMessages extends JsonValue {
 
             Json.require(json, "messages");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code completion_window}, or {@code null} when absent
+     * @return JSON field {@code completion_window}, {@code null} (a list or map: empty) when absent
      */
     public String completionWindow() {
         return get("completion_window", Json::string);
@@ -37,7 +37,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public Long createdAt() {
         return get("created_at", Json::integer);
@@ -46,7 +46,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code endpoint}, or {@code null} when absent
+     * @return JSON field {@code endpoint}, {@code null} (a list or map: empty) when absent
      */
     public String endpoint() {
         return get("endpoint", Json::string);
@@ -55,7 +55,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public BatchPaymentRequiredResponseError error() {
         return get("error", BatchPaymentRequiredResponseError::of);
@@ -64,7 +64,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      * Unix timestamp after which the assigned provider no longer completes unfinished requests. Derived from the provider's documented batch window, so it can exceed `created_at` plus `completion_window` (Google Vertex can take up to 96 hours). `null` when the provider documents no hard expiry.
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public Long expiresAt() {
         return get("expires_at", Json::integer);
@@ -73,7 +73,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code finalized_at}, or {@code null} when absent
+     * @return JSON field {@code finalized_at}, {@code null} (a list or map: empty) when absent
      */
     public Long finalizedAt() {
         return get("finalized_at", Json::integer);
@@ -82,7 +82,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -91,7 +91,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -100,7 +100,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -109,7 +109,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output}, or {@code null} when absent
+     * @return JSON field {@code output}, {@code null} (a list or map: empty) when absent
      */
     public BatchOutputReference output() {
         return get("output", BatchOutputReference::of);
@@ -118,7 +118,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      * Provider OpenRouter assigned to run the batch, using the same name as the `provider` field of sync responses.
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public String provider() {
         return get("provider", Json::string);
@@ -127,7 +127,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code request_counts}, or {@code null} when absent
+     * @return JSON field {@code request_counts}, {@code null} (a list or map: empty) when absent
      */
     public BatchPaymentRequiredResponseRequestCounts requestCounts() {
         return get("request_counts", BatchPaymentRequiredResponseRequestCounts::of);
@@ -136,7 +136,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      * Always null: results are withheld until the batch charge is covered.
      *
-     * @return JSON field {@code results}, or {@code null} when absent
+     * @return JSON field {@code results}, {@code null} (a list or map: empty) when absent
      */
     public Object results() {
         return get("results", Json::any);
@@ -145,7 +145,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -154,7 +154,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public BatchPaymentRequiredResponseUsage usage() {
         return get("usage", BatchPaymentRequiredResponseUsage::of);
@@ -366,7 +366,7 @@ public final class BatchPaymentRequiredResponse extends JsonValue {
 
             Json.require(json, "usage");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class DABenchmarkEntry extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "arena") && Json.has(raw, "category") && Json.has(raw, "elo") && Json.has(raw, "rank") && Json.has(raw, "win_rate") && raw != null;
     }
 
     /**
      * Arena type (e.g. models, builders, agents)
      *
-     * @return JSON field {@code arena}, or {@code null} when absent
+     * @return JSON field {@code arena}, {@code null} (a list or map: empty) when absent
      */
     public String arena() {
         return get("arena", Json::string);
@@ -37,7 +37,7 @@ public final class DABenchmarkEntry extends JsonValue {
     /**
      * Category within the arena (e.g. website, gamedev, uicomponent)
      *
-     * @return JSON field {@code category}, or {@code null} when absent
+     * @return JSON field {@code category}, {@code null} (a list or map: empty) when absent
      */
     public String category() {
         return get("category", Json::string);
@@ -46,7 +46,7 @@ public final class DABenchmarkEntry extends JsonValue {
     /**
      * ELO rating from head-to-head arena battles
      *
-     * @return JSON field {@code elo}, or {@code null} when absent
+     * @return JSON field {@code elo}, {@code null} (a list or map: empty) when absent
      */
     public Double elo() {
         return get("elo", Json::number);
@@ -55,7 +55,7 @@ public final class DABenchmarkEntry extends JsonValue {
     /**
      * Rank position within this arena+category among models available on OpenRouter (1 = highest ELO)
      *
-     * @return JSON field {@code rank}, or {@code null} when absent
+     * @return JSON field {@code rank}, {@code null} (a list or map: empty) when absent
      */
     public Long rank() {
         return get("rank", Json::integer);
@@ -64,7 +64,7 @@ public final class DABenchmarkEntry extends JsonValue {
     /**
      * Win rate percentage in arena battles
      *
-     * @return JSON field {@code win_rate}, or {@code null} when absent
+     * @return JSON field {@code win_rate}, {@code null} (a list or map: empty) when absent
      */
     public Double winRate() {
         return get("win_rate", Json::number);
@@ -148,7 +148,7 @@ public final class DABenchmarkEntry extends JsonValue {
 
             Json.require(json, "win_rate");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

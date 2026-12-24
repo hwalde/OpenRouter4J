@@ -28,7 +28,7 @@ public final class FileSearchServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code filters}, or {@code null} when absent
+     * @return JSON field {@code filters}, {@code null} (a list or map: empty) when absent
      */
     public FileSearchServerToolFilters filters() {
         return get("filters", FileSearchServerToolFilters::of);
@@ -37,7 +37,7 @@ public final class FileSearchServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_num_results}, or {@code null} when absent
+     * @return JSON field {@code max_num_results}, {@code null} (a list or map: empty) when absent
      */
     public Long maxNumResults() {
         return get("max_num_results", Json::integer);
@@ -46,7 +46,7 @@ public final class FileSearchServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code ranking_options}, or {@code null} when absent
+     * @return JSON field {@code ranking_options}, {@code null} (a list or map: empty) when absent
      */
     public FileSearchServerToolRankingOptions rankingOptions() {
         return get("ranking_options", FileSearchServerToolRankingOptions::of);
@@ -55,7 +55,7 @@ public final class FileSearchServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -64,10 +64,10 @@ public final class FileSearchServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code vector_store_ids}, or {@code null} when absent
+     * @return JSON field {@code vector_store_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> vectorStoreIds() {
-        return get("vector_store_ids", Json.list(Json::string));
+        return getList("vector_store_ids", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -149,6 +149,12 @@ public final class FileSearchServerTool extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code vector_store_ids}.  */
+        public Builder addVectorStoreId(String value) {
+            Json.add(json, "vector_store_ids", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -161,7 +167,7 @@ public final class FileSearchServerTool extends JsonValue {
 
             Json.require(json, "vector_store_ids");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

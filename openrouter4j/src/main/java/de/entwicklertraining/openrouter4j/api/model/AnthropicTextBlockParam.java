@@ -28,7 +28,7 @@ public final class AnthropicTextBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheControlDirective cacheControl() {
         return get("cache_control", AnthropicCacheControlDirective::of);
@@ -37,16 +37,16 @@ public final class AnthropicTextBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code citations}, or {@code null} when absent
+     * @return JSON field {@code citations}, {@code null} (a list or map: empty) when absent
      */
     public List<AnthropicTextBlockParamCitationsItem> citations() {
-        return get("citations", Json.list(AnthropicTextBlockParamCitationsItem::of));
+        return getList("citations", Json.list(AnthropicTextBlockParamCitationsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -55,7 +55,7 @@ public final class AnthropicTextBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -98,6 +98,42 @@ public final class AnthropicTextBlockParam extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code citations}.  */
+        public Builder addCitation(AnthropicTextBlockParamCitationsItem value) {
+            Json.add(json, "citations", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code citations}.  */
+        public Builder addCitation(AnthropicCitationCharLocationParam value) {
+            Json.add(json, "citations", AnthropicTextBlockParamCitationsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code citations}.  */
+        public Builder addCitation(AnthropicCitationPageLocationParam value) {
+            Json.add(json, "citations", AnthropicTextBlockParamCitationsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code citations}.  */
+        public Builder addCitation(AnthropicCitationContentBlockLocationParam value) {
+            Json.add(json, "citations", AnthropicTextBlockParamCitationsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code citations}.  */
+        public Builder addCitation(AnthropicCitationWebSearchResultLocationParam value) {
+            Json.add(json, "citations", AnthropicTextBlockParamCitationsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code citations}.  */
+        public Builder addCitation(AnthropicCitationSearchResultLocationParam value) {
+            Json.add(json, "citations", AnthropicTextBlockParamCitationsItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code citations}. */
         public Builder citationsNull() {
             json.put("citations", JSONObject.NULL);
@@ -128,7 +164,7 @@ public final class AnthropicTextBlockParam extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

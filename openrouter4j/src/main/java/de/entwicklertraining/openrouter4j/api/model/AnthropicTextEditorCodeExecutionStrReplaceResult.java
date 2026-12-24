@@ -28,16 +28,16 @@ public final class AnthropicTextEditorCodeExecutionStrReplaceResult extends Json
     /**
      *
      *
-     * @return JSON field {@code lines}, or {@code null} when absent
+     * @return JSON field {@code lines}, {@code null} (a list or map: empty) when absent
      */
     public List<String> lines() {
-        return get("lines", Json.list(Json::string));
+        return getList("lines", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code new_lines}, or {@code null} when absent
+     * @return JSON field {@code new_lines}, {@code null} (a list or map: empty) when absent
      */
     public Long newLines() {
         return get("new_lines", Json::integer);
@@ -46,7 +46,7 @@ public final class AnthropicTextEditorCodeExecutionStrReplaceResult extends Json
     /**
      *
      *
-     * @return JSON field {@code new_start}, or {@code null} when absent
+     * @return JSON field {@code new_start}, {@code null} (a list or map: empty) when absent
      */
     public Long newStart() {
         return get("new_start", Json::integer);
@@ -55,7 +55,7 @@ public final class AnthropicTextEditorCodeExecutionStrReplaceResult extends Json
     /**
      *
      *
-     * @return JSON field {@code old_lines}, or {@code null} when absent
+     * @return JSON field {@code old_lines}, {@code null} (a list or map: empty) when absent
      */
     public Long oldLines() {
         return get("old_lines", Json::integer);
@@ -64,7 +64,7 @@ public final class AnthropicTextEditorCodeExecutionStrReplaceResult extends Json
     /**
      *
      *
-     * @return JSON field {@code old_start}, or {@code null} when absent
+     * @return JSON field {@code old_start}, {@code null} (a list or map: empty) when absent
      */
     public Long oldStart() {
         return get("old_start", Json::integer);
@@ -73,7 +73,7 @@ public final class AnthropicTextEditorCodeExecutionStrReplaceResult extends Json
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -101,6 +101,12 @@ public final class AnthropicTextEditorCodeExecutionStrReplaceResult extends Json
         /** Sets {@code lines}.  */
         public Builder lines(String... values) {
             Json.put(json, "lines", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code lines}.  */
+        public Builder addLine(String value) {
+            Json.add(json, "lines", value);
             return this;
         }
 
@@ -208,7 +214,7 @@ public final class AnthropicTextEditorCodeExecutionStrReplaceResult extends Json
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

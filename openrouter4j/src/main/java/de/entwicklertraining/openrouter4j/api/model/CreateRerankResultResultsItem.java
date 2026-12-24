@@ -22,13 +22,13 @@ public final class CreateRerankResultResultsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "document") && Json.has(raw, "index") && Json.has(raw, "relevance_score") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code document}, or {@code null} when absent
+     * @return JSON field {@code document}, {@code null} (a list or map: empty) when absent
      */
     public CreateRerankResultResultsItemDocument document() {
         return get("document", CreateRerankResultResultsItemDocument::of);
@@ -37,7 +37,7 @@ public final class CreateRerankResultResultsItem extends JsonValue {
     /**
      * Index of the document in the original input list
      *
-     * @return JSON field {@code index}, or {@code null} when absent
+     * @return JSON field {@code index}, {@code null} (a list or map: empty) when absent
      */
     public Long index() {
         return get("index", Json::integer);
@@ -46,7 +46,7 @@ public final class CreateRerankResultResultsItem extends JsonValue {
     /**
      * Relevance score of the document to the query
      *
-     * @return JSON field {@code relevance_score}, or {@code null} when absent
+     * @return JSON field {@code relevance_score}, {@code null} (a list or map: empty) when absent
      */
     public Double relevanceScore() {
         return get("relevance_score", Json::number);
@@ -114,7 +114,7 @@ public final class CreateRerankResultResultsItem extends JsonValue {
 
             Json.require(json, "relevance_score");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

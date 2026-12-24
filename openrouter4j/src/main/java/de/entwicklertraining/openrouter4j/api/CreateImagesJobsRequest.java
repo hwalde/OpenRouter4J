@@ -121,6 +121,18 @@ public final class CreateImagesJobsRequest extends OpenRouterRequest<CreateImage
             return this;
         }
 
+        /** Adds one entry to {@code image_edit_details}. Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`. */
+        public Builder addImageEditDetail(ImageEditDetail value) {
+            Json.add(json, "image_edit_details", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code image_edit_details}. Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`. */
+        public Builder addImageEditDetail(UnaryOperator<ImageEditDetail.Builder> spec) {
+            Json.add(json, "image_edit_details", spec.apply(ImageEditDetail.builder()).build());
+            return this;
+        }
+
         /** Sets {@code input_references}. Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs. */
         public Builder inputReferences(List<ContentPartImage> value) {
             Json.put(json, "input_references", value);
@@ -130,6 +142,18 @@ public final class CreateImagesJobsRequest extends OpenRouterRequest<CreateImage
         /** Sets {@code input_references}. Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs. */
         public Builder inputReferences(ContentPartImage... values) {
             Json.put(json, "input_references", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_references}. Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs. */
+        public Builder addInputReference(ContentPartImage value) {
+            Json.add(json, "input_references", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_references}. Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs. */
+        public Builder addInputReference(UnaryOperator<ContentPartImage.Builder> spec) {
+            Json.add(json, "input_references", spec.apply(ContentPartImage.builder()).build());
             return this;
         }
 

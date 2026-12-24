@@ -28,10 +28,10 @@ public final class MessagesRequestContextManagement extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code edits}, or {@code null} when absent
+     * @return JSON field {@code edits}, {@code null} (a list or map: empty) when absent
      */
     public List<MessagesRequestContextManagementEditsItem> edits() {
-        return get("edits", Json.list(MessagesRequestContextManagementEditsItem::of));
+        return getList("edits", Json.list(MessagesRequestContextManagementEditsItem::of));
     }
 
     public static Builder builder() {
@@ -58,6 +58,30 @@ public final class MessagesRequestContextManagement extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code edits}.  */
+        public Builder addEdit(MessagesRequestContextManagementEditsItem value) {
+            Json.add(json, "edits", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code edits}.  */
+        public Builder addEdit(MessagesRequestContextManagementEditsItemClearToolUses20250919 value) {
+            Json.add(json, "edits", MessagesRequestContextManagementEditsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code edits}.  */
+        public Builder addEdit(MessagesRequestContextManagementEditsItemClearThinking20251015 value) {
+            Json.add(json, "edits", MessagesRequestContextManagementEditsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code edits}.  */
+        public Builder addEdit(MessagesRequestContextManagementEditsItemCompact20260112 value) {
+            Json.add(json, "edits", MessagesRequestContextManagementEditsItem.of(value));
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -66,7 +90,7 @@ public final class MessagesRequestContextManagement extends JsonValue {
 
         public MessagesRequestContextManagement build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

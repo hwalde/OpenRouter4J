@@ -22,13 +22,13 @@ public final class Preset extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created_at") && Json.has(raw, "creator_user_id") && Json.has(raw, "description") && Json.has(raw, "designated_version_id") && Json.has(raw, "id") && Json.has(raw, "name") && Json.has(raw, "slug") && Json.has(raw, "status") && Json.has(raw, "status_updated_at") && Json.has(raw, "updated_at") && Json.has(raw, "workspace_id") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -37,7 +37,7 @@ public final class Preset extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code creator_user_id}, or {@code null} when absent
+     * @return JSON field {@code creator_user_id}, {@code null} (a list or map: empty) when absent
      */
     public String creatorUserId() {
         return get("creator_user_id", Json::string);
@@ -46,7 +46,7 @@ public final class Preset extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -55,7 +55,7 @@ public final class Preset extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code designated_version_id}, or {@code null} when absent
+     * @return JSON field {@code designated_version_id}, {@code null} (a list or map: empty) when absent
      */
     public String designatedVersionId() {
         return get("designated_version_id", Json::string);
@@ -64,7 +64,7 @@ public final class Preset extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -73,7 +73,7 @@ public final class Preset extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -82,7 +82,7 @@ public final class Preset extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code slug}, or {@code null} when absent
+     * @return JSON field {@code slug}, {@code null} (a list or map: empty) when absent
      */
     public String slug() {
         return get("slug", Json::string);
@@ -91,7 +91,7 @@ public final class Preset extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public PresetStatus status() {
         return get("status", PresetStatus::of);
@@ -100,7 +100,7 @@ public final class Preset extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status_updated_at}, or {@code null} when absent
+     * @return JSON field {@code status_updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String statusUpdatedAt() {
         return get("status_updated_at", Json::string);
@@ -109,7 +109,7 @@ public final class Preset extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -118,7 +118,7 @@ public final class Preset extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -268,7 +268,7 @@ public final class Preset extends JsonValue {
 
             Json.require(json, "workspace_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

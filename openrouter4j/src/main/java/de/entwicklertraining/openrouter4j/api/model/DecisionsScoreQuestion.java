@@ -28,16 +28,16 @@ public final class DecisionsScoreQuestion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code criteria}, or {@code null} when absent
+     * @return JSON field {@code criteria}, {@code null} (a list or map: empty) when absent
      */
     public List<DecisionsScoreQuestionCriteriaItem> criteria() {
-        return get("criteria", Json.list(DecisionsScoreQuestionCriteriaItem::of));
+        return getList("criteria", Json.list(DecisionsScoreQuestionCriteriaItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsScoreQuestionInstructions instructions() {
         return get("instructions", DecisionsScoreQuestionInstructions::of);
@@ -46,7 +46,7 @@ public final class DecisionsScoreQuestion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -80,6 +80,18 @@ public final class DecisionsScoreQuestion extends JsonValue {
         /** Sets {@code criteria}.  */
         public Builder criteria(String... values) {
             Json.put(json, "criteria", java.util.Arrays.stream(values).map(DecisionsScoreQuestionCriteriaItem::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code criteria}.  */
+        public Builder addCriteria(DecisionsScoreQuestionCriteriaItem value) {
+            Json.add(json, "criteria", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code criteria}.  */
+        public Builder addCriteria(String value) {
+            Json.add(json, "criteria", DecisionsScoreQuestionCriteriaItem.of(value));
             return this;
         }
 
@@ -131,7 +143,7 @@ public final class DecisionsScoreQuestion extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

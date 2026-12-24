@@ -83,6 +83,12 @@ public final class UpdateBYOKKeyRequest extends OpenRouterRequest<UpdateBYOKKeyR
             return this;
         }
 
+        /** Adds one entry to {@code allowed_api_key_hashes}. Optional allowlist of OpenRouter API key hashes (`api_keys.hash`) that may use this credential. `null` clears the restriction. Must contain at least one hash if provided. Hashes that do not belong to your account return a 400; for a credential pinned to a workspace, so do hashes of API keys outside that workspace, unless the credential already lists them (a listed key that has since moved to another workspace stays listed and can be written back). */
+        public Builder addAllowedApiKeyHash(String value) {
+            Json.add(json, "allowed_api_key_hashes", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code allowed_api_key_hashes}. */
         public Builder allowedApiKeyHashesNull() {
             json.put("allowed_api_key_hashes", JSONObject.NULL);
@@ -101,6 +107,12 @@ public final class UpdateBYOKKeyRequest extends OpenRouterRequest<UpdateBYOKKeyR
             return this;
         }
 
+        /** Adds one entry to {@code allowed_models}. Optional allowlist of model slugs this credential may be used for. `null` means no restriction. */
+        public Builder addAllowedModel(String value) {
+            Json.add(json, "allowed_models", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code allowed_models}. */
         public Builder allowedModelsNull() {
             json.put("allowed_models", JSONObject.NULL);
@@ -116,6 +128,12 @@ public final class UpdateBYOKKeyRequest extends OpenRouterRequest<UpdateBYOKKeyR
         /** Sets {@code allowed_user_ids}. Optional allowlist of user IDs that may use this credential. `null` means no restriction. */
         public Builder allowedUserIds(String... values) {
             Json.put(json, "allowed_user_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_user_ids}. Optional allowlist of user IDs that may use this credential. `null` means no restriction. */
+        public Builder addAllowedUserId(String value) {
+            Json.add(json, "allowed_user_ids", value);
             return this;
         }
 

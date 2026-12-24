@@ -28,7 +28,7 @@ public final class ImageGenTextChunkEvent extends JsonValue {
     /**
      * The generation phase this chunk belongs to. `content` is the renderable output; `reasoning` and `draft` are intermediate provider phases.
      *
-     * @return JSON field {@code phase}, or {@code null} when absent
+     * @return JSON field {@code phase}, {@code null} (a list or map: empty) when absent
      */
     public String phase() {
         return get("phase", Json::string);
@@ -37,7 +37,7 @@ public final class ImageGenTextChunkEvent extends JsonValue {
     /**
      * A text fragment of the image being generated (e.g. partial SVG markup)
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -46,7 +46,7 @@ public final class ImageGenTextChunkEvent extends JsonValue {
     /**
      * The event type
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -97,7 +97,7 @@ public final class ImageGenTextChunkEvent extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

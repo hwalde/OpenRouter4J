@@ -28,7 +28,7 @@ public final class PreviewWebSearchServerTool extends JsonValue {
     /**
      * Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.
      *
-     * @return JSON field {@code allow_uncapped_native}, or {@code null} when absent
+     * @return JSON field {@code allow_uncapped_native}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowUncappedNative() {
         return get("allow_uncapped_native", Json::bool);
@@ -37,7 +37,7 @@ public final class PreviewWebSearchServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code engine}, or {@code null} when absent
+     * @return JSON field {@code engine}, {@code null} (a list or map: empty) when absent
      */
     public WebSearchEngineEnum engine() {
         return get("engine", WebSearchEngineEnum::of);
@@ -46,7 +46,7 @@ public final class PreviewWebSearchServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code filters}, or {@code null} when absent
+     * @return JSON field {@code filters}, {@code null} (a list or map: empty) when absent
      */
     public WebSearchDomainFilter filters() {
         return get("filters", WebSearchDomainFilter::of);
@@ -55,7 +55,7 @@ public final class PreviewWebSearchServerTool extends JsonValue {
     /**
      * Maximum number of search results to return per search call. Defaults to 5. Applies to Exa, Firecrawl, Parallel, and Perplexity engines; ignored with native provider search. Perplexity supports a maximum of 20; values above 20 are clamped.
      *
-     * @return JSON field {@code max_results}, or {@code null} when absent
+     * @return JSON field {@code max_results}, {@code null} (a list or map: empty) when absent
      */
     public Long maxResults() {
         return get("max_results", Json::integer);
@@ -64,7 +64,7 @@ public final class PreviewWebSearchServerTool extends JsonValue {
     /**
      * Maximum number of web searches the model may perform in a single request. Once reached, further search calls return an error result instead of executing. Applies to the Exa, Firecrawl, Parallel, and Perplexity engines. With native provider search, forwarded only to Anthropic (as `max_uses`); other native search providers have no equivalent parameter and ignore it.
      *
-     * @return JSON field {@code max_uses}, or {@code null} when absent
+     * @return JSON field {@code max_uses}, {@code null} (a list or map: empty) when absent
      */
     public Long maxUses() {
         return get("max_uses", Json::integer);
@@ -73,7 +73,7 @@ public final class PreviewWebSearchServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code mode}, or {@code null} when absent
+     * @return JSON field {@code mode}, {@code null} (a list or map: empty) when absent
      */
     public WebSearchMode mode() {
         return get("mode", WebSearchMode::of);
@@ -82,7 +82,7 @@ public final class PreviewWebSearchServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code search_context_size}, or {@code null} when absent
+     * @return JSON field {@code search_context_size}, {@code null} (a list or map: empty) when absent
      */
     public SearchContextSizeEnum searchContextSize() {
         return get("search_context_size", SearchContextSizeEnum::of);
@@ -91,7 +91,7 @@ public final class PreviewWebSearchServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -100,7 +100,7 @@ public final class PreviewWebSearchServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code user_location}, or {@code null} when absent
+     * @return JSON field {@code user_location}, {@code null} (a list or map: empty) when absent
      */
     public PreviewWebSearchUserLocation userLocation() {
         return get("user_location", PreviewWebSearchUserLocation::of);
@@ -109,7 +109,7 @@ public final class PreviewWebSearchServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code x_search}, or {@code null} when absent
+     * @return JSON field {@code x_search}, {@code null} (a list or map: empty) when absent
      */
     public XSearchOptions xSearch() {
         return get("x_search", XSearchOptions::of);
@@ -264,7 +264,7 @@ public final class PreviewWebSearchServerTool extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

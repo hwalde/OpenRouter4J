@@ -22,16 +22,16 @@ public final class VaultRoutingTableSlack extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "member_links") && raw != null;
     }
 
     /**
      * Members whose own Slack account the vault can act as; whether the intern's own Slack app runs is a runtime fact the `connections` tool reports.
      *
-     * @return JSON field {@code member_links}, or {@code null} when absent
+     * @return JSON field {@code member_links}, {@code null} (a list or map: empty) when absent
      */
     public List<VaultRoutingTableSlackMemberLinksItem> memberLinks() {
-        return get("member_links", Json.list(VaultRoutingTableSlackMemberLinksItem::of));
+        return getList("member_links", Json.list(VaultRoutingTableSlackMemberLinksItem::of));
     }
 
     public static Builder builder() {
@@ -58,6 +58,18 @@ public final class VaultRoutingTableSlack extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code member_links}. Members whose own Slack account the vault can act as; whether the intern's own Slack app runs is a runtime fact the `connections` tool reports. */
+        public Builder addMemberLink(VaultRoutingTableSlackMemberLinksItem value) {
+            Json.add(json, "member_links", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code member_links}. Members whose own Slack account the vault can act as; whether the intern's own Slack app runs is a runtime fact the `connections` tool reports. */
+        public Builder addMemberLink(UnaryOperator<VaultRoutingTableSlackMemberLinksItem.Builder> spec) {
+            Json.add(json, "member_links", spec.apply(VaultRoutingTableSlackMemberLinksItem.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +80,7 @@ public final class VaultRoutingTableSlack extends JsonValue {
 
             Json.require(json, "member_links");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

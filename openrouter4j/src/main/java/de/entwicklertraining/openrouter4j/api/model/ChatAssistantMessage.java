@@ -28,7 +28,7 @@ public final class ChatAssistantMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code audio}, or {@code null} when absent
+     * @return JSON field {@code audio}, {@code null} (a list or map: empty) when absent
      */
     public ChatAudioOutput audio() {
         return get("audio", ChatAudioOutput::of);
@@ -37,7 +37,7 @@ public final class ChatAssistantMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public ChatAssistantMessageContent content() {
         return get("content", ChatAssistantMessageContent::of);
@@ -46,16 +46,16 @@ public final class ChatAssistantMessage extends JsonValue {
     /**
      * Generated images from image generation models
      *
-     * @return JSON field {@code images}, or {@code null} when absent
+     * @return JSON field {@code images}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatAssistantImagesItem> images() {
-        return get("images", Json.list(ChatAssistantImagesItem::of));
+        return getList("images", Json.list(ChatAssistantImagesItem::of));
     }
 
     /**
      * Model that generated this assistant message
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -64,7 +64,7 @@ public final class ChatAssistantMessage extends JsonValue {
     /**
      * Optional name for the assistant
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -73,7 +73,7 @@ public final class ChatAssistantMessage extends JsonValue {
     /**
      * Reasoning output
      *
-     * @return JSON field {@code reasoning}, or {@code null} when absent
+     * @return JSON field {@code reasoning}, {@code null} (a list or map: empty) when absent
      */
     public String reasoning() {
         return get("reasoning", Json::string);
@@ -82,16 +82,16 @@ public final class ChatAssistantMessage extends JsonValue {
     /**
      * Reasoning details for extended thinking models
      *
-     * @return JSON field {@code reasoning_details}, or {@code null} when absent
+     * @return JSON field {@code reasoning_details}, {@code null} (a list or map: empty) when absent
      */
     public List<ReasoningDetailUnion> reasoningDetails() {
-        return get("reasoning_details", Json.list(ReasoningDetailUnion::of));
+        return getList("reasoning_details", Json.list(ReasoningDetailUnion::of));
     }
 
     /**
      * Refusal message if content was refused
      *
-     * @return JSON field {@code refusal}, or {@code null} when absent
+     * @return JSON field {@code refusal}, {@code null} (a list or map: empty) when absent
      */
     public String refusal() {
         return get("refusal", Json::string);
@@ -100,7 +100,7 @@ public final class ChatAssistantMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -109,10 +109,10 @@ public final class ChatAssistantMessage extends JsonValue {
     /**
      * Tool calls made by the assistant
      *
-     * @return JSON field {@code tool_calls}, or {@code null} when absent
+     * @return JSON field {@code tool_calls}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatToolCall> toolCalls() {
-        return get("tool_calls", Json.list(ChatToolCall::of));
+        return getList("tool_calls", Json.list(ChatToolCall::of));
     }
 
     public static Builder builder() {
@@ -182,6 +182,18 @@ public final class ChatAssistantMessage extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code images}. Generated images from image generation models */
+        public Builder addImage(ChatAssistantImagesItem value) {
+            Json.add(json, "images", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code images}. Generated images from image generation models */
+        public Builder addImage(UnaryOperator<ChatAssistantImagesItem.Builder> spec) {
+            Json.add(json, "images", spec.apply(ChatAssistantImagesItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code model}. Model that generated this assistant message */
         public Builder model(String value) {
             Json.put(json, "model", value);
@@ -218,6 +230,36 @@ public final class ChatAssistantMessage extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code reasoning_details}. Reasoning details for extended thinking models */
+        public Builder addReasoningDetail(ReasoningDetailUnion value) {
+            Json.add(json, "reasoning_details", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}. Reasoning details for extended thinking models */
+        public Builder addReasoningDetail(ReasoningDetailSummary value) {
+            Json.add(json, "reasoning_details", ReasoningDetailUnion.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}. Reasoning details for extended thinking models */
+        public Builder addReasoningDetail(ReasoningDetailEncrypted value) {
+            Json.add(json, "reasoning_details", ReasoningDetailUnion.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}. Reasoning details for extended thinking models */
+        public Builder addReasoningDetail(ReasoningDetailText value) {
+            Json.add(json, "reasoning_details", ReasoningDetailUnion.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}. Reasoning details for extended thinking models */
+        public Builder addReasoningDetail(ReasoningDetailServerToolCall value) {
+            Json.add(json, "reasoning_details", ReasoningDetailUnion.of(value));
+            return this;
+        }
+
         /** Sets {@code refusal}. Refusal message if content was refused */
         public Builder refusal(String value) {
             Json.put(json, "refusal", value);
@@ -248,6 +290,18 @@ public final class ChatAssistantMessage extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tool_calls}. Tool calls made by the assistant */
+        public Builder addToolCall(ChatToolCall value) {
+            Json.add(json, "tool_calls", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tool_calls}. Tool calls made by the assistant */
+        public Builder addToolCall(UnaryOperator<ChatToolCall.Builder> spec) {
+            Json.add(json, "tool_calls", spec.apply(ChatToolCall.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -258,7 +312,7 @@ public final class ChatAssistantMessage extends JsonValue {
 
             Json.require(json, "role");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

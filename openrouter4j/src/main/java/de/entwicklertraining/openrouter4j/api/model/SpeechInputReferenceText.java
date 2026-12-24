@@ -28,7 +28,7 @@ public final class SpeechInputReferenceText extends JsonValue {
     /**
      * Transcript of an `input_audio` part. With a single clip it may appear before or after the clip; with multiple clips it must immediately follow the clip it transcribes.
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -37,7 +37,7 @@ public final class SpeechInputReferenceText extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -80,7 +80,7 @@ public final class SpeechInputReferenceText extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -44,4 +44,9 @@ public final class ShellCallOutputContentOutcome extends JsonValue {
     public ShellCallOutputContentOutcomeTimeout asShellCallOutputContentOutcomeTimeout() {
         return Json.<ShellCallOutputContentOutcomeTimeout>as(raw(), ShellCallOutputContentOutcomeTimeout::matches, ShellCallOutputContentOutcomeTimeout::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

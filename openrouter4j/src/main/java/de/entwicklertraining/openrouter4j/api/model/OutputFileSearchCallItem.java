@@ -28,7 +28,7 @@ public final class OutputFileSearchCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -37,16 +37,16 @@ public final class OutputFileSearchCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code queries}, or {@code null} when absent
+     * @return JSON field {@code queries}, {@code null} (a list or map: empty) when absent
      */
     public List<String> queries() {
-        return get("queries", Json.list(Json::string));
+        return getList("queries", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public WebSearchStatus status() {
         return get("status", WebSearchStatus::of);
@@ -55,7 +55,7 @@ public final class OutputFileSearchCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -89,6 +89,12 @@ public final class OutputFileSearchCallItem extends JsonValue {
         /** Sets {@code queries}.  */
         public Builder queries(String... values) {
             Json.put(json, "queries", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code queries}.  */
+        public Builder addQuery(String value) {
+            Json.add(json, "queries", value);
             return this;
         }
 
@@ -126,7 +132,7 @@ public final class OutputFileSearchCallItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

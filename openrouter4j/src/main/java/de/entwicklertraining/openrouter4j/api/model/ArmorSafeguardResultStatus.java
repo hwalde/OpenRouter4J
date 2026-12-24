@@ -28,16 +28,16 @@ public final class ArmorSafeguardResultStatus extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tool_uses}, or {@code null} when absent
+     * @return JSON field {@code tool_uses}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, ArmorSafeguardResultStatusToolUsesValue> toolUses() {
-        return get("tool_uses", Json.map(ArmorSafeguardResultStatusToolUsesValue::of));
+        return getMap("tool_uses", Json.map(ArmorSafeguardResultStatusToolUsesValue::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -62,6 +62,30 @@ public final class ArmorSafeguardResultStatus extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tool_uses}.  */
+        public Builder addToolUse(String key, ArmorSafeguardResultStatusToolUsesValue value) {
+            Json.entry(json, "tool_uses", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tool_uses}.  */
+        public Builder addToolUse(String key, ArmorSafeguardResultStatusToolUsesValueEvaluated value) {
+            Json.entry(json, "tool_uses", key, ArmorSafeguardResultStatusToolUsesValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tool_uses}.  */
+        public Builder addToolUse(String key, ArmorSafeguardResultStatusToolUsesValueSkipped value) {
+            Json.entry(json, "tool_uses", key, ArmorSafeguardResultStatusToolUsesValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tool_uses}.  */
+        public Builder addToolUse(String key, ArmorSafeguardResultStatusToolUsesValueUnavailable value) {
+            Json.entry(json, "tool_uses", key, ArmorSafeguardResultStatusToolUsesValue.of(value));
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -80,7 +104,7 @@ public final class ArmorSafeguardResultStatus extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

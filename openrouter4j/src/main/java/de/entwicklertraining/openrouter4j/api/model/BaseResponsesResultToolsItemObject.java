@@ -28,7 +28,7 @@ public final class BaseResponsesResultToolsItemObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -37,7 +37,7 @@ public final class BaseResponsesResultToolsItemObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -46,16 +46,16 @@ public final class BaseResponsesResultToolsItemObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code parameters}, or {@code null} when absent
+     * @return JSON field {@code parameters}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> parameters() {
-        return get("parameters", Json.map(Json::any));
+        return getMap("parameters", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code strict}, or {@code null} when absent
+     * @return JSON field {@code strict}, {@code null} (a list or map: empty) when absent
      */
     public Boolean strict() {
         return get("strict", Json::bool);
@@ -64,7 +64,7 @@ public final class BaseResponsesResultToolsItemObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -73,16 +73,16 @@ public final class BaseResponsesResultToolsItemObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code allowed_callers}, or {@code null} when absent
+     * @return JSON field {@code allowed_callers}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedCallers() {
-        return get("allowed_callers", Json.list(Json::string));
+        return getList("allowed_callers", Json.list(Json::string));
     }
 
     /**
      * Lets the model keep working after calling this tool instead of waiting for its output. The tool is still executed by the client; return the result in a later request as a `function_call_output` with the original `call_id`. Only honored by providers whose Responses API supports async tools; ignored elsewhere.
      *
-     * @return JSON field {@code async}, or {@code null} when absent
+     * @return JSON field {@code async}, {@code null} (a list or map: empty) when absent
      */
     public Boolean async() {
         return get("async", Json::bool);
@@ -91,7 +91,7 @@ public final class BaseResponsesResultToolsItemObject extends JsonValue {
     /**
      * Withhold this tool from the model until `openrouter:tool_search` finds it. Where the request declares no search tool, OpenRouter may add `openrouter:tool_search` to serve the flag, and otherwise sends the tool in full. A request that declares the search tool itself must keep at least one tool non-deferred.
      *
-     * @return JSON field {@code defer_loading}, or {@code null} when absent
+     * @return JSON field {@code defer_loading}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deferLoading() {
         return get("defer_loading", Json::bool);
@@ -100,10 +100,10 @@ public final class BaseResponsesResultToolsItemObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_schema}, or {@code null} when absent
+     * @return JSON field {@code output_schema}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> outputSchema() {
-        return get("output_schema", Json.map(Json::any));
+        return getMap("output_schema", Json.map(Json::any));
     }
 
     public static Builder builder() {
@@ -149,6 +149,12 @@ public final class BaseResponsesResultToolsItemObject extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code parameters}.  */
+        public Builder addParameter(String key, Object value) {
+            Json.entry(json, "parameters", key, value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code parameters}. */
         public Builder parametersNull() {
             json.put("parameters", JSONObject.NULL);
@@ -188,6 +194,12 @@ public final class BaseResponsesResultToolsItemObject extends JsonValue {
         /** Sets {@code allowed_callers}.  */
         public Builder allowedCallers(String... values) {
             Json.put(json, "allowed_callers", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_callers}.  */
+        public Builder addAllowedCaller(String value) {
+            Json.add(json, "allowed_callers", value);
             return this;
         }
 
@@ -233,6 +245,12 @@ public final class BaseResponsesResultToolsItemObject extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code output_schema}.  */
+        public Builder addOutputSchema(String key, Object value) {
+            Json.entry(json, "output_schema", key, value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code output_schema}. */
         public Builder outputSchemaNull() {
             json.put("output_schema", JSONObject.NULL);
@@ -253,7 +271,7 @@ public final class BaseResponsesResultToolsItemObject extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

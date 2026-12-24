@@ -22,13 +22,13 @@ public final class BatchResult extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "custom_id") && Json.has(raw, "error") && Json.has(raw, "id") && Json.has(raw, "response") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code custom_id}, or {@code null} when absent
+     * @return JSON field {@code custom_id}, {@code null} (a list or map: empty) when absent
      */
     public String customId() {
         return get("custom_id", Json::string);
@@ -37,7 +37,7 @@ public final class BatchResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public BatchResultError error() {
         return get("error", BatchResultError::of);
@@ -46,7 +46,7 @@ public final class BatchResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class BatchResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code response}, or {@code null} when absent
+     * @return JSON field {@code response}, {@code null} (a list or map: empty) when absent
      */
     public BatchResultResponse response() {
         return get("response", BatchResultResponse::of);
@@ -137,7 +137,7 @@ public final class BatchResult extends JsonValue {
 
             Json.require(json, "response");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

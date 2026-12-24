@@ -64,4 +64,9 @@ public final class MessagesToolAdditionBlockTool extends JsonValue {
     public MessagesToolAdditionBlockToolToolDefinition asMessagesToolAdditionBlockToolToolDefinition() {
         return Json.<MessagesToolAdditionBlockToolToolDefinition>as(raw(), MessagesToolAdditionBlockToolToolDefinition::matches, MessagesToolAdditionBlockToolToolDefinition::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

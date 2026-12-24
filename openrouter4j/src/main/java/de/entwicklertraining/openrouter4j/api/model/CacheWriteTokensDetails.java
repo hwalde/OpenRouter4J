@@ -28,7 +28,7 @@ public final class CacheWriteTokensDetails extends JsonValue {
     /**
      * Cache-write tokens written with a 12-hour TTL.
      *
-     * @return JSON field {@code ttl_12h_tokens}, or {@code null} when absent
+     * @return JSON field {@code ttl_12h_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long ttl12hTokens() {
         return get("ttl_12h_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class CacheWriteTokensDetails extends JsonValue {
     /**
      * Cache-write tokens written with a 30-minute TTL.
      *
-     * @return JSON field {@code ttl_30m_tokens}, or {@code null} when absent
+     * @return JSON field {@code ttl_30m_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long ttl30mTokens() {
         return get("ttl_30m_tokens", Json::integer);
@@ -99,7 +99,7 @@ public final class CacheWriteTokensDetails extends JsonValue {
 
         public CacheWriteTokensDetails build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

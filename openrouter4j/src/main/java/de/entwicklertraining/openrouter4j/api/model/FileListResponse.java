@@ -54,4 +54,24 @@ public final class FileListResponse extends JsonValue {
     public AnthropicFileList asAnthropicFileList() {
         return Json.<AnthropicFileList>as(raw(), AnthropicFileList::matches, AnthropicFileList::of);
     }
+
+    /** @return JSON field {@code _shape}, which every form has, or {@code null} when absent */
+    public String shape() {
+        return get("_shape", Json::string);
+    }
+
+    /** @return JSON field {@code first_id}, which every form has, or {@code null} when absent */
+    public String firstId() {
+        return get("first_id", Json::string);
+    }
+
+    /** @return JSON field {@code has_more}, which every form has, or {@code null} when absent */
+    public Boolean hasMore() {
+        return get("has_more", Json::bool);
+    }
+
+    /** @return JSON field {@code last_id}, which every form has, or {@code null} when absent */
+    public String lastId() {
+        return get("last_id", Json::string);
+    }
 }

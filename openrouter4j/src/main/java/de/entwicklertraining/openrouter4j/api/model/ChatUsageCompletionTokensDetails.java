@@ -28,7 +28,7 @@ public final class ChatUsageCompletionTokensDetails extends JsonValue {
     /**
      * Accepted prediction tokens
      *
-     * @return JSON field {@code accepted_prediction_tokens}, or {@code null} when absent
+     * @return JSON field {@code accepted_prediction_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long acceptedPredictionTokens() {
         return get("accepted_prediction_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class ChatUsageCompletionTokensDetails extends JsonValue {
     /**
      * Tokens used for audio output
      *
-     * @return JSON field {@code audio_tokens}, or {@code null} when absent
+     * @return JSON field {@code audio_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long audioTokens() {
         return get("audio_tokens", Json::integer);
@@ -46,7 +46,7 @@ public final class ChatUsageCompletionTokensDetails extends JsonValue {
     /**
      * Tokens used for reasoning
      *
-     * @return JSON field {@code reasoning_tokens}, or {@code null} when absent
+     * @return JSON field {@code reasoning_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long reasoningTokens() {
         return get("reasoning_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class ChatUsageCompletionTokensDetails extends JsonValue {
     /**
      * Rejected prediction tokens
      *
-     * @return JSON field {@code rejected_prediction_tokens}, or {@code null} when absent
+     * @return JSON field {@code rejected_prediction_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long rejectedPredictionTokens() {
         return get("rejected_prediction_tokens", Json::integer);
@@ -153,7 +153,7 @@ public final class ChatUsageCompletionTokensDetails extends JsonValue {
 
         public ChatUsageCompletionTokensDetails build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

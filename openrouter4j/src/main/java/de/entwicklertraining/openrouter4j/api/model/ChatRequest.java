@@ -22,13 +22,13 @@ public final class ChatRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "messages") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheControlDirective cacheControl() {
         return get("cache_control", AnthropicCacheControlDirective::of);
@@ -37,7 +37,7 @@ public final class ChatRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code debug}, or {@code null} when absent
+     * @return JSON field {@code debug}, {@code null} (a list or map: empty) when absent
      */
     public ChatDebugOptions debug() {
         return get("debug", ChatDebugOptions::of);
@@ -46,7 +46,7 @@ public final class ChatRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code deferred_tools}, or {@code null} when absent
+     * @return JSON field {@code deferred_tools}, {@code null} (a list or map: empty) when absent
      */
     public DeferredToolsControl deferredTools() {
         return get("deferred_tools", DeferredToolsControl::of);
@@ -55,7 +55,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * Frequency penalty (-2.0 to 2.0)
      *
-     * @return JSON field {@code frequency_penalty}, or {@code null} when absent
+     * @return JSON field {@code frequency_penalty}, {@code null} (a list or map: empty) when absent
      */
     public Double frequencyPenalty() {
         return get("frequency_penalty", Json::number);
@@ -64,25 +64,25 @@ public final class ChatRequest extends JsonValue {
     /**
      * Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details.
      *
-     * @return JSON field {@code image_config}, or {@code null} when absent
+     * @return JSON field {@code image_config}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, ImageConfigValue> imageConfig() {
-        return get("image_config", Json.map(ImageConfigValue::of));
+        return getMap("image_config", Json.map(ImageConfigValue::of));
     }
 
     /**
      * Token logit bias adjustments
      *
-     * @return JSON field {@code logit_bias}, or {@code null} when absent
+     * @return JSON field {@code logit_bias}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Double> logitBias() {
-        return get("logit_bias", Json.map(Json::number));
+        return getMap("logit_bias", Json.map(Json::number));
     }
 
     /**
      * Return log probabilities
      *
-     * @return JSON field {@code logprobs}, or {@code null} when absent
+     * @return JSON field {@code logprobs}, {@code null} (a list or map: empty) when absent
      */
     public Boolean logprobs() {
         return get("logprobs", Json::bool);
@@ -91,7 +91,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * Maximum tokens in completion
      *
-     * @return JSON field {@code max_completion_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_completion_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxCompletionTokens() {
         return get("max_completion_tokens", Json::integer);
@@ -100,7 +100,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * Maximum tokens (deprecated, use max_completion_tokens). Note: some providers enforce a minimum of 16.
      *
-     * @return JSON field {@code max_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxTokens() {
         return get("max_tokens", Json::integer);
@@ -109,25 +109,25 @@ public final class ChatRequest extends JsonValue {
     /**
      * List of messages for the conversation
      *
-     * @return JSON field {@code messages}, or {@code null} when absent
+     * @return JSON field {@code messages}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatMessages> messages() {
-        return get("messages", Json.list(ChatMessages::of));
+        return getList("messages", Json.list(ChatMessages::of));
     }
 
     /**
      * Key-value pairs for additional object information (max 16 pairs, 64 char keys, 512 char values)
      *
-     * @return JSON field {@code metadata}, or {@code null} when absent
+     * @return JSON field {@code metadata}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> metadata() {
-        return get("metadata", Json.map(Json::string));
+        return getMap("metadata", Json.map(Json::string));
     }
 
     /**
      * Minimum probability threshold relative to the most likely token. Tokens with probability below min_p * (probability of top token) are filtered out. Not all providers support this parameter.
      *
-     * @return JSON field {@code min_p}, or {@code null} when absent
+     * @return JSON field {@code min_p}, {@code null} (a list or map: empty) when absent
      */
     public Double minP() {
         return get("min_p", Json::number);
@@ -136,16 +136,16 @@ public final class ChatRequest extends JsonValue {
     /**
      * Output modalities for the response. Supported values are "text", "image", and "audio".
      *
-     * @return JSON field {@code modalities}, or {@code null} when absent
+     * @return JSON field {@code modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<String> modalities() {
-        return get("modalities", Json.list(Json::string));
+        return getList("modalities", Json.list(Json::string));
     }
 
     /**
      * Model to use for completion
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -154,16 +154,16 @@ public final class ChatRequest extends JsonValue {
     /**
      * Models to use for completion
      *
-     * @return JSON field {@code models}, or {@code null} when absent
+     * @return JSON field {@code models}, {@code null} (a list or map: empty) when absent
      */
     public List<String> models() {
-        return get("models", Json.list(Json::string));
+        return getList("models", Json.list(Json::string));
     }
 
     /**
      * Whether to enable parallel function calling during tool use. When true, the model may generate multiple tool calls in a single response.
      *
-     * @return JSON field {@code parallel_tool_calls}, or {@code null} when absent
+     * @return JSON field {@code parallel_tool_calls}, {@code null} (a list or map: empty) when absent
      */
     public Boolean parallelToolCalls() {
         return get("parallel_tool_calls", Json::bool);
@@ -172,16 +172,16 @@ public final class ChatRequest extends JsonValue {
     /**
      * Plugins you want to enable for this request, including their settings.
      *
-     * @return JSON field {@code plugins}, or {@code null} when absent
+     * @return JSON field {@code plugins}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatRequestPluginsItem> plugins() {
-        return get("plugins", Json.list(ChatRequestPluginsItem::of));
+        return getList("plugins", Json.list(ChatRequestPluginsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code prediction}, or {@code null} when absent
+     * @return JSON field {@code prediction}, {@code null} (a list or map: empty) when absent
      */
     public Prediction prediction() {
         return get("prediction", Prediction::of);
@@ -190,7 +190,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * Presence penalty (-2.0 to 2.0)
      *
-     * @return JSON field {@code presence_penalty}, or {@code null} when absent
+     * @return JSON field {@code presence_penalty}, {@code null} (a list or map: empty) when absent
      */
     public Double presencePenalty() {
         return get("presence_penalty", Json::number);
@@ -199,7 +199,7 @@ public final class ChatRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_cache_key}, or {@code null} when absent
+     * @return JSON field {@code prompt_cache_key}, {@code null} (a list or map: empty) when absent
      */
     public String promptCacheKey() {
         return get("prompt_cache_key", Json::string);
@@ -208,7 +208,7 @@ public final class ChatRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_cache_options}, or {@code null} when absent
+     * @return JSON field {@code prompt_cache_options}, {@code null} (a list or map: empty) when absent
      */
     public PromptCacheOptions promptCacheOptions() {
         return get("prompt_cache_options", PromptCacheOptions::of);
@@ -217,7 +217,7 @@ public final class ChatRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public ProviderPreferences provider() {
         return get("provider", ProviderPreferences::of);
@@ -226,7 +226,7 @@ public final class ChatRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reasoning}, or {@code null} when absent
+     * @return JSON field {@code reasoning}, {@code null} (a list or map: empty) when absent
      */
     public ChatRequestReasoning reasoning() {
         return get("reasoning", ChatRequestReasoning::of);
@@ -235,7 +235,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * Shorthand for setting reasoning effort. Equivalent to setting reasoning.effort. Cannot be used simultaneously with reasoning.effort if they differ.
      *
-     * @return JSON field {@code reasoning_effort}, or {@code null} when absent
+     * @return JSON field {@code reasoning_effort}, {@code null} (a list or map: empty) when absent
      */
     public String reasoningEffort() {
         return get("reasoning_effort", Json::string);
@@ -244,7 +244,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * Penalizes tokens based on how much they have already appeared in the text. A value of 1.0 means no penalty. Values above 1.0 penalize repeated tokens more strongly. Not all providers support this parameter.
      *
-     * @return JSON field {@code repetition_penalty}, or {@code null} when absent
+     * @return JSON field {@code repetition_penalty}, {@code null} (a list or map: empty) when absent
      */
     public Double repetitionPenalty() {
         return get("repetition_penalty", Json::number);
@@ -253,7 +253,7 @@ public final class ChatRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code response_format}, or {@code null} when absent
+     * @return JSON field {@code response_format}, {@code null} (a list or map: empty) when absent
      */
     public ChatRequestResponseFormat responseFormat() {
         return get("response_format", ChatRequestResponseFormat::of);
@@ -262,8 +262,9 @@ public final class ChatRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code route}, or {@code null} when absent
+     * @return JSON field {@code route}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public DeprecatedRoute route() {
         return get("route", DeprecatedRoute::of);
     }
@@ -271,7 +272,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * Random seed for deterministic outputs
      *
-     * @return JSON field {@code seed}, or {@code null} when absent
+     * @return JSON field {@code seed}, {@code null} (a list or map: empty) when absent
      */
     public Long seed() {
         return get("seed", Json::integer);
@@ -280,7 +281,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * The service tier to use for processing this request. `fast` is accepted as an alias for `priority`. `ultrafast` prefers ultrafast endpoints and falls back to `priority`, then default endpoints.
      *
-     * @return JSON field {@code service_tier}, or {@code null} when absent
+     * @return JSON field {@code service_tier}, {@code null} (a list or map: empty) when absent
      */
     public String serviceTier() {
         return get("service_tier", Json::string);
@@ -289,7 +290,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * A unique identifier for grouping related requests (e.g., a conversation or agent workflow). When provided, OpenRouter uses it as the sticky routing key, routing all requests in the session to the same provider to maximize prompt cache hits. Also used for observability grouping. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
      *
-     * @return JSON field {@code session_id}, or {@code null} when absent
+     * @return JSON field {@code session_id}, {@code null} (a list or map: empty) when absent
      */
     public String sessionId() {
         return get("session_id", Json::string);
@@ -298,7 +299,7 @@ public final class ChatRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stop}, or {@code null} when absent
+     * @return JSON field {@code stop}, {@code null} (a list or map: empty) when absent
      */
     public ChatRequestStop stop() {
         return get("stop", ChatRequestStop::of);
@@ -307,16 +308,16 @@ public final class ChatRequest extends JsonValue {
     /**
      * Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call.
      *
-     * @return JSON field {@code stop_server_tools_when}, or {@code null} when absent
+     * @return JSON field {@code stop_server_tools_when}, {@code null} (a list or map: empty) when absent
      */
     public List<StopServerToolsWhenCondition> stopServerToolsWhen() {
-        return get("stop_server_tools_when", Json.list(StopServerToolsWhenCondition::of));
+        return getList("stop_server_tools_when", Json.list(StopServerToolsWhenCondition::of));
     }
 
     /**
      * Enable streaming response
      *
-     * @return JSON field {@code stream}, or {@code null} when absent
+     * @return JSON field {@code stream}, {@code null} (a list or map: empty) when absent
      */
     public Boolean stream() {
         return get("stream", Json::bool);
@@ -325,7 +326,7 @@ public final class ChatRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stream_options}, or {@code null} when absent
+     * @return JSON field {@code stream_options}, {@code null} (a list or map: empty) when absent
      */
     public ChatStreamOptions streamOptions() {
         return get("stream_options", ChatStreamOptions::of);
@@ -334,7 +335,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * Sampling temperature (0-2)
      *
-     * @return JSON field {@code temperature}, or {@code null} when absent
+     * @return JSON field {@code temperature}, {@code null} (a list or map: empty) when absent
      */
     public Double temperature() {
         return get("temperature", Json::number);
@@ -343,7 +344,7 @@ public final class ChatRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tool_choice}, or {@code null} when absent
+     * @return JSON field {@code tool_choice}, {@code null} (a list or map: empty) when absent
      */
     public ChatToolChoice toolChoice() {
         return get("tool_choice", ChatToolChoice::of);
@@ -352,16 +353,16 @@ public final class ChatRequest extends JsonValue {
     /**
      * Available tools for function calling
      *
-     * @return JSON field {@code tools}, or {@code null} when absent
+     * @return JSON field {@code tools}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatFunctionTool> tools() {
-        return get("tools", Json.list(ChatFunctionTool::of));
+        return getList("tools", Json.list(ChatFunctionTool::of));
     }
 
     /**
      * Consider only tokens with "sufficiently high" probabilities based on the probability of the most likely token. Not all providers support this parameter.
      *
-     * @return JSON field {@code top_a}, or {@code null} when absent
+     * @return JSON field {@code top_a}, {@code null} (a list or map: empty) when absent
      */
     public Double topA() {
         return get("top_a", Json::number);
@@ -370,7 +371,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * Limits the model to choose from the top K most likely tokens at each step. A value of 1 means the model will always pick the most likely next token. Not all providers support this parameter.
      *
-     * @return JSON field {@code top_k}, or {@code null} when absent
+     * @return JSON field {@code top_k}, {@code null} (a list or map: empty) when absent
      */
     public Long topK() {
         return get("top_k", Json::integer);
@@ -379,7 +380,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * Number of top log probabilities to return (0-20)
      *
-     * @return JSON field {@code top_logprobs}, or {@code null} when absent
+     * @return JSON field {@code top_logprobs}, {@code null} (a list or map: empty) when absent
      */
     public Long topLogprobs() {
         return get("top_logprobs", Json::integer);
@@ -388,7 +389,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * Nucleus sampling parameter (0-1)
      *
-     * @return JSON field {@code top_p}, or {@code null} when absent
+     * @return JSON field {@code top_p}, {@code null} (a list or map: empty) when absent
      */
     public Double topP() {
         return get("top_p", Json::number);
@@ -397,7 +398,7 @@ public final class ChatRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code trace}, or {@code null} when absent
+     * @return JSON field {@code trace}, {@code null} (a list or map: empty) when absent
      */
     public TraceConfig trace() {
         return get("trace", TraceConfig::of);
@@ -406,7 +407,7 @@ public final class ChatRequest extends JsonValue {
     /**
      * Per-end-user identifier for abuse isolation. Use a stable ID, hash, or pseudonym. When a provider requires a user identity, OpenRouter folds it into the hashed identity sent upstream and never forwards it raw. If omitted, requests use an account-level identity, so provider policy blocks can affect the whole account.
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -484,9 +485,39 @@ public final class ChatRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, ImageConfigValue value) {
+            Json.entry(json, "image_config", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, String value) {
+            Json.entry(json, "image_config", key, ImageConfigValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, Double value) {
+            Json.entry(json, "image_config", key, ImageConfigValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, Boolean value) {
+            Json.entry(json, "image_config", key, ImageConfigValue.of(value));
+            return this;
+        }
+
         /** Sets {@code logit_bias}. Token logit bias adjustments */
         public Builder logitBias(Map<String, Double> value) {
             Json.put(json, "logit_bias", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code logit_bias}. Token logit bias adjustments */
+        public Builder addLogitBia(String key, Double value) {
+            Json.entry(json, "logit_bias", key, value);
             return this;
         }
 
@@ -562,9 +593,51 @@ public final class ChatRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code messages}. List of messages for the conversation */
+        public Builder addMessage(ChatMessages value) {
+            Json.add(json, "messages", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code messages}. List of messages for the conversation */
+        public Builder addMessage(ChatSystemMessage value) {
+            Json.add(json, "messages", ChatMessages.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code messages}. List of messages for the conversation */
+        public Builder addMessage(ChatUserMessage value) {
+            Json.add(json, "messages", ChatMessages.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code messages}. List of messages for the conversation */
+        public Builder addMessage(ChatDeveloperMessage value) {
+            Json.add(json, "messages", ChatMessages.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code messages}. List of messages for the conversation */
+        public Builder addMessage(ChatAssistantMessage value) {
+            Json.add(json, "messages", ChatMessages.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code messages}. List of messages for the conversation */
+        public Builder addMessage(ChatToolMessage value) {
+            Json.add(json, "messages", ChatMessages.of(value));
+            return this;
+        }
+
         /** Sets {@code metadata}. Key-value pairs for additional object information (max 16 pairs, 64 char keys, 512 char values) */
         public Builder metadata(Map<String, String> value) {
             Json.put(json, "metadata", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code metadata}. Key-value pairs for additional object information (max 16 pairs, 64 char keys, 512 char values) */
+        public Builder addMetadata(String key, String value) {
+            Json.entry(json, "metadata", key, value);
             return this;
         }
 
@@ -598,6 +671,12 @@ public final class ChatRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code modalities}. Output modalities for the response. Supported values are "text", "image", and "audio". */
+        public Builder addModality(String value) {
+            Json.add(json, "modalities", value);
+            return this;
+        }
+
         /** Sets {@code model}. Model to use for completion */
         public Builder model(String value) {
             Json.put(json, "model", value);
@@ -613,6 +692,12 @@ public final class ChatRequest extends JsonValue {
         /** Sets {@code models}. Models to use for completion */
         public Builder models(String... values) {
             Json.put(json, "models", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code models}. Models to use for completion */
+        public Builder addModel(String value) {
+            Json.add(json, "models", value);
             return this;
         }
 
@@ -643,6 +728,96 @@ public final class ChatRequest extends JsonValue {
         /** Sets {@code plugins}. Plugins you want to enable for this request, including their settings. */
         public Builder plugins(ChatRequestPluginsItem... values) {
             Json.put(json, "plugins", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ChatRequestPluginsItem value) {
+            Json.add(json, "plugins", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(AutoRouterPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(AutoBetaRouterPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ModerationPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(WebSearchPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(WebFetchPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(FileParserPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ResponseHealingPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ContextCompressionPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ParetoRouterPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(FusionPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(SwitchyardRouterPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(JevRouterPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(AlignmentPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ArmorPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
             return this;
         }
 
@@ -809,12 +984,14 @@ public final class ChatRequest extends JsonValue {
         }
 
         /** Sets {@code route}.  */
+        @Deprecated
         public Builder route(DeprecatedRoute value) {
             Json.put(json, "route", value);
             return this;
         }
 
         /** Sets {@code route}.  */
+        @Deprecated
         public Builder route(String value) {
             Json.put(json, "route", DeprecatedRoute.of(value));
             return this;
@@ -904,6 +1081,42 @@ public final class ChatRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenCondition value) {
+            Json.add(json, "stop_server_tools_when", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenStepCountIs value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenHasToolCall value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenMaxTokensUsed value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenMaxCost value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenFinishReasonIs value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
         /** Sets {@code stream}. Enable streaming response */
         public Builder stream(Boolean value) {
             Json.put(json, "stream", value);
@@ -985,6 +1198,90 @@ public final class ChatRequest extends JsonValue {
         /** Sets {@code tools}. Available tools for function calling */
         public Builder tools(ChatFunctionTool... values) {
             Json.put(json, "tools", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(ChatFunctionTool value) {
+            Json.add(json, "tools", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(ChatFunctionToolFunction value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(AdvisorServerToolOpenRouter value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(BashServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(DatetimeServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(FilesServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(FusionServerToolOpenRouter value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(ImageGenerationServerToolOpenRouter value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(ChatSearchModelsServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(SubagentServerToolOpenRouter value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(WebFetchServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(OpenRouterWebSearchServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(ChatWebSearchShorthand value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(ChatDynamicServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
             return this;
         }
 
@@ -1088,7 +1385,7 @@ public final class ChatRequest extends JsonValue {
 
             Json.require(json, "messages");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

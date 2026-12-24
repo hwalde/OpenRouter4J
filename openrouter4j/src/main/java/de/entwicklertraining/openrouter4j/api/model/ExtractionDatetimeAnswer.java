@@ -28,7 +28,7 @@ public final class ExtractionDatetimeAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code confidence}, or {@code null} when absent
+     * @return JSON field {@code confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double confidence() {
         return get("confidence", Json::number);
@@ -37,7 +37,7 @@ public final class ExtractionDatetimeAnswer extends JsonValue {
     /**
      * The most likely value even when `value` is null because `p_null` crossed the threshold.
      *
-     * @return JSON field {@code guess}, or {@code null} when absent
+     * @return JSON field {@code guess}, {@code null} (a list or map: empty) when absent
      */
     public String guess() {
         return get("guess", Json::string);
@@ -46,7 +46,7 @@ public final class ExtractionDatetimeAnswer extends JsonValue {
     /**
      * Probability that the state contains nothing for this field.
      *
-     * @return JSON field {@code p_null}, or {@code null} when absent
+     * @return JSON field {@code p_null}, {@code null} (a list or map: empty) when absent
      */
     public Double pNull() {
         return get("p_null", Json::number);
@@ -55,7 +55,7 @@ public final class ExtractionDatetimeAnswer extends JsonValue {
     /**
      * Set to `image` or `document` when the answer was read from an image or a PDF rather than the state text.
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public String source() {
         return get("source", Json::string);
@@ -64,16 +64,16 @@ public final class ExtractionDatetimeAnswer extends JsonValue {
     /**
      * Unicode code point offsets [start, end) into the state text: index code points (not UTF-16 code units or UTF-8 bytes), so an emoji or accented letter counts once. Absent for an answer that has no offsets in the state text, for example a null answer, one read from an image or a document, or one the provider returned without offsets that delimit it.
      *
-     * @return JSON field {@code span}, or {@code null} when absent
+     * @return JSON field {@code span}, {@code null} (a list or map: empty) when absent
      */
     public List<Long> span() {
-        return get("span", Json.list(Json::integer));
+        return getList("span", Json.list(Json::integer));
     }
 
     /**
      * Confidence in the spelling of text read from an image.
      *
-     * @return JSON field {@code spell_confidence}, or {@code null} when absent
+     * @return JSON field {@code spell_confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double spellConfidence() {
         return get("spell_confidence", Json::number);
@@ -82,7 +82,7 @@ public final class ExtractionDatetimeAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -91,7 +91,7 @@ public final class ExtractionDatetimeAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code value}, or {@code null} when absent
+     * @return JSON field {@code value}, {@code null} (a list or map: empty) when absent
      */
     public String value() {
         return get("value", Json::string);
@@ -158,6 +158,12 @@ public final class ExtractionDatetimeAnswer extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code span}. Unicode code point offsets [start, end) into the state text: index code points (not UTF-16 code units or UTF-8 bytes), so an emoji or accented letter counts once. Absent for an answer that has no offsets in the state text, for example a null answer, one read from an image or a document, or one the provider returned without offsets that delimit it. */
+        public Builder addSpan(Long value) {
+            Json.add(json, "span", value);
+            return this;
+        }
+
         /** Sets {@code spell_confidence}. Confidence in the spelling of text read from an image. */
         public Builder spellConfidence(Double value) {
             Json.put(json, "spell_confidence", value);
@@ -200,7 +206,7 @@ public final class ExtractionDatetimeAnswer extends JsonValue {
 
             Json.require(json, "value");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,22 +22,22 @@ public final class ApiKeyTag extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "allowed_values") && Json.has(raw, "is_values_locked") && Json.has(raw, "key") && raw != null;
     }
 
     /**
      * Approved values for the key, sorted.
      *
-     * @return JSON field {@code allowed_values}, or {@code null} when absent
+     * @return JSON field {@code allowed_values}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedValues() {
-        return get("allowed_values", Json.list(Json::string));
+        return getList("allowed_values", Json.list(Json::string));
     }
 
     /**
      * When true, members may give this key only a value from `allowed_values`. Locking a key applies across the whole organization.
      *
-     * @return JSON field {@code is_values_locked}, or {@code null} when absent
+     * @return JSON field {@code is_values_locked}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isValuesLocked() {
         return get("is_values_locked", Json::bool);
@@ -46,7 +46,7 @@ public final class ApiKeyTag extends JsonValue {
     /**
      * The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.
      *
-     * @return JSON field {@code key}, or {@code null} when absent
+     * @return JSON field {@code key}, {@code null} (a list or map: empty) when absent
      */
     public String key() {
         return get("key", Json::string);
@@ -73,6 +73,12 @@ public final class ApiKeyTag extends JsonValue {
         /** Sets {@code allowed_values}. Approved values for the key, sorted. */
         public Builder allowedValues(String... values) {
             Json.put(json, "allowed_values", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_values}. Approved values for the key, sorted. */
+        public Builder addAllowedValue(String value) {
+            Json.add(json, "allowed_values", value);
             return this;
         }
 
@@ -108,7 +114,7 @@ public final class ApiKeyTag extends JsonValue {
 
             Json.require(json, "key");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

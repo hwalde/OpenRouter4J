@@ -28,7 +28,7 @@ public final class DeferredCustomSearch extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_results}, or {@code null} when absent
+     * @return JSON field {@code max_results}, {@code null} (a list or map: empty) when absent
      */
     public Long maxResults() {
         return get("max_results", Json::integer);
@@ -37,7 +37,7 @@ public final class DeferredCustomSearch extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code result_key}, or {@code null} when absent
+     * @return JSON field {@code result_key}, {@code null} (a list or map: empty) when absent
      */
     public String resultKey() {
         return get("result_key", Json::string);
@@ -46,7 +46,7 @@ public final class DeferredCustomSearch extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tool_id}, or {@code null} when absent
+     * @return JSON field {@code tool_id}, {@code null} (a list or map: empty) when absent
      */
     public String toolId() {
         return get("tool_id", Json::string);
@@ -55,7 +55,7 @@ public final class DeferredCustomSearch extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -118,7 +118,7 @@ public final class DeferredCustomSearch extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

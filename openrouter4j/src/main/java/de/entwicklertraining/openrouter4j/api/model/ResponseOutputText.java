@@ -28,25 +28,25 @@ public final class ResponseOutputText extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code annotations}, or {@code null} when absent
+     * @return JSON field {@code annotations}, {@code null} (a list or map: empty) when absent
      */
     public List<OpenAIResponsesAnnotation> annotations() {
-        return get("annotations", Json.list(OpenAIResponsesAnnotation::of));
+        return getList("annotations", Json.list(OpenAIResponsesAnnotation::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code logprobs}, or {@code null} when absent
+     * @return JSON field {@code logprobs}, {@code null} (a list or map: empty) when absent
      */
     public List<ResponseOutputTextLogprobsItem> logprobs() {
-        return get("logprobs", Json.list(ResponseOutputTextLogprobsItem::of));
+        return getList("logprobs", Json.list(ResponseOutputTextLogprobsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -55,7 +55,7 @@ public final class ResponseOutputText extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -86,6 +86,30 @@ public final class ResponseOutputText extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code annotations}.  */
+        public Builder addAnnotation(OpenAIResponsesAnnotation value) {
+            Json.add(json, "annotations", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code annotations}.  */
+        public Builder addAnnotation(FileCitation value) {
+            Json.add(json, "annotations", OpenAIResponsesAnnotation.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code annotations}.  */
+        public Builder addAnnotation(URLCitation value) {
+            Json.add(json, "annotations", OpenAIResponsesAnnotation.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code annotations}.  */
+        public Builder addAnnotation(FilePath value) {
+            Json.add(json, "annotations", OpenAIResponsesAnnotation.of(value));
+            return this;
+        }
+
         /** Sets {@code logprobs}.  */
         public Builder logprobs(List<ResponseOutputTextLogprobsItem> value) {
             Json.put(json, "logprobs", value);
@@ -95,6 +119,18 @@ public final class ResponseOutputText extends JsonValue {
         /** Sets {@code logprobs}.  */
         public Builder logprobs(ResponseOutputTextLogprobsItem... values) {
             Json.put(json, "logprobs", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code logprobs}.  */
+        public Builder addLogprob(ResponseOutputTextLogprobsItem value) {
+            Json.add(json, "logprobs", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code logprobs}.  */
+        public Builder addLogprob(UnaryOperator<ResponseOutputTextLogprobsItem.Builder> spec) {
+            Json.add(json, "logprobs", spec.apply(ResponseOutputTextLogprobsItem.builder()).build());
             return this;
         }
 
@@ -122,7 +158,7 @@ public final class ResponseOutputText extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class CustomTool extends JsonValue {
     /**
      * Lets the model keep working after calling this tool instead of waiting for its output. The tool is still executed by the client; return the result in a later request as a `function_call_output` with the original `call_id`. Only honored by providers whose Responses API supports async tools; ignored elsewhere.
      *
-     * @return JSON field {@code async}, or {@code null} when absent
+     * @return JSON field {@code async}, {@code null} (a list or map: empty) when absent
      */
     public Boolean async() {
         return get("async", Json::bool);
@@ -37,7 +37,7 @@ public final class CustomTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code defer_loading}, or {@code null} when absent
+     * @return JSON field {@code defer_loading}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deferLoading() {
         return get("defer_loading", Json::bool);
@@ -46,7 +46,7 @@ public final class CustomTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -55,7 +55,7 @@ public final class CustomTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public CustomToolFormat format() {
         return get("format", CustomToolFormat::of);
@@ -64,7 +64,7 @@ public final class CustomTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -73,7 +73,7 @@ public final class CustomTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -164,7 +164,7 @@ public final class CustomTool extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

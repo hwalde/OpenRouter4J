@@ -25,7 +25,7 @@ public final class UpdateAccountPolicyResponse extends OpenRouterResponse<Update
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public AccountGuardrailPolicy data() {
         return Json.get(json, "data", AccountGuardrailPolicy::of);

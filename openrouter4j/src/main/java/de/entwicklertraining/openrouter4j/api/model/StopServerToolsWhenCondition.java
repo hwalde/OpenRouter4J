@@ -74,4 +74,9 @@ public final class StopServerToolsWhenCondition extends JsonValue {
     public StopServerToolsWhenFinishReasonIs asStopServerToolsWhenFinishReasonIs() {
         return Json.<StopServerToolsWhenFinishReasonIs>as(raw(), StopServerToolsWhenFinishReasonIs::matches, StopServerToolsWhenFinishReasonIs::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

@@ -106,6 +106,18 @@ public final class CreateDecisionsRequest extends OpenRouterRequest<CreateDecisi
             return this;
         }
 
+        /** Adds one entry to {@code assets}. Assets keyed by reference string. Value questions read images and PDFs from here. Write a reference wherever the asset belongs in `state` or a question `instructions`; every asset must be referenced at least once. A value-only request with an empty or omitted `state` is the exception: its assets are read without a reference. `noul`, `choice`, `score` and `box` questions also receive the assets referenced in `state` or in their own `instructions` or `criteria`, and those assets must be PNG or JPEG; an asset referenced only by value questions can be a PDF. When value questions carry two or more assets, an object or array `state` cannot name an asset as a whole value (for example `{"receipt": "receipt_a"}`), because the extractor reads images by position and cannot map the key; that returns 400. Name it inside a string `state` or a question `instructions` instead. */
+        public Builder addAsset(String key, ExtractionAsset value) {
+            Json.entry(json, "assets", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code assets}. Assets keyed by reference string. Value questions read images and PDFs from here. Write a reference wherever the asset belongs in `state` or a question `instructions`; every asset must be referenced at least once. A value-only request with an empty or omitted `state` is the exception: its assets are read without a reference. `noul`, `choice`, `score` and `box` questions also receive the assets referenced in `state` or in their own `instructions` or `criteria`, and those assets must be PNG or JPEG; an asset referenced only by value questions can be a PDF. When value questions carry two or more assets, an object or array `state` cannot name an asset as a whole value (for example `{"receipt": "receipt_a"}`), because the extractor reads images by position and cannot map the key; that returns 400. Name it inside a string `state` or a question `instructions` instead. */
+        public Builder addAsset(String key, UnaryOperator<ExtractionAsset.Builder> spec) {
+            Json.entry(json, "assets", key, spec.apply(ExtractionAsset.builder()).build());
+            return this;
+        }
+
         /** Sets {@code model}.  */
         public Builder model(String value) {
             Json.put(json, "model", value);
@@ -133,6 +145,114 @@ public final class CreateDecisionsRequest extends OpenRouterRequest<CreateDecisi
         /** Sets {@code questions}. Questions keyed by name; each answer is returned under the same key. */
         public Builder questions(Map<String, DecisionsV1RequestQuestionsValue> value) {
             Json.put(json, "questions", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1RequestQuestionsValue value) {
+            Json.entry(json, "questions", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsNoulQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1PredicateQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsChoiceQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsScoreQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsBoxQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsMultiChoiceQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1ExtractTextQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1ExtractNumberQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1ExtractDateQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1ExtractTimeQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1ExtractDatetimeQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1ExtractDurationQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1ExtractEstimateQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1MultiExtractTextQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1MultiExtractNumberQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1MultiExtractDateQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}. Questions keyed by name; each answer is returned under the same key. */
+        public Builder addQuestion(String key, DecisionsV1ExtractForecastQuestion value) {
+            Json.entry(json, "questions", key, DecisionsV1RequestQuestionsValue.of(value));
             return this;
         }
 

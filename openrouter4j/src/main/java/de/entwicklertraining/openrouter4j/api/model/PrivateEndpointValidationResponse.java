@@ -22,13 +22,13 @@ public final class PrivateEndpointValidationResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public PrivateEndpointValidation data() {
         return get("data", PrivateEndpointValidation::of);
@@ -68,7 +68,7 @@ public final class PrivateEndpointValidationResponse extends JsonValue {
 
             Json.require(json, "data");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

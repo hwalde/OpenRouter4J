@@ -594,4 +594,14 @@ public final class StreamEvents extends JsonValue {
     public DebugEvent asDebugEvent() {
         return Json.<DebugEvent>as(raw(), DebugEvent::matches, DebugEvent::of);
     }
+
+    /** @return JSON field {@code sequence_number}, which every form has, or {@code null} when absent */
+    public Long sequenceNumber() {
+        return get("sequence_number", Json::integer);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

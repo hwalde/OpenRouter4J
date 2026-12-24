@@ -28,7 +28,7 @@ public final class VideoGenerationRequestProvider extends JsonValue {
     /**
      * Whether to allow routing to providers outside `provider.order` when none of the listed providers is eligible. Video generation submits to one endpoint and is not retried on a backup provider if submission fails. Setting `false` with `provider.order` fails with a routing 404 if none of the listed providers can serve the request.
      *
-     * @return JSON field {@code allow_fallbacks}, or {@code null} when absent
+     * @return JSON field {@code allow_fallbacks}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowFallbacks() {
         return get("allow_fallbacks", Json::bool);
@@ -40,7 +40,7 @@ public final class VideoGenerationRequestProvider extends JsonValue {
      *
      * - deny: use only providers that do not train on user data. Providers may still retain prompts; set `zdr: true` to exclude retention.
      *
-     * @return JSON field {@code data_collection}, or {@code null} when absent
+     * @return JSON field {@code data_collection}, {@code null} (a list or map: empty) when absent
      */
     public String dataCollection() {
         return get("data_collection", Json::string);
@@ -49,25 +49,25 @@ public final class VideoGenerationRequestProvider extends JsonValue {
     /**
      * List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.
      *
-     * @return JSON field {@code ignore}, or {@code null} when absent
+     * @return JSON field {@code ignore}, {@code null} (a list or map: empty) when absent
      */
     public List<VideoGenerationRequestProviderIgnoreItem> ignore() {
-        return get("ignore", Json.list(VideoGenerationRequestProviderIgnoreItem::of));
+        return getList("ignore", Json.list(VideoGenerationRequestProviderIgnoreItem::of));
     }
 
     /**
      * List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.
      *
-     * @return JSON field {@code only}, or {@code null} when absent
+     * @return JSON field {@code only}, {@code null} (a list or map: empty) when absent
      */
     public List<VideoGenerationRequestProviderOnlyItem> only() {
-        return get("only", Json.list(VideoGenerationRequestProviderOnlyItem::of));
+        return getList("only", Json.list(VideoGenerationRequestProviderOnlyItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code options}, or {@code null} when absent
+     * @return JSON field {@code options}, {@code null} (a list or map: empty) when absent
      */
     public ProviderOptions options() {
         return get("options", ProviderOptions::of);
@@ -76,16 +76,16 @@ public final class VideoGenerationRequestProvider extends JsonValue {
     /**
      * An ordered list of provider slugs to prefer when choosing an eligible video endpoint. The request is submitted to one endpoint and is not retried on another provider if submission fails.
      *
-     * @return JSON field {@code order}, or {@code null} when absent
+     * @return JSON field {@code order}, {@code null} (a list or map: empty) when absent
      */
     public List<VideoGenerationRequestProviderOrderItem> order() {
-        return get("order", Json.list(VideoGenerationRequestProviderOrderItem::of));
+        return getList("order", Json.list(VideoGenerationRequestProviderOrderItem::of));
     }
 
     /**
      * Whether to restrict routing to only ZDR (Zero Data Retention) endpoints. When true, only endpoints that do not retain prompts will be used.
      *
-     * @return JSON field {@code zdr}, or {@code null} when absent
+     * @return JSON field {@code zdr}, {@code null} (a list or map: empty) when absent
      */
     public Boolean zdr() {
         return get("zdr", Json::bool);
@@ -154,6 +154,24 @@ public final class VideoGenerationRequestProvider extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
+        public Builder addIgnore(VideoGenerationRequestProviderIgnoreItem value) {
+            Json.add(json, "ignore", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
+        public Builder addIgnore(ProviderName value) {
+            Json.add(json, "ignore", VideoGenerationRequestProviderIgnoreItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
+        public Builder addIgnore(String value) {
+            Json.add(json, "ignore", VideoGenerationRequestProviderIgnoreItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code ignore}. */
         public Builder ignoreNull() {
             json.put("ignore", JSONObject.NULL);
@@ -175,6 +193,24 @@ public final class VideoGenerationRequestProvider extends JsonValue {
         /** Sets {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
         public Builder only(String... values) {
             Json.put(json, "only", java.util.Arrays.stream(values).map(VideoGenerationRequestProviderOnlyItem::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(VideoGenerationRequestProviderOnlyItem value) {
+            Json.add(json, "only", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(ProviderName value) {
+            Json.add(json, "only", VideoGenerationRequestProviderOnlyItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(String value) {
+            Json.add(json, "only", VideoGenerationRequestProviderOnlyItem.of(value));
             return this;
         }
 
@@ -214,6 +250,24 @@ public final class VideoGenerationRequestProvider extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code order}. An ordered list of provider slugs to prefer when choosing an eligible video endpoint. The request is submitted to one endpoint and is not retried on another provider if submission fails. */
+        public Builder addOrder(VideoGenerationRequestProviderOrderItem value) {
+            Json.add(json, "order", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code order}. An ordered list of provider slugs to prefer when choosing an eligible video endpoint. The request is submitted to one endpoint and is not retried on another provider if submission fails. */
+        public Builder addOrder(ProviderName value) {
+            Json.add(json, "order", VideoGenerationRequestProviderOrderItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code order}. An ordered list of provider slugs to prefer when choosing an eligible video endpoint. The request is submitted to one endpoint and is not retried on another provider if submission fails. */
+        public Builder addOrder(String value) {
+            Json.add(json, "order", VideoGenerationRequestProviderOrderItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code order}. */
         public Builder orderNull() {
             json.put("order", JSONObject.NULL);
@@ -246,7 +300,7 @@ public final class VideoGenerationRequestProvider extends JsonValue {
 
         public VideoGenerationRequestProvider build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class DatetimeServerToolConfig extends JsonValue {
     /**
      * IANA timezone name (e.g. "America/New_York"). Defaults to UTC.
      *
-     * @return JSON field {@code timezone}, or {@code null} when absent
+     * @return JSON field {@code timezone}, {@code null} (a list or map: empty) when absent
      */
     public String timezone() {
         return get("timezone", Json::string);
@@ -60,7 +60,7 @@ public final class DatetimeServerToolConfig extends JsonValue {
 
         public DatetimeServerToolConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -44,4 +44,9 @@ public final class OpenResponsesResultSafeguardResultsItem extends JsonValue {
     public ArmorSafeguardResult asArmorSafeguardResult() {
         return Json.<ArmorSafeguardResult>as(raw(), ArmorSafeguardResult::matches, ArmorSafeguardResult::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

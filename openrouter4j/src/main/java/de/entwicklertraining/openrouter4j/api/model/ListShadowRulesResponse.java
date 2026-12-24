@@ -22,16 +22,16 @@ public final class ListShadowRulesResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && raw != null;
     }
 
     /**
      * The workspace shadow rules, oldest first.
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ShadowRule> data() {
-        return get("data", Json.list(ShadowRule::of));
+        return getList("data", Json.list(ShadowRule::of));
     }
 
     public static Builder builder() {
@@ -58,6 +58,18 @@ public final class ListShadowRulesResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}. The workspace shadow rules, oldest first. */
+        public Builder addData(ShadowRule value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. The workspace shadow rules, oldest first. */
+        public Builder addData(UnaryOperator<ShadowRule.Builder> spec) {
+            Json.add(json, "data", spec.apply(ShadowRule.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +80,7 @@ public final class ListShadowRulesResponse extends JsonValue {
 
             Json.require(json, "data");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

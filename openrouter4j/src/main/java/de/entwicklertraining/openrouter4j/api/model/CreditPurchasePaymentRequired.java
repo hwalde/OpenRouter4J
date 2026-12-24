@@ -22,13 +22,13 @@ public final class CreditPurchasePaymentRequired extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "setup") && Json.has(raw, "status") && Json.has(raw, "title") && Json.has(raw, "type") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code challengeId}, or {@code null} when absent
+     * @return JSON field {@code challengeId}, {@code null} (a list or map: empty) when absent
      */
     public String challengeId() {
         return get("challengeId", Json::string);
@@ -37,7 +37,7 @@ public final class CreditPurchasePaymentRequired extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code detail}, or {@code null} when absent
+     * @return JSON field {@code detail}, {@code null} (a list or map: empty) when absent
      */
     public String detail() {
         return get("detail", Json::string);
@@ -46,7 +46,7 @@ public final class CreditPurchasePaymentRequired extends JsonValue {
     /**
      * The agent setup guide, `GET /api/v1/credits/purchases/setup`.
      *
-     * @return JSON field {@code setup}, or {@code null} when absent
+     * @return JSON field {@code setup}, {@code null} (a list or map: empty) when absent
      */
     public String setup() {
         return get("setup", Json::string);
@@ -55,7 +55,7 @@ public final class CreditPurchasePaymentRequired extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public Double status() {
         return get("status", Json::number);
@@ -64,7 +64,7 @@ public final class CreditPurchasePaymentRequired extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code title}, or {@code null} when absent
+     * @return JSON field {@code title}, {@code null} (a list or map: empty) when absent
      */
     public String title() {
         return get("title", Json::string);
@@ -73,7 +73,7 @@ public final class CreditPurchasePaymentRequired extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -149,7 +149,7 @@ public final class CreditPurchasePaymentRequired extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

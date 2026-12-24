@@ -28,7 +28,7 @@ public final class BudgetAccountGuardrailPolicyRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code config}, or {@code null} when absent
+     * @return JSON field {@code config}, {@code null} (a list or map: empty) when absent
      */
     public GuardrailBudgetPolicyAuthoringConfig config() {
         return get("config", GuardrailBudgetPolicyAuthoringConfig::of);
@@ -37,7 +37,7 @@ public final class BudgetAccountGuardrailPolicyRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code floor_reassignment}, or {@code null} when absent
+     * @return JSON field {@code floor_reassignment}, {@code null} (a list or map: empty) when absent
      */
     public BudgetAccountGuardrailPolicyRequestFloorReassignment floorReassignment() {
         return get("floor_reassignment", BudgetAccountGuardrailPolicyRequestFloorReassignment::of);
@@ -46,7 +46,7 @@ public final class BudgetAccountGuardrailPolicyRequest extends JsonValue {
     /**
      * Cover every workspace in the account except `opted_out_workspace_ids`. On update, `false` on the current default unsets it.
      *
-     * @return JSON field {@code is_default}, or {@code null} when absent
+     * @return JSON field {@code is_default}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isDefault() {
         return get("is_default", Json::bool);
@@ -55,7 +55,7 @@ public final class BudgetAccountGuardrailPolicyRequest extends JsonValue {
     /**
      * Keep workspaces that inherited the replaced default on that policy. Cannot be combined with `released_floor_workspace_ids`.
      *
-     * @return JSON field {@code keep_previous_default_workspaces}, or {@code null} when absent
+     * @return JSON field {@code keep_previous_default_workspaces}, {@code null} (a list or map: empty) when absent
      */
     public Boolean keepPreviousDefaultWorkspaces() {
         return get("keep_previous_default_workspaces", Json::bool);
@@ -64,7 +64,7 @@ public final class BudgetAccountGuardrailPolicyRequest extends JsonValue {
     /**
      * Policy name
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -73,16 +73,16 @@ public final class BudgetAccountGuardrailPolicyRequest extends JsonValue {
     /**
      * Workspaces left out of a default policy
      *
-     * @return JSON field {@code opted_out_workspace_ids}, or {@code null} when absent
+     * @return JSON field {@code opted_out_workspace_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> optedOutWorkspaceIds() {
-        return get("opted_out_workspace_ids", Json.list(Json::string));
+        return getList("opted_out_workspace_ids", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code policy_type}, or {@code null} when absent
+     * @return JSON field {@code policy_type}, {@code null} (a list or map: empty) when absent
      */
     public String policyType() {
         return get("policy_type", Json::string);
@@ -91,19 +91,19 @@ public final class BudgetAccountGuardrailPolicyRequest extends JsonValue {
     /**
      * Workspaces whose own workspace-wide policy of this type is dropped so they inherit this default
      *
-     * @return JSON field {@code released_floor_workspace_ids}, or {@code null} when absent
+     * @return JSON field {@code released_floor_workspace_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> releasedFloorWorkspaceIds() {
-        return get("released_floor_workspace_ids", Json.list(Json::string));
+        return getList("released_floor_workspace_ids", Json.list(Json::string));
     }
 
     /**
      * Workspaces the policy covers when it is not the default
      *
-     * @return JSON field {@code workspace_ids}, or {@code null} when absent
+     * @return JSON field {@code workspace_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> workspaceIds() {
-        return get("workspace_ids", Json.list(Json::string));
+        return getList("workspace_ids", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -185,6 +185,12 @@ public final class BudgetAccountGuardrailPolicyRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code opted_out_workspace_ids}. Workspaces left out of a default policy */
+        public Builder addOptedOutWorkspaceId(String value) {
+            Json.add(json, "opted_out_workspace_ids", value);
+            return this;
+        }
+
         /** Sets {@code policy_type}.  */
         public Builder policyType(String value) {
             Json.put(json, "policy_type", value);
@@ -203,6 +209,12 @@ public final class BudgetAccountGuardrailPolicyRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code released_floor_workspace_ids}. Workspaces whose own workspace-wide policy of this type is dropped so they inherit this default */
+        public Builder addReleasedFloorWorkspaceId(String value) {
+            Json.add(json, "released_floor_workspace_ids", value);
+            return this;
+        }
+
         /** Sets {@code workspace_ids}. Workspaces the policy covers when it is not the default */
         public Builder workspaceIds(List<String> value) {
             Json.put(json, "workspace_ids", value);
@@ -212,6 +224,12 @@ public final class BudgetAccountGuardrailPolicyRequest extends JsonValue {
         /** Sets {@code workspace_ids}. Workspaces the policy covers when it is not the default */
         public Builder workspaceIds(String... values) {
             Json.put(json, "workspace_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code workspace_ids}. Workspaces the policy covers when it is not the default */
+        public Builder addWorkspaceId(String value) {
+            Json.add(json, "workspace_ids", value);
             return this;
         }
 
@@ -229,7 +247,7 @@ public final class BudgetAccountGuardrailPolicyRequest extends JsonValue {
 
             Json.require(json, "policy_type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

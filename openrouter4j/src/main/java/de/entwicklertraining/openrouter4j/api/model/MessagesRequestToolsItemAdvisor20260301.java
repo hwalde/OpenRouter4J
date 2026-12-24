@@ -28,16 +28,16 @@ public final class MessagesRequestToolsItemAdvisor20260301 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code allowed_callers}, or {@code null} when absent
+     * @return JSON field {@code allowed_callers}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedCallers() {
-        return get("allowed_callers", Json.list(Json::string));
+        return getList("allowed_callers", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheControlDirective cacheControl() {
         return get("cache_control", AnthropicCacheControlDirective::of);
@@ -46,7 +46,7 @@ public final class MessagesRequestToolsItemAdvisor20260301 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code caching}, or {@code null} when absent
+     * @return JSON field {@code caching}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheControlDirective caching() {
         return get("caching", AnthropicCacheControlDirective::of);
@@ -55,7 +55,7 @@ public final class MessagesRequestToolsItemAdvisor20260301 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code defer_loading}, or {@code null} when absent
+     * @return JSON field {@code defer_loading}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deferLoading() {
         return get("defer_loading", Json::bool);
@@ -64,7 +64,7 @@ public final class MessagesRequestToolsItemAdvisor20260301 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_uses}, or {@code null} when absent
+     * @return JSON field {@code max_uses}, {@code null} (a list or map: empty) when absent
      */
     public Long maxUses() {
         return get("max_uses", Json::integer);
@@ -73,7 +73,7 @@ public final class MessagesRequestToolsItemAdvisor20260301 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -82,7 +82,7 @@ public final class MessagesRequestToolsItemAdvisor20260301 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -91,7 +91,7 @@ public final class MessagesRequestToolsItemAdvisor20260301 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -120,6 +120,12 @@ public final class MessagesRequestToolsItemAdvisor20260301 extends JsonValue {
         /** Sets {@code allowed_callers}.  */
         public Builder allowedCallers(String... values) {
             Json.put(json, "allowed_callers", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_callers}.  */
+        public Builder addAllowedCaller(String value) {
+            Json.add(json, "allowed_callers", value);
             return this;
         }
 
@@ -209,7 +215,7 @@ public final class MessagesRequestToolsItemAdvisor20260301 extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

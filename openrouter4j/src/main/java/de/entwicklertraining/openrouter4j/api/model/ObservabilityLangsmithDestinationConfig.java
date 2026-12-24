@@ -22,13 +22,13 @@ public final class ObservabilityLangsmithDestinationConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "apiKey") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code apiKey}, or {@code null} when absent
+     * @return JSON field {@code apiKey}, {@code null} (a list or map: empty) when absent
      */
     public String apiKey() {
         return get("apiKey", Json::string);
@@ -37,7 +37,7 @@ public final class ObservabilityLangsmithDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code endpoint}, or {@code null} when absent
+     * @return JSON field {@code endpoint}, {@code null} (a list or map: empty) when absent
      */
     public String endpoint() {
         return get("endpoint", Json::string);
@@ -46,16 +46,16 @@ public final class ObservabilityLangsmithDestinationConfig extends JsonValue {
     /**
      * Custom HTTP headers to include in requests to this destination.
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     /**
      * The name for this project, such as pr-openrouter-demo. Defaults to "main" if not set.
      *
-     * @return JSON field {@code project}, or {@code null} when absent
+     * @return JSON field {@code project}, {@code null} (a list or map: empty) when absent
      */
     public String project() {
         return get("project", Json::string);
@@ -64,7 +64,7 @@ public final class ObservabilityLangsmithDestinationConfig extends JsonValue {
     /**
      * Required for org-scoped API keys. Find this in your LangSmith workspace settings.
      *
-     * @return JSON field {@code workspaceId}, or {@code null} when absent
+     * @return JSON field {@code workspaceId}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspaceId", Json::string);
@@ -100,6 +100,12 @@ public final class ObservabilityLangsmithDestinationConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code headers}. Custom HTTP headers to include in requests to this destination. */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
+            return this;
+        }
+
         /** Sets {@code project}. The name for this project, such as pr-openrouter-demo. Defaults to "main" if not set. */
         public Builder project(String value) {
             Json.put(json, "project", value);
@@ -122,7 +128,7 @@ public final class ObservabilityLangsmithDestinationConfig extends JsonValue {
 
             Json.require(json, "apiKey");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

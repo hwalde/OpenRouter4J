@@ -28,25 +28,25 @@ public final class MessagesRequestToolsItemWebSearch20250305 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code allowed_domains}, or {@code null} when absent
+     * @return JSON field {@code allowed_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedDomains() {
-        return get("allowed_domains", Json.list(Json::string));
+        return getList("allowed_domains", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code blocked_domains}, or {@code null} when absent
+     * @return JSON field {@code blocked_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> blockedDomains() {
-        return get("blocked_domains", Json.list(Json::string));
+        return getList("blocked_domains", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheControlDirective cacheControl() {
         return get("cache_control", AnthropicCacheControlDirective::of);
@@ -55,7 +55,7 @@ public final class MessagesRequestToolsItemWebSearch20250305 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_uses}, or {@code null} when absent
+     * @return JSON field {@code max_uses}, {@code null} (a list or map: empty) when absent
      */
     public Long maxUses() {
         return get("max_uses", Json::integer);
@@ -64,7 +64,7 @@ public final class MessagesRequestToolsItemWebSearch20250305 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -73,7 +73,7 @@ public final class MessagesRequestToolsItemWebSearch20250305 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -82,7 +82,7 @@ public final class MessagesRequestToolsItemWebSearch20250305 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code user_location}, or {@code null} when absent
+     * @return JSON field {@code user_location}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicWebSearchToolUserLocation userLocation() {
         return get("user_location", AnthropicWebSearchToolUserLocation::of);
@@ -114,6 +114,12 @@ public final class MessagesRequestToolsItemWebSearch20250305 extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_domains}.  */
+        public Builder addAllowedDomain(String value) {
+            Json.add(json, "allowed_domains", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code allowed_domains}. */
         public Builder allowedDomainsNull() {
             json.put("allowed_domains", JSONObject.NULL);
@@ -129,6 +135,12 @@ public final class MessagesRequestToolsItemWebSearch20250305 extends JsonValue {
         /** Sets {@code blocked_domains}.  */
         public Builder blockedDomains(String... values) {
             Json.put(json, "blocked_domains", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code blocked_domains}.  */
+        public Builder addBlockedDomain(String value) {
+            Json.add(json, "blocked_domains", value);
             return this;
         }
 
@@ -210,7 +222,7 @@ public final class MessagesRequestToolsItemWebSearch20250305 extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

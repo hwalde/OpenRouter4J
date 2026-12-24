@@ -22,22 +22,22 @@ public final class ListScimGroupMappingsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "total_count") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ScimGroupMapping> data() {
-        return get("data", Json.list(ScimGroupMapping::of));
+        return getList("data", Json.list(ScimGroupMapping::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return get("total_count", Json::integer);
@@ -67,6 +67,18 @@ public final class ListScimGroupMappingsResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(ScimGroupMapping value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnaryOperator<ScimGroupMapping.Builder> spec) {
+            Json.add(json, "data", spec.apply(ScimGroupMapping.builder()).build());
+            return this;
+        }
+
         /** Sets {@code total_count}.  */
         public Builder totalCount(Long value) {
             Json.put(json, "total_count", value);
@@ -91,7 +103,7 @@ public final class ListScimGroupMappingsResponse extends JsonValue {
 
             Json.require(json, "total_count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

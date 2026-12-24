@@ -28,16 +28,16 @@ public final class CodeInterpreterServerToolContainerAuto extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code file_ids}, or {@code null} when absent
+     * @return JSON field {@code file_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> fileIds() {
-        return get("file_ids", Json.list(Json::string));
+        return getList("file_ids", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code memory_limit}, or {@code null} when absent
+     * @return JSON field {@code memory_limit}, {@code null} (a list or map: empty) when absent
      */
     public String memoryLimit() {
         return get("memory_limit", Json::string);
@@ -46,7 +46,7 @@ public final class CodeInterpreterServerToolContainerAuto extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -74,6 +74,12 @@ public final class CodeInterpreterServerToolContainerAuto extends JsonValue {
         /** Sets {@code file_ids}.  */
         public Builder fileIds(String... values) {
             Json.put(json, "file_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code file_ids}.  */
+        public Builder addFileId(String value) {
+            Json.add(json, "file_ids", value);
             return this;
         }
 
@@ -105,7 +111,7 @@ public final class CodeInterpreterServerToolContainerAuto extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

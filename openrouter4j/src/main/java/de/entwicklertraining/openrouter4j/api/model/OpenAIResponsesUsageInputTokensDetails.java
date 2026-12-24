@@ -22,13 +22,13 @@ public final class OpenAIResponsesUsageInputTokensDetails extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "cached_tokens") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cache_write_tokens}, or {@code null} when absent
+     * @return JSON field {@code cache_write_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long cacheWriteTokens() {
         return get("cache_write_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class OpenAIResponsesUsageInputTokensDetails extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_write_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code cache_write_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public CacheWriteTokensDetails cacheWriteTokensDetails() {
         return get("cache_write_tokens_details", CacheWriteTokensDetails::of);
@@ -46,7 +46,7 @@ public final class OpenAIResponsesUsageInputTokensDetails extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cached_tokens}, or {@code null} when absent
+     * @return JSON field {@code cached_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long cachedTokens() {
         return get("cached_tokens", Json::integer);
@@ -122,7 +122,7 @@ public final class OpenAIResponsesUsageInputTokensDetails extends JsonValue {
 
             Json.require(json, "cached_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

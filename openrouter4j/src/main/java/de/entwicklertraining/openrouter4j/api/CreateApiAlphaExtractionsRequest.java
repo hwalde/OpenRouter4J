@@ -75,9 +75,81 @@ public final class CreateApiAlphaExtractionsRequest extends OpenRouterRequest<Cr
             return this;
         }
 
+        /** Adds one entry to {@code assets}. Assets keyed by reference string. Write a reference wherever the asset belongs in `state` or a field `instructions`; every asset must be referenced at least once, unless `state` is empty or omitted, in which case the assets are read without a reference. A `state` that is exactly the sole asset's key carries no text of its own and is read as file-only. A model that reads either text or a document per request, not both (ScaleDown Extract with a PDF), takes that form or an empty or omitted `state`: any other text around the key is state text and is rejected with 400. */
+        public Builder addAsset(String key, ExtractionAsset value) {
+            Json.entry(json, "assets", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code assets}. Assets keyed by reference string. Write a reference wherever the asset belongs in `state` or a field `instructions`; every asset must be referenced at least once, unless `state` is empty or omitted, in which case the assets are read without a reference. A `state` that is exactly the sole asset's key carries no text of its own and is read as file-only. A model that reads either text or a document per request, not both (ScaleDown Extract with a PDF), takes that form or an empty or omitted `state`: any other text around the key is state text and is rejected with 400. */
+        public Builder addAsset(String key, UnaryOperator<ExtractionAsset.Builder> spec) {
+            Json.entry(json, "assets", key, spec.apply(ExtractionAsset.builder()).build());
+            return this;
+        }
+
         /** Sets {@code fields}. Map of field name to typed field spec. */
         public Builder fields(Map<String, ExtractionsRequestFieldsValue> value) {
             Json.put(json, "fields", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionsRequestFieldsValue value) {
+            Json.entry(json, "fields", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionTextField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionNumberField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionDateField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionTimeField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionDatetimeField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionDurationField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionListField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionEstimateField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionForecastField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
             return this;
         }
 

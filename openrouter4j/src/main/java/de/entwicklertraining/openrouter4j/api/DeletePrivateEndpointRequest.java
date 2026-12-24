@@ -73,6 +73,12 @@ public final class DeletePrivateEndpointRequest extends OpenRouterRequest<Delete
             return this;
         }
 
+        /** Query parameter {@code draft_only}. When `true`, only delete the endpoint if it is still a draft (409 otherwise). */
+        public Builder draftOnly(boolean value) {
+            query.put("draft_only", value);
+            return this;
+        }
+
         /** Sets any request header; {@code null} removes it. */
         public Builder header(String name, String value) {
             if (value == null) {

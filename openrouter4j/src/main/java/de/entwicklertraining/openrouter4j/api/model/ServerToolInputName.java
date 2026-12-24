@@ -22,31 +22,31 @@ public final class ServerToolInputName extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "api_formats") && Json.has(raw, "output_names") && Json.has(raw, "type") && raw != null;
     }
 
     /**
      * API formats that accept this spelling in `tools[].type`
      *
-     * @return JSON field {@code api_formats}, or {@code null} when absent
+     * @return JSON field {@code api_formats}, {@code null} (a list or map: empty) when absent
      */
     public List<String> apiFormats() {
-        return get("api_formats", Json.list(Json::string));
+        return getList("api_formats", Json.list(Json::string));
     }
 
     /**
      * What the call surfaces as on each accepting API format when requested under this spelling; a format is absent when the call is not visible to the caller
      *
-     * @return JSON field {@code output_names}, or {@code null} when absent
+     * @return JSON field {@code output_names}, {@code null} (a list or map: empty) when absent
      */
     public List<ServerToolOutputName> outputNames() {
-        return get("output_names", Json.list(ServerToolOutputName::of));
+        return getList("output_names", Json.list(ServerToolOutputName::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -76,6 +76,12 @@ public final class ServerToolInputName extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code api_formats}. API formats that accept this spelling in `tools[].type` */
+        public Builder addApiFormat(String value) {
+            Json.add(json, "api_formats", value);
+            return this;
+        }
+
         /** Sets {@code output_names}. What the call surfaces as on each accepting API format when requested under this spelling; a format is absent when the call is not visible to the caller */
         public Builder outputNames(List<ServerToolOutputName> value) {
             Json.put(json, "output_names", value);
@@ -85,6 +91,18 @@ public final class ServerToolInputName extends JsonValue {
         /** Sets {@code output_names}. What the call surfaces as on each accepting API format when requested under this spelling; a format is absent when the call is not visible to the caller */
         public Builder outputNames(ServerToolOutputName... values) {
             Json.put(json, "output_names", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_names}. What the call surfaces as on each accepting API format when requested under this spelling; a format is absent when the call is not visible to the caller */
+        public Builder addOutputName(ServerToolOutputName value) {
+            Json.add(json, "output_names", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code output_names}. What the call surfaces as on each accepting API format when requested under this spelling; a format is absent when the call is not visible to the caller */
+        public Builder addOutputName(UnaryOperator<ServerToolOutputName.Builder> spec) {
+            Json.add(json, "output_names", spec.apply(ServerToolOutputName.builder()).build());
             return this;
         }
 
@@ -108,7 +126,7 @@ public final class ServerToolInputName extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class Workspace extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created_at") && Json.has(raw, "created_by") && Json.has(raw, "default_guardrail_id") && Json.has(raw, "description") && Json.has(raw, "id") && Json.has(raw, "name") && Json.has(raw, "slug") && Json.has(raw, "updated_at") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code api_key_tag_policy}, or {@code null} when absent
+     * @return JSON field {@code api_key_tag_policy}, {@code null} (a list or map: empty) when absent
      */
     public WorkspaceApiKeyTagPolicy apiKeyTagPolicy() {
         return get("api_key_tag_policy", WorkspaceApiKeyTagPolicy::of);
@@ -37,7 +37,7 @@ public final class Workspace extends JsonValue {
     /**
      * ISO 8601 timestamp of when the workspace was created
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -46,7 +46,7 @@ public final class Workspace extends JsonValue {
     /**
      * User ID of the workspace creator
      *
-     * @return JSON field {@code created_by}, or {@code null} when absent
+     * @return JSON field {@code created_by}, {@code null} (a list or map: empty) when absent
      */
     public String createdBy() {
         return get("created_by", Json::string);
@@ -55,7 +55,7 @@ public final class Workspace extends JsonValue {
     /**
      * Deterministic ID derived from the workspace ID. The default guardrail is materialized when its configuration is first written.
      *
-     * @return JSON field {@code default_guardrail_id}, or {@code null} when absent
+     * @return JSON field {@code default_guardrail_id}, {@code null} (a list or map: empty) when absent
      */
     public String defaultGuardrailId() {
         return get("default_guardrail_id", Json::string);
@@ -64,7 +64,7 @@ public final class Workspace extends JsonValue {
     /**
      * Default image model for this workspace
      *
-     * @return JSON field {@code default_image_model}, or {@code null} when absent
+     * @return JSON field {@code default_image_model}, {@code null} (a list or map: empty) when absent
      */
     public String defaultImageModel() {
         return get("default_image_model", Json::string);
@@ -73,7 +73,7 @@ public final class Workspace extends JsonValue {
     /**
      * Default provider sort preference (price, throughput, latency, exacto)
      *
-     * @return JSON field {@code default_provider_sort}, or {@code null} when absent
+     * @return JSON field {@code default_provider_sort}, {@code null} (a list or map: empty) when absent
      */
     public String defaultProviderSort() {
         return get("default_provider_sort", Json::string);
@@ -82,7 +82,7 @@ public final class Workspace extends JsonValue {
     /**
      * Default text model for this workspace
      *
-     * @return JSON field {@code default_text_model}, or {@code null} when absent
+     * @return JSON field {@code default_text_model}, {@code null} (a list or map: empty) when absent
      */
     public String defaultTextModel() {
         return get("default_text_model", Json::string);
@@ -91,7 +91,7 @@ public final class Workspace extends JsonValue {
     /**
      * Description of the workspace
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -100,16 +100,16 @@ public final class Workspace extends JsonValue {
     /**
      * OpenRouter server tools (e.g. openrouter:web_search) that requests in this workspace may not invoke. Null means no tools are disabled.
      *
-     * @return JSON field {@code disabled_server_tools}, or {@code null} when absent
+     * @return JSON field {@code disabled_server_tools}, {@code null} (a list or map: empty) when absent
      */
     public List<String> disabledServerTools() {
-        return get("disabled_server_tools", Json.list(Json::string));
+        return getList("disabled_server_tools", Json.list(Json::string));
     }
 
     /**
      * Unique identifier for the workspace
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -118,7 +118,7 @@ public final class Workspace extends JsonValue {
     /**
      * Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
      *
-     * @return JSON field {@code include_byok_in_budgets}, or {@code null} when absent
+     * @return JSON field {@code include_byok_in_budgets}, {@code null} (a list or map: empty) when absent
      */
     public Boolean includeByokInBudgets() {
         return get("include_byok_in_budgets", Json::bool);
@@ -127,16 +127,16 @@ public final class Workspace extends JsonValue {
     /**
      * API key IDs used to filter I/O logging. Null means all keys are logged. Omitted without access to workspace settings and API key identifiers.
      *
-     * @return JSON field {@code io_logging_api_key_ids}, or {@code null} when absent
+     * @return JSON field {@code io_logging_api_key_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<Long> ioLoggingApiKeyIds() {
-        return get("io_logging_api_key_ids", Json.list(Json::integer));
+        return getList("io_logging_api_key_ids", Json.list(Json::integer));
     }
 
     /**
      * Sampling rate for I/O logging (0.0001-1). 1 means 100% of requests are logged.
      *
-     * @return JSON field {@code io_logging_sampling_rate}, or {@code null} when absent
+     * @return JSON field {@code io_logging_sampling_rate}, {@code null} (a list or map: empty) when absent
      */
     public Double ioLoggingSamplingRate() {
         return get("io_logging_sampling_rate", Json::number);
@@ -145,7 +145,7 @@ public final class Workspace extends JsonValue {
     /**
      * Whether data discount logging is enabled for this workspace
      *
-     * @return JSON field {@code is_data_discount_logging_enabled}, or {@code null} when absent
+     * @return JSON field {@code is_data_discount_logging_enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isDataDiscountLoggingEnabled() {
         return get("is_data_discount_logging_enabled", Json::bool);
@@ -154,7 +154,7 @@ public final class Workspace extends JsonValue {
     /**
      * Whether broadcast is enabled for this workspace
      *
-     * @return JSON field {@code is_observability_broadcast_enabled}, or {@code null} when absent
+     * @return JSON field {@code is_observability_broadcast_enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isObservabilityBroadcastEnabled() {
         return get("is_observability_broadcast_enabled", Json::bool);
@@ -163,7 +163,7 @@ public final class Workspace extends JsonValue {
     /**
      * Whether private logging is enabled for this workspace
      *
-     * @return JSON field {@code is_observability_io_logging_enabled}, or {@code null} when absent
+     * @return JSON field {@code is_observability_io_logging_enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isObservabilityIoLoggingEnabled() {
         return get("is_observability_io_logging_enabled", Json::bool);
@@ -172,7 +172,7 @@ public final class Workspace extends JsonValue {
     /**
      * Name of the workspace
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -181,7 +181,7 @@ public final class Workspace extends JsonValue {
     /**
      * Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.
      *
-     * @return JSON field {@code shadow_api_key_hash}, or {@code null} when absent
+     * @return JSON field {@code shadow_api_key_hash}, {@code null} (a list or map: empty) when absent
      */
     public String shadowApiKeyHash() {
         return get("shadow_api_key_hash", Json::string);
@@ -190,7 +190,7 @@ public final class Workspace extends JsonValue {
     /**
      * URL-friendly slug for the workspace
      *
-     * @return JSON field {@code slug}, or {@code null} when absent
+     * @return JSON field {@code slug}, {@code null} (a list or map: empty) when absent
      */
     public String slug() {
         return get("slug", Json::string);
@@ -199,7 +199,7 @@ public final class Workspace extends JsonValue {
     /**
      * ISO 8601 timestamp of when the workspace was last updated
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -313,6 +313,12 @@ public final class Workspace extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code disabled_server_tools}. OpenRouter server tools (e.g. openrouter:web_search) that requests in this workspace may not invoke. Null means no tools are disabled. */
+        public Builder addDisabledServerTool(String value) {
+            Json.add(json, "disabled_server_tools", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code disabled_server_tools}. */
         public Builder disabledServerToolsNull() {
             json.put("disabled_server_tools", JSONObject.NULL);
@@ -346,6 +352,12 @@ public final class Workspace extends JsonValue {
         /** Sets {@code io_logging_api_key_ids}. API key IDs used to filter I/O logging. Null means all keys are logged. Omitted without access to workspace settings and API key identifiers. */
         public Builder ioLoggingApiKeyIds(Long... values) {
             Json.put(json, "io_logging_api_key_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code io_logging_api_key_ids}. API key IDs used to filter I/O logging. Null means all keys are logged. Omitted without access to workspace settings and API key identifiers. */
+        public Builder addIoLoggingApiKeyId(Long value) {
+            Json.add(json, "io_logging_api_key_ids", value);
             return this;
         }
 
@@ -463,7 +475,7 @@ public final class Workspace extends JsonValue {
 
             Json.require(json, "updated_at");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

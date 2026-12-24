@@ -22,13 +22,13 @@ public final class MessagesMessageParam extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "content") && Json.has(raw, "role") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code clear_at}, or {@code null} when absent
+     * @return JSON field {@code clear_at}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicSystemClearAt clearAt() {
         return get("clear_at", AnthropicSystemClearAt::of);
@@ -37,7 +37,7 @@ public final class MessagesMessageParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public MessagesMessageParamContent content() {
         return get("content", MessagesMessageParamContent::of);
@@ -46,7 +46,7 @@ public final class MessagesMessageParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_config}, or {@code null} when absent
+     * @return JSON field {@code output_config}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicMessageOutputConfig outputConfig() {
         return get("output_config", AnthropicMessageOutputConfig::of);
@@ -55,7 +55,7 @@ public final class MessagesMessageParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -104,14 +104,14 @@ public final class MessagesMessageParam extends JsonValue {
         }
 
         /** Sets {@code content}.  */
-        public Builder content(List<MessagesMessageParamContentListItem> value) {
-            Json.put(json, "content", MessagesMessageParamContent.ofListMessagesMessageParamContentListItem(value));
+        public Builder content(List<MessagesMessageParamContentObjectListItem> value) {
+            Json.put(json, "content", MessagesMessageParamContent.ofListMessagesMessageParamContentObjectListItem(value));
             return this;
         }
 
         /** Sets {@code content}.  */
-        public Builder content(MessagesMessageParamContentListItem... values) {
-            Json.put(json, "content", MessagesMessageParamContent.ofListMessagesMessageParamContentListItem(java.util.Arrays.asList(values)));
+        public Builder content(MessagesMessageParamContentObjectListItem... values) {
+            Json.put(json, "content", MessagesMessageParamContent.ofListMessagesMessageParamContentObjectListItem(java.util.Arrays.asList(values)));
             return this;
         }
 
@@ -151,7 +151,7 @@ public final class MessagesMessageParam extends JsonValue {
 
             Json.require(json, "role");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

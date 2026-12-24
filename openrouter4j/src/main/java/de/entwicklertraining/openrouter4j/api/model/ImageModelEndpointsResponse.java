@@ -22,22 +22,22 @@ public final class ImageModelEndpointsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "endpoints") && Json.has(raw, "id") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code endpoints}, or {@code null} when absent
+     * @return JSON field {@code endpoints}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageEndpoint> endpoints() {
-        return get("endpoints", Json.list(ImageEndpoint::of));
+        return getList("endpoints", Json.list(ImageEndpoint::of));
     }
 
     /**
      * Model slug
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -67,6 +67,18 @@ public final class ImageModelEndpointsResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code endpoints}.  */
+        public Builder addEndpoint(ImageEndpoint value) {
+            Json.add(json, "endpoints", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code endpoints}.  */
+        public Builder addEndpoint(UnaryOperator<ImageEndpoint.Builder> spec) {
+            Json.add(json, "endpoints", spec.apply(ImageEndpoint.builder()).build());
+            return this;
+        }
+
         /** Sets {@code id}. Model slug */
         public Builder id(String value) {
             Json.put(json, "id", value);
@@ -85,7 +97,7 @@ public final class ImageModelEndpointsResponse extends JsonValue {
 
             Json.require(json, "id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

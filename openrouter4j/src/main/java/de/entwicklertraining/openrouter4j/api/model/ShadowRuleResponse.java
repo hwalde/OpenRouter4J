@@ -22,13 +22,13 @@ public final class ShadowRuleResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && raw != null;
     }
 
     /**
      * The shadow rule.
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public ShadowRule data() {
         return get("data", ShadowRule::of);
@@ -68,7 +68,7 @@ public final class ShadowRuleResponse extends JsonValue {
 
             Json.require(json, "data");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

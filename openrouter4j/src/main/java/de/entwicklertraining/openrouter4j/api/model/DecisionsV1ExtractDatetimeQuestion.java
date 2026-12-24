@@ -28,7 +28,7 @@ public final class DecisionsV1ExtractDatetimeQuestion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code criteria}, or {@code null} when absent
+     * @return JSON field {@code criteria}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsV1ExtractDatetimeQuestionCriteria criteria() {
         return get("criteria", DecisionsV1ExtractDatetimeQuestionCriteria::of);
@@ -37,7 +37,7 @@ public final class DecisionsV1ExtractDatetimeQuestion extends JsonValue {
     /**
      * What the answer should contain.
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public String instructions() {
         return get("instructions", Json::string);
@@ -46,7 +46,7 @@ public final class DecisionsV1ExtractDatetimeQuestion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -99,7 +99,7 @@ public final class DecisionsV1ExtractDatetimeQuestion extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

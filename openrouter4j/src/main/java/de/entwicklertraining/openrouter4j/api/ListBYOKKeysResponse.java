@@ -25,16 +25,16 @@ public final class ListBYOKKeysResponse extends OpenRouterResponse<ListBYOKKeysR
     /**
      * List of BYOK credentials.
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<BYOKKey> data() {
-        return Json.get(json, "data", Json.list(BYOKKey::of));
+        return Json.getList(json, "data", Json.list(BYOKKey::of));
     }
 
     /**
      * Total number of BYOK credentials matching the filters.
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return Json.get(json, "total_count", Json::integer);

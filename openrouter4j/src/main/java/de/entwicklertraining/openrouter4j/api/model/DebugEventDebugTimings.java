@@ -22,13 +22,13 @@ public final class DebugEventDebugTimings extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "epoch_ms") && Json.has(raw, "event") && Json.has(raw, "start_ms") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code epoch_ms}, or {@code null} when absent
+     * @return JSON field {@code epoch_ms}, {@code null} (a list or map: empty) when absent
      */
     public Long epochMs() {
         return get("epoch_ms", Json::integer);
@@ -37,7 +37,7 @@ public final class DebugEventDebugTimings extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code event}, or {@code null} when absent
+     * @return JSON field {@code event}, {@code null} (a list or map: empty) when absent
      */
     public String event() {
         return get("event", Json::string);
@@ -46,7 +46,7 @@ public final class DebugEventDebugTimings extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code start_ms}, or {@code null} when absent
+     * @return JSON field {@code start_ms}, {@code null} (a list or map: empty) when absent
      */
     public Long startMs() {
         return get("start_ms", Json::integer);
@@ -108,7 +108,7 @@ public final class DebugEventDebugTimings extends JsonValue {
 
             Json.require(json, "start_ms");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

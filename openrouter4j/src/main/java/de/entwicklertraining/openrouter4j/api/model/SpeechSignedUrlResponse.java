@@ -22,13 +22,13 @@ public final class SpeechSignedUrlResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "expires_at") && Json.has(raw, "media_type") && Json.has(raw, "url") && raw != null;
     }
 
     /**
      * Unix timestamp (seconds) when the signed download URL expires.
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public Long expiresAt() {
         return get("expires_at", Json::integer);
@@ -37,7 +37,7 @@ public final class SpeechSignedUrlResponse extends JsonValue {
     /**
      * MIME type of the generated audio (for example `audio/mpeg` for mp3 or `audio/pcm;rate=24000;channels=1` for pcm).
      *
-     * @return JSON field {@code media_type}, or {@code null} when absent
+     * @return JSON field {@code media_type}, {@code null} (a list or map: empty) when absent
      */
     public String mediaType() {
         return get("media_type", Json::string);
@@ -46,7 +46,7 @@ public final class SpeechSignedUrlResponse extends JsonValue {
     /**
      * Signed download URL for the generated audio, valid until `expires_at` (up to 24 hours).
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -102,7 +102,7 @@ public final class SpeechSignedUrlResponse extends JsonValue {
 
             Json.require(json, "url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class VaultEffectiveSecret extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created_at") && Json.has(raw, "fingerprint") && Json.has(raw, "hosts") && Json.has(raw, "name") && Json.has(raw, "scope") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -37,7 +37,7 @@ public final class VaultEffectiveSecret extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code fingerprint}, or {@code null} when absent
+     * @return JSON field {@code fingerprint}, {@code null} (a list or map: empty) when absent
      */
     public String fingerprint() {
         return get("fingerprint", Json::string);
@@ -46,16 +46,16 @@ public final class VaultEffectiveSecret extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code hosts}, or {@code null} when absent
+     * @return JSON field {@code hosts}, {@code null} (a list or map: empty) when absent
      */
     public List<String> hosts() {
-        return get("hosts", Json.list(Json::string));
+        return getList("hosts", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -64,7 +64,7 @@ public final class VaultEffectiveSecret extends JsonValue {
     /**
      * Where the delivered secret is stored: `intern` for the intern's own vault, `attached` for a vault attached to the intern, `workspace` for the workspace vault.
      *
-     * @return JSON field {@code scope}, or {@code null} when absent
+     * @return JSON field {@code scope}, {@code null} (a list or map: empty) when absent
      */
     public String scope() {
         return get("scope", Json::string);
@@ -112,6 +112,12 @@ public final class VaultEffectiveSecret extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code hosts}.  */
+        public Builder addHost(String value) {
+            Json.add(json, "hosts", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code hosts}. */
         public Builder hostsNull() {
             json.put("hosts", JSONObject.NULL);
@@ -148,7 +154,7 @@ public final class VaultEffectiveSecret extends JsonValue {
 
             Json.require(json, "scope");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

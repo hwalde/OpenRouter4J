@@ -28,7 +28,7 @@ public final class NamespaceTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -37,7 +37,7 @@ public final class NamespaceTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -46,16 +46,16 @@ public final class NamespaceTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tools}, or {@code null} when absent
+     * @return JSON field {@code tools}, {@code null} (a list or map: empty) when absent
      */
     public List<NamespaceToolToolsItem> tools() {
-        return get("tools", Json.list(NamespaceToolToolsItem::of));
+        return getList("tools", Json.list(NamespaceToolToolsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -98,6 +98,24 @@ public final class NamespaceTool extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(NamespaceToolToolsItem value) {
+            Json.add(json, "tools", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(NamespaceFunctionTool value) {
+            Json.add(json, "tools", NamespaceToolToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(CustomTool value) {
+            Json.add(json, "tools", NamespaceToolToolsItem.of(value));
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -120,7 +138,7 @@ public final class NamespaceTool extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

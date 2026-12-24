@@ -22,13 +22,13 @@ public final class GetFilesUsageResult extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "limit_bytes") && Json.has(raw, "used_bytes") && Json.has(raw, "workspace") && raw != null;
     }
 
     /**
      * Entity storage cap in bytes; `null` when the entity has no cap.
      *
-     * @return JSON field {@code limit_bytes}, or {@code null} when absent
+     * @return JSON field {@code limit_bytes}, {@code null} (a list or map: empty) when absent
      */
     public Long limitBytes() {
         return get("limit_bytes", Json::integer);
@@ -37,7 +37,7 @@ public final class GetFilesUsageResult extends JsonValue {
     /**
      * Bytes stored across every workspace of the entity.
      *
-     * @return JSON field {@code used_bytes}, or {@code null} when absent
+     * @return JSON field {@code used_bytes}, {@code null} (a list or map: empty) when absent
      */
     public Long usedBytes() {
         return get("used_bytes", Json::integer);
@@ -46,7 +46,7 @@ public final class GetFilesUsageResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code workspace}, or {@code null} when absent
+     * @return JSON field {@code workspace}, {@code null} (a list or map: empty) when absent
      */
     public GetFilesUsageResultWorkspace workspace() {
         return get("workspace", GetFilesUsageResultWorkspace::of);
@@ -120,7 +120,7 @@ public final class GetFilesUsageResult extends JsonValue {
 
             Json.require(json, "workspace");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

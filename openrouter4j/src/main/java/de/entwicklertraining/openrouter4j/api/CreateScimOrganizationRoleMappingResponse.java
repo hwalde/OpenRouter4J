@@ -25,7 +25,7 @@ public final class CreateScimOrganizationRoleMappingResponse extends OpenRouterR
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public ScimOrganizationRoleMapping data() {
         return Json.get(json, "data", ScimOrganizationRoleMapping::of);

@@ -22,13 +22,13 @@ public final class ObservabilityRampDestinationConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "apiKey") && raw != null;
     }
 
     /**
      * Generate this in your Ramp integration settings.
      *
-     * @return JSON field {@code apiKey}, or {@code null} when absent
+     * @return JSON field {@code apiKey}, {@code null} (a list or map: empty) when absent
      */
     public String apiKey() {
         return get("apiKey", Json::string);
@@ -37,7 +37,7 @@ public final class ObservabilityRampDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code baseUrl}, or {@code null} when absent
+     * @return JSON field {@code baseUrl}, {@code null} (a list or map: empty) when absent
      */
     public String baseUrl() {
         return get("baseUrl", Json::string);
@@ -46,10 +46,10 @@ public final class ObservabilityRampDestinationConfig extends JsonValue {
     /**
      * Custom HTTP headers to include in requests to Ramp.
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     public static Builder builder() {
@@ -82,6 +82,12 @@ public final class ObservabilityRampDestinationConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code headers}. Custom HTTP headers to include in requests to Ramp. */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -92,7 +98,7 @@ public final class ObservabilityRampDestinationConfig extends JsonValue {
 
             Json.require(json, "apiKey");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -25,7 +25,7 @@ public final class DeleteBatchResponse extends OpenRouterResponse<DeleteBatchReq
     /**
      *
      *
-     * @return JSON field {@code deletion}, or {@code null} when absent
+     * @return JSON field {@code deletion}, {@code null} (a list or map: empty) when absent
      */
     public BatchDeletionTargets deletion() {
         return Json.get(json, "deletion", BatchDeletionTargets::of);
@@ -34,7 +34,7 @@ public final class DeleteBatchResponse extends OpenRouterResponse<DeleteBatchReq
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return Json.get(json, "id", Json::string);
@@ -43,7 +43,7 @@ public final class DeleteBatchResponse extends OpenRouterResponse<DeleteBatchReq
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return Json.get(json, "object", Json::string);

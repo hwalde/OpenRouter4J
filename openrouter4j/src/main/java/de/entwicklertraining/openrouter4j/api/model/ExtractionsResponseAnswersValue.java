@@ -114,4 +114,29 @@ public final class ExtractionsResponseAnswersValue extends JsonValue {
     public ExtractionForecastAnswer asExtractionForecastAnswer() {
         return Json.<ExtractionForecastAnswer>as(raw(), ExtractionForecastAnswer::matches, ExtractionForecastAnswer::of);
     }
+
+    /** @return JSON field {@code confidence}, which every form has, or {@code null} when absent */
+    public Double confidence() {
+        return get("confidence", Json::number);
+    }
+
+    /** @return JSON field {@code p_null}, which every form has, or {@code null} when absent */
+    public Double pNull() {
+        return get("p_null", Json::number);
+    }
+
+    /** @return JSON field {@code source}, which every form has, or {@code null} when absent */
+    public String source() {
+        return get("source", Json::string);
+    }
+
+    /** @return JSON field {@code spell_confidence}, which every form has, or {@code null} when absent */
+    public Double spellConfidence() {
+        return get("spell_confidence", Json::number);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

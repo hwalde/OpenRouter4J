@@ -28,7 +28,7 @@ public final class DecisionsChoiceAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code choice}, or {@code null} when absent
+     * @return JSON field {@code choice}, {@code null} (a list or map: empty) when absent
      */
     public String choice() {
         return get("choice", Json::string);
@@ -37,7 +37,7 @@ public final class DecisionsChoiceAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code confidence}, or {@code null} when absent
+     * @return JSON field {@code confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double confidence() {
         return get("confidence", Json::number);
@@ -46,25 +46,25 @@ public final class DecisionsChoiceAnswer extends JsonValue {
     /**
      * Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.
      *
-     * @return JSON field {@code evidence}, or {@code null} when absent
+     * @return JSON field {@code evidence}, {@code null} (a list or map: empty) when absent
      */
     public List<DecisionsEvidence> evidence() {
-        return get("evidence", Json.list(DecisionsEvidence::of));
+        return getList("evidence", Json.list(DecisionsEvidence::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code probabilities}, or {@code null} when absent
+     * @return JSON field {@code probabilities}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Double> probabilities() {
-        return get("probabilities", Json.map(Json::number));
+        return getMap("probabilities", Json.map(Json::number));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -113,9 +113,27 @@ public final class DecisionsChoiceAnswer extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code evidence}. Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts. */
+        public Builder addEvidence(DecisionsEvidence value) {
+            Json.add(json, "evidence", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code evidence}. Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts. */
+        public Builder addEvidence(UnaryOperator<DecisionsEvidence.Builder> spec) {
+            Json.add(json, "evidence", spec.apply(DecisionsEvidence.builder()).build());
+            return this;
+        }
+
         /** Sets {@code probabilities}.  */
         public Builder probabilities(Map<String, Double> value) {
             Json.put(json, "probabilities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code probabilities}.  */
+        public Builder addProbability(String key, Double value) {
+            Json.entry(json, "probabilities", key, value);
             return this;
         }
 
@@ -137,7 +155,7 @@ public final class DecisionsChoiceAnswer extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

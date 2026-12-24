@@ -28,7 +28,7 @@ public final class UpdateKeysBody extends JsonValue {
     /**
      * Whether to disable the API key
      *
-     * @return JSON field {@code disabled}, or {@code null} when absent
+     * @return JSON field {@code disabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean disabled() {
         return get("disabled", Json::bool);
@@ -37,7 +37,7 @@ public final class UpdateKeysBody extends JsonValue {
     /**
      * Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
      *
-     * @return JSON field {@code include_byok_in_limit}, or {@code null} when absent
+     * @return JSON field {@code include_byok_in_limit}, {@code null} (a list or map: empty) when absent
      */
     public Boolean includeByokInLimit() {
         return get("include_byok_in_limit", Json::bool);
@@ -46,7 +46,7 @@ public final class UpdateKeysBody extends JsonValue {
     /**
      * New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
      *
-     * @return JSON field {@code limit}, or {@code null} when absent
+     * @return JSON field {@code limit}, {@code null} (a list or map: empty) when absent
      */
     public Double limit() {
         return get("limit", Json::number);
@@ -55,7 +55,7 @@ public final class UpdateKeysBody extends JsonValue {
     /**
      * New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday.
      *
-     * @return JSON field {@code limit_reset}, or {@code null} when absent
+     * @return JSON field {@code limit_reset}, {@code null} (a list or map: empty) when absent
      */
     public String limitReset() {
         return get("limit_reset", Json::string);
@@ -64,7 +64,7 @@ public final class UpdateKeysBody extends JsonValue {
     /**
      * New name for the API key
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -73,16 +73,16 @@ public final class UpdateKeysBody extends JsonValue {
     /**
      * Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
      *
-     * @return JSON field {@code tags}, or {@code null} when absent
+     * @return JSON field {@code tags}, {@code null} (a list or map: empty) when absent
      */
     public List<UpdateKeysBodyTagsItem> tags() {
-        return get("tags", Json.list(UpdateKeysBodyTagsItem::of));
+        return getList("tags", Json.list(UpdateKeysBodyTagsItem::of));
     }
 
     /**
      * Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -172,6 +172,18 @@ public final class UpdateKeysBody extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tags}. Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags. */
+        public Builder addTag(UpdateKeysBodyTagsItem value) {
+            Json.add(json, "tags", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tags}. Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags. */
+        public Builder addTag(UnaryOperator<UpdateKeysBodyTagsItem.Builder> spec) {
+            Json.add(json, "tags", spec.apply(UpdateKeysBodyTagsItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code workspace_id}. Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op. */
         public Builder workspaceId(String value) {
             Json.put(json, "workspace_id", value);
@@ -186,7 +198,7 @@ public final class UpdateKeysBody extends JsonValue {
 
         public UpdateKeysBody build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

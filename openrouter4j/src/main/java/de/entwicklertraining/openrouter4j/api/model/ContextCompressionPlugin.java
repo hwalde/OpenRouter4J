@@ -28,7 +28,7 @@ public final class ContextCompressionPlugin extends JsonValue {
     /**
      * Set to false to disable the context-compression plugin for this request. Defaults to true.
      *
-     * @return JSON field {@code enabled}, or {@code null} when absent
+     * @return JSON field {@code enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enabled() {
         return get("enabled", Json::bool);
@@ -37,7 +37,7 @@ public final class ContextCompressionPlugin extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code engine}, or {@code null} when absent
+     * @return JSON field {@code engine}, {@code null} (a list or map: empty) when absent
      */
     public ContextCompressionEngine engine() {
         return get("engine", ContextCompressionEngine::of);
@@ -46,7 +46,7 @@ public final class ContextCompressionPlugin extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -105,7 +105,7 @@ public final class ContextCompressionPlugin extends JsonValue {
 
             Json.require(json, "id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

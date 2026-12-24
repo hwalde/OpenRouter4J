@@ -25,16 +25,16 @@ public final class ListRerankModelsResponse extends OpenRouterResponse<ListReran
     /**
      * List of available rerank models
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<RerankModel> data() {
-        return Json.get(json, "data", Json.list(RerankModel::of));
+        return Json.getList(json, "data", Json.list(RerankModel::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code links}, or {@code null} when absent
+     * @return JSON field {@code links}, {@code null} (a list or map: empty) when absent
      */
     public ModelsListResponseLinks links() {
         return Json.get(json, "links", ModelsListResponseLinks::of);
@@ -43,7 +43,7 @@ public final class ListRerankModelsResponse extends OpenRouterResponse<ListReran
     /**
      * Total number of models matching the query
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return Json.get(json, "total_count", Json::integer);

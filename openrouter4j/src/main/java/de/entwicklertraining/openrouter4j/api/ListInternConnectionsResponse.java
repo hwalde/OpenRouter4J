@@ -25,16 +25,16 @@ public final class ListInternConnectionsResponse extends OpenRouterResponse<List
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ListInternConnectionsResultDataItem> data() {
-        return Json.get(json, "data", Json.list(ListInternConnectionsResultDataItem::of));
+        return Json.getList(json, "data", Json.list(ListInternConnectionsResultDataItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code routing}, or {@code null} when absent
+     * @return JSON field {@code routing}, {@code null} (a list or map: empty) when absent
      */
     public VaultRoutingTable routing() {
         return Json.get(json, "routing", VaultRoutingTable::of);
@@ -43,7 +43,7 @@ public final class ListInternConnectionsResponse extends OpenRouterResponse<List
     /**
      * The routing table as the plain lines the intern reads in its instructions' Connections section, or a notice that it could not be read; null for a caller other than the intern.
      *
-     * @return JSON field {@code routing_text}, or {@code null} when absent
+     * @return JSON field {@code routing_text}, {@code null} (a list or map: empty) when absent
      */
     public String routingText() {
         return Json.get(json, "routing_text", Json::string);

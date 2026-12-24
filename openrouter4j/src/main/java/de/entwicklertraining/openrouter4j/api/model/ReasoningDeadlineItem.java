@@ -28,7 +28,7 @@ public final class ReasoningDeadlineItem extends JsonValue {
     /**
      * Replay the original ISO 8601 timestamp with all fractional digits.
      *
-     * @return JSON field {@code deadline}, or {@code null} when absent
+     * @return JSON field {@code deadline}, {@code null} (a list or map: empty) when absent
      */
     public String deadline() {
         return get("deadline", Json::string);
@@ -37,7 +37,7 @@ public final class ReasoningDeadlineItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class ReasoningDeadlineItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reason}, or {@code null} when absent
+     * @return JSON field {@code reason}, {@code null} (a list or map: empty) when absent
      */
     public String reason() {
         return get("reason", Json::string);
@@ -55,7 +55,7 @@ public final class ReasoningDeadlineItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -114,7 +114,7 @@ public final class ReasoningDeadlineItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

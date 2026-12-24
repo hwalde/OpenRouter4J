@@ -28,7 +28,7 @@ public final class OutputSubagentServerToolItem extends JsonValue {
     /**
      * EXPERIMENTAL — subject to change without notice. The `call_id` of the tool call that spawned this subagent. This id will also be included as the `subagent_id` on any `function_call` items created by the subagent. This must be returned in the request so the `function_call` can be matched with the correct subagent. A suspended `in_progress` item is announced once and never re-emitted or terminally closed — completion arrives as a new item with the same `call_id`.
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -37,7 +37,7 @@ public final class OutputSubagentServerToolItem extends JsonValue {
     /**
      * Error message when the subagent task did not produce an outcome. Set together with `status: 'failed'` on the terminal item.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -46,7 +46,7 @@ public final class OutputSubagentServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class OutputSubagentServerToolItem extends JsonValue {
     /**
      * Provider-safe function name of the specific subagent instance that produced this item (e.g. `openrouter_subagent__1`). Present only on items from non-default instances — the second and later subagent entries in the request `tools` array. The first (default) instance omits it, even when multiple subagents are configured. When a replayed item echoes this field back, the transcript rehydrates the call under that instance's tool. This identity is positional: it is derived from the index of the subagent entry in the request `tools` array, so keep the order of subagent entries stable across requests in a conversation.
      *
-     * @return JSON field {@code instance_name}, or {@code null} when absent
+     * @return JSON field {@code instance_name}, {@code null} (a list or map: empty) when absent
      */
     public String instanceName() {
         return get("instance_name", Json::string);
@@ -64,7 +64,7 @@ public final class OutputSubagentServerToolItem extends JsonValue {
     /**
      * Slug of the worker model that executed the task.
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -73,7 +73,7 @@ public final class OutputSubagentServerToolItem extends JsonValue {
     /**
      * Configured name of the subagent that executed the task (the `name` on its tool entry). Present only for named subagents; omitted for an unnamed (default) subagent.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -82,7 +82,7 @@ public final class OutputSubagentServerToolItem extends JsonValue {
     /**
      * The worker model's result (the outcome text returned to the delegating model).
      *
-     * @return JSON field {@code outcome}, or {@code null} when absent
+     * @return JSON field {@code outcome}, {@code null} (a list or map: empty) when absent
      */
     public String outcome() {
         return get("outcome", Json::string);
@@ -91,7 +91,7 @@ public final class OutputSubagentServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public FailableToolCallStatus status() {
         return get("status", FailableToolCallStatus::of);
@@ -100,7 +100,7 @@ public final class OutputSubagentServerToolItem extends JsonValue {
     /**
      * The task description the delegating model sent to the worker.
      *
-     * @return JSON field {@code task_description}, or {@code null} when absent
+     * @return JSON field {@code task_description}, {@code null} (a list or map: empty) when absent
      */
     public String taskDescription() {
         return get("task_description", Json::string);
@@ -109,7 +109,7 @@ public final class OutputSubagentServerToolItem extends JsonValue {
     /**
      * The short task identifier the delegating model supplied.
      *
-     * @return JSON field {@code task_name}, or {@code null} when absent
+     * @return JSON field {@code task_name}, {@code null} (a list or map: empty) when absent
      */
     public String taskName() {
         return get("task_name", Json::string);
@@ -118,7 +118,7 @@ public final class OutputSubagentServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -221,7 +221,7 @@ public final class OutputSubagentServerToolItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

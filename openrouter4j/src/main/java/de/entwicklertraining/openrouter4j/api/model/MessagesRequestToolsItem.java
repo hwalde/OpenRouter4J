@@ -194,4 +194,9 @@ public final class MessagesRequestToolsItem extends JsonValue {
     public ToolSearchServerTool asToolSearchServerTool() {
         return Json.<ToolSearchServerTool>as(raw(), ToolSearchServerTool::matches, ToolSearchServerTool::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

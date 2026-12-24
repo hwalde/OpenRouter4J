@@ -28,7 +28,7 @@ public final class BatchDeletedObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code deletion}, or {@code null} when absent
+     * @return JSON field {@code deletion}, {@code null} (a list or map: empty) when absent
      */
     public BatchDeletionTargets deletion() {
         return get("deletion", BatchDeletionTargets::of);
@@ -37,7 +37,7 @@ public final class BatchDeletedObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class BatchDeletedObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -103,7 +103,7 @@ public final class BatchDeletedObject extends JsonValue {
 
             Json.require(json, "object");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -83,6 +83,24 @@ public final class UpdateProviderRoutingConfigRequest extends OpenRouterRequest<
             return this;
         }
 
+        /** Adds one entry to {@code default}. Ordered default provider list and optional traffic splits. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Omit to keep the current value. Send null to clear. */
+        public Builder addDefault_(UpdateProviderRoutingConfigRequestDefaultItem value) {
+            Json.add(json, "default", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code default}. Ordered default provider list and optional traffic splits. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Omit to keep the current value. Send null to clear. */
+        public Builder addDefault_(UpdateProviderRoutingConfigRequestDefaultItemWithProvider value) {
+            Json.add(json, "default", UpdateProviderRoutingConfigRequestDefaultItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code default}. Ordered default provider list and optional traffic splits. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Omit to keep the current value. Send null to clear. */
+        public Builder addDefault_(UpdateProviderRoutingConfigRequestDefaultItemWithSplit value) {
+            Json.add(json, "default", UpdateProviderRoutingConfigRequestDefaultItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code default}. */
         public Builder default_Null() {
             json.put("default", JSONObject.NULL);
@@ -92,6 +110,12 @@ public final class UpdateProviderRoutingConfigRequest extends OpenRouterRequest<
         /** Sets {@code models}. Per-model provider lists keyed by model permaslug. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Replaces the entire models map when sent. Omit to keep the current value. Send null to clear all per-model lists. */
         public Builder models(Map<String, List<UpdateProviderRoutingConfigRequestModelsValueItem>> value) {
             Json.put(json, "models", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code models}. Per-model provider lists keyed by model permaslug. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Replaces the entire models map when sent. Omit to keep the current value. Send null to clear all per-model lists. */
+        public Builder addModel(String key, List<UpdateProviderRoutingConfigRequestModelsValueItem> value) {
+            Json.entry(json, "models", key, value);
             return this;
         }
 

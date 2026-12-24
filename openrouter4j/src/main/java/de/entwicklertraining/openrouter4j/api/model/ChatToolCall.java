@@ -28,7 +28,7 @@ public final class ChatToolCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code function}, or {@code null} when absent
+     * @return JSON field {@code function}, {@code null} (a list or map: empty) when absent
      */
     public ChatToolCallFunction function() {
         return get("function", ChatToolCallFunction::of);
@@ -37,7 +37,7 @@ public final class ChatToolCall extends JsonValue {
     /**
      * Tool call identifier
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class ChatToolCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -103,7 +103,7 @@ public final class ChatToolCall extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

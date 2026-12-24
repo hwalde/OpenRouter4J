@@ -28,7 +28,7 @@ public final class ORAnthropicShellToolResult extends JsonValue {
     /**
      * The canonical container id the command ran under — the `{container_id}` for the Container Files API, reusable as a `container_reference` in later requests. Present on every sandbox-executed call, even when no files changed.
      *
-     * @return JSON field {@code container_id}, or {@code null} when absent
+     * @return JSON field {@code container_id}, {@code null} (a list or map: empty) when absent
      */
     public String containerId() {
         return get("container_id", Json::string);
@@ -37,25 +37,25 @@ public final class ORAnthropicShellToolResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> content() {
-        return get("content", Json.map(Json::any));
+        return getMap("content", Json.map(Json::any));
     }
 
     /**
      * Citations for the files the sandbox command created or modified, most-recently-touched first (at most 10). Retrieve them via the Container Files API.
      *
-     * @return JSON field {@code files}, or {@code null} when absent
+     * @return JSON field {@code files}, {@code null} (a list or map: empty) when absent
      */
     public List<ORAnthropicShellToolResultFilesItem> files() {
-        return get("files", Json.list(ORAnthropicShellToolResultFilesItem::of));
+        return getList("files", Json.list(ORAnthropicShellToolResultFilesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code tool_use_id}, or {@code null} when absent
+     * @return JSON field {@code tool_use_id}, {@code null} (a list or map: empty) when absent
      */
     public String toolUseId() {
         return get("tool_use_id", Json::string);
@@ -64,7 +64,7 @@ public final class ORAnthropicShellToolResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -101,6 +101,12 @@ public final class ORAnthropicShellToolResult extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(String key, Object value) {
+            Json.entry(json, "content", key, value);
+            return this;
+        }
+
         /** Sets {@code files}. Citations for the files the sandbox command created or modified, most-recently-touched first (at most 10). Retrieve them via the Container Files API. */
         public Builder files(List<ORAnthropicShellToolResultFilesItem> value) {
             Json.put(json, "files", value);
@@ -110,6 +116,18 @@ public final class ORAnthropicShellToolResult extends JsonValue {
         /** Sets {@code files}. Citations for the files the sandbox command created or modified, most-recently-touched first (at most 10). Retrieve them via the Container Files API. */
         public Builder files(ORAnthropicShellToolResultFilesItem... values) {
             Json.put(json, "files", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code files}. Citations for the files the sandbox command created or modified, most-recently-touched first (at most 10). Retrieve them via the Container Files API. */
+        public Builder addFile(ORAnthropicShellToolResultFilesItem value) {
+            Json.add(json, "files", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code files}. Citations for the files the sandbox command created or modified, most-recently-touched first (at most 10). Retrieve them via the Container Files API. */
+        public Builder addFile(UnaryOperator<ORAnthropicShellToolResultFilesItem.Builder> spec) {
+            Json.add(json, "files", spec.apply(ORAnthropicShellToolResultFilesItem.builder()).build());
             return this;
         }
 
@@ -139,7 +157,7 @@ public final class ORAnthropicShellToolResult extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

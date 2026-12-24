@@ -28,7 +28,7 @@ public final class MessagesToolRemovalBlockToolMcpToolsetReference extends JsonV
     /**
      *
      *
-     * @return JSON field {@code server_name}, or {@code null} when absent
+     * @return JSON field {@code server_name}, {@code null} (a list or map: empty) when absent
      */
     public String serverName() {
         return get("server_name", Json::string);
@@ -37,7 +37,7 @@ public final class MessagesToolRemovalBlockToolMcpToolsetReference extends JsonV
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -80,7 +80,7 @@ public final class MessagesToolRemovalBlockToolMcpToolsetReference extends JsonV
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

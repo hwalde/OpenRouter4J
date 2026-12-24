@@ -22,13 +22,13 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return Json.is(raw, "source", "openrouter") && raw != null;
+        return Json.is(raw, "source", "openrouter") && Json.is(raw, "benchmark_type", "search_browsecomp", "search_hle", "search_dsqa", "search_widesearch") && raw != null;
     }
 
     /**
      * Average cost per task in USD, or null if unavailable.
      *
-     * @return JSON field {@code avg_cost_per_task}, or {@code null} when absent
+     * @return JSON field {@code avg_cost_per_task}, {@code null} (a list or map: empty) when absent
      */
     public Double avgCostPerTask() {
         return get("avg_cost_per_task", Json::number);
@@ -37,7 +37,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     /**
      * Average wall-clock latency per task in milliseconds, or null if unavailable.
      *
-     * @return JSON field {@code avg_latency_per_task_ms}, or {@code null} when absent
+     * @return JSON field {@code avg_latency_per_task_ms}, {@code null} (a list or map: empty) when absent
      */
     public Double avgLatencyPerTaskMs() {
         return get("avg_latency_per_task_ms", Json::number);
@@ -46,7 +46,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     /**
      * OpenRouter search benchmark.
      *
-     * @return JSON field {@code benchmark_type}, or {@code null} when absent
+     * @return JSON field {@code benchmark_type}, {@code null} (a list or map: empty) when absent
      */
     public String benchmarkType() {
         return get("benchmark_type", Json::string);
@@ -55,7 +55,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     /**
      * Human-readable model name.
      *
-     * @return JSON field {@code display_name}, or {@code null} when absent
+     * @return JSON field {@code display_name}, {@code null} (a list or map: empty) when absent
      */
     public String displayName() {
         return get("display_name", Json::string);
@@ -64,7 +64,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     /**
      * Timestamp of the newest qualifying run in the published configuration's lane.
      *
-     * @return JSON field {@code last_run_timestamp}, or {@code null} when absent
+     * @return JSON field {@code last_run_timestamp}, {@code null} (a list or map: empty) when absent
      */
     public String lastRunTimestamp() {
         return get("last_run_timestamp", Json::string);
@@ -73,7 +73,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     /**
      * Stable OpenRouter model identifier.
      *
-     * @return JSON field {@code model_permaslug}, or {@code null} when absent
+     * @return JSON field {@code model_permaslug}, {@code null} (a list or map: empty) when absent
      */
     public String modelPermaslug() {
         return get("model_permaslug", Json::string);
@@ -82,7 +82,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     /**
      * Identifies the meaning of `primary_score`: `f1_by_item` for WideSearch, `accuracy` for all other search benchmarks.
      *
-     * @return JSON field {@code primary_metric}, or {@code null} when absent
+     * @return JSON field {@code primary_metric}, {@code null} (a list or map: empty) when absent
      */
     public String primaryMetric() {
         return get("primary_metric", Json::string);
@@ -91,7 +91,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     /**
      * The benchmark's headline score from 0 to 1. Its meaning is identified by `primary_metric`: item-weighted F1 for WideSearch or strict accuracy for the other search benchmarks. Higher is better.
      *
-     * @return JSON field {@code primary_score}, or {@code null} when absent
+     * @return JSON field {@code primary_score}, {@code null} (a list or map: empty) when absent
      */
     public Double primaryScore() {
         return get("primary_score", Json::number);
@@ -100,7 +100,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code run_config}, or {@code null} when absent
+     * @return JSON field {@code run_config}, {@code null} (a list or map: empty) when absent
      */
     public UnifiedBenchmarksSearchRunConfig runConfig() {
         return get("run_config", UnifiedBenchmarksSearchRunConfig::of);
@@ -109,7 +109,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     /**
      * Search engine the published configuration used.
      *
-     * @return JSON field {@code search_engine}, or {@code null} when absent
+     * @return JSON field {@code search_engine}, {@code null} (a list or map: empty) when absent
      */
     public String searchEngine() {
         return get("search_engine", Json::string);
@@ -118,7 +118,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     /**
      * Request surface the published configuration went through.
      *
-     * @return JSON field {@code search_surface}, or {@code null} when absent
+     * @return JSON field {@code search_surface}, {@code null} (a list or map: empty) when absent
      */
     public String searchSurface() {
         return get("search_surface", Json::string);
@@ -127,7 +127,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     /**
      * Benchmark source discriminator.
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public String source() {
         return get("source", Json::string);
@@ -136,7 +136,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
     /**
      * Tasks evaluated across the published configuration's runs.
      *
-     * @return JSON field {@code total_tasks}, or {@code null} when absent
+     * @return JSON field {@code total_tasks}, {@code null} (a list or map: empty) when absent
      */
     public Long totalTasks() {
         return get("total_tasks", Json::integer);
@@ -307,7 +307,7 @@ public final class UnifiedBenchmarksSearchItem extends JsonValue {
 
             Json.require(json, "total_tasks");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

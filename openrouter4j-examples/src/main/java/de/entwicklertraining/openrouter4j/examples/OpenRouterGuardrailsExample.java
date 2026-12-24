@@ -1,10 +1,10 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.guardrails.OpenRouterGuardrail;
-import de.entwicklertraining.openrouter4j.guardrails.OpenRouterGuardrailCreateResponse;
-import de.entwicklertraining.openrouter4j.guardrails.OpenRouterGuardrailKeyAssignmentsListResponse;
-import de.entwicklertraining.openrouter4j.guardrails.OpenRouterGuardrailsListResponse;
+import de.entwicklertraining.openrouter4j.api.model.ContentFilterBuiltinEntryInput;
+import de.entwicklertraining.openrouter4j.api.model.ContentFilterEntry;
+import de.entwicklertraining.openrouter4j.api.model.Guardrail;
+import de.entwicklertraining.openrouter4j.api.model.KeyAssignment;
 
 import java.util.List;
 
@@ -25,10 +25,9 @@ public class OpenRouterGuardrailsExample {
         OpenRouterClient client = new OpenRouterClient();
 
         // 1. List the guardrails of the account.
-        OpenRouterGuardrailsListResponse list = client.guardrails().list().execute();
-        List<OpenRouterGuardrail> guardrails = list.items();
+        List<Guardrail> guardrails = client.guardrails().list().execute().data();
         System.out.println("Guardrails: " + guardrails.size());
-        for (OpenRouterGuardrail guardrail : guardrails) {
+        for (Guardrail guardrail : guardrails) {
             System.out.printf("  %s, providers: %s, limit: %s USD per %s%n",
                     guardrail.name(),
                     guardrail.allowedProviders(),
@@ -37,9 +36,8 @@ public class OpenRouterGuardrailsExample {
         }
 
         // 2. Which API keys are governed by guardrails today (global list)?
-        OpenRouterGuardrailKeyAssignmentsListResponse<?> assignments =
-                client.guardrails().allKeyAssignments().limit(10).execute();
-        System.out.println("Key assignments: " + assignments.items().size());
+        List<KeyAssignment> assignments = client.guardrails().allKeyAssignments().limit(10).execute().data();
+        System.out.println("Key assignments: " + assignments.size());
 
         // 3. Create a guardrail: EU traffic only, two providers, a monthly
         //    spend limit of 50 USD (limit_usd and reset_interval must always
@@ -47,43 +45,46 @@ public class OpenRouterGuardrailsExample {
         //    safety-retention switches (false allows only ZDR endpoints for
         //    ZDR-only requests; a guardrail can only be more restrictive than
         //    the account setting) plus the first-party harness model rule.
-        OpenRouterGuardrailCreateResponse created = client.guardrails().create()
+        Guardrail created = client.guardrails().create()
                 .name("Example EU Guardrail")
                 .description("Created by OpenRouterGuardrailsExample")
-                .allowedProviders(List.of("openai", "anthropic"))
-                .allowedDataRegions(List.of("europe"))
+                .allowedProviders("openai", "anthropic")
+                .allowedDataRegions("europe")
                 .limitUsd(50.0)
                 .resetInterval("monthly")
-                .addBuiltinContentFilter("email", "redact")
+                .contentFilterBuiltins(ContentFilterBuiltinEntryInput.builder()
+                        .slug("email").action("redact").build())
                 .allowSafetyRetentionGoogle(false)
                 .allowSafetyRetentionOther(false)
                 .enforceFirstPartyHarnessModels(true)
-                .execute();
-        String id = created.data() != null ? created.data().id() : null;
+                .execute()
+                .data();
+        String id = created.id();
         System.out.println("Created guardrail " + id);
 
-        // 3b. Custom regex content filters use the raw form: each object
+        // 3b. Custom regex content filters: each entry
         //     carries action (block/redact/flag), pattern and an optional
         //     label. Each variant gets its own request, so a broken variant
         //     cannot hide behind the other.
-        OpenRouterGuardrailCreateResponse regexCreated = client.guardrails().create()
+        String regexId = client.guardrails().create()
                 .name("Example Regex Guardrail")
-                .contentFilters(List.of(new org.json.JSONObject()
-                        .put("action", "redact")
-                        .put("pattern", "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+")
-                        .put("label", "[EMAIL]")))
-                .execute();
-        String regexId = regexCreated.data() != null ? regexCreated.data().id() : null;
+                .contentFilters(ContentFilterEntry.builder()
+                        .action("redact")
+                        .pattern("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+")
+                        .label("[EMAIL]")
+                        .build())
+                .execute()
+                .data().id();
         System.out.println("Created regex-filter guardrail " + regexId);
         client.guardrails().delete(regexId).execute();
 
         // 4. Assign an existing API key (by hash, see client.keys().list()).
-        //    client.guardrails().assignKeys(id).addKeyHash("<key hash>").execute();
+        //    client.guardrails().assignKeys(id).keyHashes("<key hash>").execute();
         //    ... and members by user id (see client.organization().members()):
-        //    client.guardrails().assignMembers(id).addMemberUserId("<user id>").execute();
+        //    client.guardrails().assignMembers(id).memberUserIds("<user id>").execute();
 
         // 5. Read the guardrail back.
-        OpenRouterGuardrail fetched = client.guardrails().get(id).execute().data();
+        Guardrail fetched = client.guardrails().get(id).execute().data();
         System.out.println("Fetched guardrail " + fetched.name()
                 + ", regions: " + fetched.allowedDataRegions()
                 + ", safety retention (google/other): "

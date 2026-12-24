@@ -111,6 +111,12 @@ public final class CreateAudioTranscriptionsRequest extends OpenRouterRequest<Cr
             return this;
         }
 
+        /** Adds one entry to {@code keyterms}. Domain terms, names, or phrases to bias recognition toward. Only supported by some providers; the request is rejected with a 400 when the selected model cannot use keyterms. Providers may cap the number of terms or characters per term and may charge extra. */
+        public Builder addKeyterm(String value) {
+            Json.add(json, "keyterms", value);
+            return this;
+        }
+
         /** Sets {@code language}. ISO-639-1 language code (e.g., "en", "ja"). Auto-detected if omitted. */
         public Builder language(String value) {
             Json.put(json, "language", value);
@@ -180,6 +186,18 @@ public final class CreateAudioTranscriptionsRequest extends OpenRouterRequest<Cr
         /** Sets {@code timestamp_granularities}. Timestamp detail levels to include when response_format is "verbose_json". "segment" returns segment-level timestamps; "word" additionally returns word-level timestamps in the words array. Ignored unless response_format is "verbose_json". */
         public Builder timestampGranularities(String... values) {
             Json.put(json, "timestamp_granularities", java.util.Arrays.stream(values).map(STTTimestampGranularity::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code timestamp_granularities}. Timestamp detail levels to include when response_format is "verbose_json". "segment" returns segment-level timestamps; "word" additionally returns word-level timestamps in the words array. Ignored unless response_format is "verbose_json". */
+        public Builder addTimestampGranularity(STTTimestampGranularity value) {
+            Json.add(json, "timestamp_granularities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code timestamp_granularities}. Timestamp detail levels to include when response_format is "verbose_json". "segment" returns segment-level timestamps; "word" additionally returns word-level timestamps in the words array. Ignored unless response_format is "verbose_json". */
+        public Builder addTimestampGranularity(String value) {
+            Json.add(json, "timestamp_granularities", STTTimestampGranularity.of(value));
             return this;
         }
 

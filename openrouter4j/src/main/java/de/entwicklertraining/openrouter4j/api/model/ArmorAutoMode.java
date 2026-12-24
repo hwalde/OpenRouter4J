@@ -28,37 +28,37 @@ public final class ArmorAutoMode extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code allow}, or {@code null} when absent
+     * @return JSON field {@code allow}, {@code null} (a list or map: empty) when absent
      */
     public List<ArmorAutoModeAllowItem> allow() {
-        return get("allow", Json.list(ArmorAutoModeAllowItem::of));
+        return getList("allow", Json.list(ArmorAutoModeAllowItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code environment}, or {@code null} when absent
+     * @return JSON field {@code environment}, {@code null} (a list or map: empty) when absent
      */
     public List<ArmorAutoModeEnvironmentItem> environment() {
-        return get("environment", Json.list(ArmorAutoModeEnvironmentItem::of));
+        return getList("environment", Json.list(ArmorAutoModeEnvironmentItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code hard_deny}, or {@code null} when absent
+     * @return JSON field {@code hard_deny}, {@code null} (a list or map: empty) when absent
      */
     public List<ArmorAutoModeHardDenyItem> hardDeny() {
-        return get("hard_deny", Json.list(ArmorAutoModeHardDenyItem::of));
+        return getList("hard_deny", Json.list(ArmorAutoModeHardDenyItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code soft_deny}, or {@code null} when absent
+     * @return JSON field {@code soft_deny}, {@code null} (a list or map: empty) when absent
      */
     public List<ArmorAutoModeSoftDenyItem> softDeny() {
-        return get("soft_deny", Json.list(ArmorAutoModeSoftDenyItem::of));
+        return getList("soft_deny", Json.list(ArmorAutoModeSoftDenyItem::of));
     }
 
     public static Builder builder() {
@@ -91,6 +91,24 @@ public final class ArmorAutoMode extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allow}.  */
+        public Builder addAllow(ArmorAutoModeAllowItem value) {
+            Json.add(json, "allow", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code allow}.  */
+        public Builder addAllow(String value) {
+            Json.add(json, "allow", ArmorAutoModeAllowItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code allow}.  */
+        public Builder addAllow(ArmorRule value) {
+            Json.add(json, "allow", ArmorAutoModeAllowItem.of(value));
+            return this;
+        }
+
         /** Sets {@code environment}.  */
         public Builder environment(List<ArmorAutoModeEnvironmentItem> value) {
             Json.put(json, "environment", value);
@@ -106,6 +124,24 @@ public final class ArmorAutoMode extends JsonValue {
         /** Sets {@code environment}.  */
         public Builder environment(String... values) {
             Json.put(json, "environment", java.util.Arrays.stream(values).map(ArmorAutoModeEnvironmentItem::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code environment}.  */
+        public Builder addEnvironment(ArmorAutoModeEnvironmentItem value) {
+            Json.add(json, "environment", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code environment}.  */
+        public Builder addEnvironment(String value) {
+            Json.add(json, "environment", ArmorAutoModeEnvironmentItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code environment}.  */
+        public Builder addEnvironment(ArmorEnvironmentEntry value) {
+            Json.add(json, "environment", ArmorAutoModeEnvironmentItem.of(value));
             return this;
         }
 
@@ -127,6 +163,24 @@ public final class ArmorAutoMode extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code hard_deny}.  */
+        public Builder addHardDeny(ArmorAutoModeHardDenyItem value) {
+            Json.add(json, "hard_deny", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code hard_deny}.  */
+        public Builder addHardDeny(String value) {
+            Json.add(json, "hard_deny", ArmorAutoModeHardDenyItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code hard_deny}.  */
+        public Builder addHardDeny(ArmorRule value) {
+            Json.add(json, "hard_deny", ArmorAutoModeHardDenyItem.of(value));
+            return this;
+        }
+
         /** Sets {@code soft_deny}.  */
         public Builder softDeny(List<ArmorAutoModeSoftDenyItem> value) {
             Json.put(json, "soft_deny", value);
@@ -145,6 +199,24 @@ public final class ArmorAutoMode extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code soft_deny}.  */
+        public Builder addSoftDeny(ArmorAutoModeSoftDenyItem value) {
+            Json.add(json, "soft_deny", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code soft_deny}.  */
+        public Builder addSoftDeny(String value) {
+            Json.add(json, "soft_deny", ArmorAutoModeSoftDenyItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code soft_deny}.  */
+        public Builder addSoftDeny(ArmorRule value) {
+            Json.add(json, "soft_deny", ArmorAutoModeSoftDenyItem.of(value));
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -153,7 +225,7 @@ public final class ArmorAutoMode extends JsonValue {
 
         public ArmorAutoMode build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

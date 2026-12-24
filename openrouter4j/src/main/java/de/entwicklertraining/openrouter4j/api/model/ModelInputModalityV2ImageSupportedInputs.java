@@ -28,7 +28,7 @@ public final class ModelInputModalityV2ImageSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code detail_levels}, or {@code null} when absent
+     * @return JSON field {@code detail_levels}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2ImageSupportedInputsDetailLevels detailLevels() {
         return get("detail_levels", ModelInputModalityV2ImageSupportedInputsDetailLevels::of);
@@ -37,7 +37,7 @@ public final class ModelInputModalityV2ImageSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code formats}, or {@code null} when absent
+     * @return JSON field {@code formats}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2ImageSupportedInputsFormats formats() {
         return get("formats", ModelInputModalityV2ImageSupportedInputsFormats::of);
@@ -46,7 +46,7 @@ public final class ModelInputModalityV2ImageSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_content_size_bytes}, or {@code null} when absent
+     * @return JSON field {@code max_content_size_bytes}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2ImageSupportedInputsMaxContentSizeBytes maxContentSizeBytes() {
         return get("max_content_size_bytes", ModelInputModalityV2ImageSupportedInputsMaxContentSizeBytes::of);
@@ -55,7 +55,7 @@ public final class ModelInputModalityV2ImageSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_total_content_size_bytes}, or {@code null} when absent
+     * @return JSON field {@code max_total_content_size_bytes}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2ImageSupportedInputsMaxTotalContentSizeBytes maxTotalContentSizeBytes() {
         return get("max_total_content_size_bytes", ModelInputModalityV2ImageSupportedInputsMaxTotalContentSizeBytes::of);
@@ -64,7 +64,7 @@ public final class ModelInputModalityV2ImageSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code references}, or {@code null} when absent
+     * @return JSON field {@code references}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2ImageSupportedInputsReferences references() {
         return get("references", ModelInputModalityV2ImageSupportedInputsReferences::of);
@@ -73,7 +73,7 @@ public final class ModelInputModalityV2ImageSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2ImageSupportedInputsRole role() {
         return get("role", ModelInputModalityV2ImageSupportedInputsRole::of);
@@ -82,7 +82,7 @@ public final class ModelInputModalityV2ImageSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code side_length}, or {@code null} when absent
+     * @return JSON field {@code side_length}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2ImageSupportedInputsSideLength sideLength() {
         return get("side_length", ModelInputModalityV2ImageSupportedInputsSideLength::of);
@@ -91,7 +91,7 @@ public final class ModelInputModalityV2ImageSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sources}, or {@code null} when absent
+     * @return JSON field {@code sources}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2ImageSupportedInputsSources sources() {
         return get("sources", ModelInputModalityV2ImageSupportedInputsSources::of);
@@ -213,7 +213,7 @@ public final class ModelInputModalityV2ImageSupportedInputs extends JsonValue {
 
         public ModelInputModalityV2ImageSupportedInputs build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

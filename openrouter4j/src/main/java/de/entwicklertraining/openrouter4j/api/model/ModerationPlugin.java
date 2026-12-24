@@ -28,7 +28,7 @@ public final class ModerationPlugin extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -63,7 +63,7 @@ public final class ModerationPlugin extends JsonValue {
 
             Json.require(json, "id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ProviderResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "status") && raw != null;
     }
 
     /**
      * Internal endpoint identifier
      *
-     * @return JSON field {@code endpoint_id}, or {@code null} when absent
+     * @return JSON field {@code endpoint_id}, {@code null} (a list or map: empty) when absent
      */
     public String endpointId() {
         return get("endpoint_id", Json::string);
@@ -37,7 +37,7 @@ public final class ProviderResponse extends JsonValue {
     /**
      * Upstream provider response identifier
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class ProviderResponse extends JsonValue {
     /**
      * Whether the request used a bring-your-own-key
      *
-     * @return JSON field {@code is_byok}, or {@code null} when absent
+     * @return JSON field {@code is_byok}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isByok() {
         return get("is_byok", Json::bool);
@@ -55,7 +55,7 @@ public final class ProviderResponse extends JsonValue {
     /**
      * Response latency in milliseconds
      *
-     * @return JSON field {@code latency}, or {@code null} when absent
+     * @return JSON field {@code latency}, {@code null} (a list or map: empty) when absent
      */
     public Double latency() {
         return get("latency", Json::number);
@@ -64,7 +64,7 @@ public final class ProviderResponse extends JsonValue {
     /**
      * Canonical model slug
      *
-     * @return JSON field {@code model_permaslug}, or {@code null} when absent
+     * @return JSON field {@code model_permaslug}, {@code null} (a list or map: empty) when absent
      */
     public String modelPermaslug() {
         return get("model_permaslug", Json::string);
@@ -73,7 +73,7 @@ public final class ProviderResponse extends JsonValue {
     /**
      * Name of the provider
      *
-     * @return JSON field {@code provider_name}, or {@code null} when absent
+     * @return JSON field {@code provider_name}, {@code null} (a list or map: empty) when absent
      */
     public String providerName() {
         return get("provider_name", Json::string);
@@ -82,7 +82,7 @@ public final class ProviderResponse extends JsonValue {
     /**
      * The service tier this request was routed to (e.g. flex, priority). The tier actually applied and billed is determined by the provider response and may differ.
      *
-     * @return JSON field {@code routed_service_tier}, or {@code null} when absent
+     * @return JSON field {@code routed_service_tier}, {@code null} (a list or map: empty) when absent
      */
     public String routedServiceTier() {
         return get("routed_service_tier", Json::string);
@@ -91,7 +91,7 @@ public final class ProviderResponse extends JsonValue {
     /**
      * HTTP status code from the provider
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public Long status() {
         return get("status", Json::integer);
@@ -191,7 +191,7 @@ public final class ProviderResponse extends JsonValue {
 
             Json.require(json, "status");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

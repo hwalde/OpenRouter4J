@@ -28,7 +28,7 @@ public final class DecisionsV1ExtractDurationQuestionCriteria extends JsonValue 
     /**
      * Decimal places kept in `value`.
      *
-     * @return JSON field {@code decimals}, or {@code null} when absent
+     * @return JSON field {@code decimals}, {@code null} (a list or map: empty) when absent
      */
     public Long decimals() {
         return get("decimals", Json::integer);
@@ -37,7 +37,7 @@ public final class DecisionsV1ExtractDurationQuestionCriteria extends JsonValue 
     /**
      * Whole numbers only.
      *
-     * @return JSON field {@code integer}, or {@code null} when absent
+     * @return JSON field {@code integer}, {@code null} (a list or map: empty) when absent
      */
     public Boolean integer() {
         return get("integer", Json::bool);
@@ -46,7 +46,7 @@ public final class DecisionsV1ExtractDurationQuestionCriteria extends JsonValue 
     /**
      * Probability of null above which `value` is null. Default 0.5.
      *
-     * @return JSON field {@code null_threshold}, or {@code null} when absent
+     * @return JSON field {@code null_threshold}, {@code null} (a list or map: empty) when absent
      */
     public Double nullThreshold() {
         return get("null_threshold", Json::number);
@@ -55,7 +55,7 @@ public final class DecisionsV1ExtractDurationQuestionCriteria extends JsonValue 
     /**
      * seconds, minutes, hours, days, weeks, months or years.
      *
-     * @return JSON field {@code unit}, or {@code null} when absent
+     * @return JSON field {@code unit}, {@code null} (a list or map: empty) when absent
      */
     public String unit() {
         return get("unit", Json::string);
@@ -123,7 +123,7 @@ public final class DecisionsV1ExtractDurationQuestionCriteria extends JsonValue 
 
         public DecisionsV1ExtractDurationQuestionCriteria build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

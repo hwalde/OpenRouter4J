@@ -28,7 +28,7 @@ public final class TextConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public Formats format() {
         return get("format", Formats::of);
@@ -37,7 +37,7 @@ public final class TextConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code verbosity}, or {@code null} when absent
+     * @return JSON field {@code verbosity}, {@code null} (a list or map: empty) when absent
      */
     public String verbosity() {
         return get("verbosity", Json::string);
@@ -99,7 +99,7 @@ public final class TextConfig extends JsonValue {
 
         public TextConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

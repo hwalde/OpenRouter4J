@@ -22,13 +22,13 @@ public final class BaseMessagesResultUsage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "cache_creation") && Json.has(raw, "cache_creation_input_tokens") && Json.has(raw, "cache_read_input_tokens") && Json.has(raw, "inference_geo") && Json.has(raw, "input_tokens") && Json.has(raw, "output_tokens") && Json.has(raw, "output_tokens_details") && Json.has(raw, "server_tool_use") && Json.has(raw, "service_tier") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cache_creation}, or {@code null} when absent
+     * @return JSON field {@code cache_creation}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheCreation cacheCreation() {
         return get("cache_creation", AnthropicCacheCreation::of);
@@ -37,7 +37,7 @@ public final class BaseMessagesResultUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_creation_input_tokens}, or {@code null} when absent
+     * @return JSON field {@code cache_creation_input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long cacheCreationInputTokens() {
         return get("cache_creation_input_tokens", Json::integer);
@@ -46,7 +46,7 @@ public final class BaseMessagesResultUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_read_input_tokens}, or {@code null} when absent
+     * @return JSON field {@code cache_read_input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long cacheReadInputTokens() {
         return get("cache_read_input_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class BaseMessagesResultUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code inference_geo}, or {@code null} when absent
+     * @return JSON field {@code inference_geo}, {@code null} (a list or map: empty) when absent
      */
     public String inferenceGeo() {
         return get("inference_geo", Json::string);
@@ -64,7 +64,7 @@ public final class BaseMessagesResultUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_tokens}, or {@code null} when absent
+     * @return JSON field {@code input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long inputTokens() {
         return get("input_tokens", Json::integer);
@@ -73,7 +73,7 @@ public final class BaseMessagesResultUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_tokens}, or {@code null} when absent
+     * @return JSON field {@code output_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long outputTokens() {
         return get("output_tokens", Json::integer);
@@ -82,7 +82,7 @@ public final class BaseMessagesResultUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code output_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicOutputTokensDetails outputTokensDetails() {
         return get("output_tokens_details", AnthropicOutputTokensDetails::of);
@@ -91,7 +91,7 @@ public final class BaseMessagesResultUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code server_tool_use}, or {@code null} when absent
+     * @return JSON field {@code server_tool_use}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicServerToolUsage serverToolUse() {
         return get("server_tool_use", AnthropicServerToolUsage::of);
@@ -100,7 +100,7 @@ public final class BaseMessagesResultUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code service_tier}, or {@code null} when absent
+     * @return JSON field {@code service_tier}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicServiceTier serviceTier() {
         return get("service_tier", AnthropicServiceTier::of);
@@ -109,16 +109,16 @@ public final class BaseMessagesResultUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code iterations}, or {@code null} when absent
+     * @return JSON field {@code iterations}, {@code null} (a list or map: empty) when absent
      */
     public List<AnthropicUsageIteration> iterations() {
-        return get("iterations", Json.list(AnthropicUsageIteration::of));
+        return getList("iterations", Json.list(AnthropicUsageIteration::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code speed}, or {@code null} when absent
+     * @return JSON field {@code speed}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicSpeed speed() {
         return get("speed", AnthropicSpeed::of);
@@ -292,6 +292,36 @@ public final class BaseMessagesResultUsage extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicUsageIteration value) {
+            Json.add(json, "iterations", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicCompactionUsageIteration value) {
+            Json.add(json, "iterations", AnthropicUsageIteration.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicMessageUsageIteration value) {
+            Json.add(json, "iterations", AnthropicUsageIteration.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicAdvisorMessageUsageIteration value) {
+            Json.add(json, "iterations", AnthropicUsageIteration.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicUnknownUsageIteration value) {
+            Json.add(json, "iterations", AnthropicUsageIteration.of(value));
+            return this;
+        }
+
         /** Sets {@code speed}.  */
         public Builder speed(AnthropicSpeed value) {
             Json.put(json, "speed", value);
@@ -336,7 +366,7 @@ public final class BaseMessagesResultUsage extends JsonValue {
 
             Json.require(json, "service_tier");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

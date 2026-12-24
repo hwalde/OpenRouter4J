@@ -22,13 +22,13 @@ public final class GenerationContentData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "error") && Json.has(raw, "input") && Json.has(raw, "output") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public GenerationContentError error() {
         return get("error", GenerationContentError::of);
@@ -37,7 +37,7 @@ public final class GenerationContentData extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input}, or {@code null} when absent
+     * @return JSON field {@code input}, {@code null} (a list or map: empty) when absent
      */
     public GenerationContentDataInput input() {
         return get("input", GenerationContentDataInput::of);
@@ -46,7 +46,7 @@ public final class GenerationContentData extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output}, or {@code null} when absent
+     * @return JSON field {@code output}, {@code null} (a list or map: empty) when absent
      */
     public GenerationContentDataOutput output() {
         return get("output", GenerationContentDataOutput::of);
@@ -126,7 +126,7 @@ public final class GenerationContentData extends JsonValue {
 
             Json.require(json, "output");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

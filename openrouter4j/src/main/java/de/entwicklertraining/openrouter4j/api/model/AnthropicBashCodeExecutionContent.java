@@ -44,4 +44,9 @@ public final class AnthropicBashCodeExecutionContent extends JsonValue {
     public AnthropicBashCodeExecutionResult asAnthropicBashCodeExecutionResult() {
         return Json.<AnthropicBashCodeExecutionResult>as(raw(), AnthropicBashCodeExecutionResult::matches, AnthropicBashCodeExecutionResult::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

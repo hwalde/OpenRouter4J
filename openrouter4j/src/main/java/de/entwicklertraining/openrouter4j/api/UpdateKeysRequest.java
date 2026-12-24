@@ -149,6 +149,18 @@ public final class UpdateKeysRequest extends OpenRouterRequest<UpdateKeysRespons
             return this;
         }
 
+        /** Adds one entry to {@code tags}. Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags. */
+        public Builder addTag(UpdateKeysBodyTagsItem value) {
+            Json.add(json, "tags", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tags}. Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags. */
+        public Builder addTag(UnaryOperator<UpdateKeysBodyTagsItem.Builder> spec) {
+            Json.add(json, "tags", spec.apply(UpdateKeysBodyTagsItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code workspace_id}. Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op. */
         public Builder workspaceId(String value) {
             Json.put(json, "workspace_id", value);

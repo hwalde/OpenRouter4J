@@ -22,13 +22,13 @@ public final class PrivateEndpointActivation extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "workspace_id") && raw != null;
     }
 
     /**
      * Workspace whose BYOK credential is used for the live validation call. The workspace must belong to your account.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -62,7 +62,7 @@ public final class PrivateEndpointActivation extends JsonValue {
 
             Json.require(json, "workspace_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

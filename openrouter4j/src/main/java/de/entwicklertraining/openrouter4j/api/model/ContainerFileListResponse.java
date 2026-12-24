@@ -28,16 +28,16 @@ public final class ContainerFileListResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ContainerFile> data() {
-        return get("data", Json.list(ContainerFile::of));
+        return getList("data", Json.list(ContainerFile::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code first_id}, or {@code null} when absent
+     * @return JSON field {@code first_id}, {@code null} (a list or map: empty) when absent
      */
     public String firstId() {
         return get("first_id", Json::string);
@@ -46,7 +46,7 @@ public final class ContainerFileListResponse extends JsonValue {
     /**
      * True when another page can be fetched by passing `after=last_id`; `last_id` is non-null whenever this is true.
      *
-     * @return JSON field {@code has_more}, or {@code null} when absent
+     * @return JSON field {@code has_more}, {@code null} (a list or map: empty) when absent
      */
     public Boolean hasMore() {
         return get("has_more", Json::bool);
@@ -55,7 +55,7 @@ public final class ContainerFileListResponse extends JsonValue {
     /**
      * Cursor for the next page (pass as `after`). The last entry’s id, except when the page stopped at the per-request scan bound on hidden bookkeeping objects: then it names the scan position and may not appear in `data`. Null only when `has_more` is false and `data` is empty.
      *
-     * @return JSON field {@code last_id}, or {@code null} when absent
+     * @return JSON field {@code last_id}, {@code null} (a list or map: empty) when absent
      */
     public String lastId() {
         return get("last_id", Json::string);
@@ -64,7 +64,7 @@ public final class ContainerFileListResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -92,6 +92,18 @@ public final class ContainerFileListResponse extends JsonValue {
         /** Sets {@code data}.  */
         public Builder data(ContainerFile... values) {
             Json.put(json, "data", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(ContainerFile value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnaryOperator<ContainerFile.Builder> spec) {
+            Json.add(json, "data", spec.apply(ContainerFile.builder()).build());
             return this;
         }
 
@@ -155,7 +167,7 @@ public final class ContainerFileListResponse extends JsonValue {
 
             Json.require(json, "object");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

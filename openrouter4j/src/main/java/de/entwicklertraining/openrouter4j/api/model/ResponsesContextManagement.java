@@ -22,13 +22,13 @@ public final class ResponsesContextManagement extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "type") && raw != null;
     }
 
     /**
      * Input token count at which server-side compaction is triggered.
      *
-     * @return JSON field {@code compact_threshold}, or {@code null} when absent
+     * @return JSON field {@code compact_threshold}, {@code null} (a list or map: empty) when absent
      */
     public Long compactThreshold() {
         return get("compact_threshold", Json::integer);
@@ -37,7 +37,7 @@ public final class ResponsesContextManagement extends JsonValue {
     /**
      * The context management strategy. Currently only `compaction` is supported.
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -89,7 +89,7 @@ public final class ResponsesContextManagement extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

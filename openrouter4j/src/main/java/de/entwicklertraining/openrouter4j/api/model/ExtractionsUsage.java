@@ -22,13 +22,13 @@ public final class ExtractionsUsage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "input_tokens") && Json.has(raw, "output_tokens") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cost}, or {@code null} when absent
+     * @return JSON field {@code cost}, {@code null} (a list or map: empty) when absent
      */
     public Double cost() {
         return get("cost", Json::number);
@@ -37,7 +37,7 @@ public final class ExtractionsUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code image_tokens}, or {@code null} when absent
+     * @return JSON field {@code image_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long imageTokens() {
         return get("image_tokens", Json::integer);
@@ -46,7 +46,7 @@ public final class ExtractionsUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_tokens}, or {@code null} when absent
+     * @return JSON field {@code input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long inputTokens() {
         return get("input_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class ExtractionsUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_tokens}, or {@code null} when absent
+     * @return JSON field {@code output_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long outputTokens() {
         return get("output_tokens", Json::integer);
@@ -64,7 +64,7 @@ public final class ExtractionsUsage extends JsonValue {
     /**
      * Number of upstream passes when the fields did not fit in one.
      *
-     * @return JSON field {@code passes}, or {@code null} when absent
+     * @return JSON field {@code passes}, {@code null} (a list or map: empty) when absent
      */
     public Long passes() {
         return get("passes", Json::integer);
@@ -73,7 +73,7 @@ public final class ExtractionsUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code schema_tokens}, or {@code null} when absent
+     * @return JSON field {@code schema_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long schemaTokens() {
         return get("schema_tokens", Json::integer);
@@ -82,7 +82,7 @@ public final class ExtractionsUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code state_tokens}, or {@code null} when absent
+     * @return JSON field {@code state_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long stateTokens() {
         return get("state_tokens", Json::integer);
@@ -196,7 +196,7 @@ public final class ExtractionsUsage extends JsonValue {
 
             Json.require(json, "output_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

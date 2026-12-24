@@ -22,13 +22,13 @@ public final class VideoReadFramesSize extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "height") && Json.has(raw, "width") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code height}, or {@code null} when absent
+     * @return JSON field {@code height}, {@code null} (a list or map: empty) when absent
      */
     public Double height() {
         return get("height", Json::number);
@@ -37,7 +37,7 @@ public final class VideoReadFramesSize extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code width}, or {@code null} when absent
+     * @return JSON field {@code width}, {@code null} (a list or map: empty) when absent
      */
     public Double width() {
         return get("width", Json::number);
@@ -91,7 +91,7 @@ public final class VideoReadFramesSize extends JsonValue {
 
             Json.require(json, "width");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

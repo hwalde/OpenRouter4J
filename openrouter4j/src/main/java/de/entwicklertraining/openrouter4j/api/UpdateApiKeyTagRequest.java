@@ -83,6 +83,12 @@ public final class UpdateApiKeyTagRequest extends OpenRouterRequest<UpdateApiKey
             return this;
         }
 
+        /** Adds one entry to {@code allowed_values}. Approved values for the key, at most 100. Replaces the stored list as a whole. */
+        public Builder addAllowedValue(String value) {
+            Json.add(json, "allowed_values", value);
+            return this;
+        }
+
         /** Sets {@code is_values_locked}. When true, members may give this key only a value from `allowed_values`. Locking a key applies across the whole organization. */
         public Builder isValuesLocked(Boolean value) {
             Json.put(json, "is_values_locked", value);

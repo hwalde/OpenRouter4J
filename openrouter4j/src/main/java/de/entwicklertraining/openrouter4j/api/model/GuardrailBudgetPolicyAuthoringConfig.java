@@ -22,13 +22,13 @@ public final class GuardrailBudgetPolicyAuthoringConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "include_byok_in_budgets") && Json.has(raw, "limit_usd") && Json.has(raw, "reset_interval") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code include_byok_in_budgets}, or {@code null} when absent
+     * @return JSON field {@code include_byok_in_budgets}, {@code null} (a list or map: empty) when absent
      */
     public Boolean includeByokInBudgets() {
         return get("include_byok_in_budgets", Json::bool);
@@ -37,7 +37,7 @@ public final class GuardrailBudgetPolicyAuthoringConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code limit_usd}, or {@code null} when absent
+     * @return JSON field {@code limit_usd}, {@code null} (a list or map: empty) when absent
      */
     public Double limitUsd() {
         return get("limit_usd", Json::number);
@@ -46,7 +46,7 @@ public final class GuardrailBudgetPolicyAuthoringConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reset_interval}, or {@code null} when absent
+     * @return JSON field {@code reset_interval}, {@code null} (a list or map: empty) when absent
      */
     public String resetInterval() {
         return get("reset_interval", Json::string);
@@ -120,7 +120,7 @@ public final class GuardrailBudgetPolicyAuthoringConfig extends JsonValue {
 
             Json.require(json, "reset_interval");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

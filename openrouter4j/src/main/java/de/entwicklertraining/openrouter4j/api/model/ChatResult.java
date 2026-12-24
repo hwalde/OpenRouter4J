@@ -28,7 +28,7 @@ public final class ChatResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code alignment}, or {@code null} when absent
+     * @return JSON field {@code alignment}, {@code null} (a list or map: empty) when absent
      */
     public Alignment alignment() {
         return get("alignment", Alignment::of);
@@ -37,16 +37,16 @@ public final class ChatResult extends JsonValue {
     /**
      * List of completion choices
      *
-     * @return JSON field {@code choices}, or {@code null} when absent
+     * @return JSON field {@code choices}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatChoice> choices() {
-        return get("choices", Json.list(ChatChoice::of));
+        return getList("choices", Json.list(ChatChoice::of));
     }
 
     /**
      * Unix timestamp of creation
      *
-     * @return JSON field {@code created}, or {@code null} when absent
+     * @return JSON field {@code created}, {@code null} (a list or map: empty) when absent
      */
     public Long created() {
         return get("created", Json::integer);
@@ -55,7 +55,7 @@ public final class ChatResult extends JsonValue {
     /**
      * Unique completion identifier
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class ChatResult extends JsonValue {
     /**
      * Model used for completion
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -73,7 +73,7 @@ public final class ChatResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -82,7 +82,7 @@ public final class ChatResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code openrouter_metadata}, or {@code null} when absent
+     * @return JSON field {@code openrouter_metadata}, {@code null} (a list or map: empty) when absent
      */
     public OpenRouterMetadata openrouterMetadata() {
         return get("openrouter_metadata", OpenRouterMetadata::of);
@@ -91,16 +91,16 @@ public final class ChatResult extends JsonValue {
     /**
      * The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
      *
-     * @return JSON field {@code safeguard_results}, or {@code null} when absent
+     * @return JSON field {@code safeguard_results}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatResultSafeguardResultsItem> safeguardResults() {
-        return get("safeguard_results", Json.list(ChatResultSafeguardResultsItem::of));
+        return getList("safeguard_results", Json.list(ChatResultSafeguardResultsItem::of));
     }
 
     /**
      * The service tier used by the upstream provider for this request
      *
-     * @return JSON field {@code service_tier}, or {@code null} when absent
+     * @return JSON field {@code service_tier}, {@code null} (a list or map: empty) when absent
      */
     public String serviceTier() {
         return get("service_tier", Json::string);
@@ -109,7 +109,7 @@ public final class ChatResult extends JsonValue {
     /**
      * System fingerprint
      *
-     * @return JSON field {@code system_fingerprint}, or {@code null} when absent
+     * @return JSON field {@code system_fingerprint}, {@code null} (a list or map: empty) when absent
      */
     public String systemFingerprint() {
         return get("system_fingerprint", Json::string);
@@ -118,7 +118,7 @@ public final class ChatResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public ChatUsage usage() {
         return get("usage", ChatUsage::of);
@@ -158,6 +158,18 @@ public final class ChatResult extends JsonValue {
         /** Sets {@code choices}. List of completion choices */
         public Builder choices(ChatChoice... values) {
             Json.put(json, "choices", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code choices}. List of completion choices */
+        public Builder addChoice(ChatChoice value) {
+            Json.add(json, "choices", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code choices}. List of completion choices */
+        public Builder addChoice(UnaryOperator<ChatChoice.Builder> spec) {
+            Json.add(json, "choices", spec.apply(ChatChoice.builder()).build());
             return this;
         }
 
@@ -212,6 +224,24 @@ public final class ChatResult extends JsonValue {
         /** Sets {@code safeguard_results}. The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in. */
         public Builder safeguardResults(ChatResultSafeguardResultsItem... values) {
             Json.put(json, "safeguard_results", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code safeguard_results}. The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in. */
+        public Builder addSafeguardResult(ChatResultSafeguardResultsItem value) {
+            Json.add(json, "safeguard_results", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code safeguard_results}. The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in. */
+        public Builder addSafeguardResult(AnthropicSafeguardResult value) {
+            Json.add(json, "safeguard_results", ChatResultSafeguardResultsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code safeguard_results}. The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in. */
+        public Builder addSafeguardResult(ArmorSafeguardResult value) {
+            Json.add(json, "safeguard_results", ChatResultSafeguardResultsItem.of(value));
             return this;
         }
 
@@ -271,7 +301,7 @@ public final class ChatResult extends JsonValue {
 
             Json.require(json, "system_fingerprint");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

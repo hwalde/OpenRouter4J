@@ -22,25 +22,25 @@ public final class ChatTokenLogprobs extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "content") && raw != null;
     }
 
     /**
      * Log probabilities for content tokens
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatTokenLogprob> content() {
-        return get("content", Json.list(ChatTokenLogprob::of));
+        return getList("content", Json.list(ChatTokenLogprob::of));
     }
 
     /**
      * Log probabilities for refusal tokens
      *
-     * @return JSON field {@code refusal}, or {@code null} when absent
+     * @return JSON field {@code refusal}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatTokenLogprob> refusal() {
-        return get("refusal", Json.list(ChatTokenLogprob::of));
+        return getList("refusal", Json.list(ChatTokenLogprob::of));
     }
 
     public static Builder builder() {
@@ -67,6 +67,18 @@ public final class ChatTokenLogprobs extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code content}. Log probabilities for content tokens */
+        public Builder addContent(ChatTokenLogprob value) {
+            Json.add(json, "content", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code content}. Log probabilities for content tokens */
+        public Builder addContent(UnaryOperator<ChatTokenLogprob.Builder> spec) {
+            Json.add(json, "content", spec.apply(ChatTokenLogprob.builder()).build());
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code content}. */
         public Builder contentNull() {
             json.put("content", JSONObject.NULL);
@@ -82,6 +94,18 @@ public final class ChatTokenLogprobs extends JsonValue {
         /** Sets {@code refusal}. Log probabilities for refusal tokens */
         public Builder refusal(ChatTokenLogprob... values) {
             Json.put(json, "refusal", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code refusal}. Log probabilities for refusal tokens */
+        public Builder addRefusal(ChatTokenLogprob value) {
+            Json.add(json, "refusal", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code refusal}. Log probabilities for refusal tokens */
+        public Builder addRefusal(UnaryOperator<ChatTokenLogprob.Builder> spec) {
+            Json.add(json, "refusal", spec.apply(ChatTokenLogprob.builder()).build());
             return this;
         }
 
@@ -101,7 +125,7 @@ public final class ChatTokenLogprobs extends JsonValue {
 
             Json.require(json, "content");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

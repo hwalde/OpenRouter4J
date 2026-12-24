@@ -22,13 +22,13 @@ public final class QueryAnalyticsResultDataMetadata extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "query_time_ms") && Json.has(raw, "row_count") && Json.has(raw, "truncated") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code query_time_ms}, or {@code null} when absent
+     * @return JSON field {@code query_time_ms}, {@code null} (a list or map: empty) when absent
      */
     public Double queryTimeMs() {
         return get("query_time_ms", Json::number);
@@ -37,7 +37,7 @@ public final class QueryAnalyticsResultDataMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code row_count}, or {@code null} when absent
+     * @return JSON field {@code row_count}, {@code null} (a list or map: empty) when absent
      */
     public Long rowCount() {
         return get("row_count", Json::integer);
@@ -46,7 +46,7 @@ public final class QueryAnalyticsResultDataMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code truncated}, or {@code null} when absent
+     * @return JSON field {@code truncated}, {@code null} (a list or map: empty) when absent
      */
     public Boolean truncated() {
         return get("truncated", Json::bool);
@@ -114,7 +114,7 @@ public final class QueryAnalyticsResultDataMetadata extends JsonValue {
 
             Json.require(json, "truncated");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

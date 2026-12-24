@@ -28,7 +28,7 @@ public final class UnifiedBenchmarksDAItem extends JsonValue {
     /**
      * Arena this ranking belongs to.
      *
-     * @return JSON field {@code arena}, or {@code null} when absent
+     * @return JSON field {@code arena}, {@code null} (a list or map: empty) when absent
      */
     public String arena() {
         return get("arena", Json::string);
@@ -37,7 +37,7 @@ public final class UnifiedBenchmarksDAItem extends JsonValue {
     /**
      * Average generation time in milliseconds.
      *
-     * @return JSON field {@code avg_generation_time_ms}, or {@code null} when absent
+     * @return JSON field {@code avg_generation_time_ms}, {@code null} (a list or map: empty) when absent
      */
     public Double avgGenerationTimeMs() {
         return get("avg_generation_time_ms", Json::number);
@@ -46,7 +46,7 @@ public final class UnifiedBenchmarksDAItem extends JsonValue {
     /**
      * Category within the arena.
      *
-     * @return JSON field {@code category}, or {@code null} when absent
+     * @return JSON field {@code category}, {@code null} (a list or map: empty) when absent
      */
     public String category() {
         return get("category", Json::string);
@@ -55,7 +55,7 @@ public final class UnifiedBenchmarksDAItem extends JsonValue {
     /**
      * Human-readable model name from Design Arena.
      *
-     * @return JSON field {@code display_name}, or {@code null} when absent
+     * @return JSON field {@code display_name}, {@code null} (a list or map: empty) when absent
      */
     public String displayName() {
         return get("display_name", Json::string);
@@ -64,7 +64,7 @@ public final class UnifiedBenchmarksDAItem extends JsonValue {
     /**
      * ELO rating from head-to-head arena battles.
      *
-     * @return JSON field {@code elo}, or {@code null} when absent
+     * @return JSON field {@code elo}, {@code null} (a list or map: empty) when absent
      */
     public Double elo() {
         return get("elo", Json::number);
@@ -73,7 +73,7 @@ public final class UnifiedBenchmarksDAItem extends JsonValue {
     /**
      * Stable OpenRouter model identifier when mapped; otherwise the upstream Design Arena model id.
      *
-     * @return JSON field {@code model_permaslug}, or {@code null} when absent
+     * @return JSON field {@code model_permaslug}, {@code null} (a list or map: empty) when absent
      */
     public String modelPermaslug() {
         return get("model_permaslug", Json::string);
@@ -82,7 +82,7 @@ public final class UnifiedBenchmarksDAItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code pricing}, or {@code null} when absent
+     * @return JSON field {@code pricing}, {@code null} (a list or map: empty) when absent
      */
     public UnifiedBenchmarkPricing pricing() {
         return get("pricing", UnifiedBenchmarkPricing::of);
@@ -91,7 +91,7 @@ public final class UnifiedBenchmarksDAItem extends JsonValue {
     /**
      * Benchmark source discriminator.
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public String source() {
         return get("source", Json::string);
@@ -100,7 +100,7 @@ public final class UnifiedBenchmarksDAItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tournament_stats}, or {@code null} when absent
+     * @return JSON field {@code tournament_stats}, {@code null} (a list or map: empty) when absent
      */
     public UnifiedBenchmarksDAItemTournamentStats tournamentStats() {
         return get("tournament_stats", UnifiedBenchmarksDAItemTournamentStats::of);
@@ -109,7 +109,7 @@ public final class UnifiedBenchmarksDAItem extends JsonValue {
     /**
      * Win rate as a percentage (0–100).
      *
-     * @return JSON field {@code win_rate}, or {@code null} when absent
+     * @return JSON field {@code win_rate}, {@code null} (a list or map: empty) when absent
      */
     public Double winRate() {
         return get("win_rate", Json::number);
@@ -258,7 +258,7 @@ public final class UnifiedBenchmarksDAItem extends JsonValue {
 
             Json.require(json, "win_rate");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

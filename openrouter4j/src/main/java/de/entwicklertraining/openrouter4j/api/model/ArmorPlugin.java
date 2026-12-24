@@ -28,7 +28,7 @@ public final class ArmorPlugin extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code classifier_context}, or {@code null} when absent
+     * @return JSON field {@code classifier_context}, {@code null} (a list or map: empty) when absent
      */
     public ArmorContext classifierContext() {
         return get("classifier_context", ArmorContext::of);
@@ -37,7 +37,7 @@ public final class ArmorPlugin extends JsonValue {
     /**
      * Set to false to disable Armor for this request. Defaults to true.
      *
-     * @return JSON field {@code enabled}, or {@code null} when absent
+     * @return JSON field {@code enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enabled() {
         return get("enabled", Json::bool);
@@ -46,7 +46,7 @@ public final class ArmorPlugin extends JsonValue {
     /**
      * Run provider-native server tools (web search, code execution, ...) through the agent loop so Armor evaluates them too. Defaults to false: native passthrough stands and such calls are reported `skipped`.
      *
-     * @return JSON field {@code evaluate_native_tools}, or {@code null} when absent
+     * @return JSON field {@code evaluate_native_tools}, {@code null} (a list or map: empty) when absent
      */
     public Boolean evaluateNativeTools() {
         return get("evaluate_native_tools", Json::bool);
@@ -55,7 +55,7 @@ public final class ArmorPlugin extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class ArmorPlugin extends JsonValue {
     /**
      * `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`.
      *
-     * @return JSON field {@code mode}, or {@code null} when absent
+     * @return JSON field {@code mode}, {@code null} (a list or map: empty) when absent
      */
     public String mode() {
         return get("mode", Json::string);
@@ -73,7 +73,7 @@ public final class ArmorPlugin extends JsonValue {
     /**
      * When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`.
      *
-     * @return JSON field {@code on_error}, or {@code null} when absent
+     * @return JSON field {@code on_error}, {@code null} (a list or map: empty) when absent
      */
     public String onError() {
         return get("on_error", Json::string);
@@ -82,7 +82,7 @@ public final class ArmorPlugin extends JsonValue {
     /**
      * How a blocked call reaches the caller. `text` (the default): the call is withheld and an `&lt;openrouter_armor_blocked&gt;` marker stands in assistant text. `custom_item` (Responses API only): the call is withheld and an `openrouter:armor_blocked` output item carries its id, name, arguments and the rule that fired. `claude_code_compatibility` (Messages API only; the default when the request carries a `dangerous_tool_use` safeguard, i.e. the client speaks Claude Code's protocol): the `tool_use` stays in `content[]` and the verdict is `flagged` in `safeguard_results`, so the client withholds execution and writes the error tool result as under the native classifier. Under `text` and `custom_item` the model received a failure result in the loop and continued in the same request; under `claude_code_compatibility` the turn ends on the flagged call and the model continues on the next request, after the client's denial.
      *
-     * @return JSON field {@code output_mode}, or {@code null} when absent
+     * @return JSON field {@code output_mode}, {@code null} (a list or map: empty) when absent
      */
     public String outputMode() {
         return get("output_mode", Json::string);
@@ -91,7 +91,7 @@ public final class ArmorPlugin extends JsonValue {
     /**
      * Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
      *
-     * @return JSON field {@code use_cc_style_default_rules}, or {@code null} when absent
+     * @return JSON field {@code use_cc_style_default_rules}, {@code null} (a list or map: empty) when absent
      */
     public Boolean useCcStyleDefaultRules() {
         return get("use_cc_style_default_rules", Json::bool);
@@ -192,7 +192,7 @@ public final class ArmorPlugin extends JsonValue {
 
             Json.require(json, "id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

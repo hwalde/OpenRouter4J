@@ -28,7 +28,7 @@ public final class InProgressEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code response}, or {@code null} when absent
+     * @return JSON field {@code response}, {@code null} (a list or map: empty) when absent
      */
     public BaseResponsesResult response() {
         return get("response", BaseResponsesResult::of);
@@ -37,7 +37,7 @@ public final class InProgressEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sequence_number}, or {@code null} when absent
+     * @return JSON field {@code sequence_number}, {@code null} (a list or map: empty) when absent
      */
     public Long sequenceNumber() {
         return get("sequence_number", Json::integer);
@@ -46,7 +46,7 @@ public final class InProgressEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -109,7 +109,7 @@ public final class InProgressEvent extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

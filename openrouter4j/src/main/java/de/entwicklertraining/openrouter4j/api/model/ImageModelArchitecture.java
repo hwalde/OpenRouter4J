@@ -22,25 +22,25 @@ public final class ImageModelArchitecture extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "input_modalities") && Json.has(raw, "output_modalities") && raw != null;
     }
 
     /**
      * Supported input modalities
      *
-     * @return JSON field {@code input_modalities}, or {@code null} when absent
+     * @return JSON field {@code input_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageInputModality> inputModalities() {
-        return get("input_modalities", Json.list(ImageInputModality::of));
+        return getList("input_modalities", Json.list(ImageInputModality::of));
     }
 
     /**
      * Supported output modalities
      *
-     * @return JSON field {@code output_modalities}, or {@code null} when absent
+     * @return JSON field {@code output_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageOutputModality> outputModalities() {
-        return get("output_modalities", Json.list(ImageOutputModality::of));
+        return getList("output_modalities", Json.list(ImageOutputModality::of));
     }
 
     public static Builder builder() {
@@ -73,6 +73,18 @@ public final class ImageModelArchitecture extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code input_modalities}. Supported input modalities */
+        public Builder addInputModality(ImageInputModality value) {
+            Json.add(json, "input_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Supported input modalities */
+        public Builder addInputModality(String value) {
+            Json.add(json, "input_modalities", ImageInputModality.of(value));
+            return this;
+        }
+
         /** Sets {@code output_modalities}. Supported output modalities */
         public Builder outputModalities(List<ImageOutputModality> value) {
             Json.put(json, "output_modalities", value);
@@ -91,6 +103,18 @@ public final class ImageModelArchitecture extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code output_modalities}. Supported output modalities */
+        public Builder addOutputModality(ImageOutputModality value) {
+            Json.add(json, "output_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Supported output modalities */
+        public Builder addOutputModality(String value) {
+            Json.add(json, "output_modalities", ImageOutputModality.of(value));
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -103,7 +127,7 @@ public final class ImageModelArchitecture extends JsonValue {
 
             Json.require(json, "output_modalities");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

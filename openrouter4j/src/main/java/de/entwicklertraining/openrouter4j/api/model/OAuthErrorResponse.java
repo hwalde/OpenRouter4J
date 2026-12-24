@@ -22,13 +22,13 @@ public final class OAuthErrorResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "error") && Json.has(raw, "error_description") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -37,7 +37,7 @@ public final class OAuthErrorResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code error_description}, or {@code null} when absent
+     * @return JSON field {@code error_description}, {@code null} (a list or map: empty) when absent
      */
     public String errorDescription() {
         return get("error_description", Json::string);
@@ -79,7 +79,7 @@ public final class OAuthErrorResponse extends JsonValue {
 
             Json.require(json, "error_description");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

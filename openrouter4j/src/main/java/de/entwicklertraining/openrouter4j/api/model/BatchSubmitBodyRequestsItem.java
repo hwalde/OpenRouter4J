@@ -22,22 +22,22 @@ public final class BatchSubmitBodyRequestsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "body") && Json.has(raw, "custom_id") && raw != null;
     }
 
     /**
      * Request payload for the batch `endpoint`.
      *
-     * @return JSON field {@code body}, or {@code null} when absent
+     * @return JSON field {@code body}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> body() {
-        return get("body", Json.map(Json::any));
+        return getMap("body", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code custom_id}, or {@code null} when absent
+     * @return JSON field {@code custom_id}, {@code null} (a list or map: empty) when absent
      */
     public String customId() {
         return get("custom_id", Json::string);
@@ -67,6 +67,12 @@ public final class BatchSubmitBodyRequestsItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code body}. Request payload for the batch `endpoint`. */
+        public Builder addBody(String key, Object value) {
+            Json.entry(json, "body", key, value);
+            return this;
+        }
+
         /** Sets {@code custom_id}.  */
         public Builder customId(String value) {
             Json.put(json, "custom_id", value);
@@ -85,7 +91,7 @@ public final class BatchSubmitBodyRequestsItem extends JsonValue {
 
             Json.require(json, "custom_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

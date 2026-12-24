@@ -28,7 +28,7 @@ public final class ProviderSortConfig extends JsonValue {
     /**
      * The provider sorting strategy (price, throughput, latency)
      *
-     * @return JSON field {@code by}, or {@code null} when absent
+     * @return JSON field {@code by}, {@code null} (a list or map: empty) when absent
      */
     public String by() {
         return get("by", Json::string);
@@ -37,7 +37,7 @@ public final class ProviderSortConfig extends JsonValue {
     /**
      * Partitioning strategy for sorting: "model" (default) groups endpoints by model before sorting (fallback models remain fallbacks), "none" sorts all endpoints together regardless of model.
      *
-     * @return JSON field {@code partition}, or {@code null} when absent
+     * @return JSON field {@code partition}, {@code null} (a list or map: empty) when absent
      */
     public String partition() {
         return get("partition", Json::string);
@@ -87,7 +87,7 @@ public final class ProviderSortConfig extends JsonValue {
 
         public ProviderSortConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

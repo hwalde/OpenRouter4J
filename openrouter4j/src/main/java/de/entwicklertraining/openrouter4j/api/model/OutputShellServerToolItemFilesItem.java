@@ -28,7 +28,7 @@ public final class OutputShellServerToolItemFilesItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code container_id}, or {@code null} when absent
+     * @return JSON field {@code container_id}, {@code null} (a list or map: empty) when absent
      */
     public String containerId() {
         return get("container_id", Json::string);
@@ -37,7 +37,7 @@ public final class OutputShellServerToolItemFilesItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code end_index}, or {@code null} when absent
+     * @return JSON field {@code end_index}, {@code null} (a list or map: empty) when absent
      */
     public Long endIndex() {
         return get("end_index", Json::integer);
@@ -46,7 +46,7 @@ public final class OutputShellServerToolItemFilesItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code file_id}, or {@code null} when absent
+     * @return JSON field {@code file_id}, {@code null} (a list or map: empty) when absent
      */
     public String fileId() {
         return get("file_id", Json::string);
@@ -55,7 +55,7 @@ public final class OutputShellServerToolItemFilesItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code filename}, or {@code null} when absent
+     * @return JSON field {@code filename}, {@code null} (a list or map: empty) when absent
      */
     public String filename() {
         return get("filename", Json::string);
@@ -64,7 +64,7 @@ public final class OutputShellServerToolItemFilesItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code start_index}, or {@code null} when absent
+     * @return JSON field {@code start_index}, {@code null} (a list or map: empty) when absent
      */
     public Long startIndex() {
         return get("start_index", Json::integer);
@@ -73,7 +73,7 @@ public final class OutputShellServerToolItemFilesItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -160,7 +160,7 @@ public final class OutputShellServerToolItemFilesItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

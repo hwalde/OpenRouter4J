@@ -28,7 +28,7 @@ public final class UpdateShadowRuleRequest extends JsonValue {
     /**
      * Whether the rule copies traffic. A paused rule keeps its settings. Omit to keep the stored value.
      *
-     * @return JSON field {@code enabled}, or {@code null} when absent
+     * @return JSON field {@code enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enabled() {
         return get("enabled", Json::bool);
@@ -37,7 +37,7 @@ public final class UpdateShadowRuleRequest extends JsonValue {
     /**
      * The sampling percentage for matching traffic. Requests are bucketed by resolved session ID, then by conversation ID when available, otherwise sampled individually. `null` and `100` copy every matching request. Omit to keep the stored value; `null` copies every matching request.
      *
-     * @return JSON field {@code sample_percent}, or {@code null} when absent
+     * @return JSON field {@code sample_percent}, {@code null} (a list or map: empty) when absent
      */
     public Long samplePercent() {
         return get("sample_percent", Json::integer);
@@ -46,7 +46,7 @@ public final class UpdateShadowRuleRequest extends JsonValue {
     /**
      * The model whose requests are copied: a request matches when the first model the router resolves for it is this one. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Fixed at creation. Accepted only when equal to the stored value.
      *
-     * @return JSON field {@code source_model}, or {@code null} when absent
+     * @return JSON field {@code source_model}, {@code null} (a list or map: empty) when absent
      */
     public String sourceModel() {
         return get("source_model", Json::string);
@@ -55,7 +55,7 @@ public final class UpdateShadowRuleRequest extends JsonValue {
     /**
      * The BYOK credential (`id` from `/api/v1/byok`) every copy is pinned to, with no fallback. Exactly one of this and `target_endpoint_id` is set. Omit to keep the stored value. Switching to an endpoint sends this as `null` with `target_endpoint_id`.
      *
-     * @return JSON field {@code target_byok_key_id}, or {@code null} when absent
+     * @return JSON field {@code target_byok_key_id}, {@code null} (a list or map: empty) when absent
      */
     public String targetByokKeyId() {
         return get("target_byok_key_id", Json::string);
@@ -64,7 +64,7 @@ public final class UpdateShadowRuleRequest extends JsonValue {
     /**
      * The endpoint every copy is pinned to, with no fallback: a private endpoint granted to your organization or a public endpoint, as listed by `GET /api/v1/routing/shadow-rules/targets`. Exactly one of this and `target_byok_key_id` is set. Omit to keep the stored value. Switching to a BYOK credential sends this as `null` with `target_byok_key_id`.
      *
-     * @return JSON field {@code target_endpoint_id}, or {@code null} when absent
+     * @return JSON field {@code target_endpoint_id}, {@code null} (a list or map: empty) when absent
      */
     public String targetEndpointId() {
         return get("target_endpoint_id", Json::string);
@@ -73,7 +73,7 @@ public final class UpdateShadowRuleRequest extends JsonValue {
     /**
      * The model each copy runs. `null` runs the copy on `source_model`. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Omit to keep the stored value; `null` clears it.
      *
-     * @return JSON field {@code target_model}, or {@code null} when absent
+     * @return JSON field {@code target_model}, {@code null} (a list or map: empty) when absent
      */
     public String targetModel() {
         return get("target_model", Json::string);
@@ -82,7 +82,7 @@ public final class UpdateShadowRuleRequest extends JsonValue {
     /**
      * The workspace whose traffic the rule copies. Fixed at creation: a rule cannot move between workspaces. Accepted only when equal to the stored value.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -186,7 +186,7 @@ public final class UpdateShadowRuleRequest extends JsonValue {
 
         public UpdateShadowRuleRequest build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

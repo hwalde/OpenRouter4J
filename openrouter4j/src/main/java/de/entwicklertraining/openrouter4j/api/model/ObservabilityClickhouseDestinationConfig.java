@@ -22,13 +22,13 @@ public final class ObservabilityClickhouseDestinationConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "database") && Json.has(raw, "host") && Json.has(raw, "password") && Json.has(raw, "username") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code database}, or {@code null} when absent
+     * @return JSON field {@code database}, {@code null} (a list or map: empty) when absent
      */
     public String database() {
         return get("database", Json::string);
@@ -37,16 +37,16 @@ public final class ObservabilityClickhouseDestinationConfig extends JsonValue {
     /**
      * Custom HTTP headers to include in requests to this destination.
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code host}, or {@code null} when absent
+     * @return JSON field {@code host}, {@code null} (a list or map: empty) when absent
      */
     public String host() {
         return get("host", Json::string);
@@ -55,7 +55,7 @@ public final class ObservabilityClickhouseDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code password}, or {@code null} when absent
+     * @return JSON field {@code password}, {@code null} (a list or map: empty) when absent
      */
     public String password() {
         return get("password", Json::string);
@@ -64,7 +64,7 @@ public final class ObservabilityClickhouseDestinationConfig extends JsonValue {
     /**
      * Send the cache_write_tokens column (schema v2). Turn this on after the table has that column.
      *
-     * @return JSON field {@code shouldIncludeCacheWriteTokens}, or {@code null} when absent
+     * @return JSON field {@code shouldIncludeCacheWriteTokens}, {@code null} (a list or map: empty) when absent
      */
     public Boolean shouldIncludeCacheWriteTokens() {
         return get("shouldIncludeCacheWriteTokens", Json::bool);
@@ -73,7 +73,7 @@ public final class ObservabilityClickhouseDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code table}, or {@code null} when absent
+     * @return JSON field {@code table}, {@code null} (a list or map: empty) when absent
      */
     public String table() {
         return get("table", Json::string);
@@ -82,7 +82,7 @@ public final class ObservabilityClickhouseDestinationConfig extends JsonValue {
     /**
      * If you have not set a specific username in ClickHouse, simply type in 'default' below.
      *
-     * @return JSON field {@code username}, or {@code null} when absent
+     * @return JSON field {@code username}, {@code null} (a list or map: empty) when absent
      */
     public String username() {
         return get("username", Json::string);
@@ -109,6 +109,12 @@ public final class ObservabilityClickhouseDestinationConfig extends JsonValue {
         /** Sets {@code headers}. Custom HTTP headers to include in requests to this destination. */
         public Builder headers(Map<String, String> value) {
             Json.put(json, "headers", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code headers}. Custom HTTP headers to include in requests to this destination. */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
             return this;
         }
 
@@ -164,7 +170,7 @@ public final class ObservabilityClickhouseDestinationConfig extends JsonValue {
 
             Json.require(json, "username");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

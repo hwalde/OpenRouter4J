@@ -22,25 +22,25 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemLogprobs exte
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "content") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchResultResponseBodyChatCompletionChoicesItemLogprobsContentItem> content() {
-        return get("content", Json.list(BatchResultResponseBodyChatCompletionChoicesItemLogprobsContentItem::of));
+        return getList("content", Json.list(BatchResultResponseBodyChatCompletionChoicesItemLogprobsContentItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code refusal}, or {@code null} when absent
+     * @return JSON field {@code refusal}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItem> refusal() {
-        return get("refusal", Json.list(BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItem::of));
+        return getList("refusal", Json.list(BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItem::of));
     }
 
     public static Builder builder() {
@@ -67,6 +67,18 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemLogprobs exte
             return this;
         }
 
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(BatchResultResponseBodyChatCompletionChoicesItemLogprobsContentItem value) {
+            Json.add(json, "content", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(UnaryOperator<BatchResultResponseBodyChatCompletionChoicesItemLogprobsContentItem.Builder> spec) {
+            Json.add(json, "content", spec.apply(BatchResultResponseBodyChatCompletionChoicesItemLogprobsContentItem.builder()).build());
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code content}. */
         public Builder contentNull() {
             json.put("content", JSONObject.NULL);
@@ -82,6 +94,18 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemLogprobs exte
         /** Sets {@code refusal}.  */
         public Builder refusal(BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItem... values) {
             Json.put(json, "refusal", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code refusal}.  */
+        public Builder addRefusal(BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItem value) {
+            Json.add(json, "refusal", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code refusal}.  */
+        public Builder addRefusal(UnaryOperator<BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItem.Builder> spec) {
+            Json.add(json, "refusal", spec.apply(BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItem.builder()).build());
             return this;
         }
 
@@ -101,7 +125,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemLogprobs exte
 
             Json.require(json, "content");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

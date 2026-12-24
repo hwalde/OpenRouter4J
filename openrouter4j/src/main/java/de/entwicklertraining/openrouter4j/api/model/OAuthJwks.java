@@ -22,16 +22,16 @@ public final class OAuthJwks extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "keys") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code keys}, or {@code null} when absent
+     * @return JSON field {@code keys}, {@code null} (a list or map: empty) when absent
      */
     public List<OAuthJwksKeysItem> keys() {
-        return get("keys", Json.list(OAuthJwksKeysItem::of));
+        return getList("keys", Json.list(OAuthJwksKeysItem::of));
     }
 
     public static Builder builder() {
@@ -58,6 +58,18 @@ public final class OAuthJwks extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code keys}.  */
+        public Builder addKey(OAuthJwksKeysItem value) {
+            Json.add(json, "keys", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code keys}.  */
+        public Builder addKey(UnaryOperator<OAuthJwksKeysItem.Builder> spec) {
+            Json.add(json, "keys", spec.apply(OAuthJwksKeysItem.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +80,7 @@ public final class OAuthJwks extends JsonValue {
 
             Json.require(json, "keys");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class SubmitGenerationFeedbackRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "category") && Json.has(raw, "generation_id") && raw != null;
     }
 
     /**
      * The category of feedback being reported
      *
-     * @return JSON field {@code category}, or {@code null} when absent
+     * @return JSON field {@code category}, {@code null} (a list or map: empty) when absent
      */
     public String category() {
         return get("category", Json::string);
@@ -37,7 +37,7 @@ public final class SubmitGenerationFeedbackRequest extends JsonValue {
     /**
      * An optional free-text comment describing the feedback
      *
-     * @return JSON field {@code comment}, or {@code null} when absent
+     * @return JSON field {@code comment}, {@code null} (a list or map: empty) when absent
      */
     public String comment() {
         return get("comment", Json::string);
@@ -46,7 +46,7 @@ public final class SubmitGenerationFeedbackRequest extends JsonValue {
     /**
      * The generation to submit feedback on
      *
-     * @return JSON field {@code generation_id}, or {@code null} when absent
+     * @return JSON field {@code generation_id}, {@code null} (a list or map: empty) when absent
      */
     public String generationId() {
         return get("generation_id", Json::string);
@@ -94,7 +94,7 @@ public final class SubmitGenerationFeedbackRequest extends JsonValue {
 
             Json.require(json, "generation_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

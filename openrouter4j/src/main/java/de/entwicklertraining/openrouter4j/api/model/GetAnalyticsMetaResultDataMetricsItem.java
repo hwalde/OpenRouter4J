@@ -22,13 +22,13 @@ public final class GetAnalyticsMetaResultDataMetricsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "display_format") && Json.has(raw, "display_label") && Json.has(raw, "is_rate") && Json.has(raw, "name") && raw != null;
     }
 
     /**
      * How this metric value should be formatted for display (e.g. percent → multiply by 100 and append %, currency → prefix with $)
      *
-     * @return JSON field {@code display_format}, or {@code null} when absent
+     * @return JSON field {@code display_format}, {@code null} (a list or map: empty) when absent
      */
     public String displayFormat() {
         return get("display_format", Json::string);
@@ -37,7 +37,7 @@ public final class GetAnalyticsMetaResultDataMetricsItem extends JsonValue {
     /**
      * Human-readable label
      *
-     * @return JSON field {@code display_label}, or {@code null} when absent
+     * @return JSON field {@code display_label}, {@code null} (a list or map: empty) when absent
      */
     public String displayLabel() {
         return get("display_label", Json::string);
@@ -46,7 +46,7 @@ public final class GetAnalyticsMetaResultDataMetricsItem extends JsonValue {
     /**
      * Whether this metric is a rate/ratio (averaged, not summed)
      *
-     * @return JSON field {@code is_rate}, or {@code null} when absent
+     * @return JSON field {@code is_rate}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isRate() {
         return get("is_rate", Json::bool);
@@ -55,7 +55,7 @@ public final class GetAnalyticsMetaResultDataMetricsItem extends JsonValue {
     /**
      * Metric identifier used in query requests
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -119,7 +119,7 @@ public final class GetAnalyticsMetaResultDataMetricsItem extends JsonValue {
 
             Json.require(json, "name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class SpeechGenerationUsage extends JsonValue {
     /**
      * The cost of the speech generation in USD.
      *
-     * @return JSON field {@code cost}, or {@code null} when absent
+     * @return JSON field {@code cost}, {@code null} (a list or map: empty) when absent
      */
     public Double cost() {
         return get("cost", Json::number);
@@ -37,7 +37,7 @@ public final class SpeechGenerationUsage extends JsonValue {
     /**
      * The number of input characters synthesized.
      *
-     * @return JSON field {@code input_characters}, or {@code null} when absent
+     * @return JSON field {@code input_characters}, {@code null} (a list or map: empty) when absent
      */
     public Long inputCharacters() {
         return get("input_characters", Json::integer);
@@ -46,7 +46,7 @@ public final class SpeechGenerationUsage extends JsonValue {
     /**
      * Whether the request was made using a Bring Your Own Key configuration.
      *
-     * @return JSON field {@code is_byok}, or {@code null} when absent
+     * @return JSON field {@code is_byok}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isByok() {
         return get("is_byok", Json::bool);
@@ -114,7 +114,7 @@ public final class SpeechGenerationUsage extends JsonValue {
 
         public SpeechGenerationUsage build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

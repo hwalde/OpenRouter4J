@@ -22,13 +22,13 @@ public final class UnifiedBenchmarksORItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return Json.is(raw, "source", "openrouter") && raw != null;
+        return Json.is(raw, "source", "openrouter") && Json.is(raw, "benchmark_type", "gpqa_diamond", "tau_bench_verified_airline") && raw != null;
     }
 
     /**
      * Aggregate accuracy score from 0 to 1. Higher is better.
      *
-     * @return JSON field {@code accuracy}, or {@code null} when absent
+     * @return JSON field {@code accuracy}, {@code null} (a list or map: empty) when absent
      */
     public Double accuracy() {
         return get("accuracy", Json::number);
@@ -37,7 +37,7 @@ public final class UnifiedBenchmarksORItem extends JsonValue {
     /**
      * Standard deviation of run accuracy, or null for a single run.
      *
-     * @return JSON field {@code accuracy_stddev}, or {@code null} when absent
+     * @return JSON field {@code accuracy_stddev}, {@code null} (a list or map: empty) when absent
      */
     public Double accuracyStddev() {
         return get("accuracy_stddev", Json::number);
@@ -46,7 +46,7 @@ public final class UnifiedBenchmarksORItem extends JsonValue {
     /**
      * Average cost per task in USD, or null if unavailable.
      *
-     * @return JSON field {@code avg_cost_per_task}, or {@code null} when absent
+     * @return JSON field {@code avg_cost_per_task}, {@code null} (a list or map: empty) when absent
      */
     public Double avgCostPerTask() {
         return get("avg_cost_per_task", Json::number);
@@ -55,7 +55,7 @@ public final class UnifiedBenchmarksORItem extends JsonValue {
     /**
      * OpenRouter benchmark evaluation type.
      *
-     * @return JSON field {@code benchmark_type}, or {@code null} when absent
+     * @return JSON field {@code benchmark_type}, {@code null} (a list or map: empty) when absent
      */
     public String benchmarkType() {
         return get("benchmark_type", Json::string);
@@ -64,7 +64,7 @@ public final class UnifiedBenchmarksORItem extends JsonValue {
     /**
      * Human-readable model name.
      *
-     * @return JSON field {@code display_name}, or {@code null} when absent
+     * @return JSON field {@code display_name}, {@code null} (a list or map: empty) when absent
      */
     public String displayName() {
         return get("display_name", Json::string);
@@ -73,7 +73,7 @@ public final class UnifiedBenchmarksORItem extends JsonValue {
     /**
      * Timestamp of the most recent public benchmark run.
      *
-     * @return JSON field {@code last_run_timestamp}, or {@code null} when absent
+     * @return JSON field {@code last_run_timestamp}, {@code null} (a list or map: empty) when absent
      */
     public String lastRunTimestamp() {
         return get("last_run_timestamp", Json::string);
@@ -82,7 +82,7 @@ public final class UnifiedBenchmarksORItem extends JsonValue {
     /**
      * Stable OpenRouter model identifier.
      *
-     * @return JSON field {@code model_permaslug}, or {@code null} when absent
+     * @return JSON field {@code model_permaslug}, {@code null} (a list or map: empty) when absent
      */
     public String modelPermaslug() {
         return get("model_permaslug", Json::string);
@@ -91,7 +91,7 @@ public final class UnifiedBenchmarksORItem extends JsonValue {
     /**
      * Benchmark source discriminator.
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public String source() {
         return get("source", Json::string);
@@ -100,7 +100,7 @@ public final class UnifiedBenchmarksORItem extends JsonValue {
     /**
      * Total benchmark tasks across runs.
      *
-     * @return JSON field {@code total_tasks}, or {@code null} when absent
+     * @return JSON field {@code total_tasks}, {@code null} (a list or map: empty) when absent
      */
     public Long totalTasks() {
         return get("total_tasks", Json::integer);
@@ -235,7 +235,7 @@ public final class UnifiedBenchmarksORItem extends JsonValue {
 
             Json.require(json, "total_tasks");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

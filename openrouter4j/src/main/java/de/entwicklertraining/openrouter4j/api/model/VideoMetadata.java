@@ -22,13 +22,13 @@ public final class VideoMetadata extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "duration_seconds") && Json.has(raw, "has_audio") && Json.has(raw, "height") && Json.has(raw, "width") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code duration_seconds}, or {@code null} when absent
+     * @return JSON field {@code duration_seconds}, {@code null} (a list or map: empty) when absent
      */
     public Double durationSeconds() {
         return get("duration_seconds", Json::number);
@@ -37,7 +37,7 @@ public final class VideoMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code has_audio}, or {@code null} when absent
+     * @return JSON field {@code has_audio}, {@code null} (a list or map: empty) when absent
      */
     public Boolean hasAudio() {
         return get("has_audio", Json::bool);
@@ -46,7 +46,7 @@ public final class VideoMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code height}, or {@code null} when absent
+     * @return JSON field {@code height}, {@code null} (a list or map: empty) when absent
      */
     public Double height() {
         return get("height", Json::number);
@@ -55,7 +55,7 @@ public final class VideoMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code source_fps}, or {@code null} when absent
+     * @return JSON field {@code source_fps}, {@code null} (a list or map: empty) when absent
      */
     public Double sourceFps() {
         return get("source_fps", Json::number);
@@ -64,7 +64,7 @@ public final class VideoMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code width}, or {@code null} when absent
+     * @return JSON field {@code width}, {@code null} (a list or map: empty) when absent
      */
     public Double width() {
         return get("width", Json::number);
@@ -164,7 +164,7 @@ public final class VideoMetadata extends JsonValue {
 
             Json.require(json, "width");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -164,4 +164,9 @@ public final class ChatRequestPluginsItem extends JsonValue {
     public ArmorPlugin asArmorPlugin() {
         return Json.<ArmorPlugin>as(raw(), ArmorPlugin::matches, ArmorPlugin::of);
     }
+
+    /** @return JSON field {@code id}, which every form has, or {@code null} when absent */
+    public String id() {
+        return get("id", Json::string);
+    }
 }

@@ -54,4 +54,9 @@ public final class OutputItemCodeInterpreterCallOutputsItem extends JsonValue {
     public CodeInterpreterFileOutput asCodeInterpreterFileOutput() {
         return Json.<CodeInterpreterFileOutput>as(raw(), CodeInterpreterFileOutput::matches, CodeInterpreterFileOutput::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

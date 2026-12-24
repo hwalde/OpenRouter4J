@@ -35,13 +35,13 @@ public final class OpenAIResponseFunctionToolCallOutputOutput extends JsonValue 
         return Json.<String>as(raw(), raw -> true, Json::string);
     }
 
-    /** Creates this value from its {@code List<OpenAIResponseFunctionToolCallOutputOutputListItem>} form. */
-    public static OpenAIResponseFunctionToolCallOutputOutput ofListOpenAIResponseFunctionToolCallOutputOutputListItem(List<OpenAIResponseFunctionToolCallOutputOutputListItem> value) {
+    /** Creates this value from its {@code List<OpenAIResponseFunctionToolCallOutputOutputObjectListItem>} form. */
+    public static OpenAIResponseFunctionToolCallOutputOutput ofListOpenAIResponseFunctionToolCallOutputOutputObjectListItem(List<OpenAIResponseFunctionToolCallOutputOutputObjectListItem> value) {
         return of((Object) value);
     }
 
-    /** @return this value as {@code List<OpenAIResponseFunctionToolCallOutputOutputListItem>}, or {@code null} when it has another form */
-    public List<OpenAIResponseFunctionToolCallOutputOutputListItem> asListOpenAIResponseFunctionToolCallOutputOutputListItem() {
-        return Json.<List<OpenAIResponseFunctionToolCallOutputOutputListItem>>as(raw(), raw -> true, Json.list(OpenAIResponseFunctionToolCallOutputOutputListItem::of));
+    /** @return this value as {@code List<OpenAIResponseFunctionToolCallOutputOutputObjectListItem>}, or {@code null} when it has another form */
+    public List<OpenAIResponseFunctionToolCallOutputOutputObjectListItem> asListOpenAIResponseFunctionToolCallOutputOutputObjectListItem() {
+        return Json.<List<OpenAIResponseFunctionToolCallOutputOutputObjectListItem>>as(raw(), raw -> true, Json.list(OpenAIResponseFunctionToolCallOutputOutputObjectListItem::of));
     }
 }

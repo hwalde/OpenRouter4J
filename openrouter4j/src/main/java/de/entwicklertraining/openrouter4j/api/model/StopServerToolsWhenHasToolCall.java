@@ -28,7 +28,7 @@ public final class StopServerToolsWhenHasToolCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tool_name}, or {@code null} when absent
+     * @return JSON field {@code tool_name}, {@code null} (a list or map: empty) when absent
      */
     public String toolName() {
         return get("tool_name", Json::string);
@@ -37,7 +37,7 @@ public final class StopServerToolsWhenHasToolCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -80,7 +80,7 @@ public final class StopServerToolsWhenHasToolCall extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

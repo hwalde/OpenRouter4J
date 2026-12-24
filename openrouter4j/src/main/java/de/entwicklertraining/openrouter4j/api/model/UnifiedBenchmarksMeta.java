@@ -28,7 +28,7 @@ public final class UnifiedBenchmarksMeta extends JsonValue {
     /**
      * ISO-8601 timestamp of when this data was last updated.
      *
-     * @return JSON field {@code as_of}, or {@code null} when absent
+     * @return JSON field {@code as_of}, {@code null} (a list or map: empty) when absent
      */
     public String asOf() {
         return get("as_of", Json::string);
@@ -37,7 +37,7 @@ public final class UnifiedBenchmarksMeta extends JsonValue {
     /**
      * Required attribution when republishing this data. Always set when `source` is set. When `source` is null, set if every returned item comes from one source, and null if the items span sources (attribute each item by its `source` discriminator) or there are none.
      *
-     * @return JSON field {@code citation}, or {@code null} when absent
+     * @return JSON field {@code citation}, {@code null} (a list or map: empty) when absent
      */
     public String citation() {
         return get("citation", Json::string);
@@ -46,7 +46,7 @@ public final class UnifiedBenchmarksMeta extends JsonValue {
     /**
      * Number of unique models in the response.
      *
-     * @return JSON field {@code model_count}, or {@code null} when absent
+     * @return JSON field {@code model_count}, {@code null} (a list or map: empty) when absent
      */
     public Long modelCount() {
         return get("model_count", Json::integer);
@@ -55,7 +55,7 @@ public final class UnifiedBenchmarksMeta extends JsonValue {
     /**
      * The one source the response is limited to: the `source` filter, or Artificial Analysis for a `task_type` only it answers. Null when the response draws on every source.
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public String source() {
         return get("source", Json::string);
@@ -64,7 +64,7 @@ public final class UnifiedBenchmarksMeta extends JsonValue {
     /**
      * URL of the upstream data source. Always set when `source` is set. When `source` is null, set if every returned item comes from one source, and null if the items span sources or there are none.
      *
-     * @return JSON field {@code source_url}, or {@code null} when absent
+     * @return JSON field {@code source_url}, {@code null} (a list or map: empty) when absent
      */
     public String sourceUrl() {
         return get("source_url", Json::string);
@@ -73,7 +73,7 @@ public final class UnifiedBenchmarksMeta extends JsonValue {
     /**
      * The task_type filter applied, or null if showing all.
      *
-     * @return JSON field {@code task_type}, or {@code null} when absent
+     * @return JSON field {@code task_type}, {@code null} (a list or map: empty) when absent
      */
     public String taskType() {
         return get("task_type", Json::string);
@@ -82,7 +82,7 @@ public final class UnifiedBenchmarksMeta extends JsonValue {
     /**
      * Dataset version.
      *
-     * @return JSON field {@code version}, or {@code null} when absent
+     * @return JSON field {@code version}, {@code null} (a list or map: empty) when absent
      */
     public String version() {
         return get("version", Json::string);
@@ -195,7 +195,7 @@ public final class UnifiedBenchmarksMeta extends JsonValue {
 
             Json.require(json, "version");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

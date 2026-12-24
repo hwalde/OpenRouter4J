@@ -28,7 +28,7 @@ public final class RangeCapability extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max}, or {@code null} when absent
+     * @return JSON field {@code max}, {@code null} (a list or map: empty) when absent
      */
     public Double max() {
         return get("max", Json::number);
@@ -37,7 +37,7 @@ public final class RangeCapability extends JsonValue {
     /**
      * `input_references` only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared.
      *
-     * @return JSON field {@code max_pixels}, or {@code null} when absent
+     * @return JSON field {@code max_pixels}, {@code null} (a list or map: empty) when absent
      */
     public Long maxPixels() {
         return get("max_pixels", Json::integer);
@@ -46,7 +46,7 @@ public final class RangeCapability extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code min}, or {@code null} when absent
+     * @return JSON field {@code min}, {@code null} (a list or map: empty) when absent
      */
     public Double min() {
         return get("min", Json::number);
@@ -55,7 +55,7 @@ public final class RangeCapability extends JsonValue {
     /**
      * `input_references` only: smallest accepted shorter side of each reference image, in pixels. Absent when none is declared.
      *
-     * @return JSON field {@code min_edge}, or {@code null} when absent
+     * @return JSON field {@code min_edge}, {@code null} (a list or map: empty) when absent
      */
     public Long minEdge() {
         return get("min_edge", Json::integer);
@@ -64,7 +64,7 @@ public final class RangeCapability extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -151,7 +151,7 @@ public final class RangeCapability extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

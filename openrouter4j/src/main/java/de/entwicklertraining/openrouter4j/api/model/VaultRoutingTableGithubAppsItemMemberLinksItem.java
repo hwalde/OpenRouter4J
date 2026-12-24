@@ -22,13 +22,13 @@ public final class VaultRoutingTableGithubAppsItemMemberLinksItem extends JsonVa
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "holds_token") && Json.has(raw, "login") && Json.has(raw, "via") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code holds_token}, or {@code null} when absent
+     * @return JSON field {@code holds_token}, {@code null} (a list or map: empty) when absent
      */
     public Boolean holdsToken() {
         return get("holds_token", Json::bool);
@@ -37,7 +37,7 @@ public final class VaultRoutingTableGithubAppsItemMemberLinksItem extends JsonVa
     /**
      *
      *
-     * @return JSON field {@code login}, or {@code null} when absent
+     * @return JSON field {@code login}, {@code null} (a list or map: empty) when absent
      */
     public String login() {
         return get("login", Json::string);
@@ -46,7 +46,7 @@ public final class VaultRoutingTableGithubAppsItemMemberLinksItem extends JsonVa
     /**
      * How the vault picks this link for the App, by the same selection egress uses.
      *
-     * @return JSON field {@code via}, or {@code null} when absent
+     * @return JSON field {@code via}, {@code null} (a list or map: empty) when absent
      */
     public String via() {
         return get("via", Json::string);
@@ -102,7 +102,7 @@ public final class VaultRoutingTableGithubAppsItemMemberLinksItem extends JsonVa
 
             Json.require(json, "via");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

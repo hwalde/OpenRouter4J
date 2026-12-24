@@ -22,13 +22,13 @@ public final class VaultRoutingTableMcpOriginsItemStatus extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "failure") && Json.has(raw, "state") && raw != null;
     }
 
     /**
      * The credential failure code when `state` is `failing`; null otherwise.
      *
-     * @return JSON field {@code failure}, or {@code null} when absent
+     * @return JSON field {@code failure}, {@code null} (a list or map: empty) when absent
      */
     public String failure() {
         return get("failure", Json::string);
@@ -37,7 +37,7 @@ public final class VaultRoutingTableMcpOriginsItemStatus extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code state}, or {@code null} when absent
+     * @return JSON field {@code state}, {@code null} (a list or map: empty) when absent
      */
     public String state() {
         return get("state", Json::string);
@@ -85,7 +85,7 @@ public final class VaultRoutingTableMcpOriginsItemStatus extends JsonValue {
 
             Json.require(json, "state");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class CreateAuthKeysCodeResultData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "app_id") && Json.has(raw, "created_at") && Json.has(raw, "id") && raw != null;
     }
 
     /**
      * The application ID associated with this auth code
      *
-     * @return JSON field {@code app_id}, or {@code null} when absent
+     * @return JSON field {@code app_id}, {@code null} (a list or map: empty) when absent
      */
     public Long appId() {
         return get("app_id", Json::integer);
@@ -37,7 +37,7 @@ public final class CreateAuthKeysCodeResultData extends JsonValue {
     /**
      * ISO 8601 timestamp of when the auth code was created
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -46,7 +46,7 @@ public final class CreateAuthKeysCodeResultData extends JsonValue {
     /**
      * The authorization code ID to use in the exchange request
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -102,7 +102,7 @@ public final class CreateAuthKeysCodeResultData extends JsonValue {
 
             Json.require(json, "id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class PrivateEndpointParameterCheck extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "parameter") && Json.has(raw, "supported") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code parameter}, or {@code null} when absent
+     * @return JSON field {@code parameter}, {@code null} (a list or map: empty) when absent
      */
     public String parameter() {
         return get("parameter", Json::string);
@@ -37,7 +37,7 @@ public final class PrivateEndpointParameterCheck extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code supported}, or {@code null} when absent
+     * @return JSON field {@code supported}, {@code null} (a list or map: empty) when absent
      */
     public Boolean supported() {
         return get("supported", Json::bool);
@@ -85,7 +85,7 @@ public final class PrivateEndpointParameterCheck extends JsonValue {
 
             Json.require(json, "supported");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

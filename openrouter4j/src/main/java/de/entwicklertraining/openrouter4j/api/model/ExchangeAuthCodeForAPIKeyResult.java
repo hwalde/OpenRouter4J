@@ -22,13 +22,13 @@ public final class ExchangeAuthCodeForAPIKeyResult extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "key") && Json.has(raw, "user_id") && raw != null;
     }
 
     /**
      * The API key to use for OpenRouter requests
      *
-     * @return JSON field {@code key}, or {@code null} when absent
+     * @return JSON field {@code key}, {@code null} (a list or map: empty) when absent
      */
     public String key() {
         return get("key", Json::string);
@@ -37,7 +37,7 @@ public final class ExchangeAuthCodeForAPIKeyResult extends JsonValue {
     /**
      * User ID associated with the API key
      *
-     * @return JSON field {@code user_id}, or {@code null} when absent
+     * @return JSON field {@code user_id}, {@code null} (a list or map: empty) when absent
      */
     public String userId() {
         return get("user_id", Json::string);
@@ -85,7 +85,7 @@ public final class ExchangeAuthCodeForAPIKeyResult extends JsonValue {
 
             Json.require(json, "user_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

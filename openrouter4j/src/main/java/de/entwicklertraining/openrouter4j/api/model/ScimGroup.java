@@ -22,13 +22,13 @@ public final class ScimGroup extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created_at") && Json.has(raw, "display_name") && Json.has(raw, "external_id") && Json.has(raw, "id") && Json.has(raw, "organization_id") && Json.has(raw, "updated_at") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -37,7 +37,7 @@ public final class ScimGroup extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code display_name}, or {@code null} when absent
+     * @return JSON field {@code display_name}, {@code null} (a list or map: empty) when absent
      */
     public String displayName() {
         return get("display_name", Json::string);
@@ -46,7 +46,7 @@ public final class ScimGroup extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code external_id}, or {@code null} when absent
+     * @return JSON field {@code external_id}, {@code null} (a list or map: empty) when absent
      */
     public String externalId() {
         return get("external_id", Json::string);
@@ -55,7 +55,7 @@ public final class ScimGroup extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class ScimGroup extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code organization_id}, or {@code null} when absent
+     * @return JSON field {@code organization_id}, {@code null} (a list or map: empty) when absent
      */
     public String organizationId() {
         return get("organization_id", Json::string);
@@ -73,7 +73,7 @@ public final class ScimGroup extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -153,7 +153,7 @@ public final class ScimGroup extends JsonValue {
 
             Json.require(json, "updated_at");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

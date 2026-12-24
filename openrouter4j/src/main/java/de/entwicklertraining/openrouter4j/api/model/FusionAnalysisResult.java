@@ -22,52 +22,52 @@ public final class FusionAnalysisResult extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "blind_spots") && Json.has(raw, "consensus") && Json.has(raw, "contradictions") && Json.has(raw, "partial_coverage") && Json.has(raw, "unique_insights") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code blind_spots}, or {@code null} when absent
+     * @return JSON field {@code blind_spots}, {@code null} (a list or map: empty) when absent
      */
     public List<String> blindSpots() {
-        return get("blind_spots", Json.list(Json::string));
+        return getList("blind_spots", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code consensus}, or {@code null} when absent
+     * @return JSON field {@code consensus}, {@code null} (a list or map: empty) when absent
      */
     public List<String> consensus() {
-        return get("consensus", Json.list(Json::string));
+        return getList("consensus", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code contradictions}, or {@code null} when absent
+     * @return JSON field {@code contradictions}, {@code null} (a list or map: empty) when absent
      */
     public List<FusionAnalysisResultContradictionsItem> contradictions() {
-        return get("contradictions", Json.list(FusionAnalysisResultContradictionsItem::of));
+        return getList("contradictions", Json.list(FusionAnalysisResultContradictionsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code partial_coverage}, or {@code null} when absent
+     * @return JSON field {@code partial_coverage}, {@code null} (a list or map: empty) when absent
      */
     public List<FusionAnalysisResultPartialCoverageItem> partialCoverage() {
-        return get("partial_coverage", Json.list(FusionAnalysisResultPartialCoverageItem::of));
+        return getList("partial_coverage", Json.list(FusionAnalysisResultPartialCoverageItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code unique_insights}, or {@code null} when absent
+     * @return JSON field {@code unique_insights}, {@code null} (a list or map: empty) when absent
      */
     public List<FusionAnalysisResultUniqueInsightsItem> uniqueInsights() {
-        return get("unique_insights", Json.list(FusionAnalysisResultUniqueInsightsItem::of));
+        return getList("unique_insights", Json.list(FusionAnalysisResultUniqueInsightsItem::of));
     }
 
     public static Builder builder() {
@@ -94,6 +94,12 @@ public final class FusionAnalysisResult extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code blind_spots}.  */
+        public Builder addBlindSpot(String value) {
+            Json.add(json, "blind_spots", value);
+            return this;
+        }
+
         /** Sets {@code consensus}.  */
         public Builder consensus(List<String> value) {
             Json.put(json, "consensus", value);
@@ -103,6 +109,12 @@ public final class FusionAnalysisResult extends JsonValue {
         /** Sets {@code consensus}.  */
         public Builder consensus(String... values) {
             Json.put(json, "consensus", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code consensus}.  */
+        public Builder addConsensu(String value) {
+            Json.add(json, "consensus", value);
             return this;
         }
 
@@ -118,6 +130,18 @@ public final class FusionAnalysisResult extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code contradictions}.  */
+        public Builder addContradiction(FusionAnalysisResultContradictionsItem value) {
+            Json.add(json, "contradictions", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code contradictions}.  */
+        public Builder addContradiction(UnaryOperator<FusionAnalysisResultContradictionsItem.Builder> spec) {
+            Json.add(json, "contradictions", spec.apply(FusionAnalysisResultContradictionsItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code partial_coverage}.  */
         public Builder partialCoverage(List<FusionAnalysisResultPartialCoverageItem> value) {
             Json.put(json, "partial_coverage", value);
@@ -130,6 +154,18 @@ public final class FusionAnalysisResult extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code partial_coverage}.  */
+        public Builder addPartialCoverage(FusionAnalysisResultPartialCoverageItem value) {
+            Json.add(json, "partial_coverage", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code partial_coverage}.  */
+        public Builder addPartialCoverage(UnaryOperator<FusionAnalysisResultPartialCoverageItem.Builder> spec) {
+            Json.add(json, "partial_coverage", spec.apply(FusionAnalysisResultPartialCoverageItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code unique_insights}.  */
         public Builder uniqueInsights(List<FusionAnalysisResultUniqueInsightsItem> value) {
             Json.put(json, "unique_insights", value);
@@ -139,6 +175,18 @@ public final class FusionAnalysisResult extends JsonValue {
         /** Sets {@code unique_insights}.  */
         public Builder uniqueInsights(FusionAnalysisResultUniqueInsightsItem... values) {
             Json.put(json, "unique_insights", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code unique_insights}.  */
+        public Builder addUniqueInsight(FusionAnalysisResultUniqueInsightsItem value) {
+            Json.add(json, "unique_insights", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code unique_insights}.  */
+        public Builder addUniqueInsight(UnaryOperator<FusionAnalysisResultUniqueInsightsItem.Builder> spec) {
+            Json.add(json, "unique_insights", spec.apply(FusionAnalysisResultUniqueInsightsItem.builder()).build());
             return this;
         }
 
@@ -160,7 +208,7 @@ public final class FusionAnalysisResult extends JsonValue {
 
             Json.require(json, "unique_insights");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

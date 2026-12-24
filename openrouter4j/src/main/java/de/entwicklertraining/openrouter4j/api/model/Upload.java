@@ -36,6 +36,11 @@ public final class Upload {
         return name;
     }
 
+    /** @return the content as Base64 text, for operations that take files inside JSON */
+    public String base64() {
+        return java.util.Base64.getEncoder().encodeToString(content);
+    }
+
     byte[] content() {
         return content;
     }

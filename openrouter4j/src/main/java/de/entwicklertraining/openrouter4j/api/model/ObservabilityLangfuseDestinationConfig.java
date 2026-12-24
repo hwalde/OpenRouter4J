@@ -22,13 +22,13 @@ public final class ObservabilityLangfuseDestinationConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "publicKey") && Json.has(raw, "secretKey") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code baseUrl}, or {@code null} when absent
+     * @return JSON field {@code baseUrl}, {@code null} (a list or map: empty) when absent
      */
     public String baseUrl() {
         return get("baseUrl", Json::string);
@@ -37,16 +37,16 @@ public final class ObservabilityLangfuseDestinationConfig extends JsonValue {
     /**
      * Custom HTTP headers to include in requests to this destination.
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code publicKey}, or {@code null} when absent
+     * @return JSON field {@code publicKey}, {@code null} (a list or map: empty) when absent
      */
     public String publicKey() {
         return get("publicKey", Json::string);
@@ -55,7 +55,7 @@ public final class ObservabilityLangfuseDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code secretKey}, or {@code null} when absent
+     * @return JSON field {@code secretKey}, {@code null} (a list or map: empty) when absent
      */
     public String secretKey() {
         return get("secretKey", Json::string);
@@ -85,6 +85,12 @@ public final class ObservabilityLangfuseDestinationConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code headers}. Custom HTTP headers to include in requests to this destination. */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
+            return this;
+        }
+
         /** Sets {@code publicKey}.  */
         public Builder publicKey(String value) {
             Json.put(json, "publicKey", value);
@@ -109,7 +115,7 @@ public final class ObservabilityLangfuseDestinationConfig extends JsonValue {
 
             Json.require(json, "secretKey");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

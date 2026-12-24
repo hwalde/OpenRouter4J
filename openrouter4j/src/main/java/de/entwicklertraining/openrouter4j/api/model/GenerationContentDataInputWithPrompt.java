@@ -22,13 +22,13 @@ public final class GenerationContentDataInputWithPrompt extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "prompt") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public String prompt() {
         return get("prompt", Json::string);
@@ -62,7 +62,7 @@ public final class GenerationContentDataInputWithPrompt extends JsonValue {
 
             Json.require(json, "prompt");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

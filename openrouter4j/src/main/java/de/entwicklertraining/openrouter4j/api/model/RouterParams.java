@@ -28,7 +28,7 @@ public final class RouterParams extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code quality_floor}, or {@code null} when absent
+     * @return JSON field {@code quality_floor}, {@code null} (a list or map: empty) when absent
      */
     public Double qualityFloor() {
         return get("quality_floor", Json::number);
@@ -37,7 +37,7 @@ public final class RouterParams extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code throughput_floor}, or {@code null} when absent
+     * @return JSON field {@code throughput_floor}, {@code null} (a list or map: empty) when absent
      */
     public Double throughputFloor() {
         return get("throughput_floor", Json::number);
@@ -46,7 +46,7 @@ public final class RouterParams extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code version_group}, or {@code null} when absent
+     * @return JSON field {@code version_group}, {@code null} (a list or map: empty) when absent
      */
     public String versionGroup() {
         return get("version_group", Json::string);
@@ -102,7 +102,7 @@ public final class RouterParams extends JsonValue {
 
         public RouterParams build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class AnthropicContainer extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "expires_at") && Json.has(raw, "id") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public String expiresAt() {
         return get("expires_at", Json::string);
@@ -37,7 +37,7 @@ public final class AnthropicContainer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,10 +46,10 @@ public final class AnthropicContainer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code skills}, or {@code null} when absent
+     * @return JSON field {@code skills}, {@code null} (a list or map: empty) when absent
      */
     public List<AnthropicContainerSkill> skills() {
-        return get("skills", Json.list(AnthropicContainerSkill::of));
+        return getList("skills", Json.list(AnthropicContainerSkill::of));
     }
 
     public static Builder builder() {
@@ -88,6 +88,18 @@ public final class AnthropicContainer extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code skills}.  */
+        public Builder addSkill(AnthropicContainerSkill value) {
+            Json.add(json, "skills", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code skills}.  */
+        public Builder addSkill(UnaryOperator<AnthropicContainerSkill.Builder> spec) {
+            Json.add(json, "skills", spec.apply(AnthropicContainerSkill.builder()).build());
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code skills}. */
         public Builder skillsNull() {
             json.put("skills", JSONObject.NULL);
@@ -106,7 +118,7 @@ public final class AnthropicContainer extends JsonValue {
 
             Json.require(json, "id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

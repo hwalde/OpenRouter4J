@@ -28,7 +28,7 @@ public final class FusionCallAnalysisInProgressEvent extends JsonValue {
     /**
      * Slug of the model producing the structured analysis.
      *
-     * @return JSON field {@code analyst_model}, or {@code null} when absent
+     * @return JSON field {@code analyst_model}, {@code null} (a list or map: empty) when absent
      */
     public String analystModel() {
         return get("analyst_model", Json::string);
@@ -37,7 +37,7 @@ public final class FusionCallAnalysisInProgressEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code item_id}, or {@code null} when absent
+     * @return JSON field {@code item_id}, {@code null} (a list or map: empty) when absent
      */
     public String itemId() {
         return get("item_id", Json::string);
@@ -46,8 +46,9 @@ public final class FusionCallAnalysisInProgressEvent extends JsonValue {
     /**
      * Deprecated alias of `analyst_model`, kept so existing consumers keep working. Always carries the same value. Use `analyst_model`.
      *
-     * @return JSON field {@code judge_model}, or {@code null} when absent
+     * @return JSON field {@code judge_model}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public String judgeModel() {
         return get("judge_model", Json::string);
     }
@@ -55,7 +56,7 @@ public final class FusionCallAnalysisInProgressEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_index}, or {@code null} when absent
+     * @return JSON field {@code output_index}, {@code null} (a list or map: empty) when absent
      */
     public Long outputIndex() {
         return get("output_index", Json::integer);
@@ -64,7 +65,7 @@ public final class FusionCallAnalysisInProgressEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sequence_number}, or {@code null} when absent
+     * @return JSON field {@code sequence_number}, {@code null} (a list or map: empty) when absent
      */
     public Long sequenceNumber() {
         return get("sequence_number", Json::integer);
@@ -73,7 +74,7 @@ public final class FusionCallAnalysisInProgressEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -105,6 +106,7 @@ public final class FusionCallAnalysisInProgressEvent extends JsonValue {
         }
 
         /** Sets {@code judge_model}. Deprecated alias of `analyst_model`, kept so existing consumers keep working. Always carries the same value. Use `analyst_model`. */
+        @Deprecated
         public Builder judgeModel(String value) {
             Json.put(json, "judge_model", value);
             return this;
@@ -160,7 +162,7 @@ public final class FusionCallAnalysisInProgressEvent extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

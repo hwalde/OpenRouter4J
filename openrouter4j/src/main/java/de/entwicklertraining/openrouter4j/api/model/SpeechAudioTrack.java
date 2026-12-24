@@ -22,13 +22,13 @@ public final class SpeechAudioTrack extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.is(raw, "type", "speaker", "sfx", "bgm", "composite") && raw != null;
     }
 
     /**
      * Base64-encoded audio in the format named by `media_type`.
      *
-     * @return JSON field {@code audio}, or {@code null} when absent
+     * @return JSON field {@code audio}, {@code null} (a list or map: empty) when absent
      */
     public String audio() {
         return get("audio", Json::string);
@@ -37,7 +37,7 @@ public final class SpeechAudioTrack extends JsonValue {
     /**
      * The provider's short description of the track.
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -46,7 +46,7 @@ public final class SpeechAudioTrack extends JsonValue {
     /**
      * MIME type of the generated audio (for example `audio/mpeg` for mp3 or `audio/pcm;rate=24000;channels=1` for pcm).
      *
-     * @return JSON field {@code media_type}, or {@code null} when absent
+     * @return JSON field {@code media_type}, {@code null} (a list or map: empty) when absent
      */
     public String mediaType() {
         return get("media_type", Json::string);
@@ -55,7 +55,7 @@ public final class SpeechAudioTrack extends JsonValue {
     /**
      * What the track holds: `speaker` (speech), `sfx` (sound effects), `bgm` (background music), or `composite` (several categories merged because the prompt asked for it).
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -111,7 +111,7 @@ public final class SpeechAudioTrack extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class CreateWorkspaceRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "name") && Json.has(raw, "slug") && raw != null;
     }
 
     /**
      * Default image model for this workspace
      *
-     * @return JSON field {@code default_image_model}, or {@code null} when absent
+     * @return JSON field {@code default_image_model}, {@code null} (a list or map: empty) when absent
      */
     public String defaultImageModel() {
         return get("default_image_model", Json::string);
@@ -37,7 +37,7 @@ public final class CreateWorkspaceRequest extends JsonValue {
     /**
      * Default provider sort preference (price, throughput, latency, exacto)
      *
-     * @return JSON field {@code default_provider_sort}, or {@code null} when absent
+     * @return JSON field {@code default_provider_sort}, {@code null} (a list or map: empty) when absent
      */
     public String defaultProviderSort() {
         return get("default_provider_sort", Json::string);
@@ -46,7 +46,7 @@ public final class CreateWorkspaceRequest extends JsonValue {
     /**
      * Default text model for this workspace
      *
-     * @return JSON field {@code default_text_model}, or {@code null} when absent
+     * @return JSON field {@code default_text_model}, {@code null} (a list or map: empty) when absent
      */
     public String defaultTextModel() {
         return get("default_text_model", Json::string);
@@ -55,7 +55,7 @@ public final class CreateWorkspaceRequest extends JsonValue {
     /**
      * Description of the workspace
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -64,25 +64,25 @@ public final class CreateWorkspaceRequest extends JsonValue {
     /**
      * OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list.
      *
-     * @return JSON field {@code disabled_server_tools}, or {@code null} when absent
+     * @return JSON field {@code disabled_server_tools}, {@code null} (a list or map: empty) when absent
      */
     public List<String> disabledServerTools() {
-        return get("disabled_server_tools", Json.list(Json::string));
+        return getList("disabled_server_tools", Json.list(Json::string));
     }
 
     /**
      * Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
      *
-     * @return JSON field {@code io_logging_api_key_ids}, or {@code null} when absent
+     * @return JSON field {@code io_logging_api_key_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<Long> ioLoggingApiKeyIds() {
-        return get("io_logging_api_key_ids", Json.list(Json::integer));
+        return getList("io_logging_api_key_ids", Json.list(Json::integer));
     }
 
     /**
      * Sampling rate for I/O logging (0.0001-1). Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
      *
-     * @return JSON field {@code io_logging_sampling_rate}, or {@code null} when absent
+     * @return JSON field {@code io_logging_sampling_rate}, {@code null} (a list or map: empty) when absent
      */
     public Double ioLoggingSamplingRate() {
         return get("io_logging_sampling_rate", Json::number);
@@ -91,7 +91,7 @@ public final class CreateWorkspaceRequest extends JsonValue {
     /**
      * Whether data discount logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
      *
-     * @return JSON field {@code is_data_discount_logging_enabled}, or {@code null} when absent
+     * @return JSON field {@code is_data_discount_logging_enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isDataDiscountLoggingEnabled() {
         return get("is_data_discount_logging_enabled", Json::bool);
@@ -100,7 +100,7 @@ public final class CreateWorkspaceRequest extends JsonValue {
     /**
      * Whether broadcast is enabled
      *
-     * @return JSON field {@code is_observability_broadcast_enabled}, or {@code null} when absent
+     * @return JSON field {@code is_observability_broadcast_enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isObservabilityBroadcastEnabled() {
         return get("is_observability_broadcast_enabled", Json::bool);
@@ -109,7 +109,7 @@ public final class CreateWorkspaceRequest extends JsonValue {
     /**
      * Whether private logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
      *
-     * @return JSON field {@code is_observability_io_logging_enabled}, or {@code null} when absent
+     * @return JSON field {@code is_observability_io_logging_enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isObservabilityIoLoggingEnabled() {
         return get("is_observability_io_logging_enabled", Json::bool);
@@ -118,7 +118,7 @@ public final class CreateWorkspaceRequest extends JsonValue {
     /**
      * Name for the new workspace
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -127,7 +127,7 @@ public final class CreateWorkspaceRequest extends JsonValue {
     /**
      * URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
      *
-     * @return JSON field {@code slug}, or {@code null} when absent
+     * @return JSON field {@code slug}, {@code null} (a list or map: empty) when absent
      */
     public String slug() {
         return get("slug", Json::string);
@@ -205,6 +205,12 @@ public final class CreateWorkspaceRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code disabled_server_tools}. OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list. */
+        public Builder addDisabledServerTool(String value) {
+            Json.add(json, "disabled_server_tools", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code disabled_server_tools}. */
         public Builder disabledServerToolsNull() {
             json.put("disabled_server_tools", JSONObject.NULL);
@@ -220,6 +226,12 @@ public final class CreateWorkspaceRequest extends JsonValue {
         /** Sets {@code io_logging_api_key_ids}. Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard. */
         public Builder ioLoggingApiKeyIds(Long... values) {
             Json.put(json, "io_logging_api_key_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code io_logging_api_key_ids}. Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard. */
+        public Builder addIoLoggingApiKeyId(Long value) {
+            Json.add(json, "io_logging_api_key_ids", value);
             return this;
         }
 
@@ -301,7 +313,7 @@ public final class CreateWorkspaceRequest extends JsonValue {
 
             Json.require(json, "slug");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

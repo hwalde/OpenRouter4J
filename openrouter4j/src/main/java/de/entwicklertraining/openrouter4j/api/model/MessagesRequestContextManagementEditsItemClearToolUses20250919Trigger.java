@@ -44,4 +44,14 @@ public final class MessagesRequestContextManagementEditsItemClearToolUses2025091
     public AnthropicToolUsesTrigger asAnthropicToolUsesTrigger() {
         return Json.<AnthropicToolUsesTrigger>as(raw(), AnthropicToolUsesTrigger::matches, AnthropicToolUsesTrigger::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
+
+    /** @return JSON field {@code value}, which every form has, or {@code null} when absent */
+    public Long value() {
+        return get("value", Json::integer);
+    }
 }

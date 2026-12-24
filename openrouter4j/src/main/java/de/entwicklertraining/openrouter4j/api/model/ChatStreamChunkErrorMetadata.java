@@ -22,13 +22,13 @@ public final class ChatStreamChunkErrorMetadata extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "error_type") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code error_type}, or {@code null} when absent
+     * @return JSON field {@code error_type}, {@code null} (a list or map: empty) when absent
      */
     public ApiErrorType errorType() {
         return get("error_type", ApiErrorType::of);
@@ -37,7 +37,7 @@ public final class ChatStreamChunkErrorMetadata extends JsonValue {
     /**
      * Upstream provider-specific error code, when available
      *
-     * @return JSON field {@code provider_code}, or {@code null} when absent
+     * @return JSON field {@code provider_code}, {@code null} (a list or map: empty) when absent
      */
     public String providerCode() {
         return get("provider_code", Json::string);
@@ -83,7 +83,7 @@ public final class ChatStreamChunkErrorMetadata extends JsonValue {
 
             Json.require(json, "error_type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

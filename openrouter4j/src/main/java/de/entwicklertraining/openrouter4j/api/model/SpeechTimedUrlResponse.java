@@ -22,13 +22,13 @@ public final class SpeechTimedUrlResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "expires_at") && Json.has(raw, "media_type") && Json.has(raw, "url") && raw != null;
     }
 
     /**
      * Unix timestamp (seconds) when the signed download URL expires.
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public Long expiresAt() {
         return get("expires_at", Json::integer);
@@ -37,7 +37,7 @@ public final class SpeechTimedUrlResponse extends JsonValue {
     /**
      * MIME type of the generated audio (for example `audio/mpeg` for mp3 or `audio/pcm;rate=24000;channels=1` for pcm).
      *
-     * @return JSON field {@code media_type}, or {@code null} when absent
+     * @return JSON field {@code media_type}, {@code null} (a list or map: empty) when absent
      */
     public String mediaType() {
         return get("media_type", Json::string);
@@ -46,7 +46,7 @@ public final class SpeechTimedUrlResponse extends JsonValue {
     /**
      * Signed download URL for the generated audio, valid until `expires_at` (up to 24 hours).
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -55,19 +55,19 @@ public final class SpeechTimedUrlResponse extends JsonValue {
     /**
      * Character timings, present when `timestamp_granularities` includes `character`.
      *
-     * @return JSON field {@code characters}, or {@code null} when absent
+     * @return JSON field {@code characters}, {@code null} (a list or map: empty) when absent
      */
     public List<SpeechTimestamp> characters() {
-        return get("characters", Json.list(SpeechTimestamp::of));
+        return getList("characters", Json.list(SpeechTimestamp::of));
     }
 
     /**
      * Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run.
      *
-     * @return JSON field {@code words}, or {@code null} when absent
+     * @return JSON field {@code words}, {@code null} (a list or map: empty) when absent
      */
     public List<SpeechTimestamp> words() {
-        return get("words", Json.list(SpeechTimestamp::of));
+        return getList("words", Json.list(SpeechTimestamp::of));
     }
 
     public static Builder builder() {
@@ -118,6 +118,18 @@ public final class SpeechTimedUrlResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code characters}. Character timings, present when `timestamp_granularities` includes `character`. */
+        public Builder addCharacter(SpeechTimestamp value) {
+            Json.add(json, "characters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code characters}. Character timings, present when `timestamp_granularities` includes `character`. */
+        public Builder addCharacter(UnaryOperator<SpeechTimestamp.Builder> spec) {
+            Json.add(json, "characters", spec.apply(SpeechTimestamp.builder()).build());
+            return this;
+        }
+
         /** Sets {@code words}. Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run. */
         public Builder words(List<SpeechTimestamp> value) {
             Json.put(json, "words", value);
@@ -127,6 +139,18 @@ public final class SpeechTimedUrlResponse extends JsonValue {
         /** Sets {@code words}. Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run. */
         public Builder words(SpeechTimestamp... values) {
             Json.put(json, "words", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code words}. Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run. */
+        public Builder addWord(SpeechTimestamp value) {
+            Json.add(json, "words", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code words}. Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run. */
+        public Builder addWord(UnaryOperator<SpeechTimestamp.Builder> spec) {
+            Json.add(json, "words", spec.apply(SpeechTimestamp.builder()).build());
             return this;
         }
 
@@ -144,7 +168,7 @@ public final class SpeechTimedUrlResponse extends JsonValue {
 
             Json.require(json, "url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

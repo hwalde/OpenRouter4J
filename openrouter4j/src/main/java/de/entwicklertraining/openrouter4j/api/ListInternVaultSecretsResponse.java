@@ -25,16 +25,16 @@ public final class ListInternVaultSecretsResponse extends OpenRouterResponse<Lis
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<VaultSecret> data() {
-        return Json.get(json, "data", Json.list(VaultSecret::of));
+        return Json.getList(json, "data", Json.list(VaultSecret::of));
     }
 
     /**
      * True when more secrets exist beyond this page. Request the next page with `offset` increased by the number of returned entries.
      *
-     * @return JSON field {@code has_more}, or {@code null} when absent
+     * @return JSON field {@code has_more}, {@code null} (a list or map: empty) when absent
      */
     public Boolean hasMore() {
         return Json.get(json, "has_more", Json::bool);

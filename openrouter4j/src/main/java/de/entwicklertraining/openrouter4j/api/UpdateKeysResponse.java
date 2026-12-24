@@ -25,7 +25,7 @@ public final class UpdateKeysResponse extends OpenRouterResponse<UpdateKeysReque
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public UpdateKeysResultData data() {
         return Json.get(json, "data", UpdateKeysResultData::of);
@@ -34,7 +34,7 @@ public final class UpdateKeysResponse extends OpenRouterResponse<UpdateKeysReque
     /**
      * Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
      *
-     * @return JSON field {@code propagation_seconds}, or {@code null} when absent
+     * @return JSON field {@code propagation_seconds}, {@code null} (a list or map: empty) when absent
      */
     public Double propagationSeconds() {
         return Json.get(json, "propagation_seconds", Json::number);

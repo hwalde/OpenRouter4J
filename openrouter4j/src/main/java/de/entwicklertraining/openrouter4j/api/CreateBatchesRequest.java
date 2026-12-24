@@ -135,6 +135,18 @@ public final class CreateBatchesRequest extends OpenRouterRequest<CreateBatchesR
             return this;
         }
 
+        /** Adds one entry to {@code requests}. The batch requests. Send exactly one of `requests` or `input`; `requests` must be the last field in the request body. */
+        public Builder addRequest(BatchSubmitBodyRequestsItem value) {
+            Json.add(json, "requests", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code requests}. The batch requests. Send exactly one of `requests` or `input`; `requests` must be the last field in the request body. */
+        public Builder addRequest(UnaryOperator<BatchSubmitBodyRequestsItem.Builder> spec) {
+            Json.add(json, "requests", spec.apply(BatchSubmitBodyRequestsItem.builder()).build());
+            return this;
+        }
+
         /** Sets any request header; {@code null} removes it. */
         public Builder header(String name, String value) {
             if (value == null) {

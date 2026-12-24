@@ -64,4 +64,9 @@ public final class AnthropicTextEditorCodeExecutionContent extends JsonValue {
     public AnthropicTextEditorCodeExecutionStrReplaceResult asAnthropicTextEditorCodeExecutionStrReplaceResult() {
         return Json.<AnthropicTextEditorCodeExecutionStrReplaceResult>as(raw(), AnthropicTextEditorCodeExecutionStrReplaceResult::matches, AnthropicTextEditorCodeExecutionStrReplaceResult::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

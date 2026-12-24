@@ -74,4 +74,19 @@ public final class AnthropicToolUnion extends JsonValue {
     public AnthropicToolUnionWebSearch20260209 asAnthropicToolUnionWebSearch20260209() {
         return Json.<AnthropicToolUnionWebSearch20260209>as(raw(), AnthropicToolUnionWebSearch20260209::matches, AnthropicToolUnionWebSearch20260209::of);
     }
+
+    /** @return JSON field {@code cache_control}, which every form has, or {@code null} when absent */
+    public AnthropicCacheControlDirective cacheControl() {
+        return get("cache_control", AnthropicCacheControlDirective::of);
+    }
+
+    /** @return JSON field {@code name}, which every form has, or {@code null} when absent */
+    public String name() {
+        return get("name", Json::string);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

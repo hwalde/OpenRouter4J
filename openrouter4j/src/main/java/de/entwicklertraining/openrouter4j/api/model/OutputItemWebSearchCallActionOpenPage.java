@@ -28,7 +28,7 @@ public final class OutputItemWebSearchCallActionOpenPage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -37,7 +37,7 @@ public final class OutputItemWebSearchCallActionOpenPage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -84,7 +84,7 @@ public final class OutputItemWebSearchCallActionOpenPage extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

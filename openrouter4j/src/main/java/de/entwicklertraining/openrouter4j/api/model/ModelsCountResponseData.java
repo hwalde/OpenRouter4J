@@ -22,13 +22,13 @@ public final class ModelsCountResponseData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "count") && raw != null;
     }
 
     /**
      * Total number of available models
      *
-     * @return JSON field {@code count}, or {@code null} when absent
+     * @return JSON field {@code count}, {@code null} (a list or map: empty) when absent
      */
     public Long count() {
         return get("count", Json::integer);
@@ -68,7 +68,7 @@ public final class ModelsCountResponseData extends JsonValue {
 
             Json.require(json, "count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

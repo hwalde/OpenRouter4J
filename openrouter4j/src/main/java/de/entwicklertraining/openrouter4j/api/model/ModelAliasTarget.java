@@ -22,13 +22,13 @@ public final class ModelAliasTarget extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "name") && Json.has(raw, "slug") && raw != null;
     }
 
     /**
      * Human-readable name of the concrete model targeted by this alias
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -37,7 +37,7 @@ public final class ModelAliasTarget extends JsonValue {
     /**
      * Routable model ID of the concrete target, matching that model row's id
      *
-     * @return JSON field {@code slug}, or {@code null} when absent
+     * @return JSON field {@code slug}, {@code null} (a list or map: empty) when absent
      */
     public String slug() {
         return get("slug", Json::string);
@@ -79,7 +79,7 @@ public final class ModelAliasTarget extends JsonValue {
 
             Json.require(json, "slug");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

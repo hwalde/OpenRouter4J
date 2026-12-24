@@ -22,13 +22,13 @@ public final class ServerToolEngine extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "byok") && Json.has(raw, "data_regions") && Json.has(raw, "default_mode") && Json.has(raw, "executed_by") && Json.has(raw, "id") && Json.has(raw, "name") && Json.has(raw, "pricing") && Json.has(raw, "pricing_doc_url") && Json.has(raw, "pricing_source") && raw != null;
     }
 
     /**
      * Whether the engine needs the caller's own key, saved in plugin settings: `required` (OpenRouter holds none), `optional` (OpenRouter's key is used unless the caller saved one), or `none`
      *
-     * @return JSON field {@code byok}, or {@code null} when absent
+     * @return JSON field {@code byok}, {@code null} (a list or map: empty) when absent
      */
     public String byok() {
         return get("byok", Json::string);
@@ -37,16 +37,16 @@ public final class ServerToolEngine extends JsonValue {
     /**
      * The data regions whose requests this engine serves without leaving the region. A request pinned to a region can only use engines that list it; `global` is always listed.
      *
-     * @return JSON field {@code data_regions}, or {@code null} when absent
+     * @return JSON field {@code data_regions}, {@code null} (a list or map: empty) when absent
      */
     public List<String> dataRegions() {
-        return get("data_regions", Json.list(Json::string));
+        return getList("data_regions", Json.list(Json::string));
     }
 
     /**
      * The `parameters.mode` a request without one runs and bills as; null for engines without modes. The `pricing[]` row with this `mode` is what an unmoded request bills
      *
-     * @return JSON field {@code default_mode}, or {@code null} when absent
+     * @return JSON field {@code default_mode}, {@code null} (a list or map: empty) when absent
      */
     public String defaultMode() {
         return get("default_mode", Json::string);
@@ -55,7 +55,7 @@ public final class ServerToolEngine extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code executed_by}, or {@code null} when absent
+     * @return JSON field {@code executed_by}, {@code null} (a list or map: empty) when absent
      */
     public ServerToolExecutedBy executedBy() {
         return get("executed_by", ServerToolExecutedBy::of);
@@ -64,7 +64,7 @@ public final class ServerToolEngine extends JsonValue {
     /**
      * The `parameters.engine` value that selects this engine; null for the single engine of a tool without an engine parameter
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -73,7 +73,7 @@ public final class ServerToolEngine extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -82,16 +82,16 @@ public final class ServerToolEngine extends JsonValue {
     /**
      * The rows OpenRouter bills; non-empty exactly when `pricing_source` is `openrouter`
      *
-     * @return JSON field {@code pricing}, or {@code null} when absent
+     * @return JSON field {@code pricing}, {@code null} (a list or map: empty) when absent
      */
     public List<ServerToolPrice> pricing() {
-        return get("pricing", Json.list(ServerToolPrice::of));
+        return getList("pricing", Json.list(ServerToolPrice::of));
     }
 
     /**
      * Where the rates are documented when `pricing_source` is `provider` or `byok`; null otherwise
      *
-     * @return JSON field {@code pricing_doc_url}, or {@code null} when absent
+     * @return JSON field {@code pricing_doc_url}, {@code null} (a list or map: empty) when absent
      */
     public String pricingDocUrl() {
         return get("pricing_doc_url", Json::string);
@@ -100,7 +100,7 @@ public final class ServerToolEngine extends JsonValue {
     /**
      * Who bills the engine's calls beyond the model's tokens: `openrouter` (the `pricing` rows, from the caller's credits), `provider` (a per-call tool fee from the model's provider on the inference call, at its own rates), `byok` (the engine's vendor, against the caller's own key), or `none` (no charge)
      *
-     * @return JSON field {@code pricing_source}, or {@code null} when absent
+     * @return JSON field {@code pricing_source}, {@code null} (a list or map: empty) when absent
      */
     public String pricingSource() {
         return get("pricing_source", Json::string);
@@ -133,6 +133,12 @@ public final class ServerToolEngine extends JsonValue {
         /** Sets {@code data_regions}. The data regions whose requests this engine serves without leaving the region. A request pinned to a region can only use engines that list it; `global` is always listed. */
         public Builder dataRegions(String... values) {
             Json.put(json, "data_regions", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code data_regions}. The data regions whose requests this engine serves without leaving the region. A request pinned to a region can only use engines that list it; `global` is always listed. */
+        public Builder addDataRegion(String value) {
+            Json.add(json, "data_regions", value);
             return this;
         }
 
@@ -190,6 +196,18 @@ public final class ServerToolEngine extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code pricing}. The rows OpenRouter bills; non-empty exactly when `pricing_source` is `openrouter` */
+        public Builder addPricing(ServerToolPrice value) {
+            Json.add(json, "pricing", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code pricing}. The rows OpenRouter bills; non-empty exactly when `pricing_source` is `openrouter` */
+        public Builder addPricing(UnaryOperator<ServerToolPrice.Builder> spec) {
+            Json.add(json, "pricing", spec.apply(ServerToolPrice.builder()).build());
+            return this;
+        }
+
         /** Sets {@code pricing_doc_url}. Where the rates are documented when `pricing_source` is `provider` or `byok`; null otherwise */
         public Builder pricingDocUrl(String value) {
             Json.put(json, "pricing_doc_url", value);
@@ -234,7 +252,7 @@ public final class ServerToolEngine extends JsonValue {
 
             Json.require(json, "pricing_source");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

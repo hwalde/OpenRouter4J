@@ -83,6 +83,12 @@ public final class CreateBudgetPolicyRequest extends OpenRouterRequest<CreateBud
             return this;
         }
 
+        /** Adds one entry to {@code api_key_hashes}. API key hashes */
+        public Builder addApiKeyHash(String value) {
+            Json.add(json, "api_key_hashes", value);
+            return this;
+        }
+
         /** Sets {@code config}.  */
         public Builder config(GuardrailBudgetPolicyAuthoringConfig value) {
             Json.put(json, "config", value);
@@ -119,6 +125,12 @@ public final class CreateBudgetPolicyRequest extends OpenRouterRequest<CreateBud
             return this;
         }
 
+        /** Adds one entry to {@code member_ids}. Organization member user IDs */
+        public Builder addMemberId(String value) {
+            Json.add(json, "member_ids", value);
+            return this;
+        }
+
         /** Sets {@code move_existing_assignments}. When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. */
         public Builder moveExistingAssignments(Boolean value) {
             Json.put(json, "move_existing_assignments", value);
@@ -149,6 +161,12 @@ public final class CreateBudgetPolicyRequest extends OpenRouterRequest<CreateBud
             return this;
         }
 
+        /** Adds one entry to {@code opted_out_api_key_hashes}. API keys that should not inherit the policy when it is the workspace default */
+        public Builder addOptedOutApiKeyHash(String value) {
+            Json.add(json, "opted_out_api_key_hashes", value);
+            return this;
+        }
+
         /** Sets {@code opted_out_member_ids}. Members that should not inherit the policy when it is the workspace default */
         public Builder optedOutMemberIds(List<String> value) {
             Json.put(json, "opted_out_member_ids", value);
@@ -158,6 +176,12 @@ public final class CreateBudgetPolicyRequest extends OpenRouterRequest<CreateBud
         /** Sets {@code opted_out_member_ids}. Members that should not inherit the policy when it is the workspace default */
         public Builder optedOutMemberIds(String... values) {
             Json.put(json, "opted_out_member_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code opted_out_member_ids}. Members that should not inherit the policy when it is the workspace default */
+        public Builder addOptedOutMemberId(String value) {
+            Json.add(json, "opted_out_member_ids", value);
             return this;
         }
 

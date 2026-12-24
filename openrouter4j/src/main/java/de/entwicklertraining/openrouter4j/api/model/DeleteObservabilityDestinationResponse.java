@@ -22,13 +22,13 @@ public final class DeleteObservabilityDestinationResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "deleted") && raw != null;
     }
 
     /**
      * Always `true` on success.
      *
-     * @return JSON field {@code deleted}, or {@code null} when absent
+     * @return JSON field {@code deleted}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deleted() {
         return get("deleted", Json::bool);
@@ -68,7 +68,7 @@ public final class DeleteObservabilityDestinationResponse extends JsonValue {
 
             Json.require(json, "deleted");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

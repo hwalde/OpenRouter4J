@@ -28,1522 +28,1522 @@ public final class ProviderOptions extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code 01ai}, or {@code null} when absent
+     * @return JSON field {@code 01ai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> n01ai() {
-        return get("01ai", Json.map(Json::any));
+        return getMap("01ai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code ai21}, or {@code null} when absent
+     * @return JSON field {@code ai21}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> ai21() {
-        return get("ai21", Json.map(Json::any));
+        return getMap("ai21", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code aion-labs}, or {@code null} when absent
+     * @return JSON field {@code aion-labs}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> aionLabs() {
-        return get("aion-labs", Json.map(Json::any));
+        return getMap("aion-labs", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code akashml}, or {@code null} when absent
+     * @return JSON field {@code akashml}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> akashml() {
-        return get("akashml", Json.map(Json::any));
+        return getMap("akashml", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code alchemy}, or {@code null} when absent
+     * @return JSON field {@code alchemy}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> alchemy() {
-        return get("alchemy", Json.map(Json::any));
+        return getMap("alchemy", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code alibaba}, or {@code null} when absent
+     * @return JSON field {@code alibaba}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> alibaba() {
-        return get("alibaba", Json.map(Json::any));
+        return getMap("alibaba", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code amazon-bedrock}, or {@code null} when absent
+     * @return JSON field {@code amazon-bedrock}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> amazonBedrock() {
-        return get("amazon-bedrock", Json.map(Json::any));
+        return getMap("amazon-bedrock", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code amazon-bedrock/claude-on-aws}, or {@code null} when absent
+     * @return JSON field {@code amazon-bedrock/claude-on-aws}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> amazonBedrockClaudeOnAws() {
-        return get("amazon-bedrock/claude-on-aws", Json.map(Json::any));
+        return getMap("amazon-bedrock/claude-on-aws", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code amazon-nova}, or {@code null} when absent
+     * @return JSON field {@code amazon-nova}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> amazonNova() {
-        return get("amazon-nova", Json.map(Json::any));
+        return getMap("amazon-nova", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code ambient}, or {@code null} when absent
+     * @return JSON field {@code ambient}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> ambient() {
-        return get("ambient", Json.map(Json::any));
+        return getMap("ambient", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code antdigital}, or {@code null} when absent
+     * @return JSON field {@code antdigital}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> antdigital() {
-        return get("antdigital", Json.map(Json::any));
+        return getMap("antdigital", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code anthropic}, or {@code null} when absent
+     * @return JSON field {@code anthropic}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> anthropic() {
-        return get("anthropic", Json.map(Json::any));
+        return getMap("anthropic", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code anthropic/2}, or {@code null} when absent
+     * @return JSON field {@code anthropic/2}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> anthropic2() {
-        return get("anthropic/2", Json.map(Json::any));
+        return getMap("anthropic/2", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code anyscale}, or {@code null} when absent
+     * @return JSON field {@code anyscale}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> anyscale() {
-        return get("anyscale", Json.map(Json::any));
+        return getMap("anyscale", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code arcee-ai}, or {@code null} when absent
+     * @return JSON field {@code arcee-ai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> arceeAi() {
-        return get("arcee-ai", Json.map(Json::any));
+        return getMap("arcee-ai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code assemblyai}, or {@code null} when absent
+     * @return JSON field {@code assemblyai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> assemblyai() {
-        return get("assemblyai", Json.map(Json::any));
+        return getMap("assemblyai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code atlas-cloud}, or {@code null} when absent
+     * @return JSON field {@code atlas-cloud}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> atlasCloud() {
-        return get("atlas-cloud", Json.map(Json::any));
+        return getMap("atlas-cloud", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code atoma}, or {@code null} when absent
+     * @return JSON field {@code atoma}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> atoma() {
-        return get("atoma", Json.map(Json::any));
+        return getMap("atoma", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code avian}, or {@code null} when absent
+     * @return JSON field {@code avian}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> avian() {
-        return get("avian", Json.map(Json::any));
+        return getMap("avian", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code azure}, or {@code null} when absent
+     * @return JSON field {@code azure}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> azure() {
-        return get("azure", Json.map(Json::any));
+        return getMap("azure", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code baidu}, or {@code null} when absent
+     * @return JSON field {@code baidu}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> baidu() {
-        return get("baidu", Json.map(Json::any));
+        return getMap("baidu", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code baseten}, or {@code null} when absent
+     * @return JSON field {@code baseten}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> baseten() {
-        return get("baseten", Json.map(Json::any));
+        return getMap("baseten", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code black-forest-labs}, or {@code null} when absent
+     * @return JSON field {@code black-forest-labs}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> blackForestLabs() {
-        return get("black-forest-labs", Json.map(Json::any));
+        return getMap("black-forest-labs", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code byteplus}, or {@code null} when absent
+     * @return JSON field {@code byteplus}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> byteplus() {
-        return get("byteplus", Json.map(Json::any));
+        return getMap("byteplus", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code celeris}, or {@code null} when absent
+     * @return JSON field {@code celeris}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> celeris() {
-        return get("celeris", Json.map(Json::any));
+        return getMap("celeris", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code centml}, or {@code null} when absent
+     * @return JSON field {@code centml}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> centml() {
-        return get("centml", Json.map(Json::any));
+        return getMap("centml", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code cerebras}, or {@code null} when absent
+     * @return JSON field {@code cerebras}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> cerebras() {
-        return get("cerebras", Json.map(Json::any));
+        return getMap("cerebras", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code chutes}, or {@code null} when absent
+     * @return JSON field {@code chutes}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> chutes() {
-        return get("chutes", Json.map(Json::any));
+        return getMap("chutes", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code cirrascale}, or {@code null} when absent
+     * @return JSON field {@code cirrascale}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> cirrascale() {
-        return get("cirrascale", Json.map(Json::any));
+        return getMap("cirrascale", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code clarifai}, or {@code null} when absent
+     * @return JSON field {@code clarifai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> clarifai() {
-        return get("clarifai", Json.map(Json::any));
+        return getMap("clarifai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code claude-on-aws}, or {@code null} when absent
+     * @return JSON field {@code claude-on-aws}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> claudeOnAws() {
-        return get("claude-on-aws", Json.map(Json::any));
+        return getMap("claude-on-aws", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code cloudflare}, or {@code null} when absent
+     * @return JSON field {@code cloudflare}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> cloudflare() {
-        return get("cloudflare", Json.map(Json::any));
+        return getMap("cloudflare", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code cohere}, or {@code null} when absent
+     * @return JSON field {@code cohere}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> cohere() {
-        return get("cohere", Json.map(Json::any));
+        return getMap("cohere", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code confidential-ai}, or {@code null} when absent
+     * @return JSON field {@code confidential-ai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> confidentialAi() {
-        return get("confidential-ai", Json.map(Json::any));
+        return getMap("confidential-ai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code coreweave}, or {@code null} when absent
+     * @return JSON field {@code coreweave}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> coreweave() {
-        return get("coreweave", Json.map(Json::any));
+        return getMap("coreweave", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code cosine}, or {@code null} when absent
+     * @return JSON field {@code cosine}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> cosine() {
-        return get("cosine", Json.map(Json::any));
+        return getMap("cosine", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code crofai}, or {@code null} when absent
+     * @return JSON field {@code crofai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> crofai() {
-        return get("crofai", Json.map(Json::any));
+        return getMap("crofai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code crucible}, or {@code null} when absent
+     * @return JSON field {@code crucible}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> crucible() {
-        return get("crucible", Json.map(Json::any));
+        return getMap("crucible", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code crusoe}, or {@code null} when absent
+     * @return JSON field {@code crusoe}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> crusoe() {
-        return get("crusoe", Json.map(Json::any));
+        return getMap("crusoe", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code darkbloom}, or {@code null} when absent
+     * @return JSON field {@code darkbloom}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> darkbloom() {
-        return get("darkbloom", Json.map(Json::any));
+        return getMap("darkbloom", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code databricks}, or {@code null} when absent
+     * @return JSON field {@code databricks}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> databricks() {
-        return get("databricks", Json.map(Json::any));
+        return getMap("databricks", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code decart}, or {@code null} when absent
+     * @return JSON field {@code decart}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> decart() {
-        return get("decart", Json.map(Json::any));
+        return getMap("decart", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code deepgram}, or {@code null} when absent
+     * @return JSON field {@code deepgram}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> deepgram() {
-        return get("deepgram", Json.map(Json::any));
+        return getMap("deepgram", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code deepinfra}, or {@code null} when absent
+     * @return JSON field {@code deepinfra}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> deepinfra() {
-        return get("deepinfra", Json.map(Json::any));
+        return getMap("deepinfra", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code deepseek}, or {@code null} when absent
+     * @return JSON field {@code deepseek}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> deepseek() {
-        return get("deepseek", Json.map(Json::any));
+        return getMap("deepseek", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code dekallm}, or {@code null} when absent
+     * @return JSON field {@code dekallm}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> dekallm() {
-        return get("dekallm", Json.map(Json::any));
+        return getMap("dekallm", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code digitalocean}, or {@code null} when absent
+     * @return JSON field {@code digitalocean}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> digitalocean() {
-        return get("digitalocean", Json.map(Json::any));
+        return getMap("digitalocean", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code doubleword}, or {@code null} when absent
+     * @return JSON field {@code doubleword}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> doubleword() {
-        return get("doubleword", Json.map(Json::any));
+        return getMap("doubleword", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code elevenlabs}, or {@code null} when absent
+     * @return JSON field {@code elevenlabs}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> elevenlabs() {
-        return get("elevenlabs", Json.map(Json::any));
+        return getMap("elevenlabs", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code enfer}, or {@code null} when absent
+     * @return JSON field {@code enfer}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> enfer() {
-        return get("enfer", Json.map(Json::any));
+        return getMap("enfer", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code fake-provider}, or {@code null} when absent
+     * @return JSON field {@code fake-provider}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> fakeProvider() {
-        return get("fake-provider", Json.map(Json::any));
+        return getMap("fake-provider", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code fal}, or {@code null} when absent
+     * @return JSON field {@code fal}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> fal() {
-        return get("fal", Json.map(Json::any));
+        return getMap("fal", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code featherless}, or {@code null} when absent
+     * @return JSON field {@code featherless}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> featherless() {
-        return get("featherless", Json.map(Json::any));
+        return getMap("featherless", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code fireworks}, or {@code null} when absent
+     * @return JSON field {@code fireworks}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> fireworks() {
-        return get("fireworks", Json.map(Json::any));
+        return getMap("fireworks", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code fish-audio}, or {@code null} when absent
+     * @return JSON field {@code fish-audio}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> fishAudio() {
-        return get("fish-audio", Json.map(Json::any));
+        return getMap("fish-audio", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code friendli}, or {@code null} when absent
+     * @return JSON field {@code friendli}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> friendli() {
-        return get("friendli", Json.map(Json::any));
+        return getMap("friendli", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code gmicloud}, or {@code null} when absent
+     * @return JSON field {@code gmicloud}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> gmicloud() {
-        return get("gmicloud", Json.map(Json::any));
+        return getMap("gmicloud", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code google-ai-studio}, or {@code null} when absent
+     * @return JSON field {@code google-ai-studio}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> googleAiStudio() {
-        return get("google-ai-studio", Json.map(Json::any));
+        return getMap("google-ai-studio", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code google-vertex}, or {@code null} when absent
+     * @return JSON field {@code google-vertex}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> googleVertex() {
-        return get("google-vertex", Json.map(Json::any));
+        return getMap("google-vertex", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code gopomelo}, or {@code null} when absent
+     * @return JSON field {@code gopomelo}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> gopomelo() {
-        return get("gopomelo", Json.map(Json::any));
+        return getMap("gopomelo", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code groq}, or {@code null} when absent
+     * @return JSON field {@code groq}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> groq() {
-        return get("groq", Json.map(Json::any));
+        return getMap("groq", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code heygen}, or {@code null} when absent
+     * @return JSON field {@code heygen}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> heygen() {
-        return get("heygen", Json.map(Json::any));
+        return getMap("heygen", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code huggingface}, or {@code null} when absent
+     * @return JSON field {@code huggingface}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> huggingface() {
-        return get("huggingface", Json.map(Json::any));
+        return getMap("huggingface", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code hyperbolic}, or {@code null} when absent
+     * @return JSON field {@code hyperbolic}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> hyperbolic() {
-        return get("hyperbolic", Json.map(Json::any));
+        return getMap("hyperbolic", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code hyperbolic-quantized}, or {@code null} when absent
+     * @return JSON field {@code hyperbolic-quantized}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> hyperbolicQuantized() {
-        return get("hyperbolic-quantized", Json.map(Json::any));
+        return getMap("hyperbolic-quantized", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code inception}, or {@code null} when absent
+     * @return JSON field {@code inception}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> inception() {
-        return get("inception", Json.map(Json::any));
+        return getMap("inception", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code inceptron}, or {@code null} when absent
+     * @return JSON field {@code inceptron}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> inceptron() {
-        return get("inceptron", Json.map(Json::any));
+        return getMap("inceptron", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code inferact-vllm}, or {@code null} when absent
+     * @return JSON field {@code inferact-vllm}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> inferactVllm() {
-        return get("inferact-vllm", Json.map(Json::any));
+        return getMap("inferact-vllm", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code inference-net}, or {@code null} when absent
+     * @return JSON field {@code inference-net}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> inferenceNet() {
-        return get("inference-net", Json.map(Json::any));
+        return getMap("inference-net", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code infermatic}, or {@code null} when absent
+     * @return JSON field {@code infermatic}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> infermatic() {
-        return get("infermatic", Json.map(Json::any));
+        return getMap("infermatic", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code inflection}, or {@code null} when absent
+     * @return JSON field {@code inflection}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> inflection() {
-        return get("inflection", Json.map(Json::any));
+        return getMap("inflection", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code inocloud}, or {@code null} when absent
+     * @return JSON field {@code inocloud}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> inocloud() {
-        return get("inocloud", Json.map(Json::any));
+        return getMap("inocloud", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code inworld}, or {@code null} when absent
+     * @return JSON field {@code inworld}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> inworld() {
-        return get("inworld", Json.map(Json::any));
+        return getMap("inworld", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code io-net}, or {@code null} when absent
+     * @return JSON field {@code io-net}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> ioNet() {
-        return get("io-net", Json.map(Json::any));
+        return getMap("io-net", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code ionstream}, or {@code null} when absent
+     * @return JSON field {@code ionstream}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> ionstream() {
-        return get("ionstream", Json.map(Json::any));
+        return getMap("ionstream", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code juice}, or {@code null} when absent
+     * @return JSON field {@code juice}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> juice() {
-        return get("juice", Json.map(Json::any));
+        return getMap("juice", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code klusterai}, or {@code null} when absent
+     * @return JSON field {@code klusterai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> klusterai() {
-        return get("klusterai", Json.map(Json::any));
+        return getMap("klusterai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code krea}, or {@code null} when absent
+     * @return JSON field {@code krea}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> krea() {
-        return get("krea", Json.map(Json::any));
+        return getMap("krea", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code kt}, or {@code null} when absent
+     * @return JSON field {@code kt}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> kt() {
-        return get("kt", Json.map(Json::any));
+        return getMap("kt", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code lambda}, or {@code null} when absent
+     * @return JSON field {@code lambda}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> lambda() {
-        return get("lambda", Json.map(Json::any));
+        return getMap("lambda", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code langchain}, or {@code null} when absent
+     * @return JSON field {@code langchain}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> langchain() {
-        return get("langchain", Json.map(Json::any));
+        return getMap("langchain", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code lepton}, or {@code null} when absent
+     * @return JSON field {@code lepton}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> lepton() {
-        return get("lepton", Json.map(Json::any));
+        return getMap("lepton", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code liquid}, or {@code null} when absent
+     * @return JSON field {@code liquid}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> liquid() {
-        return get("liquid", Json.map(Json::any));
+        return getMap("liquid", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code lynn}, or {@code null} when absent
+     * @return JSON field {@code lynn}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> lynn() {
-        return get("lynn", Json.map(Json::any));
+        return getMap("lynn", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code lynn-private}, or {@code null} when absent
+     * @return JSON field {@code lynn-private}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> lynnPrivate() {
-        return get("lynn-private", Json.map(Json::any));
+        return getMap("lynn-private", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code makora}, or {@code null} when absent
+     * @return JSON field {@code makora}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> makora() {
-        return get("makora", Json.map(Json::any));
+        return getMap("makora", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code mancer}, or {@code null} when absent
+     * @return JSON field {@code mancer}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> mancer() {
-        return get("mancer", Json.map(Json::any));
+        return getMap("mancer", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code mancer-old}, or {@code null} when absent
+     * @return JSON field {@code mancer-old}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> mancerOld() {
-        return get("mancer-old", Json.map(Json::any));
+        return getMap("mancer-old", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code mara}, or {@code null} when absent
+     * @return JSON field {@code mara}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> mara() {
-        return get("mara", Json.map(Json::any));
+        return getMap("mara", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code meta}, or {@code null} when absent
+     * @return JSON field {@code meta}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> meta() {
-        return get("meta", Json.map(Json::any));
+        return getMap("meta", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code minimax}, or {@code null} when absent
+     * @return JSON field {@code minimax}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> minimax() {
-        return get("minimax", Json.map(Json::any));
+        return getMap("minimax", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code mistral}, or {@code null} when absent
+     * @return JSON field {@code mistral}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> mistral() {
-        return get("mistral", Json.map(Json::any));
+        return getMap("mistral", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code modal}, or {@code null} when absent
+     * @return JSON field {@code modal}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> modal() {
-        return get("modal", Json.map(Json::any));
+        return getMap("modal", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code modelrun}, or {@code null} when absent
+     * @return JSON field {@code modelrun}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> modelrun() {
-        return get("modelrun", Json.map(Json::any));
+        return getMap("modelrun", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code modular}, or {@code null} when absent
+     * @return JSON field {@code modular}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> modular() {
-        return get("modular", Json.map(Json::any));
+        return getMap("modular", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code moonshotai}, or {@code null} when absent
+     * @return JSON field {@code moonshotai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> moonshotai() {
-        return get("moonshotai", Json.map(Json::any));
+        return getMap("moonshotai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code morph}, or {@code null} when absent
+     * @return JSON field {@code morph}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> morph() {
-        return get("morph", Json.map(Json::any));
+        return getMap("morph", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code ncompass}, or {@code null} when absent
+     * @return JSON field {@code ncompass}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> ncompass() {
-        return get("ncompass", Json.map(Json::any));
+        return getMap("ncompass", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code near-ai}, or {@code null} when absent
+     * @return JSON field {@code near-ai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> nearAi() {
-        return get("near-ai", Json.map(Json::any));
+        return getMap("near-ai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code nebius}, or {@code null} when absent
+     * @return JSON field {@code nebius}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> nebius() {
-        return get("nebius", Json.map(Json::any));
+        return getMap("nebius", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code nex-agi}, or {@code null} when absent
+     * @return JSON field {@code nex-agi}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> nexAgi() {
-        return get("nex-agi", Json.map(Json::any));
+        return getMap("nex-agi", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code nextbit}, or {@code null} when absent
+     * @return JSON field {@code nextbit}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> nextbit() {
-        return get("nextbit", Json.map(Json::any));
+        return getMap("nextbit", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code nineteen}, or {@code null} when absent
+     * @return JSON field {@code nineteen}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> nineteen() {
-        return get("nineteen", Json.map(Json::any));
+        return getMap("nineteen", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code novita}, or {@code null} when absent
+     * @return JSON field {@code novita}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> novita() {
-        return get("novita", Json.map(Json::any));
+        return getMap("novita", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code nscale}, or {@code null} when absent
+     * @return JSON field {@code nscale}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> nscale() {
-        return get("nscale", Json.map(Json::any));
+        return getMap("nscale", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code nvidia}, or {@code null} when absent
+     * @return JSON field {@code nvidia}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> nvidia() {
-        return get("nvidia", Json.map(Json::any));
+        return getMap("nvidia", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code octoai}, or {@code null} when absent
+     * @return JSON field {@code octoai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> octoai() {
-        return get("octoai", Json.map(Json::any));
+        return getMap("octoai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code ollama}, or {@code null} when absent
+     * @return JSON field {@code ollama}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> ollama() {
-        return get("ollama", Json.map(Json::any));
+        return getMap("ollama", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code open-inference}, or {@code null} when absent
+     * @return JSON field {@code open-inference}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> openInference() {
-        return get("open-inference", Json.map(Json::any));
+        return getMap("open-inference", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code openai}, or {@code null} when absent
+     * @return JSON field {@code openai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> openai() {
-        return get("openai", Json.map(Json::any));
+        return getMap("openai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code ornn}, or {@code null} when absent
+     * @return JSON field {@code ornn}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> ornn() {
-        return get("ornn", Json.map(Json::any));
+        return getMap("ornn", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code parallel}, or {@code null} when absent
+     * @return JSON field {@code parallel}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> parallel() {
-        return get("parallel", Json.map(Json::any));
+        return getMap("parallel", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code parasail}, or {@code null} when absent
+     * @return JSON field {@code parasail}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> parasail() {
-        return get("parasail", Json.map(Json::any));
+        return getMap("parasail", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code pareto-alpha}, or {@code null} when absent
+     * @return JSON field {@code pareto-alpha}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> paretoAlpha() {
-        return get("pareto-alpha", Json.map(Json::any));
+        return getMap("pareto-alpha", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code pareto-inference}, or {@code null} when absent
+     * @return JSON field {@code pareto-inference}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> paretoInference() {
-        return get("pareto-inference", Json.map(Json::any));
+        return getMap("pareto-inference", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code particle-ai}, or {@code null} when absent
+     * @return JSON field {@code particle-ai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> particleAi() {
-        return get("particle-ai", Json.map(Json::any));
+        return getMap("particle-ai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code pearl-research}, or {@code null} when absent
+     * @return JSON field {@code pearl-research}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> pearlResearch() {
-        return get("pearl-research", Json.map(Json::any));
+        return getMap("pearl-research", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code perceptron}, or {@code null} when absent
+     * @return JSON field {@code perceptron}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> perceptron() {
-        return get("perceptron", Json.map(Json::any));
+        return getMap("perceptron", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code perplexity}, or {@code null} when absent
+     * @return JSON field {@code perplexity}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> perplexity() {
-        return get("perplexity", Json.map(Json::any));
+        return getMap("perplexity", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code phala}, or {@code null} when absent
+     * @return JSON field {@code phala}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> phala() {
-        return get("phala", Json.map(Json::any));
+        return getMap("phala", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code poolside}, or {@code null} when absent
+     * @return JSON field {@code poolside}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> poolside() {
-        return get("poolside", Json.map(Json::any));
+        return getMap("poolside", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code primalabs}, or {@code null} when absent
+     * @return JSON field {@code primalabs}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> primalabs() {
-        return get("primalabs", Json.map(Json::any));
+        return getMap("primalabs", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code primeintellect}, or {@code null} when absent
+     * @return JSON field {@code primeintellect}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> primeintellect() {
-        return get("primeintellect", Json.map(Json::any));
+        return getMap("primeintellect", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code quiver}, or {@code null} when absent
+     * @return JSON field {@code quiver}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> quiver() {
-        return get("quiver", Json.map(Json::any));
+        return getMap("quiver", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code recraft}, or {@code null} when absent
+     * @return JSON field {@code recraft}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> recraft() {
-        return get("recraft", Json.map(Json::any));
+        return getMap("recraft", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code recursal}, or {@code null} when absent
+     * @return JSON field {@code recursal}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> recursal() {
-        return get("recursal", Json.map(Json::any));
+        return getMap("recursal", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code recursive}, or {@code null} when absent
+     * @return JSON field {@code recursive}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> recursive() {
-        return get("recursive", Json.map(Json::any));
+        return getMap("recursive", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code reflection}, or {@code null} when absent
+     * @return JSON field {@code reflection}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> reflection() {
-        return get("reflection", Json.map(Json::any));
+        return getMap("reflection", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code reka}, or {@code null} when absent
+     * @return JSON field {@code reka}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> reka() {
-        return get("reka", Json.map(Json::any));
+        return getMap("reka", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code relace}, or {@code null} when absent
+     * @return JSON field {@code relace}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> relace() {
-        return get("relace", Json.map(Json::any));
+        return getMap("relace", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code replicate}, or {@code null} when absent
+     * @return JSON field {@code replicate}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> replicate() {
-        return get("replicate", Json.map(Json::any));
+        return getMap("replicate", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code respan}, or {@code null} when absent
+     * @return JSON field {@code respan}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> respan() {
-        return get("respan", Json.map(Json::any));
+        return getMap("respan", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code river}, or {@code null} when absent
+     * @return JSON field {@code river}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> river() {
-        return get("river", Json.map(Json::any));
+        return getMap("river", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code runway}, or {@code null} when absent
+     * @return JSON field {@code runway}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> runway() {
-        return get("runway", Json.map(Json::any));
+        return getMap("runway", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code sail-research}, or {@code null} when absent
+     * @return JSON field {@code sail-research}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> sailResearch() {
-        return get("sail-research", Json.map(Json::any));
+        return getMap("sail-research", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code sakana}, or {@code null} when absent
+     * @return JSON field {@code sakana}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> sakana() {
-        return get("sakana", Json.map(Json::any));
+        return getMap("sakana", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code sakana-ai}, or {@code null} when absent
+     * @return JSON field {@code sakana-ai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> sakanaAi() {
-        return get("sakana-ai", Json.map(Json::any));
+        return getMap("sakana-ai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code sambanova}, or {@code null} when absent
+     * @return JSON field {@code sambanova}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> sambanova() {
-        return get("sambanova", Json.map(Json::any));
+        return getMap("sambanova", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code sambanova-cloaked}, or {@code null} when absent
+     * @return JSON field {@code sambanova-cloaked}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> sambanovaCloaked() {
-        return get("sambanova-cloaked", Json.map(Json::any));
+        return getMap("sambanova-cloaked", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code scaledown}, or {@code null} when absent
+     * @return JSON field {@code scaledown}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> scaledown() {
-        return get("scaledown", Json.map(Json::any));
+        return getMap("scaledown", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code seed}, or {@code null} when absent
+     * @return JSON field {@code seed}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> seed() {
-        return get("seed", Json.map(Json::any));
+        return getMap("seed", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code sf-compute}, or {@code null} when absent
+     * @return JSON field {@code sf-compute}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> sfCompute() {
-        return get("sf-compute", Json.map(Json::any));
+        return getMap("sf-compute", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code siliconflow}, or {@code null} when absent
+     * @return JSON field {@code siliconflow}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> siliconflow() {
-        return get("siliconflow", Json.map(Json::any));
+        return getMap("siliconflow", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code sourceful}, or {@code null} when absent
+     * @return JSON field {@code sourceful}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> sourceful() {
-        return get("sourceful", Json.map(Json::any));
+        return getMap("sourceful", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code speechify}, or {@code null} when absent
+     * @return JSON field {@code speechify}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> speechify() {
-        return get("speechify", Json.map(Json::any));
+        return getMap("speechify", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code stealth}, or {@code null} when absent
+     * @return JSON field {@code stealth}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> stealth() {
-        return get("stealth", Json.map(Json::any));
+        return getMap("stealth", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code stepfun}, or {@code null} when absent
+     * @return JSON field {@code stepfun}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> stepfun() {
-        return get("stepfun", Json.map(Json::any));
+        return getMap("stepfun", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code streamlake}, or {@code null} when absent
+     * @return JSON field {@code streamlake}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> streamlake() {
-        return get("streamlake", Json.map(Json::any));
+        return getMap("streamlake", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code subquadratic}, or {@code null} when absent
+     * @return JSON field {@code subquadratic}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> subquadratic() {
-        return get("subquadratic", Json.map(Json::any));
+        return getMap("subquadratic", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code switchpoint}, or {@code null} when absent
+     * @return JSON field {@code switchpoint}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> switchpoint() {
-        return get("switchpoint", Json.map(Json::any));
+        return getMap("switchpoint", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code targon}, or {@code null} when absent
+     * @return JSON field {@code targon}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> targon() {
-        return get("targon", Json.map(Json::any));
+        return getMap("targon", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code tencent}, or {@code null} when absent
+     * @return JSON field {@code tencent}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> tencent() {
-        return get("tencent", Json.map(Json::any));
+        return getMap("tencent", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code tenstorrent}, or {@code null} when absent
+     * @return JSON field {@code tenstorrent}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> tenstorrent() {
-        return get("tenstorrent", Json.map(Json::any));
+        return getMap("tenstorrent", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code thinkingmachines}, or {@code null} when absent
+     * @return JSON field {@code thinkingmachines}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> thinkingmachines() {
-        return get("thinkingmachines", Json.map(Json::any));
+        return getMap("thinkingmachines", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code tinfoil}, or {@code null} when absent
+     * @return JSON field {@code tinfoil}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> tinfoil() {
-        return get("tinfoil", Json.map(Json::any));
+        return getMap("tinfoil", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code together}, or {@code null} when absent
+     * @return JSON field {@code together}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> together() {
-        return get("together", Json.map(Json::any));
+        return getMap("together", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code together-lite}, or {@code null} when absent
+     * @return JSON field {@code together-lite}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> togetherLite() {
-        return get("together-lite", Json.map(Json::any));
+        return getMap("together-lite", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code typesafe}, or {@code null} when absent
+     * @return JSON field {@code typesafe}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> typesafe() {
-        return get("typesafe", Json.map(Json::any));
+        return getMap("typesafe", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code ubicloud}, or {@code null} when absent
+     * @return JSON field {@code ubicloud}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> ubicloud() {
-        return get("ubicloud", Json.map(Json::any));
+        return getMap("ubicloud", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code unbiased}, or {@code null} when absent
+     * @return JSON field {@code unbiased}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> unbiased() {
-        return get("unbiased", Json.map(Json::any));
+        return getMap("unbiased", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code upstage}, or {@code null} when absent
+     * @return JSON field {@code upstage}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> upstage() {
-        return get("upstage", Json.map(Json::any));
+        return getMap("upstage", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code venice}, or {@code null} when absent
+     * @return JSON field {@code venice}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> venice() {
-        return get("venice", Json.map(Json::any));
+        return getMap("venice", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code voyageai}, or {@code null} when absent
+     * @return JSON field {@code voyageai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> voyageai() {
-        return get("voyageai", Json.map(Json::any));
+        return getMap("voyageai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code wafer}, or {@code null} when absent
+     * @return JSON field {@code wafer}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> wafer() {
-        return get("wafer", Json.map(Json::any));
+        return getMap("wafer", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code wandb}, or {@code null} when absent
+     * @return JSON field {@code wandb}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> wandb() {
-        return get("wandb", Json.map(Json::any));
+        return getMap("wandb", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code wandb-legacy}, or {@code null} when absent
+     * @return JSON field {@code wandb-legacy}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> wandbLegacy() {
-        return get("wandb-legacy", Json.map(Json::any));
+        return getMap("wandb-legacy", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code xai}, or {@code null} when absent
+     * @return JSON field {@code xai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> xai() {
-        return get("xai", Json.map(Json::any));
+        return getMap("xai", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code xiaomi}, or {@code null} when absent
+     * @return JSON field {@code xiaomi}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> xiaomi() {
-        return get("xiaomi", Json.map(Json::any));
+        return getMap("xiaomi", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code z-ai}, or {@code null} when absent
+     * @return JSON field {@code z-ai}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> zAi() {
-        return get("z-ai", Json.map(Json::any));
+        return getMap("z-ai", Json.map(Json::any));
     }
 
     public static Builder builder() {
@@ -1570,6 +1570,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code 01ai}.  */
+        public Builder addN01ai(String key, Object value) {
+            Json.entry(json, "01ai", key, value);
+            return this;
+        }
+
         /** Sets {@code ai21}.  */
         public Builder ai21(Map<String, Object> value) {
             Json.put(json, "ai21", value);
@@ -1579,6 +1585,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code ai21}.  */
         public Builder ai21(org.json.JSONObject value) {
             Json.put(json, "ai21", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code ai21}.  */
+        public Builder addAi21(String key, Object value) {
+            Json.entry(json, "ai21", key, value);
             return this;
         }
 
@@ -1594,6 +1606,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code aion-labs}.  */
+        public Builder addAionLab(String key, Object value) {
+            Json.entry(json, "aion-labs", key, value);
+            return this;
+        }
+
         /** Sets {@code akashml}.  */
         public Builder akashml(Map<String, Object> value) {
             Json.put(json, "akashml", value);
@@ -1603,6 +1621,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code akashml}.  */
         public Builder akashml(org.json.JSONObject value) {
             Json.put(json, "akashml", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code akashml}.  */
+        public Builder addAkashml(String key, Object value) {
+            Json.entry(json, "akashml", key, value);
             return this;
         }
 
@@ -1618,6 +1642,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code alchemy}.  */
+        public Builder addAlchemy(String key, Object value) {
+            Json.entry(json, "alchemy", key, value);
+            return this;
+        }
+
         /** Sets {@code alibaba}.  */
         public Builder alibaba(Map<String, Object> value) {
             Json.put(json, "alibaba", value);
@@ -1627,6 +1657,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code alibaba}.  */
         public Builder alibaba(org.json.JSONObject value) {
             Json.put(json, "alibaba", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code alibaba}.  */
+        public Builder addAlibaba(String key, Object value) {
+            Json.entry(json, "alibaba", key, value);
             return this;
         }
 
@@ -1642,6 +1678,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code amazon-bedrock}.  */
+        public Builder addAmazonBedrock(String key, Object value) {
+            Json.entry(json, "amazon-bedrock", key, value);
+            return this;
+        }
+
         /** Sets {@code amazon-bedrock/claude-on-aws}.  */
         public Builder amazonBedrockClaudeOnAws(Map<String, Object> value) {
             Json.put(json, "amazon-bedrock/claude-on-aws", value);
@@ -1651,6 +1693,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code amazon-bedrock/claude-on-aws}.  */
         public Builder amazonBedrockClaudeOnAws(org.json.JSONObject value) {
             Json.put(json, "amazon-bedrock/claude-on-aws", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code amazon-bedrock/claude-on-aws}.  */
+        public Builder addAmazonBedrockClaudeOnAw(String key, Object value) {
+            Json.entry(json, "amazon-bedrock/claude-on-aws", key, value);
             return this;
         }
 
@@ -1666,6 +1714,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code amazon-nova}.  */
+        public Builder addAmazonNova(String key, Object value) {
+            Json.entry(json, "amazon-nova", key, value);
+            return this;
+        }
+
         /** Sets {@code ambient}.  */
         public Builder ambient(Map<String, Object> value) {
             Json.put(json, "ambient", value);
@@ -1675,6 +1729,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code ambient}.  */
         public Builder ambient(org.json.JSONObject value) {
             Json.put(json, "ambient", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code ambient}.  */
+        public Builder addAmbient(String key, Object value) {
+            Json.entry(json, "ambient", key, value);
             return this;
         }
 
@@ -1690,6 +1750,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code antdigital}.  */
+        public Builder addAntdigital(String key, Object value) {
+            Json.entry(json, "antdigital", key, value);
+            return this;
+        }
+
         /** Sets {@code anthropic}.  */
         public Builder anthropic(Map<String, Object> value) {
             Json.put(json, "anthropic", value);
@@ -1699,6 +1765,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code anthropic}.  */
         public Builder anthropic(org.json.JSONObject value) {
             Json.put(json, "anthropic", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code anthropic}.  */
+        public Builder addAnthropic(String key, Object value) {
+            Json.entry(json, "anthropic", key, value);
             return this;
         }
 
@@ -1714,6 +1786,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code anthropic/2}.  */
+        public Builder addAnthropic2(String key, Object value) {
+            Json.entry(json, "anthropic/2", key, value);
+            return this;
+        }
+
         /** Sets {@code anyscale}.  */
         public Builder anyscale(Map<String, Object> value) {
             Json.put(json, "anyscale", value);
@@ -1723,6 +1801,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code anyscale}.  */
         public Builder anyscale(org.json.JSONObject value) {
             Json.put(json, "anyscale", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code anyscale}.  */
+        public Builder addAnyscale(String key, Object value) {
+            Json.entry(json, "anyscale", key, value);
             return this;
         }
 
@@ -1738,6 +1822,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code arcee-ai}.  */
+        public Builder addArceeAi(String key, Object value) {
+            Json.entry(json, "arcee-ai", key, value);
+            return this;
+        }
+
         /** Sets {@code assemblyai}.  */
         public Builder assemblyai(Map<String, Object> value) {
             Json.put(json, "assemblyai", value);
@@ -1747,6 +1837,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code assemblyai}.  */
         public Builder assemblyai(org.json.JSONObject value) {
             Json.put(json, "assemblyai", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code assemblyai}.  */
+        public Builder addAssemblyai(String key, Object value) {
+            Json.entry(json, "assemblyai", key, value);
             return this;
         }
 
@@ -1762,6 +1858,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code atlas-cloud}.  */
+        public Builder addAtlasCloud(String key, Object value) {
+            Json.entry(json, "atlas-cloud", key, value);
+            return this;
+        }
+
         /** Sets {@code atoma}.  */
         public Builder atoma(Map<String, Object> value) {
             Json.put(json, "atoma", value);
@@ -1771,6 +1873,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code atoma}.  */
         public Builder atoma(org.json.JSONObject value) {
             Json.put(json, "atoma", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code atoma}.  */
+        public Builder addAtoma(String key, Object value) {
+            Json.entry(json, "atoma", key, value);
             return this;
         }
 
@@ -1786,6 +1894,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code avian}.  */
+        public Builder addAvian(String key, Object value) {
+            Json.entry(json, "avian", key, value);
+            return this;
+        }
+
         /** Sets {@code azure}.  */
         public Builder azure(Map<String, Object> value) {
             Json.put(json, "azure", value);
@@ -1795,6 +1909,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code azure}.  */
         public Builder azure(org.json.JSONObject value) {
             Json.put(json, "azure", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code azure}.  */
+        public Builder addAzure(String key, Object value) {
+            Json.entry(json, "azure", key, value);
             return this;
         }
 
@@ -1810,6 +1930,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code baidu}.  */
+        public Builder addBaidu(String key, Object value) {
+            Json.entry(json, "baidu", key, value);
+            return this;
+        }
+
         /** Sets {@code baseten}.  */
         public Builder baseten(Map<String, Object> value) {
             Json.put(json, "baseten", value);
@@ -1819,6 +1945,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code baseten}.  */
         public Builder baseten(org.json.JSONObject value) {
             Json.put(json, "baseten", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code baseten}.  */
+        public Builder addBaseten(String key, Object value) {
+            Json.entry(json, "baseten", key, value);
             return this;
         }
 
@@ -1834,6 +1966,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code black-forest-labs}.  */
+        public Builder addBlackForestLab(String key, Object value) {
+            Json.entry(json, "black-forest-labs", key, value);
+            return this;
+        }
+
         /** Sets {@code byteplus}.  */
         public Builder byteplus(Map<String, Object> value) {
             Json.put(json, "byteplus", value);
@@ -1843,6 +1981,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code byteplus}.  */
         public Builder byteplus(org.json.JSONObject value) {
             Json.put(json, "byteplus", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code byteplus}.  */
+        public Builder addByteplu(String key, Object value) {
+            Json.entry(json, "byteplus", key, value);
             return this;
         }
 
@@ -1858,6 +2002,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code celeris}.  */
+        public Builder addCeleri(String key, Object value) {
+            Json.entry(json, "celeris", key, value);
+            return this;
+        }
+
         /** Sets {@code centml}.  */
         public Builder centml(Map<String, Object> value) {
             Json.put(json, "centml", value);
@@ -1867,6 +2017,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code centml}.  */
         public Builder centml(org.json.JSONObject value) {
             Json.put(json, "centml", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code centml}.  */
+        public Builder addCentml(String key, Object value) {
+            Json.entry(json, "centml", key, value);
             return this;
         }
 
@@ -1882,6 +2038,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code cerebras}.  */
+        public Builder addCerebra(String key, Object value) {
+            Json.entry(json, "cerebras", key, value);
+            return this;
+        }
+
         /** Sets {@code chutes}.  */
         public Builder chutes(Map<String, Object> value) {
             Json.put(json, "chutes", value);
@@ -1891,6 +2053,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code chutes}.  */
         public Builder chutes(org.json.JSONObject value) {
             Json.put(json, "chutes", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code chutes}.  */
+        public Builder addChute(String key, Object value) {
+            Json.entry(json, "chutes", key, value);
             return this;
         }
 
@@ -1906,6 +2074,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code cirrascale}.  */
+        public Builder addCirrascale(String key, Object value) {
+            Json.entry(json, "cirrascale", key, value);
+            return this;
+        }
+
         /** Sets {@code clarifai}.  */
         public Builder clarifai(Map<String, Object> value) {
             Json.put(json, "clarifai", value);
@@ -1915,6 +2089,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code clarifai}.  */
         public Builder clarifai(org.json.JSONObject value) {
             Json.put(json, "clarifai", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code clarifai}.  */
+        public Builder addClarifai(String key, Object value) {
+            Json.entry(json, "clarifai", key, value);
             return this;
         }
 
@@ -1930,6 +2110,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code claude-on-aws}.  */
+        public Builder addClaudeOnAw(String key, Object value) {
+            Json.entry(json, "claude-on-aws", key, value);
+            return this;
+        }
+
         /** Sets {@code cloudflare}.  */
         public Builder cloudflare(Map<String, Object> value) {
             Json.put(json, "cloudflare", value);
@@ -1939,6 +2125,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code cloudflare}.  */
         public Builder cloudflare(org.json.JSONObject value) {
             Json.put(json, "cloudflare", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code cloudflare}.  */
+        public Builder addCloudflare(String key, Object value) {
+            Json.entry(json, "cloudflare", key, value);
             return this;
         }
 
@@ -1954,6 +2146,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code cohere}.  */
+        public Builder addCohere(String key, Object value) {
+            Json.entry(json, "cohere", key, value);
+            return this;
+        }
+
         /** Sets {@code confidential-ai}.  */
         public Builder confidentialAi(Map<String, Object> value) {
             Json.put(json, "confidential-ai", value);
@@ -1963,6 +2161,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code confidential-ai}.  */
         public Builder confidentialAi(org.json.JSONObject value) {
             Json.put(json, "confidential-ai", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code confidential-ai}.  */
+        public Builder addConfidentialAi(String key, Object value) {
+            Json.entry(json, "confidential-ai", key, value);
             return this;
         }
 
@@ -1978,6 +2182,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code coreweave}.  */
+        public Builder addCoreweave(String key, Object value) {
+            Json.entry(json, "coreweave", key, value);
+            return this;
+        }
+
         /** Sets {@code cosine}.  */
         public Builder cosine(Map<String, Object> value) {
             Json.put(json, "cosine", value);
@@ -1987,6 +2197,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code cosine}.  */
         public Builder cosine(org.json.JSONObject value) {
             Json.put(json, "cosine", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code cosine}.  */
+        public Builder addCosine(String key, Object value) {
+            Json.entry(json, "cosine", key, value);
             return this;
         }
 
@@ -2002,6 +2218,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code crofai}.  */
+        public Builder addCrofai(String key, Object value) {
+            Json.entry(json, "crofai", key, value);
+            return this;
+        }
+
         /** Sets {@code crucible}.  */
         public Builder crucible(Map<String, Object> value) {
             Json.put(json, "crucible", value);
@@ -2011,6 +2233,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code crucible}.  */
         public Builder crucible(org.json.JSONObject value) {
             Json.put(json, "crucible", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code crucible}.  */
+        public Builder addCrucible(String key, Object value) {
+            Json.entry(json, "crucible", key, value);
             return this;
         }
 
@@ -2026,6 +2254,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code crusoe}.  */
+        public Builder addCrusoe(String key, Object value) {
+            Json.entry(json, "crusoe", key, value);
+            return this;
+        }
+
         /** Sets {@code darkbloom}.  */
         public Builder darkbloom(Map<String, Object> value) {
             Json.put(json, "darkbloom", value);
@@ -2035,6 +2269,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code darkbloom}.  */
         public Builder darkbloom(org.json.JSONObject value) {
             Json.put(json, "darkbloom", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code darkbloom}.  */
+        public Builder addDarkbloom(String key, Object value) {
+            Json.entry(json, "darkbloom", key, value);
             return this;
         }
 
@@ -2050,6 +2290,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code databricks}.  */
+        public Builder addDatabrick(String key, Object value) {
+            Json.entry(json, "databricks", key, value);
+            return this;
+        }
+
         /** Sets {@code decart}.  */
         public Builder decart(Map<String, Object> value) {
             Json.put(json, "decart", value);
@@ -2059,6 +2305,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code decart}.  */
         public Builder decart(org.json.JSONObject value) {
             Json.put(json, "decart", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code decart}.  */
+        public Builder addDecart(String key, Object value) {
+            Json.entry(json, "decart", key, value);
             return this;
         }
 
@@ -2074,6 +2326,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code deepgram}.  */
+        public Builder addDeepgram(String key, Object value) {
+            Json.entry(json, "deepgram", key, value);
+            return this;
+        }
+
         /** Sets {@code deepinfra}.  */
         public Builder deepinfra(Map<String, Object> value) {
             Json.put(json, "deepinfra", value);
@@ -2083,6 +2341,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code deepinfra}.  */
         public Builder deepinfra(org.json.JSONObject value) {
             Json.put(json, "deepinfra", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code deepinfra}.  */
+        public Builder addDeepinfra(String key, Object value) {
+            Json.entry(json, "deepinfra", key, value);
             return this;
         }
 
@@ -2098,6 +2362,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code deepseek}.  */
+        public Builder addDeepseek(String key, Object value) {
+            Json.entry(json, "deepseek", key, value);
+            return this;
+        }
+
         /** Sets {@code dekallm}.  */
         public Builder dekallm(Map<String, Object> value) {
             Json.put(json, "dekallm", value);
@@ -2107,6 +2377,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code dekallm}.  */
         public Builder dekallm(org.json.JSONObject value) {
             Json.put(json, "dekallm", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code dekallm}.  */
+        public Builder addDekallm(String key, Object value) {
+            Json.entry(json, "dekallm", key, value);
             return this;
         }
 
@@ -2122,6 +2398,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code digitalocean}.  */
+        public Builder addDigitalocean(String key, Object value) {
+            Json.entry(json, "digitalocean", key, value);
+            return this;
+        }
+
         /** Sets {@code doubleword}.  */
         public Builder doubleword(Map<String, Object> value) {
             Json.put(json, "doubleword", value);
@@ -2131,6 +2413,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code doubleword}.  */
         public Builder doubleword(org.json.JSONObject value) {
             Json.put(json, "doubleword", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code doubleword}.  */
+        public Builder addDoubleword(String key, Object value) {
+            Json.entry(json, "doubleword", key, value);
             return this;
         }
 
@@ -2146,6 +2434,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code elevenlabs}.  */
+        public Builder addElevenlab(String key, Object value) {
+            Json.entry(json, "elevenlabs", key, value);
+            return this;
+        }
+
         /** Sets {@code enfer}.  */
         public Builder enfer(Map<String, Object> value) {
             Json.put(json, "enfer", value);
@@ -2155,6 +2449,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code enfer}.  */
         public Builder enfer(org.json.JSONObject value) {
             Json.put(json, "enfer", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code enfer}.  */
+        public Builder addEnfer(String key, Object value) {
+            Json.entry(json, "enfer", key, value);
             return this;
         }
 
@@ -2170,6 +2470,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code fake-provider}.  */
+        public Builder addFakeProvider(String key, Object value) {
+            Json.entry(json, "fake-provider", key, value);
+            return this;
+        }
+
         /** Sets {@code fal}.  */
         public Builder fal(Map<String, Object> value) {
             Json.put(json, "fal", value);
@@ -2179,6 +2485,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code fal}.  */
         public Builder fal(org.json.JSONObject value) {
             Json.put(json, "fal", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code fal}.  */
+        public Builder addFal(String key, Object value) {
+            Json.entry(json, "fal", key, value);
             return this;
         }
 
@@ -2194,6 +2506,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code featherless}.  */
+        public Builder addFeatherless(String key, Object value) {
+            Json.entry(json, "featherless", key, value);
+            return this;
+        }
+
         /** Sets {@code fireworks}.  */
         public Builder fireworks(Map<String, Object> value) {
             Json.put(json, "fireworks", value);
@@ -2203,6 +2521,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code fireworks}.  */
         public Builder fireworks(org.json.JSONObject value) {
             Json.put(json, "fireworks", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code fireworks}.  */
+        public Builder addFirework(String key, Object value) {
+            Json.entry(json, "fireworks", key, value);
             return this;
         }
 
@@ -2218,6 +2542,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code fish-audio}.  */
+        public Builder addFishAudio(String key, Object value) {
+            Json.entry(json, "fish-audio", key, value);
+            return this;
+        }
+
         /** Sets {@code friendli}.  */
         public Builder friendli(Map<String, Object> value) {
             Json.put(json, "friendli", value);
@@ -2227,6 +2557,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code friendli}.  */
         public Builder friendli(org.json.JSONObject value) {
             Json.put(json, "friendli", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code friendli}.  */
+        public Builder addFriendli(String key, Object value) {
+            Json.entry(json, "friendli", key, value);
             return this;
         }
 
@@ -2242,6 +2578,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code gmicloud}.  */
+        public Builder addGmicloud(String key, Object value) {
+            Json.entry(json, "gmicloud", key, value);
+            return this;
+        }
+
         /** Sets {@code google-ai-studio}.  */
         public Builder googleAiStudio(Map<String, Object> value) {
             Json.put(json, "google-ai-studio", value);
@@ -2251,6 +2593,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code google-ai-studio}.  */
         public Builder googleAiStudio(org.json.JSONObject value) {
             Json.put(json, "google-ai-studio", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code google-ai-studio}.  */
+        public Builder addGoogleAiStudio(String key, Object value) {
+            Json.entry(json, "google-ai-studio", key, value);
             return this;
         }
 
@@ -2266,6 +2614,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code google-vertex}.  */
+        public Builder addGoogleVertex(String key, Object value) {
+            Json.entry(json, "google-vertex", key, value);
+            return this;
+        }
+
         /** Sets {@code gopomelo}.  */
         public Builder gopomelo(Map<String, Object> value) {
             Json.put(json, "gopomelo", value);
@@ -2275,6 +2629,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code gopomelo}.  */
         public Builder gopomelo(org.json.JSONObject value) {
             Json.put(json, "gopomelo", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code gopomelo}.  */
+        public Builder addGopomelo(String key, Object value) {
+            Json.entry(json, "gopomelo", key, value);
             return this;
         }
 
@@ -2290,6 +2650,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code groq}.  */
+        public Builder addGroq(String key, Object value) {
+            Json.entry(json, "groq", key, value);
+            return this;
+        }
+
         /** Sets {@code heygen}.  */
         public Builder heygen(Map<String, Object> value) {
             Json.put(json, "heygen", value);
@@ -2299,6 +2665,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code heygen}.  */
         public Builder heygen(org.json.JSONObject value) {
             Json.put(json, "heygen", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code heygen}.  */
+        public Builder addHeygen(String key, Object value) {
+            Json.entry(json, "heygen", key, value);
             return this;
         }
 
@@ -2314,6 +2686,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code huggingface}.  */
+        public Builder addHuggingface(String key, Object value) {
+            Json.entry(json, "huggingface", key, value);
+            return this;
+        }
+
         /** Sets {@code hyperbolic}.  */
         public Builder hyperbolic(Map<String, Object> value) {
             Json.put(json, "hyperbolic", value);
@@ -2323,6 +2701,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code hyperbolic}.  */
         public Builder hyperbolic(org.json.JSONObject value) {
             Json.put(json, "hyperbolic", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code hyperbolic}.  */
+        public Builder addHyperbolic(String key, Object value) {
+            Json.entry(json, "hyperbolic", key, value);
             return this;
         }
 
@@ -2338,6 +2722,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code hyperbolic-quantized}.  */
+        public Builder addHyperbolicQuantized(String key, Object value) {
+            Json.entry(json, "hyperbolic-quantized", key, value);
+            return this;
+        }
+
         /** Sets {@code inception}.  */
         public Builder inception(Map<String, Object> value) {
             Json.put(json, "inception", value);
@@ -2347,6 +2737,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code inception}.  */
         public Builder inception(org.json.JSONObject value) {
             Json.put(json, "inception", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code inception}.  */
+        public Builder addInception(String key, Object value) {
+            Json.entry(json, "inception", key, value);
             return this;
         }
 
@@ -2362,6 +2758,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code inceptron}.  */
+        public Builder addInceptron(String key, Object value) {
+            Json.entry(json, "inceptron", key, value);
+            return this;
+        }
+
         /** Sets {@code inferact-vllm}.  */
         public Builder inferactVllm(Map<String, Object> value) {
             Json.put(json, "inferact-vllm", value);
@@ -2371,6 +2773,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code inferact-vllm}.  */
         public Builder inferactVllm(org.json.JSONObject value) {
             Json.put(json, "inferact-vllm", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code inferact-vllm}.  */
+        public Builder addInferactVllm(String key, Object value) {
+            Json.entry(json, "inferact-vllm", key, value);
             return this;
         }
 
@@ -2386,6 +2794,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code inference-net}.  */
+        public Builder addInferenceNet(String key, Object value) {
+            Json.entry(json, "inference-net", key, value);
+            return this;
+        }
+
         /** Sets {@code infermatic}.  */
         public Builder infermatic(Map<String, Object> value) {
             Json.put(json, "infermatic", value);
@@ -2395,6 +2809,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code infermatic}.  */
         public Builder infermatic(org.json.JSONObject value) {
             Json.put(json, "infermatic", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code infermatic}.  */
+        public Builder addInfermatic(String key, Object value) {
+            Json.entry(json, "infermatic", key, value);
             return this;
         }
 
@@ -2410,6 +2830,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code inflection}.  */
+        public Builder addInflection(String key, Object value) {
+            Json.entry(json, "inflection", key, value);
+            return this;
+        }
+
         /** Sets {@code inocloud}.  */
         public Builder inocloud(Map<String, Object> value) {
             Json.put(json, "inocloud", value);
@@ -2419,6 +2845,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code inocloud}.  */
         public Builder inocloud(org.json.JSONObject value) {
             Json.put(json, "inocloud", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code inocloud}.  */
+        public Builder addInocloud(String key, Object value) {
+            Json.entry(json, "inocloud", key, value);
             return this;
         }
 
@@ -2434,6 +2866,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code inworld}.  */
+        public Builder addInworld(String key, Object value) {
+            Json.entry(json, "inworld", key, value);
+            return this;
+        }
+
         /** Sets {@code io-net}.  */
         public Builder ioNet(Map<String, Object> value) {
             Json.put(json, "io-net", value);
@@ -2443,6 +2881,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code io-net}.  */
         public Builder ioNet(org.json.JSONObject value) {
             Json.put(json, "io-net", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code io-net}.  */
+        public Builder addIoNet(String key, Object value) {
+            Json.entry(json, "io-net", key, value);
             return this;
         }
 
@@ -2458,6 +2902,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code ionstream}.  */
+        public Builder addIonstream(String key, Object value) {
+            Json.entry(json, "ionstream", key, value);
+            return this;
+        }
+
         /** Sets {@code juice}.  */
         public Builder juice(Map<String, Object> value) {
             Json.put(json, "juice", value);
@@ -2467,6 +2917,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code juice}.  */
         public Builder juice(org.json.JSONObject value) {
             Json.put(json, "juice", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code juice}.  */
+        public Builder addJuice(String key, Object value) {
+            Json.entry(json, "juice", key, value);
             return this;
         }
 
@@ -2482,6 +2938,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code klusterai}.  */
+        public Builder addKlusterai(String key, Object value) {
+            Json.entry(json, "klusterai", key, value);
+            return this;
+        }
+
         /** Sets {@code krea}.  */
         public Builder krea(Map<String, Object> value) {
             Json.put(json, "krea", value);
@@ -2491,6 +2953,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code krea}.  */
         public Builder krea(org.json.JSONObject value) {
             Json.put(json, "krea", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code krea}.  */
+        public Builder addKrea(String key, Object value) {
+            Json.entry(json, "krea", key, value);
             return this;
         }
 
@@ -2506,6 +2974,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code kt}.  */
+        public Builder addKt(String key, Object value) {
+            Json.entry(json, "kt", key, value);
+            return this;
+        }
+
         /** Sets {@code lambda}.  */
         public Builder lambda(Map<String, Object> value) {
             Json.put(json, "lambda", value);
@@ -2515,6 +2989,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code lambda}.  */
         public Builder lambda(org.json.JSONObject value) {
             Json.put(json, "lambda", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code lambda}.  */
+        public Builder addLambda(String key, Object value) {
+            Json.entry(json, "lambda", key, value);
             return this;
         }
 
@@ -2530,6 +3010,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code langchain}.  */
+        public Builder addLangchain(String key, Object value) {
+            Json.entry(json, "langchain", key, value);
+            return this;
+        }
+
         /** Sets {@code lepton}.  */
         public Builder lepton(Map<String, Object> value) {
             Json.put(json, "lepton", value);
@@ -2539,6 +3025,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code lepton}.  */
         public Builder lepton(org.json.JSONObject value) {
             Json.put(json, "lepton", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code lepton}.  */
+        public Builder addLepton(String key, Object value) {
+            Json.entry(json, "lepton", key, value);
             return this;
         }
 
@@ -2554,6 +3046,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code liquid}.  */
+        public Builder addLiquid(String key, Object value) {
+            Json.entry(json, "liquid", key, value);
+            return this;
+        }
+
         /** Sets {@code lynn}.  */
         public Builder lynn(Map<String, Object> value) {
             Json.put(json, "lynn", value);
@@ -2563,6 +3061,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code lynn}.  */
         public Builder lynn(org.json.JSONObject value) {
             Json.put(json, "lynn", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code lynn}.  */
+        public Builder addLynn(String key, Object value) {
+            Json.entry(json, "lynn", key, value);
             return this;
         }
 
@@ -2578,6 +3082,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code lynn-private}.  */
+        public Builder addLynnPrivate(String key, Object value) {
+            Json.entry(json, "lynn-private", key, value);
+            return this;
+        }
+
         /** Sets {@code makora}.  */
         public Builder makora(Map<String, Object> value) {
             Json.put(json, "makora", value);
@@ -2587,6 +3097,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code makora}.  */
         public Builder makora(org.json.JSONObject value) {
             Json.put(json, "makora", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code makora}.  */
+        public Builder addMakora(String key, Object value) {
+            Json.entry(json, "makora", key, value);
             return this;
         }
 
@@ -2602,6 +3118,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code mancer}.  */
+        public Builder addMancer(String key, Object value) {
+            Json.entry(json, "mancer", key, value);
+            return this;
+        }
+
         /** Sets {@code mancer-old}.  */
         public Builder mancerOld(Map<String, Object> value) {
             Json.put(json, "mancer-old", value);
@@ -2611,6 +3133,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code mancer-old}.  */
         public Builder mancerOld(org.json.JSONObject value) {
             Json.put(json, "mancer-old", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code mancer-old}.  */
+        public Builder addMancerOld(String key, Object value) {
+            Json.entry(json, "mancer-old", key, value);
             return this;
         }
 
@@ -2626,6 +3154,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code mara}.  */
+        public Builder addMara(String key, Object value) {
+            Json.entry(json, "mara", key, value);
+            return this;
+        }
+
         /** Sets {@code meta}.  */
         public Builder meta(Map<String, Object> value) {
             Json.put(json, "meta", value);
@@ -2635,6 +3169,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code meta}.  */
         public Builder meta(org.json.JSONObject value) {
             Json.put(json, "meta", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code meta}.  */
+        public Builder addMeta(String key, Object value) {
+            Json.entry(json, "meta", key, value);
             return this;
         }
 
@@ -2650,6 +3190,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code minimax}.  */
+        public Builder addMinimax(String key, Object value) {
+            Json.entry(json, "minimax", key, value);
+            return this;
+        }
+
         /** Sets {@code mistral}.  */
         public Builder mistral(Map<String, Object> value) {
             Json.put(json, "mistral", value);
@@ -2659,6 +3205,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code mistral}.  */
         public Builder mistral(org.json.JSONObject value) {
             Json.put(json, "mistral", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code mistral}.  */
+        public Builder addMistral(String key, Object value) {
+            Json.entry(json, "mistral", key, value);
             return this;
         }
 
@@ -2674,6 +3226,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code modal}.  */
+        public Builder addModal(String key, Object value) {
+            Json.entry(json, "modal", key, value);
+            return this;
+        }
+
         /** Sets {@code modelrun}.  */
         public Builder modelrun(Map<String, Object> value) {
             Json.put(json, "modelrun", value);
@@ -2683,6 +3241,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code modelrun}.  */
         public Builder modelrun(org.json.JSONObject value) {
             Json.put(json, "modelrun", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code modelrun}.  */
+        public Builder addModelrun(String key, Object value) {
+            Json.entry(json, "modelrun", key, value);
             return this;
         }
 
@@ -2698,6 +3262,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code modular}.  */
+        public Builder addModular(String key, Object value) {
+            Json.entry(json, "modular", key, value);
+            return this;
+        }
+
         /** Sets {@code moonshotai}.  */
         public Builder moonshotai(Map<String, Object> value) {
             Json.put(json, "moonshotai", value);
@@ -2707,6 +3277,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code moonshotai}.  */
         public Builder moonshotai(org.json.JSONObject value) {
             Json.put(json, "moonshotai", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code moonshotai}.  */
+        public Builder addMoonshotai(String key, Object value) {
+            Json.entry(json, "moonshotai", key, value);
             return this;
         }
 
@@ -2722,6 +3298,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code morph}.  */
+        public Builder addMorph(String key, Object value) {
+            Json.entry(json, "morph", key, value);
+            return this;
+        }
+
         /** Sets {@code ncompass}.  */
         public Builder ncompass(Map<String, Object> value) {
             Json.put(json, "ncompass", value);
@@ -2731,6 +3313,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code ncompass}.  */
         public Builder ncompass(org.json.JSONObject value) {
             Json.put(json, "ncompass", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code ncompass}.  */
+        public Builder addNcompass(String key, Object value) {
+            Json.entry(json, "ncompass", key, value);
             return this;
         }
 
@@ -2746,6 +3334,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code near-ai}.  */
+        public Builder addNearAi(String key, Object value) {
+            Json.entry(json, "near-ai", key, value);
+            return this;
+        }
+
         /** Sets {@code nebius}.  */
         public Builder nebius(Map<String, Object> value) {
             Json.put(json, "nebius", value);
@@ -2755,6 +3349,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code nebius}.  */
         public Builder nebius(org.json.JSONObject value) {
             Json.put(json, "nebius", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code nebius}.  */
+        public Builder addNebiu(String key, Object value) {
+            Json.entry(json, "nebius", key, value);
             return this;
         }
 
@@ -2770,6 +3370,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code nex-agi}.  */
+        public Builder addNexAgi(String key, Object value) {
+            Json.entry(json, "nex-agi", key, value);
+            return this;
+        }
+
         /** Sets {@code nextbit}.  */
         public Builder nextbit(Map<String, Object> value) {
             Json.put(json, "nextbit", value);
@@ -2779,6 +3385,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code nextbit}.  */
         public Builder nextbit(org.json.JSONObject value) {
             Json.put(json, "nextbit", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code nextbit}.  */
+        public Builder addNextbit(String key, Object value) {
+            Json.entry(json, "nextbit", key, value);
             return this;
         }
 
@@ -2794,6 +3406,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code nineteen}.  */
+        public Builder addNineteen(String key, Object value) {
+            Json.entry(json, "nineteen", key, value);
+            return this;
+        }
+
         /** Sets {@code novita}.  */
         public Builder novita(Map<String, Object> value) {
             Json.put(json, "novita", value);
@@ -2803,6 +3421,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code novita}.  */
         public Builder novita(org.json.JSONObject value) {
             Json.put(json, "novita", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code novita}.  */
+        public Builder addNovita(String key, Object value) {
+            Json.entry(json, "novita", key, value);
             return this;
         }
 
@@ -2818,6 +3442,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code nscale}.  */
+        public Builder addNscale(String key, Object value) {
+            Json.entry(json, "nscale", key, value);
+            return this;
+        }
+
         /** Sets {@code nvidia}.  */
         public Builder nvidia(Map<String, Object> value) {
             Json.put(json, "nvidia", value);
@@ -2827,6 +3457,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code nvidia}.  */
         public Builder nvidia(org.json.JSONObject value) {
             Json.put(json, "nvidia", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code nvidia}.  */
+        public Builder addNvidia(String key, Object value) {
+            Json.entry(json, "nvidia", key, value);
             return this;
         }
 
@@ -2842,6 +3478,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code octoai}.  */
+        public Builder addOctoai(String key, Object value) {
+            Json.entry(json, "octoai", key, value);
+            return this;
+        }
+
         /** Sets {@code ollama}.  */
         public Builder ollama(Map<String, Object> value) {
             Json.put(json, "ollama", value);
@@ -2851,6 +3493,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code ollama}.  */
         public Builder ollama(org.json.JSONObject value) {
             Json.put(json, "ollama", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code ollama}.  */
+        public Builder addOllama(String key, Object value) {
+            Json.entry(json, "ollama", key, value);
             return this;
         }
 
@@ -2866,6 +3514,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code open-inference}.  */
+        public Builder addOpenInference(String key, Object value) {
+            Json.entry(json, "open-inference", key, value);
+            return this;
+        }
+
         /** Sets {@code openai}.  */
         public Builder openai(Map<String, Object> value) {
             Json.put(json, "openai", value);
@@ -2875,6 +3529,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code openai}.  */
         public Builder openai(org.json.JSONObject value) {
             Json.put(json, "openai", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code openai}.  */
+        public Builder addOpenai(String key, Object value) {
+            Json.entry(json, "openai", key, value);
             return this;
         }
 
@@ -2890,6 +3550,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code ornn}.  */
+        public Builder addOrnn(String key, Object value) {
+            Json.entry(json, "ornn", key, value);
+            return this;
+        }
+
         /** Sets {@code parallel}.  */
         public Builder parallel(Map<String, Object> value) {
             Json.put(json, "parallel", value);
@@ -2899,6 +3565,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code parallel}.  */
         public Builder parallel(org.json.JSONObject value) {
             Json.put(json, "parallel", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code parallel}.  */
+        public Builder addParallel(String key, Object value) {
+            Json.entry(json, "parallel", key, value);
             return this;
         }
 
@@ -2914,6 +3586,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code parasail}.  */
+        public Builder addParasail(String key, Object value) {
+            Json.entry(json, "parasail", key, value);
+            return this;
+        }
+
         /** Sets {@code pareto-alpha}.  */
         public Builder paretoAlpha(Map<String, Object> value) {
             Json.put(json, "pareto-alpha", value);
@@ -2923,6 +3601,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code pareto-alpha}.  */
         public Builder paretoAlpha(org.json.JSONObject value) {
             Json.put(json, "pareto-alpha", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code pareto-alpha}.  */
+        public Builder addParetoAlpha(String key, Object value) {
+            Json.entry(json, "pareto-alpha", key, value);
             return this;
         }
 
@@ -2938,6 +3622,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code pareto-inference}.  */
+        public Builder addParetoInference(String key, Object value) {
+            Json.entry(json, "pareto-inference", key, value);
+            return this;
+        }
+
         /** Sets {@code particle-ai}.  */
         public Builder particleAi(Map<String, Object> value) {
             Json.put(json, "particle-ai", value);
@@ -2947,6 +3637,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code particle-ai}.  */
         public Builder particleAi(org.json.JSONObject value) {
             Json.put(json, "particle-ai", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code particle-ai}.  */
+        public Builder addParticleAi(String key, Object value) {
+            Json.entry(json, "particle-ai", key, value);
             return this;
         }
 
@@ -2962,6 +3658,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code pearl-research}.  */
+        public Builder addPearlResearch(String key, Object value) {
+            Json.entry(json, "pearl-research", key, value);
+            return this;
+        }
+
         /** Sets {@code perceptron}.  */
         public Builder perceptron(Map<String, Object> value) {
             Json.put(json, "perceptron", value);
@@ -2971,6 +3673,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code perceptron}.  */
         public Builder perceptron(org.json.JSONObject value) {
             Json.put(json, "perceptron", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code perceptron}.  */
+        public Builder addPerceptron(String key, Object value) {
+            Json.entry(json, "perceptron", key, value);
             return this;
         }
 
@@ -2986,6 +3694,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code perplexity}.  */
+        public Builder addPerplexity(String key, Object value) {
+            Json.entry(json, "perplexity", key, value);
+            return this;
+        }
+
         /** Sets {@code phala}.  */
         public Builder phala(Map<String, Object> value) {
             Json.put(json, "phala", value);
@@ -2995,6 +3709,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code phala}.  */
         public Builder phala(org.json.JSONObject value) {
             Json.put(json, "phala", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code phala}.  */
+        public Builder addPhala(String key, Object value) {
+            Json.entry(json, "phala", key, value);
             return this;
         }
 
@@ -3010,6 +3730,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code poolside}.  */
+        public Builder addPoolside(String key, Object value) {
+            Json.entry(json, "poolside", key, value);
+            return this;
+        }
+
         /** Sets {@code primalabs}.  */
         public Builder primalabs(Map<String, Object> value) {
             Json.put(json, "primalabs", value);
@@ -3019,6 +3745,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code primalabs}.  */
         public Builder primalabs(org.json.JSONObject value) {
             Json.put(json, "primalabs", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code primalabs}.  */
+        public Builder addPrimalab(String key, Object value) {
+            Json.entry(json, "primalabs", key, value);
             return this;
         }
 
@@ -3034,6 +3766,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code primeintellect}.  */
+        public Builder addPrimeintellect(String key, Object value) {
+            Json.entry(json, "primeintellect", key, value);
+            return this;
+        }
+
         /** Sets {@code quiver}.  */
         public Builder quiver(Map<String, Object> value) {
             Json.put(json, "quiver", value);
@@ -3043,6 +3781,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code quiver}.  */
         public Builder quiver(org.json.JSONObject value) {
             Json.put(json, "quiver", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code quiver}.  */
+        public Builder addQuiver(String key, Object value) {
+            Json.entry(json, "quiver", key, value);
             return this;
         }
 
@@ -3058,6 +3802,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code recraft}.  */
+        public Builder addRecraft(String key, Object value) {
+            Json.entry(json, "recraft", key, value);
+            return this;
+        }
+
         /** Sets {@code recursal}.  */
         public Builder recursal(Map<String, Object> value) {
             Json.put(json, "recursal", value);
@@ -3067,6 +3817,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code recursal}.  */
         public Builder recursal(org.json.JSONObject value) {
             Json.put(json, "recursal", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code recursal}.  */
+        public Builder addRecursal(String key, Object value) {
+            Json.entry(json, "recursal", key, value);
             return this;
         }
 
@@ -3082,6 +3838,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code recursive}.  */
+        public Builder addRecursive(String key, Object value) {
+            Json.entry(json, "recursive", key, value);
+            return this;
+        }
+
         /** Sets {@code reflection}.  */
         public Builder reflection(Map<String, Object> value) {
             Json.put(json, "reflection", value);
@@ -3091,6 +3853,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code reflection}.  */
         public Builder reflection(org.json.JSONObject value) {
             Json.put(json, "reflection", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code reflection}.  */
+        public Builder addReflection(String key, Object value) {
+            Json.entry(json, "reflection", key, value);
             return this;
         }
 
@@ -3106,6 +3874,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code reka}.  */
+        public Builder addReka(String key, Object value) {
+            Json.entry(json, "reka", key, value);
+            return this;
+        }
+
         /** Sets {@code relace}.  */
         public Builder relace(Map<String, Object> value) {
             Json.put(json, "relace", value);
@@ -3115,6 +3889,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code relace}.  */
         public Builder relace(org.json.JSONObject value) {
             Json.put(json, "relace", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code relace}.  */
+        public Builder addRelace(String key, Object value) {
+            Json.entry(json, "relace", key, value);
             return this;
         }
 
@@ -3130,6 +3910,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code replicate}.  */
+        public Builder addReplicate(String key, Object value) {
+            Json.entry(json, "replicate", key, value);
+            return this;
+        }
+
         /** Sets {@code respan}.  */
         public Builder respan(Map<String, Object> value) {
             Json.put(json, "respan", value);
@@ -3139,6 +3925,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code respan}.  */
         public Builder respan(org.json.JSONObject value) {
             Json.put(json, "respan", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code respan}.  */
+        public Builder addRespan(String key, Object value) {
+            Json.entry(json, "respan", key, value);
             return this;
         }
 
@@ -3154,6 +3946,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code river}.  */
+        public Builder addRiver(String key, Object value) {
+            Json.entry(json, "river", key, value);
+            return this;
+        }
+
         /** Sets {@code runway}.  */
         public Builder runway(Map<String, Object> value) {
             Json.put(json, "runway", value);
@@ -3163,6 +3961,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code runway}.  */
         public Builder runway(org.json.JSONObject value) {
             Json.put(json, "runway", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code runway}.  */
+        public Builder addRunway(String key, Object value) {
+            Json.entry(json, "runway", key, value);
             return this;
         }
 
@@ -3178,6 +3982,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code sail-research}.  */
+        public Builder addSailResearch(String key, Object value) {
+            Json.entry(json, "sail-research", key, value);
+            return this;
+        }
+
         /** Sets {@code sakana}.  */
         public Builder sakana(Map<String, Object> value) {
             Json.put(json, "sakana", value);
@@ -3187,6 +3997,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code sakana}.  */
         public Builder sakana(org.json.JSONObject value) {
             Json.put(json, "sakana", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code sakana}.  */
+        public Builder addSakana(String key, Object value) {
+            Json.entry(json, "sakana", key, value);
             return this;
         }
 
@@ -3202,6 +4018,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code sakana-ai}.  */
+        public Builder addSakanaAi(String key, Object value) {
+            Json.entry(json, "sakana-ai", key, value);
+            return this;
+        }
+
         /** Sets {@code sambanova}.  */
         public Builder sambanova(Map<String, Object> value) {
             Json.put(json, "sambanova", value);
@@ -3211,6 +4033,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code sambanova}.  */
         public Builder sambanova(org.json.JSONObject value) {
             Json.put(json, "sambanova", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code sambanova}.  */
+        public Builder addSambanova(String key, Object value) {
+            Json.entry(json, "sambanova", key, value);
             return this;
         }
 
@@ -3226,6 +4054,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code sambanova-cloaked}.  */
+        public Builder addSambanovaCloaked(String key, Object value) {
+            Json.entry(json, "sambanova-cloaked", key, value);
+            return this;
+        }
+
         /** Sets {@code scaledown}.  */
         public Builder scaledown(Map<String, Object> value) {
             Json.put(json, "scaledown", value);
@@ -3235,6 +4069,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code scaledown}.  */
         public Builder scaledown(org.json.JSONObject value) {
             Json.put(json, "scaledown", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code scaledown}.  */
+        public Builder addScaledown(String key, Object value) {
+            Json.entry(json, "scaledown", key, value);
             return this;
         }
 
@@ -3250,6 +4090,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code seed}.  */
+        public Builder addSeed(String key, Object value) {
+            Json.entry(json, "seed", key, value);
+            return this;
+        }
+
         /** Sets {@code sf-compute}.  */
         public Builder sfCompute(Map<String, Object> value) {
             Json.put(json, "sf-compute", value);
@@ -3259,6 +4105,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code sf-compute}.  */
         public Builder sfCompute(org.json.JSONObject value) {
             Json.put(json, "sf-compute", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code sf-compute}.  */
+        public Builder addSfCompute(String key, Object value) {
+            Json.entry(json, "sf-compute", key, value);
             return this;
         }
 
@@ -3274,6 +4126,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code siliconflow}.  */
+        public Builder addSiliconflow(String key, Object value) {
+            Json.entry(json, "siliconflow", key, value);
+            return this;
+        }
+
         /** Sets {@code sourceful}.  */
         public Builder sourceful(Map<String, Object> value) {
             Json.put(json, "sourceful", value);
@@ -3283,6 +4141,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code sourceful}.  */
         public Builder sourceful(org.json.JSONObject value) {
             Json.put(json, "sourceful", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code sourceful}.  */
+        public Builder addSourceful(String key, Object value) {
+            Json.entry(json, "sourceful", key, value);
             return this;
         }
 
@@ -3298,6 +4162,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code speechify}.  */
+        public Builder addSpeechify(String key, Object value) {
+            Json.entry(json, "speechify", key, value);
+            return this;
+        }
+
         /** Sets {@code stealth}.  */
         public Builder stealth(Map<String, Object> value) {
             Json.put(json, "stealth", value);
@@ -3307,6 +4177,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code stealth}.  */
         public Builder stealth(org.json.JSONObject value) {
             Json.put(json, "stealth", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code stealth}.  */
+        public Builder addStealth(String key, Object value) {
+            Json.entry(json, "stealth", key, value);
             return this;
         }
 
@@ -3322,6 +4198,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code stepfun}.  */
+        public Builder addStepfun(String key, Object value) {
+            Json.entry(json, "stepfun", key, value);
+            return this;
+        }
+
         /** Sets {@code streamlake}.  */
         public Builder streamlake(Map<String, Object> value) {
             Json.put(json, "streamlake", value);
@@ -3331,6 +4213,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code streamlake}.  */
         public Builder streamlake(org.json.JSONObject value) {
             Json.put(json, "streamlake", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code streamlake}.  */
+        public Builder addStreamlake(String key, Object value) {
+            Json.entry(json, "streamlake", key, value);
             return this;
         }
 
@@ -3346,6 +4234,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code subquadratic}.  */
+        public Builder addSubquadratic(String key, Object value) {
+            Json.entry(json, "subquadratic", key, value);
+            return this;
+        }
+
         /** Sets {@code switchpoint}.  */
         public Builder switchpoint(Map<String, Object> value) {
             Json.put(json, "switchpoint", value);
@@ -3355,6 +4249,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code switchpoint}.  */
         public Builder switchpoint(org.json.JSONObject value) {
             Json.put(json, "switchpoint", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code switchpoint}.  */
+        public Builder addSwitchpoint(String key, Object value) {
+            Json.entry(json, "switchpoint", key, value);
             return this;
         }
 
@@ -3370,6 +4270,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code targon}.  */
+        public Builder addTargon(String key, Object value) {
+            Json.entry(json, "targon", key, value);
+            return this;
+        }
+
         /** Sets {@code tencent}.  */
         public Builder tencent(Map<String, Object> value) {
             Json.put(json, "tencent", value);
@@ -3379,6 +4285,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code tencent}.  */
         public Builder tencent(org.json.JSONObject value) {
             Json.put(json, "tencent", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tencent}.  */
+        public Builder addTencent(String key, Object value) {
+            Json.entry(json, "tencent", key, value);
             return this;
         }
 
@@ -3394,6 +4306,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tenstorrent}.  */
+        public Builder addTenstorrent(String key, Object value) {
+            Json.entry(json, "tenstorrent", key, value);
+            return this;
+        }
+
         /** Sets {@code thinkingmachines}.  */
         public Builder thinkingmachines(Map<String, Object> value) {
             Json.put(json, "thinkingmachines", value);
@@ -3403,6 +4321,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code thinkingmachines}.  */
         public Builder thinkingmachines(org.json.JSONObject value) {
             Json.put(json, "thinkingmachines", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code thinkingmachines}.  */
+        public Builder addThinkingmachine(String key, Object value) {
+            Json.entry(json, "thinkingmachines", key, value);
             return this;
         }
 
@@ -3418,6 +4342,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tinfoil}.  */
+        public Builder addTinfoil(String key, Object value) {
+            Json.entry(json, "tinfoil", key, value);
+            return this;
+        }
+
         /** Sets {@code together}.  */
         public Builder together(Map<String, Object> value) {
             Json.put(json, "together", value);
@@ -3427,6 +4357,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code together}.  */
         public Builder together(org.json.JSONObject value) {
             Json.put(json, "together", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code together}.  */
+        public Builder addTogether(String key, Object value) {
+            Json.entry(json, "together", key, value);
             return this;
         }
 
@@ -3442,6 +4378,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code together-lite}.  */
+        public Builder addTogetherLite(String key, Object value) {
+            Json.entry(json, "together-lite", key, value);
+            return this;
+        }
+
         /** Sets {@code typesafe}.  */
         public Builder typesafe(Map<String, Object> value) {
             Json.put(json, "typesafe", value);
@@ -3451,6 +4393,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code typesafe}.  */
         public Builder typesafe(org.json.JSONObject value) {
             Json.put(json, "typesafe", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code typesafe}.  */
+        public Builder addTypesafe(String key, Object value) {
+            Json.entry(json, "typesafe", key, value);
             return this;
         }
 
@@ -3466,6 +4414,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code ubicloud}.  */
+        public Builder addUbicloud(String key, Object value) {
+            Json.entry(json, "ubicloud", key, value);
+            return this;
+        }
+
         /** Sets {@code unbiased}.  */
         public Builder unbiased(Map<String, Object> value) {
             Json.put(json, "unbiased", value);
@@ -3475,6 +4429,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code unbiased}.  */
         public Builder unbiased(org.json.JSONObject value) {
             Json.put(json, "unbiased", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code unbiased}.  */
+        public Builder addUnbiased(String key, Object value) {
+            Json.entry(json, "unbiased", key, value);
             return this;
         }
 
@@ -3490,6 +4450,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code upstage}.  */
+        public Builder addUpstage(String key, Object value) {
+            Json.entry(json, "upstage", key, value);
+            return this;
+        }
+
         /** Sets {@code venice}.  */
         public Builder venice(Map<String, Object> value) {
             Json.put(json, "venice", value);
@@ -3499,6 +4465,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code venice}.  */
         public Builder venice(org.json.JSONObject value) {
             Json.put(json, "venice", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code venice}.  */
+        public Builder addVenice(String key, Object value) {
+            Json.entry(json, "venice", key, value);
             return this;
         }
 
@@ -3514,6 +4486,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code voyageai}.  */
+        public Builder addVoyageai(String key, Object value) {
+            Json.entry(json, "voyageai", key, value);
+            return this;
+        }
+
         /** Sets {@code wafer}.  */
         public Builder wafer(Map<String, Object> value) {
             Json.put(json, "wafer", value);
@@ -3523,6 +4501,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code wafer}.  */
         public Builder wafer(org.json.JSONObject value) {
             Json.put(json, "wafer", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code wafer}.  */
+        public Builder addWafer(String key, Object value) {
+            Json.entry(json, "wafer", key, value);
             return this;
         }
 
@@ -3538,6 +4522,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code wandb}.  */
+        public Builder addWandb(String key, Object value) {
+            Json.entry(json, "wandb", key, value);
+            return this;
+        }
+
         /** Sets {@code wandb-legacy}.  */
         public Builder wandbLegacy(Map<String, Object> value) {
             Json.put(json, "wandb-legacy", value);
@@ -3547,6 +4537,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code wandb-legacy}.  */
         public Builder wandbLegacy(org.json.JSONObject value) {
             Json.put(json, "wandb-legacy", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code wandb-legacy}.  */
+        public Builder addWandbLegacy(String key, Object value) {
+            Json.entry(json, "wandb-legacy", key, value);
             return this;
         }
 
@@ -3562,6 +4558,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code xai}.  */
+        public Builder addXai(String key, Object value) {
+            Json.entry(json, "xai", key, value);
+            return this;
+        }
+
         /** Sets {@code xiaomi}.  */
         public Builder xiaomi(Map<String, Object> value) {
             Json.put(json, "xiaomi", value);
@@ -3571,6 +4573,12 @@ public final class ProviderOptions extends JsonValue {
         /** Sets {@code xiaomi}.  */
         public Builder xiaomi(org.json.JSONObject value) {
             Json.put(json, "xiaomi", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code xiaomi}.  */
+        public Builder addXiaomi(String key, Object value) {
+            Json.entry(json, "xiaomi", key, value);
             return this;
         }
 
@@ -3586,6 +4594,12 @@ public final class ProviderOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code z-ai}.  */
+        public Builder addZAi(String key, Object value) {
+            Json.entry(json, "z-ai", key, value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -3594,7 +4608,7 @@ public final class ProviderOptions extends JsonValue {
 
         public ProviderOptions build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

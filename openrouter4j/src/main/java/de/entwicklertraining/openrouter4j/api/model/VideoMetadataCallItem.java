@@ -28,7 +28,7 @@ public final class VideoMetadataCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -37,7 +37,7 @@ public final class VideoMetadataCallItem extends JsonValue {
     /**
      * Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them.
      *
-     * @return JSON field {@code execution}, or {@code null} when absent
+     * @return JSON field {@code execution}, {@code null} (a list or map: empty) when absent
      */
     public String execution() {
         return get("execution", Json::string);
@@ -46,7 +46,7 @@ public final class VideoMetadataCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class VideoMetadataCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -64,7 +64,7 @@ public final class VideoMetadataCallItem extends JsonValue {
     /**
      * Your own identifier for the video. It is never resolved by OpenRouter or OpenAI.
      *
-     * @return JSON field {@code video_id}, or {@code null} when absent
+     * @return JSON field {@code video_id}, {@code null} (a list or map: empty) when absent
      */
     public String videoId() {
         return get("video_id", Json::string);
@@ -140,7 +140,7 @@ public final class VideoMetadataCallItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

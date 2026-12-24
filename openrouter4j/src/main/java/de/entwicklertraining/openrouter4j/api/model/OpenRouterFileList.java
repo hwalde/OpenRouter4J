@@ -28,7 +28,7 @@ public final class OpenRouterFileList extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code _shape}, or {@code null} when absent
+     * @return JSON field {@code _shape}, {@code null} (a list or map: empty) when absent
      */
     public String shape() {
         return get("_shape", Json::string);
@@ -37,7 +37,7 @@ public final class OpenRouterFileList extends JsonValue {
     /**
      * Opaque cursor for the next page; null when there are no more results.
      *
-     * @return JSON field {@code cursor}, or {@code null} when absent
+     * @return JSON field {@code cursor}, {@code null} (a list or map: empty) when absent
      */
     public String cursor() {
         return get("cursor", Json::string);
@@ -46,16 +46,16 @@ public final class OpenRouterFileList extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<OpenRouterFile> data() {
-        return get("data", Json.list(OpenRouterFile::of));
+        return getList("data", Json.list(OpenRouterFile::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code first_id}, or {@code null} when absent
+     * @return JSON field {@code first_id}, {@code null} (a list or map: empty) when absent
      */
     public String firstId() {
         return get("first_id", Json::string);
@@ -64,7 +64,7 @@ public final class OpenRouterFileList extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code has_more}, or {@code null} when absent
+     * @return JSON field {@code has_more}, {@code null} (a list or map: empty) when absent
      */
     public Boolean hasMore() {
         return get("has_more", Json::bool);
@@ -73,7 +73,7 @@ public final class OpenRouterFileList extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code last_id}, or {@code null} when absent
+     * @return JSON field {@code last_id}, {@code null} (a list or map: empty) when absent
      */
     public String lastId() {
         return get("last_id", Json::string);
@@ -119,6 +119,18 @@ public final class OpenRouterFileList extends JsonValue {
         /** Sets {@code data}.  */
         public Builder data(OpenRouterFile... values) {
             Json.put(json, "data", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(OpenRouterFile value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnaryOperator<OpenRouterFile.Builder> spec) {
+            Json.add(json, "data", spec.apply(OpenRouterFile.builder()).build());
             return this;
         }
 
@@ -178,7 +190,7 @@ public final class OpenRouterFileList extends JsonValue {
 
             Json.require(json, "last_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

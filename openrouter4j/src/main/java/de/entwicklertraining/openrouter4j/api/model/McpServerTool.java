@@ -28,7 +28,7 @@ public final class McpServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code allowed_tools}, or {@code null} when absent
+     * @return JSON field {@code allowed_tools}, {@code null} (a list or map: empty) when absent
      */
     public McpServerToolAllowedTools allowedTools() {
         return get("allowed_tools", McpServerToolAllowedTools::of);
@@ -37,7 +37,7 @@ public final class McpServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code authorization}, or {@code null} when absent
+     * @return JSON field {@code authorization}, {@code null} (a list or map: empty) when absent
      */
     public String authorization() {
         return get("authorization", Json::string);
@@ -46,7 +46,7 @@ public final class McpServerTool extends JsonValue {
     /**
      * ID (a UUID) of an MCP connection stored in the caller's workspace, used instead of server_url, authorization and headers. OpenRouter reaches the connection's server with its stored credential, which never leaves OpenRouter's vault. Needs deferred_tools. Not yet available: a request naming one is refused until stored connections are enabled.
      *
-     * @return JSON field {@code connection_id}, or {@code null} when absent
+     * @return JSON field {@code connection_id}, {@code null} (a list or map: empty) when absent
      */
     public String connectionId() {
         return get("connection_id", Json::string);
@@ -55,7 +55,7 @@ public final class McpServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code connector_id}, or {@code null} when absent
+     * @return JSON field {@code connector_id}, {@code null} (a list or map: empty) when absent
      */
     public String connectorId() {
         return get("connector_id", Json::string);
@@ -64,16 +64,16 @@ public final class McpServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code require_approval}, or {@code null} when absent
+     * @return JSON field {@code require_approval}, {@code null} (a list or map: empty) when absent
      */
     public McpServerToolRequireApproval requireApproval() {
         return get("require_approval", McpServerToolRequireApproval::of);
@@ -82,7 +82,7 @@ public final class McpServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code server_description}, or {@code null} when absent
+     * @return JSON field {@code server_description}, {@code null} (a list or map: empty) when absent
      */
     public String serverDescription() {
         return get("server_description", Json::string);
@@ -91,7 +91,7 @@ public final class McpServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code server_label}, or {@code null} when absent
+     * @return JSON field {@code server_label}, {@code null} (a list or map: empty) when absent
      */
     public String serverLabel() {
         return get("server_label", Json::string);
@@ -100,7 +100,7 @@ public final class McpServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code server_url}, or {@code null} when absent
+     * @return JSON field {@code server_url}, {@code null} (a list or map: empty) when absent
      */
     public String serverUrl() {
         return get("server_url", Json::string);
@@ -109,7 +109,7 @@ public final class McpServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -188,6 +188,12 @@ public final class McpServerTool extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code headers}.  */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code headers}. */
         public Builder headersNull() {
             json.put("headers", JSONObject.NULL);
@@ -254,7 +260,7 @@ public final class McpServerTool extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

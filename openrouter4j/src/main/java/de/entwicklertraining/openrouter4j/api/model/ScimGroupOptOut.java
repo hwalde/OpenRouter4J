@@ -22,13 +22,13 @@ public final class ScimGroupOptOut extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.is(raw, "policy_type", "budget", "model_availability", "moderation", "rate_limit") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code policy_type}, or {@code null} when absent
+     * @return JSON field {@code policy_type}, {@code null} (a list or map: empty) when absent
      */
     public String policyType() {
         return get("policy_type", Json::string);
@@ -37,7 +37,7 @@ public final class ScimGroupOptOut extends JsonValue {
     /**
      * Member who opted out of the group policy.
      *
-     * @return JSON field {@code user_id}, or {@code null} when absent
+     * @return JSON field {@code user_id}, {@code null} (a list or map: empty) when absent
      */
     public String userId() {
         return get("user_id", Json::string);
@@ -79,7 +79,7 @@ public final class ScimGroupOptOut extends JsonValue {
 
             Json.require(json, "user_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

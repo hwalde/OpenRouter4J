@@ -1,11 +1,9 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.activity.OpenRouterAnalyticsMetaResponse;
-import de.entwicklertraining.openrouter4j.providers.OpenRouterProvider;
-import de.entwicklertraining.openrouter4j.providers.OpenRouterProvidersResponse;
-import de.entwicklertraining.openrouter4j.providers.OpenRouterZdrEndpoint;
-import de.entwicklertraining.openrouter4j.providers.OpenRouterZdrEndpointsResponse;
+import de.entwicklertraining.openrouter4j.api.model.GetAnalyticsMetaResultData;
+import de.entwicklertraining.openrouter4j.api.model.ListProvidersResultDataItem;
+import de.entwicklertraining.openrouter4j.api.model.PublicZdrEndpoint;
 
 import java.util.List;
 
@@ -22,13 +20,12 @@ public class OpenRouterRoutingDiscoveryExample {
     public static void main(String[] args) {
         OpenRouterClient client = new OpenRouterClient();
 
-        // 1. All providers: the discovery counterpart of providerOrder/
-        //    providerOnly/providerIgnore - these slugs are what those options
-        //    accept.
-        OpenRouterProvidersResponse providers = client.providers().execute();
-        List<OpenRouterProvider> providerList = providers.items();
+        // 1. All providers: the discovery counterpart of the order/only/ignore
+        //    options of .provider(p -> ...) - these slugs are what those
+        //    options accept.
+        List<ListProvidersResultDataItem> providerList = client.providers().execute().data();
         System.out.println("Providers: " + providerList.size());
-        for (OpenRouterProvider provider : providerList.stream().limit(5).toList()) {
+        for (ListProvidersResultDataItem provider : providerList.stream().limit(5).toList()) {
             System.out.printf("  %s (%s), datacenters %s%n",
                     provider.slug(),
                     provider.name(),
@@ -37,10 +34,9 @@ public class OpenRouterRoutingDiscoveryExample {
 
         // 2. ZDR endpoints: check before enabling zdr(true) that enough
         //    zero-data-retention endpoints remain for the models in play.
-        OpenRouterZdrEndpointsResponse zdr = client.zdrEndpoints().execute();
-        List<OpenRouterZdrEndpoint> endpoints = zdr.items();
+        List<PublicZdrEndpoint> endpoints = client.zdrEndpoints().execute().data();
         System.out.println("ZDR endpoints: " + endpoints.size());
-        for (OpenRouterZdrEndpoint endpoint : endpoints.stream().limit(5).toList()) {
+        for (PublicZdrEndpoint endpoint : endpoints.stream().limit(5).toList()) {
             System.out.printf("  %s (%s, context %d, uptime 30m %.1f%%)%n",
                     endpoint.name(),
                     endpoint.providerName(),
@@ -52,14 +48,14 @@ public class OpenRouterRoutingDiscoveryExample {
             System.out.printf("    safety retention %s, service tier %s, per-workload perf %s%n",
                     endpoint.safetyRetention(),
                     endpoint.serviceTier(),
-                    endpoint.perfLast30mByWorkload().keySet());
+                    endpoint.perfLast30mByWorkload());
         }
 
         // 3. Analytics meta: the metric/dimension names the analyticsQuery()
         //    builder accepts (management key required). Remember the id
         //    trap: filters on enriched dimensions use the underlying id
         //    (permaslug for model, workspace UUID for workspace).
-        OpenRouterAnalyticsMetaResponse meta = client.analyticsMeta().execute();
+        GetAnalyticsMetaResultData meta = client.analyticsMeta().execute().data();
         System.out.println("Analytics metrics: " + meta.metrics().size()
                 + ", dimensions: " + meta.dimensions().size()
                 + ", operators: " + meta.operators().size()

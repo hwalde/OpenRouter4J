@@ -22,13 +22,13 @@ public final class DecisionsUsageInputTokensDetails extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "cached_tokens") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cached_tokens}, or {@code null} when absent
+     * @return JSON field {@code cached_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long cachedTokens() {
         return get("cached_tokens", Json::integer);
@@ -68,7 +68,7 @@ public final class DecisionsUsageInputTokensDetails extends JsonValue {
 
             Json.require(json, "cached_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

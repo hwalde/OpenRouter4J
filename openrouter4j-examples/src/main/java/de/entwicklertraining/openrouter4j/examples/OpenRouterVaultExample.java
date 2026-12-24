@@ -1,8 +1,9 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.vault.OpenRouterVaultEffectiveSecret;
-import de.entwicklertraining.openrouter4j.vault.OpenRouterVaultSecret;
+import de.entwicklertraining.openrouter4j.api.model.VaultEffectiveSecret;
+import de.entwicklertraining.openrouter4j.api.model.VaultSecret;
+
 import java.util.List;
 
 /**
@@ -25,16 +26,16 @@ public class OpenRouterVaultExample {
         // Store (create or replace) a workspace secret bound to exact
         // hostnames. Matching at release time is exact: a secret bound to
         // api.example.com is never released to example.com.
-        OpenRouterVaultSecret stored = client.vault().store("github_token")
+        VaultSecret stored = client.vault().store("github_token")
                 .value("ghp_exampleTokenValue")
                 .hosts("api.github.com")
                 .execute()
-                .secret();
+                .data();
         System.out.println("Stored secret: " + (stored == null ? null : stored.name())
                 + ", fingerprint " + (stored == null ? null : stored.fingerprint()));
 
         // List the workspace secret metadata (sorted by name, paginated).
-        for (OpenRouterVaultSecret secret : client.vault().list().limit(100).execute().secrets()) {
+        for (VaultSecret secret : client.vault().list().limit(100).execute().data()) {
             System.out.println("Secret " + secret.name()
                     + " -> hosts " + secret.hosts()
                     + ", created " + secret.createdAt());
@@ -45,18 +46,18 @@ public class OpenRouterVaultExample {
         // own fingerprints (keyed with the intern vault's data key), so a
         // later rotation of the workspace secret does not propagate.
         if (stored != null) {
-            List<OpenRouterVaultSecret> copies = client.vault()
+            List<VaultSecret> copies = client.vault()
                     .copySecretsToIntern("550e8400-e29b-41d4-a716-446655440000")
                     .names("github_token")
                     .execute()
-                    .secrets();
+                    .data();
             System.out.println("Copied into intern scope: " + copies.size() + " secret(s)");
 
             // Intern secrets list, store and delete work the same way,
             // scoped to the intern.
-            for (OpenRouterVaultSecret secret
+            for (VaultSecret secret
                     : client.vault().internSecrets("550e8400-e29b-41d4-a716-446655440000")
-                            .execute().secrets()) {
+                            .execute().data()) {
                 System.out.println("Intern secret " + secret.name()
                         + ", fingerprint " + secret.fingerprint());
             }
@@ -66,10 +67,10 @@ public class OpenRouterVaultExample {
             // vaults hold a name, the intern's own vault wins, then the
             // attached vault, then the workspace vault. Metadata only,
             // never values.
-            for (OpenRouterVaultEffectiveSecret effective
+            for (VaultEffectiveSecret effective
                     : client.vault().effectiveInternSecrets("550e8400-e29b-41d4-a716-446655440000")
                             .limit(100)
-                            .execute().secrets()) {
+                            .execute().data()) {
                 System.out.println("Effective secret " + effective.name()
                         + " from " + effective.scope()
                         + " scope, hosts " + effective.hosts());

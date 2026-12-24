@@ -22,16 +22,16 @@ public final class MessagesResultContextManagement extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "applied_edits") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code applied_edits}, or {@code null} when absent
+     * @return JSON field {@code applied_edits}, {@code null} (a list or map: empty) when absent
      */
     public List<Map<String, Object>> appliedEdits() {
-        return get("applied_edits", Json.list(Json.map(Json::any)));
+        return getList("applied_edits", Json.list(Json.map(Json::any)));
     }
 
     public static Builder builder() {
@@ -52,6 +52,12 @@ public final class MessagesResultContextManagement extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code applied_edits}.  */
+        public Builder addAppliedEdit(Map<String, Object> value) {
+            Json.add(json, "applied_edits", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -62,7 +68,7 @@ public final class MessagesResultContextManagement extends JsonValue {
 
             Json.require(json, "applied_edits");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -1,8 +1,7 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.oauth.OpenRouterWorkloadIdentityExchangeRequest;
-import de.entwicklertraining.openrouter4j.oauth.OpenRouterWorkloadIdentityExchangeResponse;
+import de.entwicklertraining.openrouter4j.api.CreateOauthTokenResponse;
 
 /**
  * Demonstrates the workload identity federation token exchange (RFC 8693,
@@ -33,10 +32,10 @@ public class OpenRouterWorkloadIdentityExample {
 
         OpenRouterClient client = new OpenRouterClient();
 
-        OpenRouterWorkloadIdentityExchangeResponse response = client.exchangeWorkloadIdentityToken()
+        CreateOauthTokenResponse response = client.exchangeWorkloadIdentityToken()
                 .subjectToken(subjectToken)
                 .federationPolicyId(federationPolicyId)
-                .scope(OpenRouterWorkloadIdentityExchangeRequest.SCOPE_INFERENCE)
+                .scope("inference")
                 .execute();
 
         System.out.println("Token type:  " + response.tokenType());

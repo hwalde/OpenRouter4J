@@ -28,7 +28,7 @@ public final class AnthropicToolUnionCustomInputSchema extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code properties}, or {@code null} when absent
+     * @return JSON field {@code properties}, {@code null} (a list or map: empty) when absent
      */
     public Object properties() {
         return get("properties", Json::any);
@@ -37,16 +37,16 @@ public final class AnthropicToolUnionCustomInputSchema extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code required}, or {@code null} when absent
+     * @return JSON field {@code required}, {@code null} (a list or map: empty) when absent
      */
     public List<String> required() {
-        return get("required", Json.list(Json::string));
+        return getList("required", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -89,6 +89,12 @@ public final class AnthropicToolUnionCustomInputSchema extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code required}.  */
+        public Builder addRequired(String value) {
+            Json.add(json, "required", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code required}. */
         public Builder requiredNull() {
             json.put("required", JSONObject.NULL);
@@ -111,7 +117,7 @@ public final class AnthropicToolUnionCustomInputSchema extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

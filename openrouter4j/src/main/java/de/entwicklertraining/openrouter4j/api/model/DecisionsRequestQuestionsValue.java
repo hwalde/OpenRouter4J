@@ -74,4 +74,9 @@ public final class DecisionsRequestQuestionsValue extends JsonValue {
     public DecisionsMultiChoiceQuestion asDecisionsMultiChoiceQuestion() {
         return Json.<DecisionsMultiChoiceQuestion>as(raw(), DecisionsMultiChoiceQuestion::matches, DecisionsMultiChoiceQuestion::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

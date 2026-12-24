@@ -22,13 +22,13 @@ public final class EasyInputMessage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "role") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public EasyInputMessageContent content() {
         return get("content", EasyInputMessageContent::of);
@@ -37,7 +37,7 @@ public final class EasyInputMessage extends JsonValue {
     /**
      * The phase of an assistant message. Use `commentary` for an intermediate assistant message and `final_answer` for the final assistant message. For follow-up requests with models like `gpt-5.3-codex` and later, preserve and resend phase on all assistant messages. Omitting it can degrade performance. Not used for user messages.
      *
-     * @return JSON field {@code phase}, or {@code null} when absent
+     * @return JSON field {@code phase}, {@code null} (a list or map: empty) when absent
      */
     public String phase() {
         return get("phase", Json::string);
@@ -46,7 +46,7 @@ public final class EasyInputMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -55,7 +55,7 @@ public final class EasyInputMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -80,14 +80,14 @@ public final class EasyInputMessage extends JsonValue {
         }
 
         /** Sets {@code content}.  */
-        public Builder content(List<EasyInputMessageContentListItem> value) {
-            Json.put(json, "content", EasyInputMessageContent.ofListEasyInputMessageContentListItem(value));
+        public Builder content(List<EasyInputMessageContentObjectListItem> value) {
+            Json.put(json, "content", EasyInputMessageContent.ofListEasyInputMessageContentObjectListItem(value));
             return this;
         }
 
         /** Sets {@code content}.  */
-        public Builder content(EasyInputMessageContentListItem... values) {
-            Json.put(json, "content", EasyInputMessageContent.ofListEasyInputMessageContentListItem(java.util.Arrays.asList(values)));
+        public Builder content(EasyInputMessageContentObjectListItem... values) {
+            Json.put(json, "content", EasyInputMessageContent.ofListEasyInputMessageContentObjectListItem(java.util.Arrays.asList(values)));
             return this;
         }
 
@@ -137,7 +137,7 @@ public final class EasyInputMessage extends JsonValue {
 
             Json.require(json, "role");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

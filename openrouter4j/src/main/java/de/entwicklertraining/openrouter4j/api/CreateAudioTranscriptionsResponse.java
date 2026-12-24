@@ -25,7 +25,7 @@ public final class CreateAudioTranscriptionsResponse extends OpenRouterResponse<
     /**
      * Provider confidence for the whole transcript from 0 to 1, present when response_format is verbose_json and the provider scores the full transcript
      *
-     * @return JSON field {@code confidence}, or {@code null} when absent
+     * @return JSON field {@code confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double confidence() {
         return Json.get(json, "confidence", Json::number);
@@ -34,7 +34,7 @@ public final class CreateAudioTranscriptionsResponse extends OpenRouterResponse<
     /**
      * Duration of the input audio in seconds, present when response_format is verbose_json
      *
-     * @return JSON field {@code duration}, or {@code null} when absent
+     * @return JSON field {@code duration}, {@code null} (a list or map: empty) when absent
      */
     public Double duration() {
         return Json.get(json, "duration", Json::number);
@@ -43,16 +43,16 @@ public final class CreateAudioTranscriptionsResponse extends OpenRouterResponse<
     /**
      * Detected entities with character offsets into text, present when the provider runs entity detection
      *
-     * @return JSON field {@code entities}, or {@code null} when absent
+     * @return JSON field {@code entities}, {@code null} (a list or map: empty) when absent
      */
     public List<STTEntity> entities() {
-        return Json.get(json, "entities", Json.list(STTEntity::of));
+        return Json.getList(json, "entities", Json.list(STTEntity::of));
     }
 
     /**
      * Detected or forced language, present when response_format is verbose_json
      *
-     * @return JSON field {@code language}, or {@code null} when absent
+     * @return JSON field {@code language}, {@code null} (a list or map: empty) when absent
      */
     public String language() {
         return Json.get(json, "language", Json::string);
@@ -61,7 +61,7 @@ public final class CreateAudioTranscriptionsResponse extends OpenRouterResponse<
     /**
      * Provider confidence in the detected language from 0 to 1, present when response_format is verbose_json and the provider scores language detection
      *
-     * @return JSON field {@code language_confidence}, or {@code null} when absent
+     * @return JSON field {@code language_confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double languageConfidence() {
         return Json.get(json, "language_confidence", Json::number);
@@ -70,16 +70,16 @@ public final class CreateAudioTranscriptionsResponse extends OpenRouterResponse<
     /**
      * Timestamped transcript segments, present when response_format is verbose_json
      *
-     * @return JSON field {@code segments}, or {@code null} when absent
+     * @return JSON field {@code segments}, {@code null} (a list or map: empty) when absent
      */
     public List<STTSegment> segments() {
-        return Json.get(json, "segments", Json.list(STTSegment::of));
+        return Json.getList(json, "segments", Json.list(STTSegment::of));
     }
 
     /**
      * The task performed, present when response_format is verbose_json
      *
-     * @return JSON field {@code task}, or {@code null} when absent
+     * @return JSON field {@code task}, {@code null} (a list or map: empty) when absent
      */
     public String task() {
         return Json.get(json, "task", Json::string);
@@ -88,7 +88,7 @@ public final class CreateAudioTranscriptionsResponse extends OpenRouterResponse<
     /**
      * The transcribed text
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return Json.get(json, "text", Json::string);
@@ -97,7 +97,7 @@ public final class CreateAudioTranscriptionsResponse extends OpenRouterResponse<
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public STTUsage usage() {
         return Json.get(json, "usage", STTUsage::of);
@@ -106,9 +106,9 @@ public final class CreateAudioTranscriptionsResponse extends OpenRouterResponse<
     /**
      * Timestamped words, present when the provider returns word-level timestamps
      *
-     * @return JSON field {@code words}, or {@code null} when absent
+     * @return JSON field {@code words}, {@code null} (a list or map: empty) when absent
      */
     public List<STTWord> words() {
-        return Json.get(json, "words", Json.list(STTWord::of));
+        return Json.getList(json, "words", Json.list(STTWord::of));
     }
 }

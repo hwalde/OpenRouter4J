@@ -22,13 +22,13 @@ public final class VaultRoutingTableMcpOriginsItemRoutesItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "host") && Json.has(raw, "path_prefix") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code host}, or {@code null} when absent
+     * @return JSON field {@code host}, {@code null} (a list or map: empty) when absent
      */
     public String host() {
         return get("host", Json::string);
@@ -37,7 +37,7 @@ public final class VaultRoutingTableMcpOriginsItemRoutesItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code path_prefix}, or {@code null} when absent
+     * @return JSON field {@code path_prefix}, {@code null} (a list or map: empty) when absent
      */
     public String pathPrefix() {
         return get("path_prefix", Json::string);
@@ -85,7 +85,7 @@ public final class VaultRoutingTableMcpOriginsItemRoutesItem extends JsonValue {
 
             Json.require(json, "path_prefix");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

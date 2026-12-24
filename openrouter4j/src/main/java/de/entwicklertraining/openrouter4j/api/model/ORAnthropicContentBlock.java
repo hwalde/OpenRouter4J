@@ -194,4 +194,9 @@ public final class ORAnthropicContentBlock extends JsonValue {
     public ORAnthropicToolSearchResult asORAnthropicToolSearchResult() {
         return Json.<ORAnthropicToolSearchResult>as(raw(), ORAnthropicToolSearchResult::matches, ORAnthropicToolSearchResult::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

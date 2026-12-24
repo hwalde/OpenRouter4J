@@ -22,13 +22,13 @@ public final class CreateExternalUserRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "user") && raw != null;
     }
 
     /**
      * Immutable case-sensitive tracking string supplied as user on inference requests or as external.user on API keys: 1 to 512 characters, well-formed Unicode, no NUL, no surrounding whitespace. URL-encode it in resource paths; an ID of `.` or `..` cannot be addressed by path, so look it up with the list filter.
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -62,7 +62,7 @@ public final class CreateExternalUserRequest extends JsonValue {
 
             Json.require(json, "user");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,22 +22,22 @@ public final class OpenResponsesErrorMetadataAlignment extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "calls") && raw != null;
     }
 
     /**
      * One record per evaluated assistant message of the request, in the order the messages were produced. Empty when no message of the request had content to evaluate.
      *
-     * @return JSON field {@code calls}, or {@code null} when absent
+     * @return JSON field {@code calls}, {@code null} (a list or map: empty) when absent
      */
     public List<AlignmentCallRecord> calls() {
-        return get("calls", Json.list(AlignmentCallRecord::of));
+        return getList("calls", Json.list(AlignmentCallRecord::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code rejected}, or {@code null} when absent
+     * @return JSON field {@code rejected}, {@code null} (a list or map: empty) when absent
      */
     public AlignmentRejected rejected() {
         return get("rejected", AlignmentRejected::of);
@@ -64,6 +64,30 @@ public final class OpenResponsesErrorMetadataAlignment extends JsonValue {
         /** Sets {@code calls}. One record per evaluated assistant message of the request, in the order the messages were produced. Empty when no message of the request had content to evaluate. */
         public Builder calls(AlignmentCallRecord... values) {
             Json.put(json, "calls", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code calls}. One record per evaluated assistant message of the request, in the order the messages were produced. Empty when no message of the request had content to evaluate. */
+        public Builder addCall(AlignmentCallRecord value) {
+            Json.add(json, "calls", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code calls}. One record per evaluated assistant message of the request, in the order the messages were produced. Empty when no message of the request had content to evaluate. */
+        public Builder addCall(AlignmentAllowedCallRecord value) {
+            Json.add(json, "calls", AlignmentCallRecord.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code calls}. One record per evaluated assistant message of the request, in the order the messages were produced. Empty when no message of the request had content to evaluate. */
+        public Builder addCall(AlignmentBlockedCallRecord value) {
+            Json.add(json, "calls", AlignmentCallRecord.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code calls}. One record per evaluated assistant message of the request, in the order the messages were produced. Empty when no message of the request had content to evaluate. */
+        public Builder addCall(AlignmentUnavailableCallRecord value) {
+            Json.add(json, "calls", AlignmentCallRecord.of(value));
             return this;
         }
 
@@ -101,7 +125,7 @@ public final class OpenResponsesErrorMetadataAlignment extends JsonValue {
 
             Json.require(json, "calls");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

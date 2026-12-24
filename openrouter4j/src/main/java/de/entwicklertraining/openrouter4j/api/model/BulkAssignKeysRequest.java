@@ -22,16 +22,16 @@ public final class BulkAssignKeysRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "key_hashes") && raw != null;
     }
 
     /**
      * Array of API key hashes to assign to the guardrail
      *
-     * @return JSON field {@code key_hashes}, or {@code null} when absent
+     * @return JSON field {@code key_hashes}, {@code null} (a list or map: empty) when absent
      */
     public List<String> keyHashes() {
-        return get("key_hashes", Json.list(Json::string));
+        return getList("key_hashes", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -58,6 +58,12 @@ public final class BulkAssignKeysRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code key_hashes}. Array of API key hashes to assign to the guardrail */
+        public Builder addKeyHash(String value) {
+            Json.add(json, "key_hashes", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +74,7 @@ public final class BulkAssignKeysRequest extends JsonValue {
 
             Json.require(json, "key_hashes");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

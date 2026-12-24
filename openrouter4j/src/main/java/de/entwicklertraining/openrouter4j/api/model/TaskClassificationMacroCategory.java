@@ -22,13 +22,13 @@ public final class TaskClassificationMacroCategory extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "key") && Json.has(raw, "label") && Json.has(raw, "token_share") && Json.has(raw, "usage_share") && raw != null;
     }
 
     /**
      * Macro-category identifier.
      *
-     * @return JSON field {@code key}, or {@code null} when absent
+     * @return JSON field {@code key}, {@code null} (a list or map: empty) when absent
      */
     public String key() {
         return get("key", Json::string);
@@ -37,7 +37,7 @@ public final class TaskClassificationMacroCategory extends JsonValue {
     /**
      * Human-readable label for the macro-category.
      *
-     * @return JSON field {@code label}, or {@code null} when absent
+     * @return JSON field {@code label}, {@code null} (a list or map: empty) when absent
      */
     public String label() {
         return get("label", Json::string);
@@ -46,7 +46,7 @@ public final class TaskClassificationMacroCategory extends JsonValue {
     /**
      * Combined token share of all classifications in this macro-category (0–1).
      *
-     * @return JSON field {@code token_share}, or {@code null} when absent
+     * @return JSON field {@code token_share}, {@code null} (a list or map: empty) when absent
      */
     public Double tokenShare() {
         return get("token_share", Json::number);
@@ -55,7 +55,7 @@ public final class TaskClassificationMacroCategory extends JsonValue {
     /**
      * Combined usage share of all classifications in this macro-category (0–1).
      *
-     * @return JSON field {@code usage_share}, or {@code null} when absent
+     * @return JSON field {@code usage_share}, {@code null} (a list or map: empty) when absent
      */
     public Double usageShare() {
         return get("usage_share", Json::number);
@@ -125,7 +125,7 @@ public final class TaskClassificationMacroCategory extends JsonValue {
 
             Json.require(json, "usage_share");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

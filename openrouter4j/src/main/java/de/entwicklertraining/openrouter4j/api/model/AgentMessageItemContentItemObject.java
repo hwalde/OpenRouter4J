@@ -28,7 +28,7 @@ public final class AgentMessageItemContentItemObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code detail}, or {@code null} when absent
+     * @return JSON field {@code detail}, {@code null} (a list or map: empty) when absent
      */
     public String detail() {
         return get("detail", Json::string);
@@ -37,7 +37,7 @@ public final class AgentMessageItemContentItemObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code file_id}, or {@code null} when absent
+     * @return JSON field {@code file_id}, {@code null} (a list or map: empty) when absent
      */
     public String fileId() {
         return get("file_id", Json::string);
@@ -46,7 +46,7 @@ public final class AgentMessageItemContentItemObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code image_url}, or {@code null} when absent
+     * @return JSON field {@code image_url}, {@code null} (a list or map: empty) when absent
      */
     public String imageUrl() {
         return get("image_url", Json::string);
@@ -55,7 +55,7 @@ public final class AgentMessageItemContentItemObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_cache_breakpoint}, or {@code null} when absent
+     * @return JSON field {@code prompt_cache_breakpoint}, {@code null} (a list or map: empty) when absent
      */
     public PromptCacheBreakpoint promptCacheBreakpoint() {
         return get("prompt_cache_breakpoint", PromptCacheBreakpoint::of);
@@ -64,7 +64,7 @@ public final class AgentMessageItemContentItemObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -149,7 +149,7 @@ public final class AgentMessageItemContentItemObject extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

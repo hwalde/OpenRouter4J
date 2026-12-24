@@ -22,16 +22,16 @@ public final class BulkAddWorkspaceMembersRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "user_ids") && raw != null;
     }
 
     /**
      * List of user IDs to add to the workspace. New members are assigned the workspace role that matches their organization role; users already in the workspace keep their current role.
      *
-     * @return JSON field {@code user_ids}, or {@code null} when absent
+     * @return JSON field {@code user_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> userIds() {
-        return get("user_ids", Json.list(Json::string));
+        return getList("user_ids", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -58,6 +58,12 @@ public final class BulkAddWorkspaceMembersRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code user_ids}. List of user IDs to add to the workspace. New members are assigned the workspace role that matches their organization role; users already in the workspace keep their current role. */
+        public Builder addUserId(String value) {
+            Json.add(json, "user_ids", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +74,7 @@ public final class BulkAddWorkspaceMembersRequest extends JsonValue {
 
             Json.require(json, "user_ids");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

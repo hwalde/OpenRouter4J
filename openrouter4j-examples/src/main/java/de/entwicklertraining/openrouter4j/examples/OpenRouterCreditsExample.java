@@ -1,16 +1,16 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.api.base.ApiClient;
+import de.entwicklertraining.api.base.ApiErrorContext;
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
 import de.entwicklertraining.openrouter4j.OpenRouterServiceUnavailableException;
-import de.entwicklertraining.openrouter4j.credits.OpenRouterCreditPurchase;
-import de.entwicklertraining.openrouter4j.credits.OpenRouterCreditPurchaseCreateRequest;
-import de.entwicklertraining.openrouter4j.credits.OpenRouterCreditPurchaseGetRequest;
-import de.entwicklertraining.openrouter4j.credits.OpenRouterCreditPurchasePaymentRequired;
-import de.entwicklertraining.openrouter4j.credits.OpenRouterCreditPurchaseResponse;
-import de.entwicklertraining.openrouter4j.credits.OpenRouterCreditsResponse;
-
-import java.math.BigDecimal;
+import de.entwicklertraining.openrouter4j.api.CreateCreditsPurchasesRequest;
+import de.entwicklertraining.openrouter4j.api.CreateCreditsPurchasesResponse;
+import de.entwicklertraining.openrouter4j.api.ListCreditsPurchasesRequest;
+import de.entwicklertraining.openrouter4j.api.model.CreditPurchase;
+import de.entwicklertraining.openrouter4j.api.model.CreditPurchasePaymentRequired;
+import de.entwicklertraining.openrouter4j.api.model.GetCreditsResultData;
+import org.json.JSONObject;
 
 /**
  * Demonstrates {@code GET /credits} (the total credits purchased and used on the
@@ -28,29 +28,27 @@ public class OpenRouterCreditsExample {
         OpenRouterClient client = new OpenRouterClient();
 
         // 1. Read total credits purchased and used (GET /credits).
-        OpenRouterCreditsResponse response = client.credits().execute();
+        GetCreditsResultData credits = client.credits().execute().data();
 
-        System.out.println("Total credits purchased (USD): " + response.totalCredits());
-        System.out.println("Total usage (USD):             " + response.totalUsage());
-        if (response.totalCredits() != null && response.totalUsage() != null) {
-            System.out.println("Remaining (USD):               "
-                    + (response.totalCredits() - response.totalUsage()));
-        }
+        System.out.println("Total credits purchased (USD): " + credits.totalCredits());
+        System.out.println("Total usage (USD):             " + credits.totalUsage());
+        System.out.println("Remaining (USD):               "
+                + (credits.totalCredits() - credits.totalUsage()));
 
         // 2. Agent credit purchases (/credits/purchases, Machine Payments
         //    Protocol) - built without executing to show the two-step challenge
         //    + paid-retry wire shape and the polling request.
         //    Step 1: Unpaid request with a fresh Idempotency-Key -> answers
         //            HTTP 402 with a WWW-Authenticate: Payment ... challenge
-        //            (read via OpenRouterCreditPurchasePaymentRequired.of(ex)).
+        //            (read from the ApiErrorContext of the exception, see below).
         String idempotencyKey = "6f1f7f0e-2b1a-4f57-9a43-3c1f6f3e8b0d";
-        OpenRouterCreditPurchaseCreateRequest unpaidRequest = client.credits().purchases()
-                .buy(new BigDecimal("25.00"))
+        CreateCreditsPurchasesRequest unpaidRequest = client.creditPurchases().buy()
+                .creditAmountUsd("25.00")
                 .idempotencyKey(idempotencyKey)
                 .build();
         System.out.println("\nUnpaid purchase request (" + unpaidRequest.getHttpMethod()
                 + " " + unpaidRequest.getRelativeUrl() + "): " + unpaidRequest.getBody()
-                + " [Idempotency-Key=" + unpaidRequest.idempotencyKey() + "]");
+                + " [Idempotency-Key=" + idempotencyKey + "]");
 
         //    Step 2: Retry the SAME request with the SAME Idempotency-Key and
         //            the signed credential in Payment-Authorization (or in
@@ -58,18 +56,18 @@ public class OpenRouterCreditsExample {
         //            as X-Api-Key via .header("X-Api-Key", ...)) -> answers
         //            HTTP 202 Accepted with Location and Payment-Receipt headers.
         //            Never log the raw header map or credential value.
-        OpenRouterCreditPurchaseCreateRequest paidRetry = client.credits().purchases()
-                .buy("25.00")
+        CreateCreditsPurchasesRequest paidRetry = client.creditPurchases().buy()
+                .creditAmountUsd("25.00")
                 .idempotencyKey(idempotencyKey)
-                .paymentAuthorization("Payment id=\"ch_example\", method=\"tempo\", credential=\"signed\"")
+                .header("Payment-Authorization",
+                        "Payment id=\"ch_example\", method=\"tempo\", credential=\"signed\"")
                 .build();
-        System.out.println("Paid retry ready:              Idempotency-Key="
-                + paidRetry.idempotencyKey() + ", hasPaymentAuth="
-                + (paidRetry.paymentAuthorization() != null));
+        System.out.println("Paid retry ready:              " + paidRetry.getHttpMethod()
+                + " " + paidRetry.getRelativeUrl() + " with the same Idempotency-Key and body");
 
         //    Step 3: Poll GET /credits/purchases/{id} until status is
-        //            "credited" or "failed" (purchase.isTerminal()).
-        OpenRouterCreditPurchaseGetRequest pollRequest = client.credits().purchases()
+        //            "credited" or "failed".
+        ListCreditsPurchasesRequest pollRequest = client.creditPurchases()
                 .get("pi_3PqXyZ2eZvKYlo2C0abc1234")
                 .build();
         System.out.println("Poll purchase request:         " + pollRequest.getHttpMethod()
@@ -79,26 +77,19 @@ public class OpenRouterCreditsExample {
         //    flow (not executed unless explicitly enabled):
         if (Boolean.getBoolean("openrouter.examples.runLiveCreditPurchase")) {
             try {
-                OpenRouterCreditPurchaseResponse<OpenRouterCreditPurchaseCreateRequest> accepted =
-                        client.credits().purchases()
-                                .buy("25.00")
-                                .idempotencyKey(idempotencyKey)
-                                .execute();
-                System.out.println("202 Location:        " + accepted.location());
-                System.out.println("202 Payment-Receipt: " + accepted.paymentReceipt());
-                OpenRouterCreditPurchase purchase = accepted.purchase();
-                while (purchase != null && !purchase.isTerminal()) {
+                CreateCreditsPurchasesResponse accepted = client.creditPurchases().buy()
+                        .creditAmountUsd("25.00")
+                        .idempotencyKey(idempotencyKey)
+                        .execute();
+                System.out.println("202 Location:        " + accepted.header("Location"));
+                System.out.println("202 Payment-Receipt: " + accepted.header("Payment-Receipt"));
+                CreditPurchase purchase = accepted.data();
+                while (!"credited".equals(purchase.status()) && !"failed".equals(purchase.status())) {
                     Thread.sleep(2_000L);
-                    purchase = client.credits().purchases()
-                            .get(purchase.id())
-                            .execute()
-                            .purchase();
+                    purchase = client.creditPurchases().get(purchase.id()).execute().data();
                 }
-                if (purchase != null) {
-                    System.out.println("Final status: " + purchase.status()
-                            + " (credited=" + purchase.isCredited()
-                            + ", failureReason=" + purchase.failureReason() + ")");
-                }
+                System.out.println("Final status: " + purchase.status()
+                        + " (failureReason=" + purchase.failureReason() + ")");
             } catch (OpenRouterServiceUnavailableException ex) {
                 // HTTP 503: outcome of a paid request may be unknown; poll the
                 // purchase from Location or error.metadata.purchase_id before
@@ -108,10 +99,13 @@ public class OpenRouterCreditsExample {
                         : null;
                 System.out.println("503 unknown outcome - poll before retrying: " + pollLocation);
             } catch (ApiClient.ApiClientException ex) {
-                OpenRouterCreditPurchasePaymentRequired challenge =
-                        OpenRouterCreditPurchasePaymentRequired.of(ex);
-                if (challenge != null && Integer.valueOf(402).equals(challenge.status())) {
-                    System.out.println("402 WWW-Authenticate: " + challenge.wwwAuthenticate());
+                // HTTP 402: the challenge to sign is in the header, the details
+                // are in the problem+json body.
+                ApiErrorContext context = ApiErrorContext.of(ex);
+                if (context != null && context.statusCode() == 402) {
+                    CreditPurchasePaymentRequired challenge =
+                            CreditPurchasePaymentRequired.of(new JSONObject(context.responseBody()));
+                    System.out.println("402 WWW-Authenticate: " + context.header("WWW-Authenticate"));
                     System.out.println("402 setup guide:      " + challenge.setup());
                 } else {
                     throw ex;

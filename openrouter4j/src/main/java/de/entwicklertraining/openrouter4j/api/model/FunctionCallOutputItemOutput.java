@@ -35,13 +35,13 @@ public final class FunctionCallOutputItemOutput extends JsonValue {
         return Json.<String>as(raw(), raw -> true, Json::string);
     }
 
-    /** Creates this value from its {@code List<FunctionCallOutputItemOutputListItem>} form. */
-    public static FunctionCallOutputItemOutput ofListFunctionCallOutputItemOutputListItem(List<FunctionCallOutputItemOutputListItem> value) {
+    /** Creates this value from its {@code List<FunctionCallOutputItemOutputObjectListItem>} form. */
+    public static FunctionCallOutputItemOutput ofListFunctionCallOutputItemOutputObjectListItem(List<FunctionCallOutputItemOutputObjectListItem> value) {
         return of((Object) value);
     }
 
-    /** @return this value as {@code List<FunctionCallOutputItemOutputListItem>}, or {@code null} when it has another form */
-    public List<FunctionCallOutputItemOutputListItem> asListFunctionCallOutputItemOutputListItem() {
-        return Json.<List<FunctionCallOutputItemOutputListItem>>as(raw(), raw -> true, Json.list(FunctionCallOutputItemOutputListItem::of));
+    /** @return this value as {@code List<FunctionCallOutputItemOutputObjectListItem>}, or {@code null} when it has another form */
+    public List<FunctionCallOutputItemOutputObjectListItem> asListFunctionCallOutputItemOutputObjectListItem() {
+        return Json.<List<FunctionCallOutputItemOutputObjectListItem>>as(raw(), raw -> true, Json.list(FunctionCallOutputItemOutputObjectListItem::of));
     }
 }

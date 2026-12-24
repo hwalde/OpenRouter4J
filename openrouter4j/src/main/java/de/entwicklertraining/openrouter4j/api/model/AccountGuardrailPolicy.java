@@ -54,4 +54,59 @@ public final class AccountGuardrailPolicy extends JsonValue {
     public ModelAvailabilityAccountGuardrailPolicy asModelAvailabilityAccountGuardrailPolicy() {
         return Json.<ModelAvailabilityAccountGuardrailPolicy>as(raw(), ModelAvailabilityAccountGuardrailPolicy::matches, ModelAvailabilityAccountGuardrailPolicy::of);
     }
+
+    /** @return JSON field {@code created_at}, which every form has, or {@code null} when absent */
+    public String createdAt() {
+        return get("created_at", Json::string);
+    }
+
+    /** @return JSON field {@code id}, which every form has, or {@code null} when absent */
+    public String id() {
+        return get("id", Json::string);
+    }
+
+    /** @return JSON field {@code is_default}, which every form has, or {@code null} when absent */
+    public Boolean isDefault() {
+        return get("is_default", Json::bool);
+    }
+
+    /** @return JSON field {@code is_synced}, which every form has, or {@code null} when absent */
+    public Boolean isSynced() {
+        return get("is_synced", Json::bool);
+    }
+
+    /** @return JSON field {@code is_workspace_default_synced}, which every form has, or {@code null} when absent */
+    public Boolean isWorkspaceDefaultSynced() {
+        return get("is_workspace_default_synced", Json::bool);
+    }
+
+    /** @return JSON field {@code name}, which every form has, or {@code null} when absent */
+    public String name() {
+        return get("name", Json::string);
+    }
+
+    /** @return JSON field {@code opted_out_workspace_ids}, which every form has, or {@code null} when absent */
+    public List<String> optedOutWorkspaceIds() {
+        return getList("opted_out_workspace_ids", Json.list(Json::string));
+    }
+
+    /** @return JSON field {@code policy_type}, which every form has, or {@code null} when absent */
+    public String policyType() {
+        return get("policy_type", Json::string);
+    }
+
+    /** @return JSON field {@code updated_at}, which every form has, or {@code null} when absent */
+    public String updatedAt() {
+        return get("updated_at", Json::string);
+    }
+
+    /** @return JSON field {@code workspace_count}, which every form has, or {@code null} when absent */
+    public Long workspaceCount() {
+        return get("workspace_count", Json::integer);
+    }
+
+    /** @return JSON field {@code workspace_ids}, which every form has, or {@code null} when absent */
+    public List<String> workspaceIds() {
+        return getList("workspace_ids", Json.list(Json::string));
+    }
 }

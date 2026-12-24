@@ -28,7 +28,7 @@ public final class BatchDeletionTargets extends JsonValue {
     /**
      * OpenRouter-held request and result artifacts were purged.
      *
-     * @return JSON field {@code openrouter}, or {@code null} when absent
+     * @return JSON field {@code openrouter}, {@code null} (a list or map: empty) when absent
      */
     public String openrouter() {
         return get("openrouter", Json::string);
@@ -37,7 +37,7 @@ public final class BatchDeletionTargets extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code upstream}, or {@code null} when absent
+     * @return JSON field {@code upstream}, {@code null} (a list or map: empty) when absent
      */
     public BatchDeletionTargetsUpstream upstream() {
         return get("upstream", BatchDeletionTargetsUpstream::of);
@@ -84,7 +84,7 @@ public final class BatchDeletionTargets extends JsonValue {
 
             Json.require(json, "openrouter");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

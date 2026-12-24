@@ -28,7 +28,7 @@ public final class MessagesRequestContextManagementEditsItemClearToolUses2025091
     /**
      *
      *
-     * @return JSON field {@code clear_at_least}, or {@code null} when absent
+     * @return JSON field {@code clear_at_least}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicInputTokensClearAtLeast clearAtLeast() {
         return get("clear_at_least", AnthropicInputTokensClearAtLeast::of);
@@ -37,7 +37,7 @@ public final class MessagesRequestContextManagementEditsItemClearToolUses2025091
     /**
      *
      *
-     * @return JSON field {@code clear_tool_inputs}, or {@code null} when absent
+     * @return JSON field {@code clear_tool_inputs}, {@code null} (a list or map: empty) when absent
      */
     public MessagesRequestContextManagementEditsItemClearToolUses20250919ClearToolInputs clearToolInputs() {
         return get("clear_tool_inputs", MessagesRequestContextManagementEditsItemClearToolUses20250919ClearToolInputs::of);
@@ -46,16 +46,16 @@ public final class MessagesRequestContextManagementEditsItemClearToolUses2025091
     /**
      *
      *
-     * @return JSON field {@code exclude_tools}, or {@code null} when absent
+     * @return JSON field {@code exclude_tools}, {@code null} (a list or map: empty) when absent
      */
     public List<String> excludeTools() {
-        return get("exclude_tools", Json.list(Json::string));
+        return getList("exclude_tools", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code keep}, or {@code null} when absent
+     * @return JSON field {@code keep}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicToolUsesKeep keep() {
         return get("keep", AnthropicToolUsesKeep::of);
@@ -64,7 +64,7 @@ public final class MessagesRequestContextManagementEditsItemClearToolUses2025091
     /**
      *
      *
-     * @return JSON field {@code trigger}, or {@code null} when absent
+     * @return JSON field {@code trigger}, {@code null} (a list or map: empty) when absent
      */
     public MessagesRequestContextManagementEditsItemClearToolUses20250919Trigger trigger() {
         return get("trigger", MessagesRequestContextManagementEditsItemClearToolUses20250919Trigger::of);
@@ -73,7 +73,7 @@ public final class MessagesRequestContextManagementEditsItemClearToolUses2025091
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -158,6 +158,12 @@ public final class MessagesRequestContextManagementEditsItemClearToolUses2025091
             return this;
         }
 
+        /** Adds one entry to {@code exclude_tools}.  */
+        public Builder addExcludeTool(String value) {
+            Json.add(json, "exclude_tools", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code exclude_tools}. */
         public Builder excludeToolsNull() {
             json.put("exclude_tools", JSONObject.NULL);
@@ -210,7 +216,7 @@ public final class MessagesRequestContextManagementEditsItemClearToolUses2025091
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

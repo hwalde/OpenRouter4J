@@ -22,13 +22,13 @@ public final class CreatePrivateEndpointValidationFailedResponse extends JsonVal
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "error") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public CreatePrivateEndpointValidationFailedResponseData data() {
         return get("data", CreatePrivateEndpointValidationFailedResponseData::of);
@@ -37,7 +37,7 @@ public final class CreatePrivateEndpointValidationFailedResponse extends JsonVal
     /**
      *
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public CreatePrivateEndpointValidationFailedResponseError error() {
         return get("error", CreatePrivateEndpointValidationFailedResponseError::of);
@@ -91,7 +91,7 @@ public final class CreatePrivateEndpointValidationFailedResponse extends JsonVal
 
             Json.require(json, "error");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

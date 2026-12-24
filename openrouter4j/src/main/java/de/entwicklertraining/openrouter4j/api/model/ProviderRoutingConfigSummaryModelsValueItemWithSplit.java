@@ -22,16 +22,16 @@ public final class ProviderRoutingConfigSummaryModelsValueItemWithSplit extends 
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "split") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code split}, or {@code null} when absent
+     * @return JSON field {@code split}, {@code null} (a list or map: empty) when absent
      */
     public List<ProviderRoutingConfigSummaryModelsValueItemWithSplitSplitItem> split() {
-        return get("split", Json.list(ProviderRoutingConfigSummaryModelsValueItemWithSplitSplitItem::of));
+        return getList("split", Json.list(ProviderRoutingConfigSummaryModelsValueItemWithSplitSplitItem::of));
     }
 
     public static Builder builder() {
@@ -58,6 +58,18 @@ public final class ProviderRoutingConfigSummaryModelsValueItemWithSplit extends 
             return this;
         }
 
+        /** Adds one entry to {@code split}.  */
+        public Builder addSplit(ProviderRoutingConfigSummaryModelsValueItemWithSplitSplitItem value) {
+            Json.add(json, "split", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code split}.  */
+        public Builder addSplit(UnaryOperator<ProviderRoutingConfigSummaryModelsValueItemWithSplitSplitItem.Builder> spec) {
+            Json.add(json, "split", spec.apply(ProviderRoutingConfigSummaryModelsValueItemWithSplitSplitItem.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +80,7 @@ public final class ProviderRoutingConfigSummaryModelsValueItemWithSplit extends 
 
             Json.require(json, "split");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class GetCurrentKeyResultDataRateLimit extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "interval") && Json.has(raw, "note") && Json.has(raw, "requests") && raw != null;
     }
 
     /**
      * Rate limit interval
      *
-     * @return JSON field {@code interval}, or {@code null} when absent
+     * @return JSON field {@code interval}, {@code null} (a list or map: empty) when absent
      */
     public String interval() {
         return get("interval", Json::string);
@@ -37,7 +37,7 @@ public final class GetCurrentKeyResultDataRateLimit extends JsonValue {
     /**
      * Note about the rate limit
      *
-     * @return JSON field {@code note}, or {@code null} when absent
+     * @return JSON field {@code note}, {@code null} (a list or map: empty) when absent
      */
     public String note() {
         return get("note", Json::string);
@@ -46,7 +46,7 @@ public final class GetCurrentKeyResultDataRateLimit extends JsonValue {
     /**
      * Number of requests allowed per interval
      *
-     * @return JSON field {@code requests}, or {@code null} when absent
+     * @return JSON field {@code requests}, {@code null} (a list or map: empty) when absent
      */
     public Long requests() {
         return get("requests", Json::integer);
@@ -102,7 +102,7 @@ public final class GetCurrentKeyResultDataRateLimit extends JsonValue {
 
             Json.require(json, "requests");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

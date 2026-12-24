@@ -28,7 +28,7 @@ public final class SessionCostMeta extends JsonValue {
     /**
      * ISO-8601 timestamp when the response was generated.
      *
-     * @return JSON field {@code as_of}, or {@code null} when absent
+     * @return JSON field {@code as_of}, {@code null} (a list or map: empty) when absent
      */
     public String asOf() {
         return get("as_of", Json::string);
@@ -37,7 +37,7 @@ public final class SessionCostMeta extends JsonValue {
     /**
      * Dataset version.
      *
-     * @return JSON field {@code version}, or {@code null} when absent
+     * @return JSON field {@code version}, {@code null} (a list or map: empty) when absent
      */
     public String version() {
         return get("version", Json::string);
@@ -46,7 +46,7 @@ public final class SessionCostMeta extends JsonValue {
     /**
      * Number of days in the weekly session sample window, or null when no snapshot is published.
      *
-     * @return JSON field {@code window_days}, or {@code null} when absent
+     * @return JSON field {@code window_days}, {@code null} (a list or map: empty) when absent
      */
     public Long windowDays() {
         return get("window_days", Json::integer);
@@ -55,7 +55,7 @@ public final class SessionCostMeta extends JsonValue {
     /**
      * UTC date of the final day in the session sample window, or null when no snapshot is published.
      *
-     * @return JSON field {@code window_end_date}, or {@code null} when absent
+     * @return JSON field {@code window_end_date}, {@code null} (a list or map: empty) when absent
      */
     public String windowEndDate() {
         return get("window_end_date", Json::string);
@@ -132,7 +132,7 @@ public final class SessionCostMeta extends JsonValue {
 
             Json.require(json, "window_end_date");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

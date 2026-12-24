@@ -28,7 +28,7 @@ public final class PromptCacheOptions extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code mode}, or {@code null} when absent
+     * @return JSON field {@code mode}, {@code null} (a list or map: empty) when absent
      */
     public String mode() {
         return get("mode", Json::string);
@@ -37,7 +37,7 @@ public final class PromptCacheOptions extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code ttl}, or {@code null} when absent
+     * @return JSON field {@code ttl}, {@code null} (a list or map: empty) when absent
      */
     public String ttl() {
         return get("ttl", Json::string);
@@ -87,7 +87,7 @@ public final class PromptCacheOptions extends JsonValue {
 
         public PromptCacheOptions build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

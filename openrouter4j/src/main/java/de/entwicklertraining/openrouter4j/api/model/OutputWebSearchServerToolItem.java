@@ -28,7 +28,7 @@ public final class OutputWebSearchServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code action}, or {@code null} when absent
+     * @return JSON field {@code action}, {@code null} (a list or map: empty) when absent
      */
     public OutputWebSearchServerToolItemAction action() {
         return get("action", OutputWebSearchServerToolItemAction::of);
@@ -37,7 +37,7 @@ public final class OutputWebSearchServerToolItem extends JsonValue {
     /**
      * The error message when the tool call failed before producing a result. Set together with `status: 'failed'`; absent on a successful call.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -46,7 +46,7 @@ public final class OutputWebSearchServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class OutputWebSearchServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public FailableToolCallStatus status() {
         return get("status", FailableToolCallStatus::of);
@@ -64,7 +64,7 @@ public final class OutputWebSearchServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -137,7 +137,7 @@ public final class OutputWebSearchServerToolItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

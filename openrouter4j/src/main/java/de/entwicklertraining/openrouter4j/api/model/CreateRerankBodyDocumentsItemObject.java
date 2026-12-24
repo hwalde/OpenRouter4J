@@ -28,7 +28,7 @@ public final class CreateRerankBodyDocumentsItemObject extends JsonValue {
     /**
      * An image associated with the document, as a remote URL (http/https) or a base64-encoded data URI (data:image/...).
      *
-     * @return JSON field {@code image}, or {@code null} when absent
+     * @return JSON field {@code image}, {@code null} (a list or map: empty) when absent
      */
     public String image() {
         return get("image", Json::string);
@@ -37,7 +37,7 @@ public final class CreateRerankBodyDocumentsItemObject extends JsonValue {
     /**
      * The document text
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -75,7 +75,7 @@ public final class CreateRerankBodyDocumentsItemObject extends JsonValue {
 
         public CreateRerankBodyDocumentsItemObject build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

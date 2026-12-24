@@ -28,7 +28,7 @@ public final class OutputShellCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code action}, or {@code null} when absent
+     * @return JSON field {@code action}, {@code null} (a list or map: empty) when absent
      */
     public OutputShellCallItemAction action() {
         return get("action", OutputShellCallItemAction::of);
@@ -37,7 +37,7 @@ public final class OutputShellCallItem extends JsonValue {
     /**
      * The raw tool-call arguments string as emitted by the model. Echo back unchanged when replaying history; used verbatim to preserve provider prompt-cache prefixes.
      *
-     * @return JSON field {@code arguments}, or {@code null} when absent
+     * @return JSON field {@code arguments}, {@code null} (a list or map: empty) when absent
      */
     public String arguments() {
         return get("arguments", Json::string);
@@ -46,7 +46,7 @@ public final class OutputShellCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -55,7 +55,7 @@ public final class OutputShellCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class OutputShellCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public ShellCallStatus status() {
         return get("status", ShellCallStatus::of);
@@ -73,7 +73,7 @@ public final class OutputShellCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -162,7 +162,7 @@ public final class OutputShellCallItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

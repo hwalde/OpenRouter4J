@@ -28,7 +28,7 @@ public final class AnthropicCitationPageLocationParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cited_text}, or {@code null} when absent
+     * @return JSON field {@code cited_text}, {@code null} (a list or map: empty) when absent
      */
     public String citedText() {
         return get("cited_text", Json::string);
@@ -37,7 +37,7 @@ public final class AnthropicCitationPageLocationParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code document_index}, or {@code null} when absent
+     * @return JSON field {@code document_index}, {@code null} (a list or map: empty) when absent
      */
     public Long documentIndex() {
         return get("document_index", Json::integer);
@@ -46,7 +46,7 @@ public final class AnthropicCitationPageLocationParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code document_title}, or {@code null} when absent
+     * @return JSON field {@code document_title}, {@code null} (a list or map: empty) when absent
      */
     public String documentTitle() {
         return get("document_title", Json::string);
@@ -55,7 +55,7 @@ public final class AnthropicCitationPageLocationParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code end_page_number}, or {@code null} when absent
+     * @return JSON field {@code end_page_number}, {@code null} (a list or map: empty) when absent
      */
     public Long endPageNumber() {
         return get("end_page_number", Json::integer);
@@ -64,7 +64,7 @@ public final class AnthropicCitationPageLocationParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code start_page_number}, or {@code null} when absent
+     * @return JSON field {@code start_page_number}, {@code null} (a list or map: empty) when absent
      */
     public Long startPageNumber() {
         return get("start_page_number", Json::integer);
@@ -73,7 +73,7 @@ public final class AnthropicCitationPageLocationParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -172,7 +172,7 @@ public final class AnthropicCitationPageLocationParam extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

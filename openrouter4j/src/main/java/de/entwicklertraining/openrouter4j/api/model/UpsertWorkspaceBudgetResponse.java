@@ -22,13 +22,13 @@ public final class UpsertWorkspaceBudgetResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && raw != null;
     }
 
     /**
      * The created or updated budget
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public WorkspaceBudget data() {
         return get("data", WorkspaceBudget::of);
@@ -37,7 +37,7 @@ public final class UpsertWorkspaceBudgetResponse extends JsonValue {
     /**
      * Whether BYOK (bring-your-own-key) spend is included when enforcing the workspace's budgets. This is a workspace-wide setting that applies to all budget intervals (daily, weekly, monthly, and lifetime).
      *
-     * @return JSON field {@code include_byok_in_budgets}, or {@code null} when absent
+     * @return JSON field {@code include_byok_in_budgets}, {@code null} (a list or map: empty) when absent
      */
     public Boolean includeByokInBudgets() {
         return get("include_byok_in_budgets", Json::bool);
@@ -89,7 +89,7 @@ public final class UpsertWorkspaceBudgetResponse extends JsonValue {
 
             Json.require(json, "data");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

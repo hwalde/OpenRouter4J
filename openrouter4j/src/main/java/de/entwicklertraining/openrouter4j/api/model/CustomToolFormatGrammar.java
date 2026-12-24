@@ -28,7 +28,7 @@ public final class CustomToolFormatGrammar extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code definition}, or {@code null} when absent
+     * @return JSON field {@code definition}, {@code null} (a list or map: empty) when absent
      */
     public String definition() {
         return get("definition", Json::string);
@@ -37,7 +37,7 @@ public final class CustomToolFormatGrammar extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code syntax}, or {@code null} when absent
+     * @return JSON field {@code syntax}, {@code null} (a list or map: empty) when absent
      */
     public String syntax() {
         return get("syntax", Json::string);
@@ -46,7 +46,7 @@ public final class CustomToolFormatGrammar extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -97,7 +97,7 @@ public final class CustomToolFormatGrammar extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

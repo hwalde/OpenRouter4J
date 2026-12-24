@@ -22,13 +22,13 @@ public final class UpdateKeysResultDataTagsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "key") && Json.has(raw, "value") && raw != null;
     }
 
     /**
      * Tag key, as it was entered.
      *
-     * @return JSON field {@code key}, or {@code null} when absent
+     * @return JSON field {@code key}, {@code null} (a list or map: empty) when absent
      */
     public String key() {
         return get("key", Json::string);
@@ -37,7 +37,7 @@ public final class UpdateKeysResultDataTagsItem extends JsonValue {
     /**
      * Tag value, as it was entered, or null when the tag is just a key.
      *
-     * @return JSON field {@code value}, or {@code null} when absent
+     * @return JSON field {@code value}, {@code null} (a list or map: empty) when absent
      */
     public String value() {
         return get("value", Json::string);
@@ -85,7 +85,7 @@ public final class UpdateKeysResultDataTagsItem extends JsonValue {
 
             Json.require(json, "value");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class FrameImage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return Json.is(raw, "type", "image_url") && raw != null;
+        return Json.is(raw, "type", "image_url") && Json.is(raw, "frame_type", "first_frame", "last_frame") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code image_url}, or {@code null} when absent
+     * @return JSON field {@code image_url}, {@code null} (a list or map: empty) when absent
      */
     public ContentPartImageImageUrl imageUrl() {
         return get("image_url", ContentPartImageImageUrl::of);
@@ -37,7 +37,7 @@ public final class FrameImage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -46,7 +46,7 @@ public final class FrameImage extends JsonValue {
     /**
      * Whether this image represents the first or last frame of the video
      *
-     * @return JSON field {@code frame_type}, or {@code null} when absent
+     * @return JSON field {@code frame_type}, {@code null} (a list or map: empty) when absent
      */
     public String frameType() {
         return get("frame_type", Json::string);
@@ -103,7 +103,7 @@ public final class FrameImage extends JsonValue {
 
             Json.require(json, "frame_type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

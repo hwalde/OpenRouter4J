@@ -22,13 +22,13 @@ public final class LegacyChatContentVideoInput extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "url") && raw != null;
     }
 
     /**
      * Offset where the clip ends, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).
      *
-     * @return JSON field {@code end_offset}, or {@code null} when absent
+     * @return JSON field {@code end_offset}, {@code null} (a list or map: empty) when absent
      */
     public String endOffset() {
         return get("end_offset", Json::string);
@@ -37,7 +37,7 @@ public final class LegacyChatContentVideoInput extends JsonValue {
     /**
      * Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).
      *
-     * @return JSON field {@code fps}, or {@code null} when absent
+     * @return JSON field {@code fps}, {@code null} (a list or map: empty) when absent
      */
     public Double fps() {
         return get("fps", Json::number);
@@ -46,7 +46,7 @@ public final class LegacyChatContentVideoInput extends JsonValue {
     /**
      * Video processing mode. `agentic` enables agentic video processing and `static` forces fixed-rate frame sampling on providers that support it (currently Google Gemini).
      *
-     * @return JSON field {@code processing}, or {@code null} when absent
+     * @return JSON field {@code processing}, {@code null} (a list or map: empty) when absent
      */
     public String processing() {
         return get("processing", Json::string);
@@ -55,7 +55,7 @@ public final class LegacyChatContentVideoInput extends JsonValue {
     /**
      * Offset where the clip starts, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).
      *
-     * @return JSON field {@code start_offset}, or {@code null} when absent
+     * @return JSON field {@code start_offset}, {@code null} (a list or map: empty) when absent
      */
     public String startOffset() {
         return get("start_offset", Json::string);
@@ -64,7 +64,7 @@ public final class LegacyChatContentVideoInput extends JsonValue {
     /**
      * URL of the video (data: URLs supported)
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -128,7 +128,7 @@ public final class LegacyChatContentVideoInput extends JsonValue {
 
             Json.require(json, "url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

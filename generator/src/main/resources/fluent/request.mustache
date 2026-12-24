@@ -39,6 +39,9 @@ public abstract class {{vendorExtensions.x-fields}}<B extends {{vendorExtensions
 {{#vendorExtensions.x-body}}{{#vendorExtensions.x-field-setters}}
 
     /** Sets {@code {{{baseName}}}}. {{{vendorExtensions.x-doc}}} */
+{{#deprecated}}
+    @Deprecated
+{{/deprecated}}
     public B {{vendorExtensions.x-name}}({{{param}}}) {
         Json.put(specFields, "{{{baseName}}}", {{{value}}});
         return self();
@@ -178,11 +181,21 @@ public final class {{vendorExtensions.x-class}}Request extends OpenRouterRequest
 {{#vendorExtensions.x-body}}{{#vendorExtensions.x-api-setters}}
 
         /** Sets {@code {{{baseName}}}}. {{{vendorExtensions.x-doc}}} */
+{{#deprecated}}
+        @Deprecated
+{{/deprecated}}
         public Builder {{vendorExtensions.x-name}}({{{param}}}) {
             Json.put(json, "{{{baseName}}}", {{{value}}});
             return this;
         }
-{{/vendorExtensions.x-api-setters}}{{#vendorExtensions.x-nullable}}
+{{/vendorExtensions.x-api-setters}}{{#vendorExtensions.x-api-adders}}
+
+        /** Adds one entry to {@code {{{baseName}}}}. {{{vendorExtensions.x-doc}}} */
+        public Builder {{name}}({{{param}}}) {
+            {{{call}}}(json, "{{{baseName}}}", {{{value}}});
+            return this;
+        }
+{{/vendorExtensions.x-api-adders}}{{#vendorExtensions.x-nullable}}
 
         /** Sends an explicit JSON {@code null} for {@code {{{baseName}}}}. */
         public Builder {{vendorExtensions.x-name}}Null() {

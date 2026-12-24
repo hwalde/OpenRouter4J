@@ -54,4 +54,9 @@ public final class OpenAIResponsesAnnotation extends JsonValue {
     public FilePath asFilePath() {
         return Json.<FilePath>as(raw(), FilePath::matches, FilePath::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

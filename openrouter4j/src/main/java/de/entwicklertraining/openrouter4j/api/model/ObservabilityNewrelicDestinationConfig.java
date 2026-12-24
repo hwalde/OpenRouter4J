@@ -22,22 +22,22 @@ public final class ObservabilityNewrelicDestinationConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "licenseKey") && raw != null;
     }
 
     /**
      * Custom HTTP headers to include in requests to this destination.
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code licenseKey}, or {@code null} when absent
+     * @return JSON field {@code licenseKey}, {@code null} (a list or map: empty) when absent
      */
     public String licenseKey() {
         return get("licenseKey", Json::string);
@@ -46,7 +46,7 @@ public final class ObservabilityNewrelicDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code region}, or {@code null} when absent
+     * @return JSON field {@code region}, {@code null} (a list or map: empty) when absent
      */
     public String region() {
         return get("region", Json::string);
@@ -67,6 +67,12 @@ public final class ObservabilityNewrelicDestinationConfig extends JsonValue {
         /** Sets {@code headers}. Custom HTTP headers to include in requests to this destination. */
         public Builder headers(Map<String, String> value) {
             Json.put(json, "headers", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code headers}. Custom HTTP headers to include in requests to this destination. */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
             return this;
         }
 
@@ -92,7 +98,7 @@ public final class ObservabilityNewrelicDestinationConfig extends JsonValue {
 
             Json.require(json, "licenseKey");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,22 +22,22 @@ public final class UpdateModelAvailabilityGuardrailPolicyRequest extends JsonVal
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "config") && Json.has(raw, "name") && raw != null;
     }
 
     /**
      * Complete new list of assigned API keys. Send together with `member_ids`, or omit both to keep the stored assignments.
      *
-     * @return JSON field {@code api_key_hashes}, or {@code null} when absent
+     * @return JSON field {@code api_key_hashes}, {@code null} (a list or map: empty) when absent
      */
     public List<String> apiKeyHashes() {
-        return get("api_key_hashes", Json.list(Json::string));
+        return getList("api_key_hashes", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code config}, or {@code null} when absent
+     * @return JSON field {@code config}, {@code null} (a list or map: empty) when absent
      */
     public GuardrailModelAvailabilityPolicyAuthoringConfig config() {
         return get("config", GuardrailModelAvailabilityPolicyAuthoringConfig::of);
@@ -46,7 +46,7 @@ public final class UpdateModelAvailabilityGuardrailPolicyRequest extends JsonVal
     /**
      * Omit to keep the stored default status; `false` unsets the policy as the workspace default.
      *
-     * @return JSON field {@code is_workspace_default}, or {@code null} when absent
+     * @return JSON field {@code is_workspace_default}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isWorkspaceDefault() {
         return get("is_workspace_default", Json::bool);
@@ -55,16 +55,16 @@ public final class UpdateModelAvailabilityGuardrailPolicyRequest extends JsonVal
     /**
      * Complete new list of assigned members. Send together with `api_key_hashes`, or omit both to keep the stored assignments.
      *
-     * @return JSON field {@code member_ids}, or {@code null} when absent
+     * @return JSON field {@code member_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> memberIds() {
-        return get("member_ids", Json.list(Json::string));
+        return getList("member_ids", Json.list(Json::string));
     }
 
     /**
      * Policy name
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -73,25 +73,25 @@ public final class UpdateModelAvailabilityGuardrailPolicyRequest extends JsonVal
     /**
      * API key hashes
      *
-     * @return JSON field {@code opted_out_api_key_hashes}, or {@code null} when absent
+     * @return JSON field {@code opted_out_api_key_hashes}, {@code null} (a list or map: empty) when absent
      */
     public List<String> optedOutApiKeyHashes() {
-        return get("opted_out_api_key_hashes", Json.list(Json::string));
+        return getList("opted_out_api_key_hashes", Json.list(Json::string));
     }
 
     /**
      * Organization member user IDs
      *
-     * @return JSON field {@code opted_out_member_ids}, or {@code null} when absent
+     * @return JSON field {@code opted_out_member_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> optedOutMemberIds() {
-        return get("opted_out_member_ids", Json.list(Json::string));
+        return getList("opted_out_member_ids", Json.list(Json::string));
     }
 
     /**
      * Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -118,6 +118,12 @@ public final class UpdateModelAvailabilityGuardrailPolicyRequest extends JsonVal
         /** Sets {@code api_key_hashes}. Complete new list of assigned API keys. Send together with `member_ids`, or omit both to keep the stored assignments. */
         public Builder apiKeyHashes(String... values) {
             Json.put(json, "api_key_hashes", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code api_key_hashes}. Complete new list of assigned API keys. Send together with `member_ids`, or omit both to keep the stored assignments. */
+        public Builder addApiKeyHash(String value) {
+            Json.add(json, "api_key_hashes", value);
             return this;
         }
 
@@ -157,6 +163,12 @@ public final class UpdateModelAvailabilityGuardrailPolicyRequest extends JsonVal
             return this;
         }
 
+        /** Adds one entry to {@code member_ids}. Complete new list of assigned members. Send together with `api_key_hashes`, or omit both to keep the stored assignments. */
+        public Builder addMemberId(String value) {
+            Json.add(json, "member_ids", value);
+            return this;
+        }
+
         /** Sets {@code name}. Policy name */
         public Builder name(String value) {
             Json.put(json, "name", value);
@@ -175,6 +187,12 @@ public final class UpdateModelAvailabilityGuardrailPolicyRequest extends JsonVal
             return this;
         }
 
+        /** Adds one entry to {@code opted_out_api_key_hashes}. API key hashes */
+        public Builder addOptedOutApiKeyHash(String value) {
+            Json.add(json, "opted_out_api_key_hashes", value);
+            return this;
+        }
+
         /** Sets {@code opted_out_member_ids}. Organization member user IDs */
         public Builder optedOutMemberIds(List<String> value) {
             Json.put(json, "opted_out_member_ids", value);
@@ -184,6 +202,12 @@ public final class UpdateModelAvailabilityGuardrailPolicyRequest extends JsonVal
         /** Sets {@code opted_out_member_ids}. Organization member user IDs */
         public Builder optedOutMemberIds(String... values) {
             Json.put(json, "opted_out_member_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code opted_out_member_ids}. Organization member user IDs */
+        public Builder addOptedOutMemberId(String value) {
+            Json.add(json, "opted_out_member_ids", value);
             return this;
         }
 
@@ -205,7 +229,7 @@ public final class UpdateModelAvailabilityGuardrailPolicyRequest extends JsonVal
 
             Json.require(json, "name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

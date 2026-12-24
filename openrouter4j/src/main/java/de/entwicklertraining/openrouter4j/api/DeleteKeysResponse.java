@@ -25,7 +25,7 @@ public final class DeleteKeysResponse extends OpenRouterResponse<DeleteKeysReque
     /**
      * Confirmation that the API key was deleted
      *
-     * @return JSON field {@code deleted}, or {@code null} when absent
+     * @return JSON field {@code deleted}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deleted() {
         return Json.get(json, "deleted", Json::bool);
@@ -34,7 +34,7 @@ public final class DeleteKeysResponse extends OpenRouterResponse<DeleteKeysReque
     /**
      * Requests using the deleted key may still succeed for up to this many seconds while the change propagates during normal operation.
      *
-     * @return JSON field {@code propagation_seconds}, or {@code null} when absent
+     * @return JSON field {@code propagation_seconds}, {@code null} (a list or map: empty) when absent
      */
     public Double propagationSeconds() {
         return Json.get(json, "propagation_seconds", Json::number);

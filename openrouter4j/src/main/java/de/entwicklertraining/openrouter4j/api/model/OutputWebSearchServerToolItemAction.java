@@ -28,7 +28,7 @@ public final class OutputWebSearchServerToolItemAction extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code query}, or {@code null} when absent
+     * @return JSON field {@code query}, {@code null} (a list or map: empty) when absent
      */
     public String query() {
         return get("query", Json::string);
@@ -37,16 +37,16 @@ public final class OutputWebSearchServerToolItemAction extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sources}, or {@code null} when absent
+     * @return JSON field {@code sources}, {@code null} (a list or map: empty) when absent
      */
     public List<OutputWebSearchServerToolItemActionSourcesItem> sources() {
-        return get("sources", Json.list(OutputWebSearchServerToolItemActionSourcesItem::of));
+        return getList("sources", Json.list(OutputWebSearchServerToolItemActionSourcesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -83,6 +83,18 @@ public final class OutputWebSearchServerToolItemAction extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code sources}.  */
+        public Builder addSource(OutputWebSearchServerToolItemActionSourcesItem value) {
+            Json.add(json, "sources", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code sources}.  */
+        public Builder addSource(UnaryOperator<OutputWebSearchServerToolItemActionSourcesItem.Builder> spec) {
+            Json.add(json, "sources", spec.apply(OutputWebSearchServerToolItemActionSourcesItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -101,7 +113,7 @@ public final class OutputWebSearchServerToolItemAction extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

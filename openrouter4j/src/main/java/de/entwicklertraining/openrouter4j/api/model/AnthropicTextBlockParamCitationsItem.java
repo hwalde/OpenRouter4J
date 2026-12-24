@@ -74,4 +74,14 @@ public final class AnthropicTextBlockParamCitationsItem extends JsonValue {
     public AnthropicCitationSearchResultLocationParam asAnthropicCitationSearchResultLocationParam() {
         return Json.<AnthropicCitationSearchResultLocationParam>as(raw(), AnthropicCitationSearchResultLocationParam::matches, AnthropicCitationSearchResultLocationParam::of);
     }
+
+    /** @return JSON field {@code cited_text}, which every form has, or {@code null} when absent */
+    public String citedText() {
+        return get("cited_text", Json::string);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

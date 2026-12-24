@@ -28,8 +28,9 @@ public final class ChatStreamOptions extends JsonValue {
     /**
      * Deprecated: This field has no effect. Full usage details are always included.
      *
-     * @return JSON field {@code include_usage}, or {@code null} when absent
+     * @return JSON field {@code include_usage}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public Boolean includeUsage() {
         return get("include_usage", Json::bool);
     }
@@ -47,12 +48,14 @@ public final class ChatStreamOptions extends JsonValue {
         }
 
         /** Sets {@code include_usage}. Deprecated: This field has no effect. Full usage details are always included. */
+        @Deprecated
         public Builder includeUsage(Boolean value) {
             Json.put(json, "include_usage", value);
             return this;
         }
 
         /** Sets {@code include_usage}. Deprecated: This field has no effect. Full usage details are always included. */
+        @Deprecated
         public Builder includeUsage(boolean value) {
             Json.put(json, "include_usage", value);
             return this;
@@ -66,7 +69,7 @@ public final class ChatStreamOptions extends JsonValue {
 
         public ChatStreamOptions build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

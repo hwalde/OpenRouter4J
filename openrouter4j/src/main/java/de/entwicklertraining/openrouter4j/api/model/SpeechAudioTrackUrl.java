@@ -22,13 +22,13 @@ public final class SpeechAudioTrackUrl extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.is(raw, "type", "speaker", "sfx", "bgm", "composite") && raw != null;
     }
 
     /**
      * The provider's short description of the track.
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -37,7 +37,7 @@ public final class SpeechAudioTrackUrl extends JsonValue {
     /**
      * Unix timestamp (seconds) when the signed download URL expires.
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public Long expiresAt() {
         return get("expires_at", Json::integer);
@@ -46,7 +46,7 @@ public final class SpeechAudioTrackUrl extends JsonValue {
     /**
      * MIME type of the generated audio (for example `audio/mpeg` for mp3 or `audio/pcm;rate=24000;channels=1` for pcm).
      *
-     * @return JSON field {@code media_type}, or {@code null} when absent
+     * @return JSON field {@code media_type}, {@code null} (a list or map: empty) when absent
      */
     public String mediaType() {
         return get("media_type", Json::string);
@@ -55,7 +55,7 @@ public final class SpeechAudioTrackUrl extends JsonValue {
     /**
      * What the track holds: `speaker` (speech), `sfx` (sound effects), `bgm` (background music), or `composite` (several categories merged because the prompt asked for it).
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -64,7 +64,7 @@ public final class SpeechAudioTrackUrl extends JsonValue {
     /**
      * Signed download URL for the generated audio, valid until `expires_at` (up to 24 hours).
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -134,7 +134,7 @@ public final class SpeechAudioTrackUrl extends JsonValue {
 
             Json.require(json, "url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

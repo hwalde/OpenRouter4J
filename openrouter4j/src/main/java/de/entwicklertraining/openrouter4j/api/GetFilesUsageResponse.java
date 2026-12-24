@@ -25,7 +25,7 @@ public final class GetFilesUsageResponse extends OpenRouterResponse<GetFilesUsag
     /**
      * Entity storage cap in bytes; `null` when the entity has no cap.
      *
-     * @return JSON field {@code limit_bytes}, or {@code null} when absent
+     * @return JSON field {@code limit_bytes}, {@code null} (a list or map: empty) when absent
      */
     public Long limitBytes() {
         return Json.get(json, "limit_bytes", Json::integer);
@@ -34,7 +34,7 @@ public final class GetFilesUsageResponse extends OpenRouterResponse<GetFilesUsag
     /**
      * Bytes stored across every workspace of the entity.
      *
-     * @return JSON field {@code used_bytes}, or {@code null} when absent
+     * @return JSON field {@code used_bytes}, {@code null} (a list or map: empty) when absent
      */
     public Long usedBytes() {
         return Json.get(json, "used_bytes", Json::integer);
@@ -43,7 +43,7 @@ public final class GetFilesUsageResponse extends OpenRouterResponse<GetFilesUsag
     /**
      *
      *
-     * @return JSON field {@code workspace}, or {@code null} when absent
+     * @return JSON field {@code workspace}, {@code null} (a list or map: empty) when absent
      */
     public GetFilesUsageResultWorkspace workspace() {
         return Json.get(json, "workspace", GetFilesUsageResultWorkspace::of);

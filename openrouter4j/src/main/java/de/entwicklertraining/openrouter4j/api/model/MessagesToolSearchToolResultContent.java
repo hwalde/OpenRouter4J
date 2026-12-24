@@ -44,4 +44,9 @@ public final class MessagesToolSearchToolResultContent extends JsonValue {
     public MessagesToolSearchToolSearchResult asMessagesToolSearchToolSearchResult() {
         return Json.<MessagesToolSearchToolSearchResult>as(raw(), MessagesToolSearchToolSearchResult::matches, MessagesToolSearchToolSearchResult::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

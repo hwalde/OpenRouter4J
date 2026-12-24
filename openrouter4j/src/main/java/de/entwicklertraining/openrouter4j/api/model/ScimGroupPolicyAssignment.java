@@ -22,13 +22,13 @@ public final class ScimGroupPolicyAssignment extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "budget") && Json.has(raw, "model_availability") && Json.has(raw, "moderation") && Json.has(raw, "rate_limit") && Json.has(raw, "scim_group_id") && Json.has(raw, "scim_group_mapping_id") && Json.has(raw, "workspace_id") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code budget}, or {@code null} when absent
+     * @return JSON field {@code budget}, {@code null} (a list or map: empty) when absent
      */
     public String budget() {
         return get("budget", Json::string);
@@ -37,7 +37,7 @@ public final class ScimGroupPolicyAssignment extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model_availability}, or {@code null} when absent
+     * @return JSON field {@code model_availability}, {@code null} (a list or map: empty) when absent
      */
     public String modelAvailability() {
         return get("model_availability", Json::string);
@@ -46,7 +46,7 @@ public final class ScimGroupPolicyAssignment extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code moderation}, or {@code null} when absent
+     * @return JSON field {@code moderation}, {@code null} (a list or map: empty) when absent
      */
     public String moderation() {
         return get("moderation", Json::string);
@@ -55,7 +55,7 @@ public final class ScimGroupPolicyAssignment extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code rate_limit}, or {@code null} when absent
+     * @return JSON field {@code rate_limit}, {@code null} (a list or map: empty) when absent
      */
     public String rateLimit() {
         return get("rate_limit", Json::string);
@@ -64,7 +64,7 @@ public final class ScimGroupPolicyAssignment extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code scim_group_id}, or {@code null} when absent
+     * @return JSON field {@code scim_group_id}, {@code null} (a list or map: empty) when absent
      */
     public String scimGroupId() {
         return get("scim_group_id", Json::string);
@@ -73,7 +73,7 @@ public final class ScimGroupPolicyAssignment extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code scim_group_mapping_id}, or {@code null} when absent
+     * @return JSON field {@code scim_group_mapping_id}, {@code null} (a list or map: empty) when absent
      */
     public String scimGroupMappingId() {
         return get("scim_group_mapping_id", Json::string);
@@ -82,7 +82,7 @@ public final class ScimGroupPolicyAssignment extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -188,7 +188,7 @@ public final class ScimGroupPolicyAssignment extends JsonValue {
 
             Json.require(json, "workspace_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

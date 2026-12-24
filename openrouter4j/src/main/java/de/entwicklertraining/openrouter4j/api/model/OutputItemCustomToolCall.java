@@ -28,7 +28,7 @@ public final class OutputItemCustomToolCall extends JsonValue {
     /**
      * True when the model called a tool declared with `async: true` and may continue its turn before the output is returned. Return the result in a later request as a `function_call_output` with this `call_id`.
      *
-     * @return JSON field {@code async}, or {@code null} when absent
+     * @return JSON field {@code async}, {@code null} (a list or map: empty) when absent
      */
     public Boolean async() {
         return get("async", Json::bool);
@@ -37,7 +37,7 @@ public final class OutputItemCustomToolCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -46,7 +46,7 @@ public final class OutputItemCustomToolCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class OutputItemCustomToolCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input}, or {@code null} when absent
+     * @return JSON field {@code input}, {@code null} (a list or map: empty) when absent
      */
     public String input() {
         return get("input", Json::string);
@@ -64,7 +64,7 @@ public final class OutputItemCustomToolCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -73,7 +73,7 @@ public final class OutputItemCustomToolCall extends JsonValue {
     /**
      * Namespace qualifier for tools registered as part of a namespace tool group (e.g. an MCP server)
      *
-     * @return JSON field {@code namespace}, or {@code null} when absent
+     * @return JSON field {@code namespace}, {@code null} (a list or map: empty) when absent
      */
     public String namespace() {
         return get("namespace", Json::string);
@@ -82,7 +82,7 @@ public final class OutputItemCustomToolCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -91,7 +91,7 @@ public final class OutputItemCustomToolCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -180,7 +180,7 @@ public final class OutputItemCustomToolCall extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

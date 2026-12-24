@@ -54,4 +54,9 @@ public final class ORAnthropicNullableCaller extends JsonValue {
     public AnthropicCodeExecution20260120Caller asAnthropicCodeExecution20260120Caller() {
         return Json.<AnthropicCodeExecution20260120Caller>as(raw(), AnthropicCodeExecution20260120Caller::matches, AnthropicCodeExecution20260120Caller::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

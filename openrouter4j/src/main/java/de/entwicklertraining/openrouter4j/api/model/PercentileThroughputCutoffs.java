@@ -28,7 +28,7 @@ public final class PercentileThroughputCutoffs extends JsonValue {
     /**
      * Minimum p50 throughput (tokens/sec)
      *
-     * @return JSON field {@code p50}, or {@code null} when absent
+     * @return JSON field {@code p50}, {@code null} (a list or map: empty) when absent
      */
     public Double p50() {
         return get("p50", Json::number);
@@ -37,7 +37,7 @@ public final class PercentileThroughputCutoffs extends JsonValue {
     /**
      * Minimum p75 throughput (tokens/sec)
      *
-     * @return JSON field {@code p75}, or {@code null} when absent
+     * @return JSON field {@code p75}, {@code null} (a list or map: empty) when absent
      */
     public Double p75() {
         return get("p75", Json::number);
@@ -46,7 +46,7 @@ public final class PercentileThroughputCutoffs extends JsonValue {
     /**
      * Minimum p90 throughput (tokens/sec)
      *
-     * @return JSON field {@code p90}, or {@code null} when absent
+     * @return JSON field {@code p90}, {@code null} (a list or map: empty) when absent
      */
     public Double p90() {
         return get("p90", Json::number);
@@ -55,7 +55,7 @@ public final class PercentileThroughputCutoffs extends JsonValue {
     /**
      * Minimum p99 throughput (tokens/sec)
      *
-     * @return JSON field {@code p99}, or {@code null} when absent
+     * @return JSON field {@code p99}, {@code null} (a list or map: empty) when absent
      */
     public Double p99() {
         return get("p99", Json::number);
@@ -153,7 +153,7 @@ public final class PercentileThroughputCutoffs extends JsonValue {
 
         public PercentileThroughputCutoffs build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

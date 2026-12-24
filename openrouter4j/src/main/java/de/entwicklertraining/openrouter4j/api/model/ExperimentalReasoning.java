@@ -22,13 +22,13 @@ public final class ExperimentalReasoning extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "persistent") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code persistent}, or {@code null} when absent
+     * @return JSON field {@code persistent}, {@code null} (a list or map: empty) when absent
      */
     public PersistentReasoning persistent() {
         return get("persistent", PersistentReasoning::of);
@@ -68,7 +68,7 @@ public final class ExperimentalReasoning extends JsonValue {
 
             Json.require(json, "persistent");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

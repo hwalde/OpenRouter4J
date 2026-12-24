@@ -74,4 +74,9 @@ public final class ProviderRoutingProblem extends JsonValue {
     public ProviderRoutingProblemWithCode5 asProviderRoutingProblemWithCode5() {
         return Json.<ProviderRoutingProblemWithCode5>as(raw(), ProviderRoutingProblemWithCode5::matches, ProviderRoutingProblemWithCode5::of);
     }
+
+    /** @return JSON field {@code code}, which every form has, or {@code null} when absent */
+    public String code() {
+        return get("code", Json::string);
+    }
 }

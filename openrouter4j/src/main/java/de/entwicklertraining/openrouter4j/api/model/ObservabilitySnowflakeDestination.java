@@ -28,16 +28,16 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      * Optional allowlist of OpenRouter API key hashes (`api_keys.hash`) whose traffic is forwarded to this destination. `null` means all keys.
      *
-     * @return JSON field {@code api_key_hashes}, or {@code null} when absent
+     * @return JSON field {@code api_key_hashes}, {@code null} (a list or map: empty) when absent
      */
     public List<String> apiKeyHashes() {
-        return get("api_key_hashes", Json.list(Json::string));
+        return getList("api_key_hashes", Json.list(Json::string));
     }
 
     /**
      * When true, include cost and billing generation metadata.
      *
-     * @return JSON field {@code broadcast_generation_cost}, or {@code null} when absent
+     * @return JSON field {@code broadcast_generation_cost}, {@code null} (a list or map: empty) when absent
      */
     public Boolean broadcastGenerationCost() {
         return get("broadcast_generation_cost", Json::bool);
@@ -46,7 +46,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      * Beta. When true, include openrouter_cost_allocation: per-token-kind usage and cost, sent only when they reconcile with the billed cost.
      *
-     * @return JSON field {@code broadcast_generation_cost_allocation}, or {@code null} when absent
+     * @return JSON field {@code broadcast_generation_cost_allocation}, {@code null} (a list or map: empty) when absent
      */
     public Boolean broadcastGenerationCostAllocation() {
         return get("broadcast_generation_cost_allocation", Json::bool);
@@ -55,7 +55,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      * When true, include identity generation metadata.
      *
-     * @return JSON field {@code broadcast_generation_identity}, or {@code null} when absent
+     * @return JSON field {@code broadcast_generation_identity}, {@code null} (a list or map: empty) when absent
      */
     public Boolean broadcastGenerationIdentity() {
         return get("broadcast_generation_identity", Json::bool);
@@ -64,7 +64,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      * When true, include request-context generation metadata.
      *
-     * @return JSON field {@code broadcast_generation_request_context}, or {@code null} when absent
+     * @return JSON field {@code broadcast_generation_request_context}, {@code null} (a list or map: empty) when absent
      */
     public Boolean broadcastGenerationRequestContext() {
         return get("broadcast_generation_request_context", Json::bool);
@@ -73,7 +73,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code config}, or {@code null} when absent
+     * @return JSON field {@code config}, {@code null} (a list or map: empty) when absent
      */
     public ObservabilitySnowflakeDestinationConfig config() {
         return get("config", ObservabilitySnowflakeDestinationConfig::of);
@@ -82,7 +82,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      * ISO timestamp of when the destination was created.
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -91,7 +91,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      * Whether this destination is currently enabled.
      *
-     * @return JSON field {@code enabled}, or {@code null} when absent
+     * @return JSON field {@code enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enabled() {
         return get("enabled", Json::bool);
@@ -100,7 +100,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code filter_rules}, or {@code null} when absent
+     * @return JSON field {@code filter_rules}, {@code null} (a list or map: empty) when absent
      */
     public ObservabilityFilterRulesConfig filterRules() {
         return get("filter_rules", ObservabilityFilterRulesConfig::of);
@@ -109,7 +109,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      * Stable public identifier for this destination.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -118,7 +118,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      * Human-readable name for the destination.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -127,7 +127,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      * When true, request/response bodies are not forwarded to this destination — only metadata.
      *
-     * @return JSON field {@code privacy_mode}, or {@code null} when absent
+     * @return JSON field {@code privacy_mode}, {@code null} (a list or map: empty) when absent
      */
     public Boolean privacyMode() {
         return get("privacy_mode", Json::bool);
@@ -136,16 +136,16 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      * Data regions this destination applies to. Requests served in a region only fan out to destinations that include that region.
      *
-     * @return JSON field {@code regions}, or {@code null} when absent
+     * @return JSON field {@code regions}, {@code null} (a list or map: empty) when absent
      */
     public List<ObservabilityDataRegion> regions() {
-        return get("regions", Json.list(ObservabilityDataRegion::of));
+        return getList("regions", Json.list(ObservabilityDataRegion::of));
     }
 
     /**
      * Sampling rate for events sent to this destination, between 0.0001 and 1 (1 = 100%).
      *
-     * @return JSON field {@code sampling_rate}, or {@code null} when absent
+     * @return JSON field {@code sampling_rate}, {@code null} (a list or map: empty) when absent
      */
     public Double samplingRate() {
         return get("sampling_rate", Json::number);
@@ -154,7 +154,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -163,7 +163,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      * ISO timestamp of when the destination was last updated.
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -172,7 +172,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
     /**
      * ID of the workspace this destination belongs to.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -200,6 +200,12 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
         /** Sets {@code api_key_hashes}. Optional allowlist of OpenRouter API key hashes (`api_keys.hash`) whose traffic is forwarded to this destination. `null` means all keys. */
         public Builder apiKeyHashes(String... values) {
             Json.put(json, "api_key_hashes", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code api_key_hashes}. Optional allowlist of OpenRouter API key hashes (`api_keys.hash`) whose traffic is forwarded to this destination. `null` means all keys. */
+        public Builder addApiKeyHash(String value) {
+            Json.add(json, "api_key_hashes", value);
             return this;
         }
 
@@ -353,6 +359,18 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code regions}. Data regions this destination applies to. Requests served in a region only fan out to destinations that include that region. */
+        public Builder addRegion(ObservabilityDataRegion value) {
+            Json.add(json, "regions", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code regions}. Data regions this destination applies to. Requests served in a region only fan out to destinations that include that region. */
+        public Builder addRegion(String value) {
+            Json.add(json, "regions", ObservabilityDataRegion.of(value));
+            return this;
+        }
+
         /** Sets {@code sampling_rate}. Sampling rate for events sent to this destination, between 0.0001 and 1 (1 = 100%). */
         public Builder samplingRate(Double value) {
             Json.put(json, "sampling_rate", value);
@@ -425,7 +443,7 @@ public final class ObservabilitySnowflakeDestination extends JsonValue {
 
             Json.require(json, "workspace_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

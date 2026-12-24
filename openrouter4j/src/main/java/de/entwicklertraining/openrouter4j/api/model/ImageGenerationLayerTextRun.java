@@ -22,22 +22,22 @@ public final class ImageGenerationLayerTextRun extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "text") && raw != null;
     }
 
     /**
      * Font and style the provider recognized for this run, e.g. `similar_font_family`, `foreground_color`, `bold`
      *
-     * @return JSON field {@code style}, or {@code null} when absent
+     * @return JSON field {@code style}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, ImageGenerationLayerTextRunStyleValue> style() {
-        return get("style", Json.map(ImageGenerationLayerTextRunStyleValue::of));
+        return getMap("style", Json.map(ImageGenerationLayerTextRunStyleValue::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -61,6 +61,30 @@ public final class ImageGenerationLayerTextRun extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code style}. Font and style the provider recognized for this run, e.g. `similar_font_family`, `foreground_color`, `bold` */
+        public Builder addStyle(String key, ImageGenerationLayerTextRunStyleValue value) {
+            Json.entry(json, "style", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code style}. Font and style the provider recognized for this run, e.g. `similar_font_family`, `foreground_color`, `bold` */
+        public Builder addStyle(String key, String value) {
+            Json.entry(json, "style", key, ImageGenerationLayerTextRunStyleValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code style}. Font and style the provider recognized for this run, e.g. `similar_font_family`, `foreground_color`, `bold` */
+        public Builder addStyle(String key, Boolean value) {
+            Json.entry(json, "style", key, ImageGenerationLayerTextRunStyleValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code style}. Font and style the provider recognized for this run, e.g. `similar_font_family`, `foreground_color`, `bold` */
+        public Builder addStyle(String key, Double value) {
+            Json.entry(json, "style", key, ImageGenerationLayerTextRunStyleValue.of(value));
+            return this;
+        }
+
         /** Sets {@code text}.  */
         public Builder text(String value) {
             Json.put(json, "text", value);
@@ -77,7 +101,7 @@ public final class ImageGenerationLayerTextRun extends JsonValue {
 
             Json.require(json, "text");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

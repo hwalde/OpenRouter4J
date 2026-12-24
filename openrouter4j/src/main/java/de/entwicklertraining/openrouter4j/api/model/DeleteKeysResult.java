@@ -22,13 +22,13 @@ public final class DeleteKeysResult extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "deleted") && Json.has(raw, "propagation_seconds") && raw != null;
     }
 
     /**
      * Confirmation that the API key was deleted
      *
-     * @return JSON field {@code deleted}, or {@code null} when absent
+     * @return JSON field {@code deleted}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deleted() {
         return get("deleted", Json::bool);
@@ -37,7 +37,7 @@ public final class DeleteKeysResult extends JsonValue {
     /**
      * Requests using the deleted key may still succeed for up to this many seconds while the change propagates during normal operation.
      *
-     * @return JSON field {@code propagation_seconds}, or {@code null} when absent
+     * @return JSON field {@code propagation_seconds}, {@code null} (a list or map: empty) when absent
      */
     public Double propagationSeconds() {
         return get("propagation_seconds", Json::number);
@@ -91,7 +91,7 @@ public final class DeleteKeysResult extends JsonValue {
 
             Json.require(json, "propagation_seconds");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

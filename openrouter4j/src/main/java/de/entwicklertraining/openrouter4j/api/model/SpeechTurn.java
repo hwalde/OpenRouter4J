@@ -22,13 +22,13 @@ public final class SpeechTurn extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "text") && raw != null;
     }
 
     /**
      * Delivery instructions for this turn, such as tone, pacing, or emotion. Overrides the top-level `instructions`.
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public String instructions() {
         return get("instructions", Json::string);
@@ -37,7 +37,7 @@ public final class SpeechTurn extends JsonValue {
     /**
      * Text to synthesize
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -46,7 +46,7 @@ public final class SpeechTurn extends JsonValue {
     /**
      * Voice for this turn. Defaults to the top-level `voice`.
      *
-     * @return JSON field {@code voice}, or {@code null} when absent
+     * @return JSON field {@code voice}, {@code null} (a list or map: empty) when absent
      */
     public String voice() {
         return get("voice", Json::string);
@@ -92,7 +92,7 @@ public final class SpeechTurn extends JsonValue {
 
             Json.require(json, "text");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

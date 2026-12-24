@@ -22,13 +22,13 @@ public final class ClassifierScalarFilter extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "field") && Json.has(raw, "operator") && Json.has(raw, "value") && raw != null;
     }
 
     /**
      * Classifier dimension name to filter on (snake_case identifier, e.g. "department", "work_type").
      *
-     * @return JSON field {@code field}, or {@code null} when absent
+     * @return JSON field {@code field}, {@code null} (a list or map: empty) when absent
      */
     public String field_() {
         return get("field", Json::string);
@@ -37,7 +37,7 @@ public final class ClassifierScalarFilter extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code operator}, or {@code null} when absent
+     * @return JSON field {@code operator}, {@code null} (a list or map: empty) when absent
      */
     public ClassifierScalarFilterOperator operator() {
         return get("operator", ClassifierScalarFilterOperator::of);
@@ -46,7 +46,7 @@ public final class ClassifierScalarFilter extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code value}, or {@code null} when absent
+     * @return JSON field {@code value}, {@code null} (a list or map: empty) when absent
      */
     public ClassifierScalarFilterValue value() {
         return get("value", ClassifierScalarFilterValue::of);
@@ -120,7 +120,7 @@ public final class ClassifierScalarFilter extends JsonValue {
 
             Json.require(json, "value");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

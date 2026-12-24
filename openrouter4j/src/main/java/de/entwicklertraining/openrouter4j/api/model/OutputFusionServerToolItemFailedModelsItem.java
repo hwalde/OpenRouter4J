@@ -22,13 +22,13 @@ public final class OutputFusionServerToolItemFailedModelsItem extends JsonValue 
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "error") && Json.has(raw, "model") && raw != null;
     }
 
     /**
      * Error message describing why the model failed.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -37,7 +37,7 @@ public final class OutputFusionServerToolItemFailedModelsItem extends JsonValue 
     /**
      * Slug of the analysis model that failed.
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -46,7 +46,7 @@ public final class OutputFusionServerToolItemFailedModelsItem extends JsonValue 
     /**
      * HTTP status code from the upstream response, when available (e.g. 402, 429).
      *
-     * @return JSON field {@code status_code}, or {@code null} when absent
+     * @return JSON field {@code status_code}, {@code null} (a list or map: empty) when absent
      */
     public Long statusCode() {
         return get("status_code", Json::integer);
@@ -100,7 +100,7 @@ public final class OutputFusionServerToolItemFailedModelsItem extends JsonValue 
 
             Json.require(json, "model");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

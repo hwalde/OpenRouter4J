@@ -28,7 +28,7 @@ public final class UpdateProviderRoutingConfigRequestRequestOverridesFields exte
     /**
      *
      *
-     * @return JSON field {@code provider.allow_fallbacks}, or {@code null} when absent
+     * @return JSON field {@code provider.allow_fallbacks}, {@code null} (a list or map: empty) when absent
      */
     public String providerAllowFallbacks() {
         return get("provider.allow_fallbacks", Json::string);
@@ -37,7 +37,7 @@ public final class UpdateProviderRoutingConfigRequestRequestOverridesFields exte
     /**
      *
      *
-     * @return JSON field {@code provider.ignore}, or {@code null} when absent
+     * @return JSON field {@code provider.ignore}, {@code null} (a list or map: empty) when absent
      */
     public String providerIgnore() {
         return get("provider.ignore", Json::string);
@@ -46,7 +46,7 @@ public final class UpdateProviderRoutingConfigRequestRequestOverridesFields exte
     /**
      *
      *
-     * @return JSON field {@code provider.only}, or {@code null} when absent
+     * @return JSON field {@code provider.only}, {@code null} (a list or map: empty) when absent
      */
     public String providerOnly() {
         return get("provider.only", Json::string);
@@ -55,7 +55,7 @@ public final class UpdateProviderRoutingConfigRequestRequestOverridesFields exte
     /**
      *
      *
-     * @return JSON field {@code provider.order}, or {@code null} when absent
+     * @return JSON field {@code provider.order}, {@code null} (a list or map: empty) when absent
      */
     public String providerOrder() {
         return get("provider.order", Json::string);
@@ -64,7 +64,7 @@ public final class UpdateProviderRoutingConfigRequestRequestOverridesFields exte
     /**
      *
      *
-     * @return JSON field {@code provider.sort}, or {@code null} when absent
+     * @return JSON field {@code provider.sort}, {@code null} (a list or map: empty) when absent
      */
     public String providerSort() {
         return get("provider.sort", Json::string);
@@ -120,7 +120,7 @@ public final class UpdateProviderRoutingConfigRequestRequestOverridesFields exte
 
         public UpdateProviderRoutingConfigRequestRequestOverridesFields build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

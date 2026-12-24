@@ -28,7 +28,7 @@ public final class AnthropicDocumentBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheControlDirective cacheControl() {
         return get("cache_control", AnthropicCacheControlDirective::of);
@@ -37,7 +37,7 @@ public final class AnthropicDocumentBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code citations}, or {@code null} when absent
+     * @return JSON field {@code citations}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicDocumentBlockParamCitations citations() {
         return get("citations", AnthropicDocumentBlockParamCitations::of);
@@ -46,7 +46,7 @@ public final class AnthropicDocumentBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code context}, or {@code null} when absent
+     * @return JSON field {@code context}, {@code null} (a list or map: empty) when absent
      */
     public String context() {
         return get("context", Json::string);
@@ -55,7 +55,7 @@ public final class AnthropicDocumentBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicDocumentBlockParamSource source() {
         return get("source", AnthropicDocumentBlockParamSource::of);
@@ -64,7 +64,7 @@ public final class AnthropicDocumentBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code title}, or {@code null} when absent
+     * @return JSON field {@code title}, {@code null} (a list or map: empty) when absent
      */
     public String title() {
         return get("title", Json::string);
@@ -73,7 +73,7 @@ public final class AnthropicDocumentBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -200,7 +200,7 @@ public final class AnthropicDocumentBlockParam extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

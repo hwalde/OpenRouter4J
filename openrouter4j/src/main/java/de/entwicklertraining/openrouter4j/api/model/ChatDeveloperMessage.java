@@ -28,7 +28,7 @@ public final class ChatDeveloperMessage extends JsonValue {
     /**
      * OpenRouter extension. Same as the system message `configuration_update`: changes reasoning effort from this point in the conversation onward without invalidating the prompt cache for the preceding turns.
      *
-     * @return JSON field {@code configuration_update}, or {@code null} when absent
+     * @return JSON field {@code configuration_update}, {@code null} (a list or map: empty) when absent
      */
     public ConfigurationUpdate configurationUpdate() {
         return get("configuration_update", ConfigurationUpdate::of);
@@ -37,7 +37,7 @@ public final class ChatDeveloperMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public ChatDeveloperMessageContent content() {
         return get("content", ChatDeveloperMessageContent::of);
@@ -46,7 +46,7 @@ public final class ChatDeveloperMessage extends JsonValue {
     /**
      * Optional name for the developer message
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -55,7 +55,7 @@ public final class ChatDeveloperMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -140,7 +140,7 @@ public final class ChatDeveloperMessage extends JsonValue {
 
             Json.require(json, "role");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

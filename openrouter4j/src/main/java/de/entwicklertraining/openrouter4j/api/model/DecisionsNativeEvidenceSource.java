@@ -22,13 +22,13 @@ public final class DecisionsNativeEvidenceSource extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "block") && Json.has(raw, "message") && raw != null;
     }
 
     /**
      * Zero-based content block index, or null for plain text.
      *
-     * @return JSON field {@code block}, or {@code null} when absent
+     * @return JSON field {@code block}, {@code null} (a list or map: empty) when absent
      */
     public Long block() {
         return get("block", Json::integer);
@@ -37,7 +37,7 @@ public final class DecisionsNativeEvidenceSource extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code end}, or {@code null} when absent
+     * @return JSON field {@code end}, {@code null} (a list or map: empty) when absent
      */
     public Long end() {
         return get("end", Json::integer);
@@ -46,7 +46,7 @@ public final class DecisionsNativeEvidenceSource extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public Long message() {
         return get("message", Json::integer);
@@ -55,16 +55,16 @@ public final class DecisionsNativeEvidenceSource extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code path}, or {@code null} when absent
+     * @return JSON field {@code path}, {@code null} (a list or map: empty) when absent
      */
     public List<DecisionsNativePathSegment> path() {
-        return get("path", Json.list(DecisionsNativePathSegment::of));
+        return getList("path", Json.list(DecisionsNativePathSegment::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code start}, or {@code null} when absent
+     * @return JSON field {@code start}, {@code null} (a list or map: empty) when absent
      */
     public Long start() {
         return get("start", Json::integer);
@@ -142,6 +142,24 @@ public final class DecisionsNativeEvidenceSource extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code path}.  */
+        public Builder addPath(DecisionsNativePathSegment value) {
+            Json.add(json, "path", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code path}.  */
+        public Builder addPath(String value) {
+            Json.add(json, "path", DecisionsNativePathSegment.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code path}.  */
+        public Builder addPath(Long value) {
+            Json.add(json, "path", DecisionsNativePathSegment.of(value));
+            return this;
+        }
+
         /** Sets {@code start}.  */
         public Builder start(Long value) {
             Json.put(json, "start", value);
@@ -166,7 +184,7 @@ public final class DecisionsNativeEvidenceSource extends JsonValue {
 
             Json.require(json, "message");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

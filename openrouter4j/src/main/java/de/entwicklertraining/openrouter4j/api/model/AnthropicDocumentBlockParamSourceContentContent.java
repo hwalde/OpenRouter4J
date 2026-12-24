@@ -35,13 +35,13 @@ public final class AnthropicDocumentBlockParamSourceContentContent extends JsonV
         return Json.<String>as(raw(), raw -> true, Json::string);
     }
 
-    /** Creates this value from its {@code List<AnthropicDocumentBlockParamSourceContentContentListItem>} form. */
-    public static AnthropicDocumentBlockParamSourceContentContent ofListAnthropicDocumentBlockParamSourceContentContentListItem(List<AnthropicDocumentBlockParamSourceContentContentListItem> value) {
+    /** Creates this value from its {@code List<AnthropicDocumentBlockParamSourceContentContentObjectListItem>} form. */
+    public static AnthropicDocumentBlockParamSourceContentContent ofListAnthropicDocumentBlockParamSourceContentContentObjectListItem(List<AnthropicDocumentBlockParamSourceContentContentObjectListItem> value) {
         return of((Object) value);
     }
 
-    /** @return this value as {@code List<AnthropicDocumentBlockParamSourceContentContentListItem>}, or {@code null} when it has another form */
-    public List<AnthropicDocumentBlockParamSourceContentContentListItem> asListAnthropicDocumentBlockParamSourceContentContentListItem() {
-        return Json.<List<AnthropicDocumentBlockParamSourceContentContentListItem>>as(raw(), raw -> true, Json.list(AnthropicDocumentBlockParamSourceContentContentListItem::of));
+    /** @return this value as {@code List<AnthropicDocumentBlockParamSourceContentContentObjectListItem>}, or {@code null} when it has another form */
+    public List<AnthropicDocumentBlockParamSourceContentContentObjectListItem> asListAnthropicDocumentBlockParamSourceContentContentObjectListItem() {
+        return Json.<List<AnthropicDocumentBlockParamSourceContentContentObjectListItem>>as(raw(), raw -> true, Json.list(AnthropicDocumentBlockParamSourceContentContentObjectListItem::of));
     }
 }

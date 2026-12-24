@@ -22,13 +22,13 @@ public final class CreditPurchaseUnavailableResponseErrorMetadata extends JsonVa
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "purchase_id") && raw != null;
     }
 
     /**
      * The purchase to poll with `GET /api/v1/credits/purchases/{id}` before paying again.
      *
-     * @return JSON field {@code purchase_id}, or {@code null} when absent
+     * @return JSON field {@code purchase_id}, {@code null} (a list or map: empty) when absent
      */
     public String purchaseId() {
         return get("purchase_id", Json::string);
@@ -62,7 +62,7 @@ public final class CreditPurchaseUnavailableResponseErrorMetadata extends JsonVa
 
             Json.require(json, "purchase_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

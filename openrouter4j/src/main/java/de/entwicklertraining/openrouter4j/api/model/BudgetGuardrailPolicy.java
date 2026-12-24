@@ -28,7 +28,7 @@ public final class BudgetGuardrailPolicy extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code config}, or {@code null} when absent
+     * @return JSON field {@code config}, {@code null} (a list or map: empty) when absent
      */
     public GuardrailBudgetPolicyConfig config() {
         return get("config", GuardrailBudgetPolicyConfig::of);
@@ -37,7 +37,7 @@ public final class BudgetGuardrailPolicy extends JsonValue {
     /**
      * Policy ID
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class BudgetGuardrailPolicy extends JsonValue {
     /**
      * Policy name
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -55,7 +55,7 @@ public final class BudgetGuardrailPolicy extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code policy_type}, or {@code null} when absent
+     * @return JSON field {@code policy_type}, {@code null} (a list or map: empty) when absent
      */
     public String policyType() {
         return get("policy_type", Json::string);
@@ -120,7 +120,7 @@ public final class BudgetGuardrailPolicy extends JsonValue {
 
             Json.require(json, "policy_type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

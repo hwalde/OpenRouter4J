@@ -114,4 +114,19 @@ public final class ModelOutputModalityV2 extends JsonValue {
     public ModelOutputModalityV2Audio asModelOutputModalityV2Audio() {
         return Json.<ModelOutputModalityV2Audio>as(raw(), ModelOutputModalityV2Audio::matches, ModelOutputModalityV2Audio::of);
     }
+
+    /** @return JSON field {@code passthrough_parameters}, which every form has, or {@code null} when absent */
+    public Map<String, ParameterDescriptor> passthroughParameters() {
+        return getMap("passthrough_parameters", Json.map(ParameterDescriptor::of));
+    }
+
+    /** @return JSON field {@code supported_parameters}, which every form has, or {@code null} when absent */
+    public Map<String, ParameterDescriptor> supportedParameters() {
+        return getMap("supported_parameters", Json.map(ParameterDescriptor::of));
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

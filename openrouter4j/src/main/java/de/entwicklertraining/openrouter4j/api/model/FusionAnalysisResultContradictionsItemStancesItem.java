@@ -22,13 +22,13 @@ public final class FusionAnalysisResultContradictionsItemStancesItem extends Jso
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "model") && Json.has(raw, "stance") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -37,7 +37,7 @@ public final class FusionAnalysisResultContradictionsItemStancesItem extends Jso
     /**
      *
      *
-     * @return JSON field {@code stance}, or {@code null} when absent
+     * @return JSON field {@code stance}, {@code null} (a list or map: empty) when absent
      */
     public String stance() {
         return get("stance", Json::string);
@@ -79,7 +79,7 @@ public final class FusionAnalysisResultContradictionsItemStancesItem extends Jso
 
             Json.require(json, "stance");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

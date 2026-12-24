@@ -22,13 +22,13 @@ public final class BulkUnassignKeysResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "unassigned_count") && raw != null;
     }
 
     /**
      * Number of keys successfully unassigned
      *
-     * @return JSON field {@code unassigned_count}, or {@code null} when absent
+     * @return JSON field {@code unassigned_count}, {@code null} (a list or map: empty) when absent
      */
     public Long unassignedCount() {
         return get("unassigned_count", Json::integer);
@@ -68,7 +68,7 @@ public final class BulkUnassignKeysResponse extends JsonValue {
 
             Json.require(json, "unassigned_count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

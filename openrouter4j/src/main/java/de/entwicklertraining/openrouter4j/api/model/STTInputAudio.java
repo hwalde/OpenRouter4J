@@ -44,4 +44,9 @@ public final class STTInputAudio extends JsonValue {
     public STTUrlInputAudio asSTTUrlInputAudio() {
         return Json.<STTUrlInputAudio>as(raw(), STTUrlInputAudio::matches, STTUrlInputAudio::of);
     }
+
+    /** @return JSON field {@code format}, which every form has, or {@code null} when absent */
+    public String format() {
+        return get("format", Json::string);
+    }
 }

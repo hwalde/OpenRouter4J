@@ -22,13 +22,13 @@ public final class ProviderRoutingConfigSummary extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created_at") && Json.has(raw, "default") && Json.has(raw, "id") && Json.has(raw, "models") && Json.has(raw, "request_overrides") && Json.has(raw, "updated_at") && Json.has(raw, "workspace_id") && raw != null;
     }
 
     /**
      * ISO 8601 timestamp when the API created the configuration.
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -37,16 +37,16 @@ public final class ProviderRoutingConfigSummary extends JsonValue {
     /**
      * Ordered default provider list and optional traffic splits used when no per-model list matches. Null when unset. Split shares must total 100, and every split member counts toward the 8-route limit.
      *
-     * @return JSON field {@code default}, or {@code null} when absent
+     * @return JSON field {@code default}, {@code null} (a list or map: empty) when absent
      */
     public List<ProviderRoutingConfigSummaryDefaultItem> default_() {
-        return get("default", Json.list(ProviderRoutingConfigSummaryDefaultItem::of));
+        return getList("default", Json.list(ProviderRoutingConfigSummaryDefaultItem::of));
     }
 
     /**
      * Unique identifier of the routing configuration
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,16 +55,16 @@ public final class ProviderRoutingConfigSummary extends JsonValue {
     /**
      * Per-model provider lists keyed by model permaslug. Empty object when unset. Each list holds at most 8 routes (counting every split member), and split shares must total 100.
      *
-     * @return JSON field {@code models}, or {@code null} when absent
+     * @return JSON field {@code models}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, List<ProviderRoutingConfigSummaryModelsValueItem>> models() {
-        return get("models", Json.map(Json.list(ProviderRoutingConfigSummaryModelsValueItem::of)));
+        return getMap("models", Json.map(Json.list(ProviderRoutingConfigSummaryModelsValueItem::of)));
     }
 
     /**
      *
      *
-     * @return JSON field {@code request_overrides}, or {@code null} when absent
+     * @return JSON field {@code request_overrides}, {@code null} (a list or map: empty) when absent
      */
     public ProviderRoutingConfigSummaryRequestOverrides requestOverrides() {
         return get("request_overrides", ProviderRoutingConfigSummaryRequestOverrides::of);
@@ -73,7 +73,7 @@ public final class ProviderRoutingConfigSummary extends JsonValue {
     /**
      * ISO 8601 timestamp of the last update. Send this value as updated_at on PATCH or DELETE to enforce optimistic concurrency.
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -82,7 +82,7 @@ public final class ProviderRoutingConfigSummary extends JsonValue {
     /**
      * Workspace ID for this routing configuration
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -118,6 +118,24 @@ public final class ProviderRoutingConfigSummary extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code default}. Ordered default provider list and optional traffic splits used when no per-model list matches. Null when unset. Split shares must total 100, and every split member counts toward the 8-route limit. */
+        public Builder addDefault_(ProviderRoutingConfigSummaryDefaultItem value) {
+            Json.add(json, "default", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code default}. Ordered default provider list and optional traffic splits used when no per-model list matches. Null when unset. Split shares must total 100, and every split member counts toward the 8-route limit. */
+        public Builder addDefault_(ProviderRoutingConfigSummaryDefaultItemWithProvider value) {
+            Json.add(json, "default", ProviderRoutingConfigSummaryDefaultItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code default}. Ordered default provider list and optional traffic splits used when no per-model list matches. Null when unset. Split shares must total 100, and every split member counts toward the 8-route limit. */
+        public Builder addDefault_(ProviderRoutingConfigSummaryDefaultItemWithSplit value) {
+            Json.add(json, "default", ProviderRoutingConfigSummaryDefaultItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code default}. */
         public Builder default_Null() {
             json.put("default", JSONObject.NULL);
@@ -133,6 +151,12 @@ public final class ProviderRoutingConfigSummary extends JsonValue {
         /** Sets {@code models}. Per-model provider lists keyed by model permaslug. Empty object when unset. Each list holds at most 8 routes (counting every split member), and split shares must total 100. */
         public Builder models(Map<String, List<ProviderRoutingConfigSummaryModelsValueItem>> value) {
             Json.put(json, "models", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code models}. Per-model provider lists keyed by model permaslug. Empty object when unset. Each list holds at most 8 routes (counting every split member), and split shares must total 100. */
+        public Builder addModel(String key, List<ProviderRoutingConfigSummaryModelsValueItem> value) {
+            Json.entry(json, "models", key, value);
             return this;
         }
 
@@ -188,7 +212,7 @@ public final class ProviderRoutingConfigSummary extends JsonValue {
 
             Json.require(json, "workspace_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

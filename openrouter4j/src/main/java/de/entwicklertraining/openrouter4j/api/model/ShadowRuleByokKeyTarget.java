@@ -22,22 +22,22 @@ public final class ShadowRuleByokKeyTarget extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "allowed_models") && Json.has(raw, "id") && Json.has(raw, "name") && raw != null;
     }
 
     /**
      * The model variants the credential is limited to; `null` or an empty list serves any model of its provider.
      *
-     * @return JSON field {@code allowed_models}, or {@code null} when absent
+     * @return JSON field {@code allowed_models}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedModels() {
-        return get("allowed_models", Json.list(Json::string));
+        return getList("allowed_models", Json.list(Json::string));
     }
 
     /**
      * The BYOK credential ID, for `target_byok_key_id`.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class ShadowRuleByokKeyTarget extends JsonValue {
     /**
      * The credential name, or its masked label when it has none.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -73,6 +73,12 @@ public final class ShadowRuleByokKeyTarget extends JsonValue {
         /** Sets {@code allowed_models}. The model variants the credential is limited to; `null` or an empty list serves any model of its provider. */
         public Builder allowedModels(String... values) {
             Json.put(json, "allowed_models", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_models}. The model variants the credential is limited to; `null` or an empty list serves any model of its provider. */
+        public Builder addAllowedModel(String value) {
+            Json.add(json, "allowed_models", value);
             return this;
         }
 
@@ -108,7 +114,7 @@ public final class ShadowRuleByokKeyTarget extends JsonValue {
 
             Json.require(json, "name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

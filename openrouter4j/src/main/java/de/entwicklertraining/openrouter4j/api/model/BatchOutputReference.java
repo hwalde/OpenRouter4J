@@ -22,13 +22,13 @@ public final class BatchOutputReference extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "uri") && raw != null;
     }
 
     /**
      * URI of the batch output in your own storage. For a Cloud Storage input file it is the output folder, in the form `gs://bucket/folder`, and the files are in the provider batch output format. For a BigQuery input table it is the output table, in the form `bq://project.dataset.table`.
      *
-     * @return JSON field {@code uri}, or {@code null} when absent
+     * @return JSON field {@code uri}, {@code null} (a list or map: empty) when absent
      */
     public String uri() {
         return get("uri", Json::string);
@@ -62,7 +62,7 @@ public final class BatchOutputReference extends JsonValue {
 
             Json.require(json, "uri");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ChatWebSearchCitationAnnotationWebSearchCitation extends Json
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "title") && Json.has(raw, "url") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cited_text}, or {@code null} when absent
+     * @return JSON field {@code cited_text}, {@code null} (a list or map: empty) when absent
      */
     public String citedText() {
         return get("cited_text", Json::string);
@@ -37,7 +37,7 @@ public final class ChatWebSearchCitationAnnotationWebSearchCitation extends Json
     /**
      *
      *
-     * @return JSON field {@code encrypted_index}, or {@code null} when absent
+     * @return JSON field {@code encrypted_index}, {@code null} (a list or map: empty) when absent
      */
     public String encryptedIndex() {
         return get("encrypted_index", Json::string);
@@ -46,7 +46,7 @@ public final class ChatWebSearchCitationAnnotationWebSearchCitation extends Json
     /**
      *
      *
-     * @return JSON field {@code title}, or {@code null} when absent
+     * @return JSON field {@code title}, {@code null} (a list or map: empty) when absent
      */
     public String title() {
         return get("title", Json::string);
@@ -55,7 +55,7 @@ public final class ChatWebSearchCitationAnnotationWebSearchCitation extends Json
     /**
      *
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -115,7 +115,7 @@ public final class ChatWebSearchCitationAnnotationWebSearchCitation extends Json
 
             Json.require(json, "url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

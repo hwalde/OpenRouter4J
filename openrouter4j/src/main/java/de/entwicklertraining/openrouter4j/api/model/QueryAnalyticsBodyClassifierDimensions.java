@@ -22,13 +22,13 @@ public final class QueryAnalyticsBodyClassifierDimensions extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "classifier_id") && raw != null;
     }
 
     /**
      * UUID of the classifier whose tags to group by.
      *
-     * @return JSON field {@code classifier_id}, or {@code null} when absent
+     * @return JSON field {@code classifier_id}, {@code null} (a list or map: empty) when absent
      */
     public String classifierId() {
         return get("classifier_id", Json::string);
@@ -37,16 +37,16 @@ public final class QueryAnalyticsBodyClassifierDimensions extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code dimension_names}, or {@code null} when absent
+     * @return JSON field {@code dimension_names}, {@code null} (a list or map: empty) when absent
      */
     public List<String> dimensionNames() {
-        return get("dimension_names", Json.list(Json::string));
+        return getList("dimension_names", Json.list(Json::string));
     }
 
     /**
      * When true, also include generations that have no tag from this classifier. Defaults to false, which returns only classified generations.
      *
-     * @return JSON field {@code include_nulls}, or {@code null} when absent
+     * @return JSON field {@code include_nulls}, {@code null} (a list or map: empty) when absent
      */
     public Boolean includeNulls() {
         return get("include_nulls", Json::bool);
@@ -82,6 +82,12 @@ public final class QueryAnalyticsBodyClassifierDimensions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code dimension_names}.  */
+        public Builder addDimensionName(String value) {
+            Json.add(json, "dimension_names", value);
+            return this;
+        }
+
         /** Sets {@code include_nulls}. When true, also include generations that have no tag from this classifier. Defaults to false, which returns only classified generations. */
         public Builder includeNulls(Boolean value) {
             Json.put(json, "include_nulls", value);
@@ -104,7 +110,7 @@ public final class QueryAnalyticsBodyClassifierDimensions extends JsonValue {
 
             Json.require(json, "classifier_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

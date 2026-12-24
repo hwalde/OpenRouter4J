@@ -28,7 +28,7 @@ public final class OutputItemCodeInterpreterCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code code}, or {@code null} when absent
+     * @return JSON field {@code code}, {@code null} (a list or map: empty) when absent
      */
     public String code() {
         return get("code", Json::string);
@@ -37,7 +37,7 @@ public final class OutputItemCodeInterpreterCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code container_id}, or {@code null} when absent
+     * @return JSON field {@code container_id}, {@code null} (a list or map: empty) when absent
      */
     public String containerId() {
         return get("container_id", Json::string);
@@ -46,7 +46,7 @@ public final class OutputItemCodeInterpreterCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,16 +55,16 @@ public final class OutputItemCodeInterpreterCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code outputs}, or {@code null} when absent
+     * @return JSON field {@code outputs}, {@code null} (a list or map: empty) when absent
      */
     public List<OutputItemCodeInterpreterCallOutputsItem> outputs() {
-        return get("outputs", Json.list(OutputItemCodeInterpreterCallOutputsItem::of));
+        return getList("outputs", Json.list(OutputItemCodeInterpreterCallOutputsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -73,7 +73,7 @@ public final class OutputItemCodeInterpreterCall extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -128,6 +128,30 @@ public final class OutputItemCodeInterpreterCall extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code outputs}.  */
+        public Builder addOutput(OutputItemCodeInterpreterCallOutputsItem value) {
+            Json.add(json, "outputs", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code outputs}.  */
+        public Builder addOutput(CodeInterpreterLogsOutput value) {
+            Json.add(json, "outputs", OutputItemCodeInterpreterCallOutputsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code outputs}.  */
+        public Builder addOutput(CodeInterpreterImageOutput value) {
+            Json.add(json, "outputs", OutputItemCodeInterpreterCallOutputsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code outputs}.  */
+        public Builder addOutput(CodeInterpreterFileOutput value) {
+            Json.add(json, "outputs", OutputItemCodeInterpreterCallOutputsItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code outputs}. */
         public Builder outputsNull() {
             json.put("outputs", JSONObject.NULL);
@@ -160,7 +184,7 @@ public final class OutputItemCodeInterpreterCall extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

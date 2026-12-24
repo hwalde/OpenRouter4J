@@ -28,7 +28,7 @@ public final class DecisionsNoulQuestionCriteria extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code false}, or {@code null} when absent
+     * @return JSON field {@code false}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsNoulQuestionCriteriaFalse false_() {
         return get("false", DecisionsNoulQuestionCriteriaFalse::of);
@@ -37,7 +37,7 @@ public final class DecisionsNoulQuestionCriteria extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code true}, or {@code null} when absent
+     * @return JSON field {@code true}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsNoulQuestionCriteriaTrue true_() {
         return get("true", DecisionsNoulQuestionCriteriaTrue::of);
@@ -123,7 +123,7 @@ public final class DecisionsNoulQuestionCriteria extends JsonValue {
 
         public DecisionsNoulQuestionCriteria build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

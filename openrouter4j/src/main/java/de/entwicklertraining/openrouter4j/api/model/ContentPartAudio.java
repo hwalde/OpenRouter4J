@@ -28,7 +28,7 @@ public final class ContentPartAudio extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code audio_url}, or {@code null} when absent
+     * @return JSON field {@code audio_url}, {@code null} (a list or map: empty) when absent
      */
     public ContentPartAudioAudioUrl audioUrl() {
         return get("audio_url", ContentPartAudioAudioUrl::of);
@@ -37,7 +37,7 @@ public final class ContentPartAudio extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -86,7 +86,7 @@ public final class ContentPartAudio extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

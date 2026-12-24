@@ -28,7 +28,7 @@ public final class ChatFormatJsonSchemaConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code json_schema}, or {@code null} when absent
+     * @return JSON field {@code json_schema}, {@code null} (a list or map: empty) when absent
      */
     public ChatJsonSchemaConfig jsonSchema() {
         return get("json_schema", ChatJsonSchemaConfig::of);
@@ -37,7 +37,7 @@ public final class ChatFormatJsonSchemaConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -86,7 +86,7 @@ public final class ChatFormatJsonSchemaConfig extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

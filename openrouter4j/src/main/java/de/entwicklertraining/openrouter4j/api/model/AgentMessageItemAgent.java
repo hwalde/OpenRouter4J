@@ -22,13 +22,13 @@ public final class AgentMessageItemAgent extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "agent_name") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code agent_name}, or {@code null} when absent
+     * @return JSON field {@code agent_name}, {@code null} (a list or map: empty) when absent
      */
     public String agentName() {
         return get("agent_name", Json::string);
@@ -62,7 +62,7 @@ public final class AgentMessageItemAgent extends JsonValue {
 
             Json.require(json, "agent_name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

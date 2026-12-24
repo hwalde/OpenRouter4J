@@ -22,13 +22,13 @@ public final class Usage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "input_tokens") && Json.has(raw, "input_tokens_details") && Json.has(raw, "output_tokens") && Json.has(raw, "output_tokens_details") && Json.has(raw, "total_tokens") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code input_tokens}, or {@code null} when absent
+     * @return JSON field {@code input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long inputTokens() {
         return get("input_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class Usage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code input_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public OpenAIResponsesUsageInputTokensDetails inputTokensDetails() {
         return get("input_tokens_details", OpenAIResponsesUsageInputTokensDetails::of);
@@ -46,7 +46,7 @@ public final class Usage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_tokens}, or {@code null} when absent
+     * @return JSON field {@code output_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long outputTokens() {
         return get("output_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class Usage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code output_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public OpenAIResponsesUsageOutputTokensDetails outputTokensDetails() {
         return get("output_tokens_details", OpenAIResponsesUsageOutputTokensDetails::of);
@@ -64,7 +64,7 @@ public final class Usage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code total_tokens}, or {@code null} when absent
+     * @return JSON field {@code total_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long totalTokens() {
         return get("total_tokens", Json::integer);
@@ -73,7 +73,7 @@ public final class Usage extends JsonValue {
     /**
      * Cost of the completion
      *
-     * @return JSON field {@code cost}, or {@code null} when absent
+     * @return JSON field {@code cost}, {@code null} (a list or map: empty) when absent
      */
     public Double cost() {
         return get("cost", Json::number);
@@ -82,7 +82,7 @@ public final class Usage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cost_details}, or {@code null} when absent
+     * @return JSON field {@code cost_details}, {@code null} (a list or map: empty) when absent
      */
     public UsageObjectCostDetails costDetails() {
         return get("cost_details", UsageObjectCostDetails::of);
@@ -91,7 +91,7 @@ public final class Usage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code deferred_tools_details}, or {@code null} when absent
+     * @return JSON field {@code deferred_tools_details}, {@code null} (a list or map: empty) when absent
      */
     public DeferredToolsDetails deferredToolsDetails() {
         return get("deferred_tools_details", DeferredToolsDetails::of);
@@ -100,7 +100,7 @@ public final class Usage extends JsonValue {
     /**
      * Whether a request was made using a Bring Your Own Key configuration
      *
-     * @return JSON field {@code is_byok}, or {@code null} when absent
+     * @return JSON field {@code is_byok}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isByok() {
         return get("is_byok", Json::bool);
@@ -109,7 +109,7 @@ public final class Usage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code server_tool_use_details}, or {@code null} when absent
+     * @return JSON field {@code server_tool_use_details}, {@code null} (a list or map: empty) when absent
      */
     public ServerToolUseDetails serverToolUseDetails() {
         return get("server_tool_use_details", ServerToolUseDetails::of);
@@ -277,7 +277,7 @@ public final class Usage extends JsonValue {
 
             Json.require(json, "total_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ChatJsonSchemaConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "name") && raw != null;
     }
 
     /**
      * Schema description for the model
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -37,7 +37,7 @@ public final class ChatJsonSchemaConfig extends JsonValue {
     /**
      * Schema name (a-z, A-Z, 0-9, underscores, dashes, max 64 chars)
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -46,16 +46,16 @@ public final class ChatJsonSchemaConfig extends JsonValue {
     /**
      * JSON Schema object
      *
-     * @return JSON field {@code schema}, or {@code null} when absent
+     * @return JSON field {@code schema}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> schema() {
-        return get("schema", Json.map(Json::any));
+        return getMap("schema", Json.map(Json::any));
     }
 
     /**
      * Enable strict schema adherence
      *
-     * @return JSON field {@code strict}, or {@code null} when absent
+     * @return JSON field {@code strict}, {@code null} (a list or map: empty) when absent
      */
     public Boolean strict() {
         return get("strict", Json::bool);
@@ -97,6 +97,12 @@ public final class ChatJsonSchemaConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code schema}. JSON Schema object */
+        public Builder addSchema(String key, Object value) {
+            Json.entry(json, "schema", key, value);
+            return this;
+        }
+
         /** Sets {@code strict}. Enable strict schema adherence */
         public Builder strict(Boolean value) {
             Json.put(json, "strict", value);
@@ -125,7 +131,7 @@ public final class ChatJsonSchemaConfig extends JsonValue {
 
             Json.require(json, "name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

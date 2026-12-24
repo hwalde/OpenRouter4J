@@ -25,9 +25,9 @@ public final class ListTranscriptionModelsResponse extends OpenRouterResponse<Li
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<TranscriptionModel> data() {
-        return Json.get(json, "data", Json.list(TranscriptionModel::of));
+        return Json.getList(json, "data", Json.list(TranscriptionModel::of));
     }
 }

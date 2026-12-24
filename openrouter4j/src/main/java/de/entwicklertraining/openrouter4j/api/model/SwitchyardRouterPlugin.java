@@ -28,7 +28,7 @@ public final class SwitchyardRouterPlugin extends JsonValue {
     /**
      * Routing algorithm for this request. "capability" calls a small judge model to rate how demanding the task is, then picks the efficient or capable candidate. "stage" reads the tool-result history (errors, repeated failures, edits landing) and calls the judge only when those signals are undecided. "auto" is "stage" without the judge call. "random" picks one candidate at random. "composite" keeps the tier chosen on the last human turn and re-evaluates tool turns with the stage signals. "passthrough" serves the eligible candidates in the order OpenRouter already ranked them, with no routing decision and no judge call. Omit this field to use the platform default, stage.
      *
-     * @return JSON field {@code algorithm}, or {@code null} when absent
+     * @return JSON field {@code algorithm}, {@code null} (a list or map: empty) when absent
      */
     public String algorithm() {
         return get("algorithm", Json::string);
@@ -37,7 +37,7 @@ public final class SwitchyardRouterPlugin extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class SwitchyardRouterPlugin extends JsonValue {
     /**
      * The model that runs the judge call for the judge-backed algorithms ("capability", "stage", and "composite"). The model must support structured outputs and have a provider that your account and request settings allow. Otherwise, the request uses the platform default judge, google/gemini-3.5-flash-lite, or openai/gpt-4o-mini when the default does not fit either, and reports the reason in the routing metadata. The judge call is billed to you like any other request.
      *
-     * @return JSON field {@code judge_model}, or {@code null} when absent
+     * @return JSON field {@code judge_model}, {@code null} (a list or map: empty) when absent
      */
     public String judgeModel() {
         return get("judge_model", Json::string);
@@ -93,7 +93,7 @@ public final class SwitchyardRouterPlugin extends JsonValue {
 
             Json.require(json, "id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class ShellServerToolConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code engine}, or {@code null} when absent
+     * @return JSON field {@code engine}, {@code null} (a list or map: empty) when absent
      */
     public ShellServerToolEngine engine() {
         return get("engine", ShellServerToolEngine::of);
@@ -37,7 +37,7 @@ public final class ShellServerToolConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code environment}, or {@code null} when absent
+     * @return JSON field {@code environment}, {@code null} (a list or map: empty) when absent
      */
     public ShellServerToolEnvironment environment() {
         return get("environment", ShellServerToolEnvironment::of);
@@ -93,7 +93,7 @@ public final class ShellServerToolConfig extends JsonValue {
 
         public ShellServerToolConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ShellCallOutputContent extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "outcome") && Json.has(raw, "stderr") && Json.has(raw, "stdout") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code outcome}, or {@code null} when absent
+     * @return JSON field {@code outcome}, {@code null} (a list or map: empty) when absent
      */
     public ShellCallOutputContentOutcome outcome() {
         return get("outcome", ShellCallOutputContentOutcome::of);
@@ -37,7 +37,7 @@ public final class ShellCallOutputContent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stderr}, or {@code null} when absent
+     * @return JSON field {@code stderr}, {@code null} (a list or map: empty) when absent
      */
     public String stderr() {
         return get("stderr", Json::string);
@@ -46,7 +46,7 @@ public final class ShellCallOutputContent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stdout}, or {@code null} when absent
+     * @return JSON field {@code stdout}, {@code null} (a list or map: empty) when absent
      */
     public String stdout() {
         return get("stdout", Json::string);
@@ -108,7 +108,7 @@ public final class ShellCallOutputContent extends JsonValue {
 
             Json.require(json, "stdout");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

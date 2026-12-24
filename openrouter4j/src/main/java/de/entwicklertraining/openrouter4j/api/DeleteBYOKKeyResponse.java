@@ -25,7 +25,7 @@ public final class DeleteBYOKKeyResponse extends OpenRouterResponse<DeleteBYOKKe
     /**
      * Confirmation that the BYOK credential was deleted.
      *
-     * @return JSON field {@code deleted}, or {@code null} when absent
+     * @return JSON field {@code deleted}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deleted() {
         return Json.get(json, "deleted", Json::bool);

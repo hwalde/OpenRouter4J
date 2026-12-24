@@ -28,7 +28,7 @@ public final class ChatRequestReasoning extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code context}, or {@code null} when absent
+     * @return JSON field {@code context}, {@code null} (a list or map: empty) when absent
      */
     public ReasoningContext context() {
         return get("context", ReasoningContext::of);
@@ -37,7 +37,7 @@ public final class ChatRequestReasoning extends JsonValue {
     /**
      * Constrains effort on reasoning for reasoning models
      *
-     * @return JSON field {@code effort}, or {@code null} when absent
+     * @return JSON field {@code effort}, {@code null} (a list or map: empty) when absent
      */
     public String effort() {
         return get("effort", Json::string);
@@ -46,7 +46,7 @@ public final class ChatRequestReasoning extends JsonValue {
     /**
      * Enables reasoning with default settings. Defaults to being inferred from `effort` or `max_tokens`.
      *
-     * @return JSON field {@code enabled}, or {@code null} when absent
+     * @return JSON field {@code enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enabled() {
         return get("enabled", Json::bool);
@@ -55,7 +55,7 @@ public final class ChatRequestReasoning extends JsonValue {
     /**
      * When true, the model still reasons but the reasoning is omitted from the response. Defaults to false.
      *
-     * @return JSON field {@code exclude}, or {@code null} when absent
+     * @return JSON field {@code exclude}, {@code null} (a list or map: empty) when absent
      */
     public Boolean exclude() {
         return get("exclude", Json::bool);
@@ -64,7 +64,7 @@ public final class ChatRequestReasoning extends JsonValue {
     /**
      * Maximum number of tokens the model may spend on reasoning, for models that take a reasoning token budget instead of an effort level. Cannot be combined with `reasoning.effort` or the top-level `reasoning_effort`: a request that sets both is rejected with "Only one of "reasoning.effort" and "reasoning.max_tokens" can be specified".
      *
-     * @return JSON field {@code max_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxTokens() {
         return get("max_tokens", Json::integer);
@@ -73,7 +73,7 @@ public final class ChatRequestReasoning extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code mode}, or {@code null} when absent
+     * @return JSON field {@code mode}, {@code null} (a list or map: empty) when absent
      */
     public ReasoningMode mode() {
         return get("mode", ReasoningMode::of);
@@ -82,7 +82,7 @@ public final class ChatRequestReasoning extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code summary}, or {@code null} when absent
+     * @return JSON field {@code summary}, {@code null} (a list or map: empty) when absent
      */
     public ChatReasoningSummaryVerbosityEnum summary() {
         return get("summary", ChatReasoningSummaryVerbosityEnum::of);
@@ -216,7 +216,7 @@ public final class ChatRequestReasoning extends JsonValue {
 
         public ChatRequestReasoning build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -1,16 +1,17 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.batches.OpenRouterBatch;
-import de.entwicklertraining.openrouter4j.batches.OpenRouterBatchEndpoint;
-import de.entwicklertraining.openrouter4j.batches.OpenRouterBatchItem;
-import de.entwicklertraining.openrouter4j.batches.OpenRouterBatchListResponse;
-import de.entwicklertraining.openrouter4j.batches.OpenRouterBatchResponse;
-import de.entwicklertraining.openrouter4j.batches.OpenRouterBatchResult;
-import de.entwicklertraining.openrouter4j.batches.OpenRouterBatchSubmitRequest;
+import de.entwicklertraining.openrouter4j.api.ListBatchesResponse;
+import de.entwicklertraining.openrouter4j.api.model.BatchListItem;
+import de.entwicklertraining.openrouter4j.api.model.BatchObject;
+import de.entwicklertraining.openrouter4j.api.model.BatchResult;
+import de.entwicklertraining.openrouter4j.api.model.BatchSubmitBodyRequestsItem;
 import de.entwicklertraining.openrouter4j.chat.completion.OpenRouterChatCompletionRequest;
-
 import org.json.JSONObject;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Demonstrates the Batch API: submit asynchronous inference requests in one
@@ -26,41 +27,48 @@ import org.json.JSONObject;
  */
 public class OpenRouterBatchExample {
 
+    /** The statuses that end the polling - no further change follows. */
+    private static final Set<String> TERMINAL = Set.of("completed", "failed", "expired", "cancelled");
+
     public static void main(String[] args) throws InterruptedException {
         OpenRouterClient client = new OpenRouterClient();
 
         // Item bodies may come from an existing inference request (its
-        // getBody() is reused verbatim) or from a raw JSONObject in the
-        // shape of the batch's endpoint. A body may omit "model" to inherit
+        // getBody() is reused verbatim) or from a plain Map in the shape
+        // of the batch's endpoint. A body may omit "model" to inherit
         // the batch-level model; a body that sets its own model must match.
         OpenRouterChatCompletionRequest secondQuestion = client.chat().completion()
                 .model("openai/gpt-4o")
                 .addMessage("user", "What is a batch API?")
                 .build();
 
-        OpenRouterBatchResponse<OpenRouterBatchSubmitRequest> submitted = client.batches().submit()
-                .endpoint(OpenRouterBatchEndpoint.CHAT_COMPLETIONS)
+        BatchObject batch = client.batches().submit()
+                .endpoint("/v1/chat/completions")
                 .model("openai/gpt-4o")
-                .providerOnly("openai")
+                .provider(p -> p.only("openai"))
                 // Optional webhook on the terminal batch status
                 // (batch.completed/failed/cancelled/expired) - best-effort
                 // delivery, so the polling below stays the fallback.
                 .callbackUrl("https://example.com/openrouter-batch-webhook")
-                .addRequest(OpenRouterBatchItem.of("req-0001", new JSONObject()
-                        .put("messages", new org.json.JSONArray()
-                                .put(new JSONObject()
-                                        .put("role", "user")
-                                        .put("content", "Summarize OpenRouter in one sentence.")))))
-                .addRequest("req-0002", secondQuestion)
-                .execute();
-
-        OpenRouterBatch batch = submitted.batch();
+                .requests(
+                        BatchSubmitBodyRequestsItem.builder()
+                                .customId("req-0001")
+                                .body(Map.of("messages", List.of(Map.of(
+                                        "role", "user",
+                                        "content", "Summarize OpenRouter in one sentence."))))
+                                .build(),
+                        BatchSubmitBodyRequestsItem.builder()
+                                .customId("req-0002")
+                                .body(new JSONObject(secondQuestion.getBody()))
+                                .build())
+                .execute()
+                .body();
         System.out.println("Submitted batch " + batch.id() + ", status " + batch.status());
 
         // Poll until the batch reaches a terminal status.
-        while (!batch.isTerminal()) {
+        while (!TERMINAL.contains(batch.status())) {
             Thread.sleep(5000);
-            batch = client.batches().get(batch.id()).execute().batch();
+            batch = client.batches().get(batch.id()).execute().body();
             System.out.println("  status " + batch.status()
                     + (batch.requestCounts() == null ? ""
                             : " (" + batch.requestCounts().completed() + "/"
@@ -69,10 +77,12 @@ public class OpenRouterBatchExample {
 
         // Read the per-request results - one entry per custom_id, each
         // carrying the standard chat completions response in its body.
-        for (OpenRouterBatchResult result : batch.results()) {
-            if (result.hasResponse()) {
-                System.out.println(result.customId() + ": "
-                        + result.chatCompletionResponse().assistantMessage());
+        // A batch that failed as a whole has no results.
+        List<BatchResult> results = batch.results() == null ? List.of() : batch.results();
+        for (BatchResult result : results) {
+            if (result.response() != null) {
+                System.out.println(result.customId() + ": " + result.response().body()
+                        .asBatchResultResponseBodyChatCompletion().choices().get(0).message().content());
             } else {
                 System.out.println(result.customId() + " failed: " + result.error());
             }
@@ -83,11 +93,11 @@ public class OpenRouterBatchExample {
         }
 
         // List the batches of the workspace (metadata only, newest first).
-        OpenRouterBatchListResponse list = client.batches().list()
+        ListBatchesResponse list = client.batches().list()
                 .limit(5)
                 .status("completed", "failed")
                 .execute();
-        for (OpenRouterBatch row : list.batches()) {
+        for (BatchListItem row : list.data()) {
             System.out.println("  " + row.id() + " " + row.status() + " " + row.model());
         }
 

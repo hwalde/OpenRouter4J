@@ -28,7 +28,7 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code config}, or {@code null} when absent
+     * @return JSON field {@code config}, {@code null} (a list or map: empty) when absent
      */
     public GuardrailModelAvailabilityPolicyConfig config() {
         return get("config", GuardrailModelAvailabilityPolicyConfig::of);
@@ -37,7 +37,7 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -46,7 +46,7 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
     /**
      * Policy ID
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code is_default}, or {@code null} when absent
+     * @return JSON field {@code is_default}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isDefault() {
         return get("is_default", Json::bool);
@@ -64,7 +64,7 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
     /**
      * Kept in sync with a v1 guardrail; saving changes creates an account copy
      *
-     * @return JSON field {@code is_synced}, or {@code null} when absent
+     * @return JSON field {@code is_synced}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isSynced() {
         return get("is_synced", Json::bool);
@@ -73,7 +73,7 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
     /**
      * Synced from a v1 workspace default guardrail
      *
-     * @return JSON field {@code is_workspace_default_synced}, or {@code null} when absent
+     * @return JSON field {@code is_workspace_default_synced}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isWorkspaceDefaultSynced() {
         return get("is_workspace_default_synced", Json::bool);
@@ -82,7 +82,7 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
     /**
      * Policy name
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -91,16 +91,16 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code opted_out_workspace_ids}, or {@code null} when absent
+     * @return JSON field {@code opted_out_workspace_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> optedOutWorkspaceIds() {
-        return get("opted_out_workspace_ids", Json.list(Json::string));
+        return getList("opted_out_workspace_ids", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code policy_type}, or {@code null} when absent
+     * @return JSON field {@code policy_type}, {@code null} (a list or map: empty) when absent
      */
     public String policyType() {
         return get("policy_type", Json::string);
@@ -109,7 +109,7 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -118,7 +118,7 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code workspace_count}, or {@code null} when absent
+     * @return JSON field {@code workspace_count}, {@code null} (a list or map: empty) when absent
      */
     public Long workspaceCount() {
         return get("workspace_count", Json::integer);
@@ -127,10 +127,10 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code workspace_ids}, or {@code null} when absent
+     * @return JSON field {@code workspace_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> workspaceIds() {
-        return get("workspace_ids", Json.list(Json::string));
+        return getList("workspace_ids", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -224,6 +224,12 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code opted_out_workspace_ids}.  */
+        public Builder addOptedOutWorkspaceId(String value) {
+            Json.add(json, "opted_out_workspace_ids", value);
+            return this;
+        }
+
         /** Sets {@code policy_type}.  */
         public Builder policyType(String value) {
             Json.put(json, "policy_type", value);
@@ -266,6 +272,12 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code workspace_ids}.  */
+        public Builder addWorkspaceId(String value) {
+            Json.add(json, "workspace_ids", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -298,7 +310,7 @@ public final class ModelAvailabilityAccountGuardrailPolicy extends JsonValue {
 
             Json.require(json, "workspace_ids");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

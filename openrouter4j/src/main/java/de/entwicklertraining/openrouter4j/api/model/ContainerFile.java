@@ -28,7 +28,7 @@ public final class ContainerFile extends JsonValue {
     /**
      * File size in bytes.
      *
-     * @return JSON field {@code bytes}, or {@code null} when absent
+     * @return JSON field {@code bytes}, {@code null} (a list or map: empty) when absent
      */
     public Long bytes() {
         return get("bytes", Json::integer);
@@ -37,7 +37,7 @@ public final class ContainerFile extends JsonValue {
     /**
      * The container the file belongs to — echoes the `container_id` path parameter (OpenAI field name).
      *
-     * @return JSON field {@code container_id}, or {@code null} when absent
+     * @return JSON field {@code container_id}, {@code null} (a list or map: empty) when absent
      */
     public String containerId() {
         return get("container_id", Json::string);
@@ -46,7 +46,7 @@ public final class ContainerFile extends JsonValue {
     /**
      * Unix timestamp (seconds) when the file was last synced.
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public Long createdAt() {
         return get("created_at", Json::integer);
@@ -55,7 +55,7 @@ public final class ContainerFile extends JsonValue {
     /**
      * Container file id: `cfile_` + base64url of the file path.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class ContainerFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -73,7 +73,7 @@ public final class ContainerFile extends JsonValue {
     /**
      * Container-relative file path.
      *
-     * @return JSON field {@code path}, or {@code null} when absent
+     * @return JSON field {@code path}, {@code null} (a list or map: empty) when absent
      */
     public String path() {
         return get("path", Json::string);
@@ -82,7 +82,7 @@ public final class ContainerFile extends JsonValue {
     /**
      * Container files are always produced by the assistant sandbox.
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public String source() {
         return get("source", Json::string);
@@ -178,7 +178,7 @@ public final class ContainerFile extends JsonValue {
 
             Json.require(json, "source");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

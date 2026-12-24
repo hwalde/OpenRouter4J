@@ -28,7 +28,7 @@ public final class OpenAIFileDeleted extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code _shape}, or {@code null} when absent
+     * @return JSON field {@code _shape}, {@code null} (a list or map: empty) when absent
      */
     public String shape() {
         return get("_shape", Json::string);
@@ -37,7 +37,7 @@ public final class OpenAIFileDeleted extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code deleted}, or {@code null} when absent
+     * @return JSON field {@code deleted}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deleted() {
         return get("deleted", Json::bool);
@@ -46,7 +46,7 @@ public final class OpenAIFileDeleted extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class OpenAIFileDeleted extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -121,7 +121,7 @@ public final class OpenAIFileDeleted extends JsonValue {
 
             Json.require(json, "object");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

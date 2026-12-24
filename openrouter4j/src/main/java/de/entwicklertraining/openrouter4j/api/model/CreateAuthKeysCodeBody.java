@@ -22,13 +22,13 @@ public final class CreateAuthKeysCodeBody extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "callback_url") && raw != null;
     }
 
     /**
      * The callback URL to redirect to after authorization. Supports https URLs and localhost/127.0.0.1 URLs on any port for local CLI tools.
      *
-     * @return JSON field {@code callback_url}, or {@code null} when absent
+     * @return JSON field {@code callback_url}, {@code null} (a list or map: empty) when absent
      */
     public String callbackUrl() {
         return get("callback_url", Json::string);
@@ -37,7 +37,7 @@ public final class CreateAuthKeysCodeBody extends JsonValue {
     /**
      * PKCE code challenge: the base64url-encoded SHA-256 hash of your `code_verifier`. Send it with `code_challenge_method` set to `S256`.
      *
-     * @return JSON field {@code code_challenge}, or {@code null} when absent
+     * @return JSON field {@code code_challenge}, {@code null} (a list or map: empty) when absent
      */
     public String codeChallenge() {
         return get("code_challenge", Json::string);
@@ -46,7 +46,7 @@ public final class CreateAuthKeysCodeBody extends JsonValue {
     /**
      * The method used to generate the code challenge
      *
-     * @return JSON field {@code code_challenge_method}, or {@code null} when absent
+     * @return JSON field {@code code_challenge_method}, {@code null} (a list or map: empty) when absent
      */
     public String codeChallengeMethod() {
         return get("code_challenge_method", Json::string);
@@ -55,7 +55,7 @@ public final class CreateAuthKeysCodeBody extends JsonValue {
     /**
      * Optional ISO 8601 UTC expiration timestamp. Must include seconds (YYYY-MM-DDTHH:MM:SSZ; fractional seconds allowed); minute-precision timestamps are rejected.
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public String expiresAt() {
         return get("expires_at", Json::string);
@@ -64,7 +64,7 @@ public final class CreateAuthKeysCodeBody extends JsonValue {
     /**
      * Optional custom label for the API key. Defaults to the app name if not provided.
      *
-     * @return JSON field {@code key_label}, or {@code null} when absent
+     * @return JSON field {@code key_label}, {@code null} (a list or map: empty) when absent
      */
     public String keyLabel() {
         return get("key_label", Json::string);
@@ -73,7 +73,7 @@ public final class CreateAuthKeysCodeBody extends JsonValue {
     /**
      * Credit limit for the API key to be created
      *
-     * @return JSON field {@code limit}, or {@code null} when absent
+     * @return JSON field {@code limit}, {@code null} (a list or map: empty) when absent
      */
     public Double limit() {
         return get("limit", Json::number);
@@ -82,7 +82,7 @@ public final class CreateAuthKeysCodeBody extends JsonValue {
     /**
      * Optional credit limit reset interval. When set, the credit limit resets on this interval.
      *
-     * @return JSON field {@code usage_limit_type}, or {@code null} when absent
+     * @return JSON field {@code usage_limit_type}, {@code null} (a list or map: empty) when absent
      */
     public String usageLimitType() {
         return get("usage_limit_type", Json::string);
@@ -91,7 +91,7 @@ public final class CreateAuthKeysCodeBody extends JsonValue {
     /**
      * Optional workspace ID to associate the API key with
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -179,7 +179,7 @@ public final class CreateAuthKeysCodeBody extends JsonValue {
 
             Json.require(json, "callback_url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

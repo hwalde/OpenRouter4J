@@ -28,7 +28,7 @@ public final class InputFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code file_data}, or {@code null} when absent
+     * @return JSON field {@code file_data}, {@code null} (a list or map: empty) when absent
      */
     public String fileData() {
         return get("file_data", Json::string);
@@ -37,7 +37,7 @@ public final class InputFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code file_id}, or {@code null} when absent
+     * @return JSON field {@code file_id}, {@code null} (a list or map: empty) when absent
      */
     public String fileId() {
         return get("file_id", Json::string);
@@ -46,7 +46,7 @@ public final class InputFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code file_url}, or {@code null} when absent
+     * @return JSON field {@code file_url}, {@code null} (a list or map: empty) when absent
      */
     public String fileUrl() {
         return get("file_url", Json::string);
@@ -55,7 +55,7 @@ public final class InputFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code filename}, or {@code null} when absent
+     * @return JSON field {@code filename}, {@code null} (a list or map: empty) when absent
      */
     public String filename() {
         return get("filename", Json::string);
@@ -64,7 +64,7 @@ public final class InputFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -129,7 +129,7 @@ public final class InputFile extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

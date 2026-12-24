@@ -28,7 +28,7 @@ public final class MessagesOutputConfig extends JsonValue {
     /**
      * How much effort the model should put into its response. Higher effort levels may result in more thorough analysis but take longer. Valid values are `low`, `medium`, `high`, `xhigh`, or `max`.
      *
-     * @return JSON field {@code effort}, or {@code null} when absent
+     * @return JSON field {@code effort}, {@code null} (a list or map: empty) when absent
      */
     public String effort() {
         return get("effort", Json::string);
@@ -37,7 +37,7 @@ public final class MessagesOutputConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public MessagesOutputConfigFormat format() {
         return get("format", MessagesOutputConfigFormat::of);
@@ -46,7 +46,7 @@ public final class MessagesOutputConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code task_budget}, or {@code null} when absent
+     * @return JSON field {@code task_budget}, {@code null} (a list or map: empty) when absent
      */
     public MessagesOutputConfigTaskBudget taskBudget() {
         return get("task_budget", MessagesOutputConfigTaskBudget::of);
@@ -120,7 +120,7 @@ public final class MessagesOutputConfig extends JsonValue {
 
         public MessagesOutputConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

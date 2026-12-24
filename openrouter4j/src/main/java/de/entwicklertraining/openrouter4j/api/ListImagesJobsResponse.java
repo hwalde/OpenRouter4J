@@ -25,7 +25,7 @@ public final class ListImagesJobsResponse extends OpenRouterResponse<ListImagesJ
     /**
      * Why the job failed. Present once `status` is `failed`.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return Json.get(json, "error", Json::string);
@@ -34,7 +34,7 @@ public final class ListImagesJobsResponse extends OpenRouterResponse<ListImagesJ
     /**
      * Unix timestamp in seconds of the earliest expiry among `urls`. Present once `status` is `completed`.
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public Long expiresAt() {
         return Json.get(json, "expires_at", Json::integer);
@@ -43,7 +43,7 @@ public final class ListImagesJobsResponse extends OpenRouterResponse<ListImagesJ
     /**
      * The generation ID associated with this image generation job.
      *
-     * @return JSON field {@code generation_id}, or {@code null} when absent
+     * @return JSON field {@code generation_id}, {@code null} (a list or map: empty) when absent
      */
     public String generationId() {
         return Json.get(json, "generation_id", Json::string);
@@ -52,7 +52,7 @@ public final class ListImagesJobsResponse extends OpenRouterResponse<ListImagesJ
     /**
      * The image job ID, in the `gen-img-&lt;timestamp&gt;-&lt;20 alphanumerics&gt;` generation ID format.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return Json.get(json, "id", Json::string);
@@ -61,7 +61,7 @@ public final class ListImagesJobsResponse extends OpenRouterResponse<ListImagesJ
     /**
      * Absolute URL on the job’s OpenRouter regional host. Use it as returned to poll the job with your API key.
      *
-     * @return JSON field {@code polling_url}, or {@code null} when absent
+     * @return JSON field {@code polling_url}, {@code null} (a list or map: empty) when absent
      */
     public String pollingUrl() {
         return Json.get(json, "polling_url", Json::string);
@@ -70,7 +70,7 @@ public final class ListImagesJobsResponse extends OpenRouterResponse<ListImagesJ
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return Json.get(json, "status", Json::string);
@@ -79,16 +79,16 @@ public final class ListImagesJobsResponse extends OpenRouterResponse<ListImagesJ
     /**
      * Signed download URLs for OpenRouter's stored copy of each output, in output order, usable without an API key until `expires_at`. Anyone holding a URL can download that output until it expires, so treat it like a secret. Present once `status` is `completed`.
      *
-     * @return JSON field {@code urls}, or {@code null} when absent
+     * @return JSON field {@code urls}, {@code null} (a list or map: empty) when absent
      */
     public List<String> urls() {
-        return Json.get(json, "urls", Json.list(Json::string));
+        return Json.getList(json, "urls", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationUsage usage() {
         return Json.get(json, "usage", ImageGenerationUsage::of);

@@ -28,7 +28,7 @@ public final class ChatStreamToolCallFunction extends JsonValue {
     /**
      * Function arguments as JSON string
      *
-     * @return JSON field {@code arguments}, or {@code null} when absent
+     * @return JSON field {@code arguments}, {@code null} (a list or map: empty) when absent
      */
     public String arguments() {
         return get("arguments", Json::string);
@@ -37,7 +37,7 @@ public final class ChatStreamToolCallFunction extends JsonValue {
     /**
      * Function name
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -75,7 +75,7 @@ public final class ChatStreamToolCallFunction extends JsonValue {
 
         public ChatStreamToolCallFunction build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

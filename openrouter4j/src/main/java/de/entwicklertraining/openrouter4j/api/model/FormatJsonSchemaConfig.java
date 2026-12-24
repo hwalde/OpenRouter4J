@@ -28,7 +28,7 @@ public final class FormatJsonSchemaConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -37,7 +37,7 @@ public final class FormatJsonSchemaConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -46,16 +46,16 @@ public final class FormatJsonSchemaConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code schema}, or {@code null} when absent
+     * @return JSON field {@code schema}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> schema() {
-        return get("schema", Json.map(Json::any));
+        return getMap("schema", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code strict}, or {@code null} when absent
+     * @return JSON field {@code strict}, {@code null} (a list or map: empty) when absent
      */
     public Boolean strict() {
         return get("strict", Json::bool);
@@ -64,7 +64,7 @@ public final class FormatJsonSchemaConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -107,6 +107,12 @@ public final class FormatJsonSchemaConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code schema}.  */
+        public Builder addSchema(String key, Object value) {
+            Json.entry(json, "schema", key, value);
+            return this;
+        }
+
         /** Sets {@code strict}.  */
         public Builder strict(Boolean value) {
             Json.put(json, "strict", value);
@@ -145,7 +151,7 @@ public final class FormatJsonSchemaConfig extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

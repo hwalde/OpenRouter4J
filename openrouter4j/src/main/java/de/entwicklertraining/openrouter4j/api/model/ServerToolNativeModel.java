@@ -22,22 +22,22 @@ public final class ServerToolNativeModel extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "providers") && Json.has(raw, "slug") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code providers}, or {@code null} when absent
+     * @return JSON field {@code providers}, {@code null} (a list or map: empty) when absent
      */
     public List<String> providers() {
-        return get("providers", Json.list(Json::string));
+        return getList("providers", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code slug}, or {@code null} when absent
+     * @return JSON field {@code slug}, {@code null} (a list or map: empty) when absent
      */
     public String slug() {
         return get("slug", Json::string);
@@ -67,6 +67,12 @@ public final class ServerToolNativeModel extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code providers}.  */
+        public Builder addProvider(String value) {
+            Json.add(json, "providers", value);
+            return this;
+        }
+
         /** Sets {@code slug}.  */
         public Builder slug(String value) {
             Json.put(json, "slug", value);
@@ -85,7 +91,7 @@ public final class ServerToolNativeModel extends JsonValue {
 
             Json.require(json, "slug");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

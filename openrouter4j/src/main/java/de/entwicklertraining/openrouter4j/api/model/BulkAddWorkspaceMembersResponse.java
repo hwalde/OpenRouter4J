@@ -22,13 +22,13 @@ public final class BulkAddWorkspaceMembersResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "added_count") && Json.has(raw, "data") && raw != null;
     }
 
     /**
      * Number of workspace memberships created
      *
-     * @return JSON field {@code added_count}, or {@code null} when absent
+     * @return JSON field {@code added_count}, {@code null} (a list or map: empty) when absent
      */
     public Long addedCount() {
         return get("added_count", Json::integer);
@@ -37,10 +37,10 @@ public final class BulkAddWorkspaceMembersResponse extends JsonValue {
     /**
      * List of added workspace memberships
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<WorkspaceMember> data() {
-        return get("data", Json.list(WorkspaceMember::of));
+        return getList("data", Json.list(WorkspaceMember::of));
     }
 
     public static Builder builder() {
@@ -79,6 +79,18 @@ public final class BulkAddWorkspaceMembersResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}. List of added workspace memberships */
+        public Builder addData(WorkspaceMember value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of added workspace memberships */
+        public Builder addData(UnaryOperator<WorkspaceMember.Builder> spec) {
+            Json.add(json, "data", spec.apply(WorkspaceMember.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -91,7 +103,7 @@ public final class BulkAddWorkspaceMembersResponse extends JsonValue {
 
             Json.require(json, "data");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

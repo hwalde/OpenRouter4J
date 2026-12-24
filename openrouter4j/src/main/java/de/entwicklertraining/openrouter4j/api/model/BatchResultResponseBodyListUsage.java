@@ -22,13 +22,13 @@ public final class BatchResultResponseBodyListUsage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "prompt_tokens") && Json.has(raw, "total_tokens") && raw != null;
     }
 
     /**
      * Cost of the request in credits
      *
-     * @return JSON field {@code cost}, or {@code null} when absent
+     * @return JSON field {@code cost}, {@code null} (a list or map: empty) when absent
      */
     public Double cost() {
         return get("cost", Json::number);
@@ -37,7 +37,7 @@ public final class BatchResultResponseBodyListUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cost_details}, or {@code null} when absent
+     * @return JSON field {@code cost_details}, {@code null} (a list or map: empty) when absent
      */
     public CostDetails costDetails() {
         return get("cost_details", CostDetails::of);
@@ -46,7 +46,7 @@ public final class BatchResultResponseBodyListUsage extends JsonValue {
     /**
      * Whether a request was made using a Bring Your Own Key configuration
      *
-     * @return JSON field {@code is_byok}, or {@code null} when absent
+     * @return JSON field {@code is_byok}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isByok() {
         return get("is_byok", Json::bool);
@@ -55,7 +55,7 @@ public final class BatchResultResponseBodyListUsage extends JsonValue {
     /**
      * Number of tokens in the input
      *
-     * @return JSON field {@code prompt_tokens}, or {@code null} when absent
+     * @return JSON field {@code prompt_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long promptTokens() {
         return get("prompt_tokens", Json::integer);
@@ -64,7 +64,7 @@ public final class BatchResultResponseBodyListUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code prompt_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public BatchResultResponseBodyListUsagePromptTokensDetails promptTokensDetails() {
         return get("prompt_tokens_details", BatchResultResponseBodyListUsagePromptTokensDetails::of);
@@ -73,7 +73,7 @@ public final class BatchResultResponseBodyListUsage extends JsonValue {
     /**
      * Total number of tokens used
      *
-     * @return JSON field {@code total_tokens}, or {@code null} when absent
+     * @return JSON field {@code total_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long totalTokens() {
         return get("total_tokens", Json::integer);
@@ -181,7 +181,7 @@ public final class BatchResultResponseBodyListUsage extends JsonValue {
 
             Json.require(json, "total_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

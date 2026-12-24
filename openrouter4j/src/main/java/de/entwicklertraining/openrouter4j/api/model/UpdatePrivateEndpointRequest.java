@@ -28,7 +28,7 @@ public final class UpdatePrivateEndpointRequest extends JsonValue {
     /**
      * HTTPS base URL of your deployment. Required unless the provider derives its URL from the BYOK credential (Azure, Amazon Bedrock, Google Vertex).
      *
-     * @return JSON field {@code base_url}, or {@code null} when absent
+     * @return JSON field {@code base_url}, {@code null} (a list or map: empty) when absent
      */
     public String baseUrl() {
         return get("base_url", Json::string);
@@ -37,16 +37,16 @@ public final class UpdatePrivateEndpointRequest extends JsonValue {
     /**
      * Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. `tool_choice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it.
      *
-     * @return JSON field {@code declared_parameters}, or {@code null} when absent
+     * @return JSON field {@code declared_parameters}, {@code null} (a list or map: empty) when absent
      */
     public List<PrivateEndpointDeclaredParameter> declaredParameters() {
-        return get("declared_parameters", Json.list(PrivateEndpointDeclaredParameter::of));
+        return getList("declared_parameters", Json.list(PrivateEndpointDeclaredParameter::of));
     }
 
     /**
      * Attest where this deployment processes data.
      *
-     * @return JSON field {@code declared_region}, or {@code null} when absent
+     * @return JSON field {@code declared_region}, {@code null} (a list or map: empty) when absent
      */
     public String declaredRegion() {
         return get("declared_region", Json::string);
@@ -55,7 +55,7 @@ public final class UpdatePrivateEndpointRequest extends JsonValue {
     /**
      * Attest that this deployment retains no prompt or completion data.
      *
-     * @return JSON field {@code declared_zdr}, or {@code null} when absent
+     * @return JSON field {@code declared_zdr}, {@code null} (a list or map: empty) when absent
      */
     public Boolean declaredZdr() {
         return get("declared_zdr", Json::bool);
@@ -64,7 +64,7 @@ public final class UpdatePrivateEndpointRequest extends JsonValue {
     /**
      * Replaces the whole pricing object: omitting `cache_read` or `cache_write` reverts that rate to the pricing strategy default.
      *
-     * @return JSON field {@code pricing}, or {@code null} when absent
+     * @return JSON field {@code pricing}, {@code null} (a list or map: empty) when absent
      */
     public PrivateEndpointPricing pricing() {
         return get("pricing", PrivateEndpointPricing::of);
@@ -73,7 +73,7 @@ public final class UpdatePrivateEndpointRequest extends JsonValue {
     /**
      * Only the fields present change; an omitted field keeps its stored value and `null` clears a limit or reverts a flag to the provider default.
      *
-     * @return JSON field {@code settings}, or {@code null} when absent
+     * @return JSON field {@code settings}, {@code null} (a list or map: empty) when absent
      */
     public UpdatePrivateEndpointSettingsRequest settings() {
         return get("settings", UpdatePrivateEndpointSettingsRequest::of);
@@ -82,7 +82,7 @@ public final class UpdatePrivateEndpointRequest extends JsonValue {
     /**
      * Model or deployment identifier sent to the upstream provider.
      *
-     * @return JSON field {@code upstream_model_id}, or {@code null} when absent
+     * @return JSON field {@code upstream_model_id}, {@code null} (a list or map: empty) when absent
      */
     public String upstreamModelId() {
         return get("upstream_model_id", Json::string);
@@ -121,6 +121,18 @@ public final class UpdatePrivateEndpointRequest extends JsonValue {
         /** Sets {@code declared_parameters}. Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. `tool_choice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it. */
         public Builder declaredParameters(String... values) {
             Json.put(json, "declared_parameters", java.util.Arrays.stream(values).map(PrivateEndpointDeclaredParameter::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code declared_parameters}. Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. `tool_choice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it. */
+        public Builder addDeclaredParameter(PrivateEndpointDeclaredParameter value) {
+            Json.add(json, "declared_parameters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code declared_parameters}. Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. `tool_choice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it. */
+        public Builder addDeclaredParameter(String value) {
+            Json.add(json, "declared_parameters", PrivateEndpointDeclaredParameter.of(value));
             return this;
         }
 
@@ -192,7 +204,7 @@ public final class UpdatePrivateEndpointRequest extends JsonValue {
 
         public UpdatePrivateEndpointRequest build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

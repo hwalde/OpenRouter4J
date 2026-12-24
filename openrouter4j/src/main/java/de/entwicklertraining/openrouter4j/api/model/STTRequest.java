@@ -22,13 +22,13 @@ public final class STTRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "input_audio") && Json.has(raw, "model") && raw != null;
     }
 
     /**
      * Label each word with the speaker who said it. Speaker labels are returned on the words array (speaker, speaker_label), so response_format must be "verbose_json" (a "json" request is rejected with a 400) and word timestamps are included even when timestamp_granularities omits "word". Only supported by some providers; the request is rejected with a 400 when the selected model cannot diarize. Providers may charge extra.
      *
-     * @return JSON field {@code diarize}, or {@code null} when absent
+     * @return JSON field {@code diarize}, {@code null} (a list or map: empty) when absent
      */
     public Boolean diarize() {
         return get("diarize", Json::bool);
@@ -37,7 +37,7 @@ public final class STTRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_audio}, or {@code null} when absent
+     * @return JSON field {@code input_audio}, {@code null} (a list or map: empty) when absent
      */
     public STTInputAudio inputAudio() {
         return get("input_audio", STTInputAudio::of);
@@ -46,16 +46,16 @@ public final class STTRequest extends JsonValue {
     /**
      * Domain terms, names, or phrases to bias recognition toward. Only supported by some providers; the request is rejected with a 400 when the selected model cannot use keyterms. Providers may cap the number of terms or characters per term and may charge extra.
      *
-     * @return JSON field {@code keyterms}, or {@code null} when absent
+     * @return JSON field {@code keyterms}, {@code null} (a list or map: empty) when absent
      */
     public List<String> keyterms() {
-        return get("keyterms", Json.list(Json::string));
+        return getList("keyterms", Json.list(Json::string));
     }
 
     /**
      * ISO-639-1 language code (e.g., "en", "ja"). Auto-detected if omitted.
      *
-     * @return JSON field {@code language}, or {@code null} when absent
+     * @return JSON field {@code language}, {@code null} (a list or map: empty) when absent
      */
     public String language() {
         return get("language", Json::string);
@@ -64,7 +64,7 @@ public final class STTRequest extends JsonValue {
     /**
      * STT model identifier
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -73,7 +73,7 @@ public final class STTRequest extends JsonValue {
     /**
      * Context to guide transcription, such as domain vocabulary or a previous segment. Honored by OpenAI (except gpt-4o-transcribe-diarize), Azure OpenAI, Groq, Together, Alibaba, and AssemblyAI endpoints with prompted pricing configured. Other providers ignore it; use keyterms for supported keyword boosting. Takes precedence over provider-specific prompt options, including when empty.
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public String prompt() {
         return get("prompt", Json::string);
@@ -82,7 +82,7 @@ public final class STTRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public STTRequestProvider provider() {
         return get("provider", STTRequestProvider::of);
@@ -91,7 +91,7 @@ public final class STTRequest extends JsonValue {
     /**
      * Output format. "json" (default) returns { text, usage }. "verbose_json" additionally returns task, language, duration, and segment-level timestamps; only supported by OpenAI-compatible providers.
      *
-     * @return JSON field {@code response_format}, or {@code null} when absent
+     * @return JSON field {@code response_format}, {@code null} (a list or map: empty) when absent
      */
     public String responseFormat() {
         return get("response_format", Json::string);
@@ -100,7 +100,7 @@ public final class STTRequest extends JsonValue {
     /**
      * A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
      *
-     * @return JSON field {@code session_id}, or {@code null} when absent
+     * @return JSON field {@code session_id}, {@code null} (a list or map: empty) when absent
      */
     public String sessionId() {
         return get("session_id", Json::string);
@@ -109,7 +109,7 @@ public final class STTRequest extends JsonValue {
     /**
      * Sampling temperature for transcription
      *
-     * @return JSON field {@code temperature}, or {@code null} when absent
+     * @return JSON field {@code temperature}, {@code null} (a list or map: empty) when absent
      */
     public Double temperature() {
         return get("temperature", Json::number);
@@ -118,16 +118,16 @@ public final class STTRequest extends JsonValue {
     /**
      * Timestamp detail levels to include when response_format is "verbose_json". "segment" returns segment-level timestamps; "word" additionally returns word-level timestamps in the words array. Ignored unless response_format is "verbose_json".
      *
-     * @return JSON field {@code timestamp_granularities}, or {@code null} when absent
+     * @return JSON field {@code timestamp_granularities}, {@code null} (a list or map: empty) when absent
      */
     public List<STTTimestampGranularity> timestampGranularities() {
-        return get("timestamp_granularities", Json.list(STTTimestampGranularity::of));
+        return getList("timestamp_granularities", Json.list(STTTimestampGranularity::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code trace}, or {@code null} when absent
+     * @return JSON field {@code trace}, {@code null} (a list or map: empty) when absent
      */
     public TraceConfig trace() {
         return get("trace", TraceConfig::of);
@@ -136,7 +136,7 @@ public final class STTRequest extends JsonValue {
     /**
      * A unique identifier representing your end-user. Forwarded to Broadcast and private logging as the end-user id; never sent to the provider.
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -193,6 +193,12 @@ public final class STTRequest extends JsonValue {
         /** Sets {@code keyterms}. Domain terms, names, or phrases to bias recognition toward. Only supported by some providers; the request is rejected with a 400 when the selected model cannot use keyterms. Providers may cap the number of terms or characters per term and may charge extra. */
         public Builder keyterms(String... values) {
             Json.put(json, "keyterms", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code keyterms}. Domain terms, names, or phrases to bias recognition toward. Only supported by some providers; the request is rejected with a 400 when the selected model cannot use keyterms. Providers may cap the number of terms or characters per term and may charge extra. */
+        public Builder addKeyterm(String value) {
+            Json.add(json, "keyterms", value);
             return this;
         }
 
@@ -268,6 +274,18 @@ public final class STTRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code timestamp_granularities}. Timestamp detail levels to include when response_format is "verbose_json". "segment" returns segment-level timestamps; "word" additionally returns word-level timestamps in the words array. Ignored unless response_format is "verbose_json". */
+        public Builder addTimestampGranularity(STTTimestampGranularity value) {
+            Json.add(json, "timestamp_granularities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code timestamp_granularities}. Timestamp detail levels to include when response_format is "verbose_json". "segment" returns segment-level timestamps; "word" additionally returns word-level timestamps in the words array. Ignored unless response_format is "verbose_json". */
+        public Builder addTimestampGranularity(String value) {
+            Json.add(json, "timestamp_granularities", STTTimestampGranularity.of(value));
+            return this;
+        }
+
         /** Sets {@code trace}.  */
         public Builder trace(TraceConfig value) {
             Json.put(json, "trace", value);
@@ -298,7 +316,7 @@ public final class STTRequest extends JsonValue {
 
             Json.require(json, "model");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

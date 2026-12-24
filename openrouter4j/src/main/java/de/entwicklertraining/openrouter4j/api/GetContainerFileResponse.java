@@ -25,7 +25,7 @@ public final class GetContainerFileResponse extends OpenRouterResponse<GetContai
     /**
      * File size in bytes.
      *
-     * @return JSON field {@code bytes}, or {@code null} when absent
+     * @return JSON field {@code bytes}, {@code null} (a list or map: empty) when absent
      */
     public Long bytes() {
         return Json.get(json, "bytes", Json::integer);
@@ -34,7 +34,7 @@ public final class GetContainerFileResponse extends OpenRouterResponse<GetContai
     /**
      * The container the file belongs to — echoes the `container_id` path parameter (OpenAI field name).
      *
-     * @return JSON field {@code container_id}, or {@code null} when absent
+     * @return JSON field {@code container_id}, {@code null} (a list or map: empty) when absent
      */
     public String containerId() {
         return Json.get(json, "container_id", Json::string);
@@ -43,7 +43,7 @@ public final class GetContainerFileResponse extends OpenRouterResponse<GetContai
     /**
      * Unix timestamp (seconds) when the file was last synced.
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public Long createdAt() {
         return Json.get(json, "created_at", Json::integer);
@@ -52,7 +52,7 @@ public final class GetContainerFileResponse extends OpenRouterResponse<GetContai
     /**
      * Container file id: `cfile_` + base64url of the file path.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return Json.get(json, "id", Json::string);
@@ -61,7 +61,7 @@ public final class GetContainerFileResponse extends OpenRouterResponse<GetContai
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return Json.get(json, "object", Json::string);
@@ -70,7 +70,7 @@ public final class GetContainerFileResponse extends OpenRouterResponse<GetContai
     /**
      * Container-relative file path.
      *
-     * @return JSON field {@code path}, or {@code null} when absent
+     * @return JSON field {@code path}, {@code null} (a list or map: empty) when absent
      */
     public String path() {
         return Json.get(json, "path", Json::string);
@@ -79,7 +79,7 @@ public final class GetContainerFileResponse extends OpenRouterResponse<GetContai
     /**
      * Container files are always produced by the assistant sandbox.
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public String source() {
         return Json.get(json, "source", Json::string);

@@ -194,4 +194,84 @@ public final class ObservabilityDestination extends JsonValue {
     public ObservabilityWebhookDestination asObservabilityWebhookDestination() {
         return Json.<ObservabilityWebhookDestination>as(raw(), ObservabilityWebhookDestination::matches, ObservabilityWebhookDestination::of);
     }
+
+    /** @return JSON field {@code api_key_hashes}, which every form has, or {@code null} when absent */
+    public List<String> apiKeyHashes() {
+        return getList("api_key_hashes", Json.list(Json::string));
+    }
+
+    /** @return JSON field {@code broadcast_generation_cost}, which every form has, or {@code null} when absent */
+    public Boolean broadcastGenerationCost() {
+        return get("broadcast_generation_cost", Json::bool);
+    }
+
+    /** @return JSON field {@code broadcast_generation_cost_allocation}, which every form has, or {@code null} when absent */
+    public Boolean broadcastGenerationCostAllocation() {
+        return get("broadcast_generation_cost_allocation", Json::bool);
+    }
+
+    /** @return JSON field {@code broadcast_generation_identity}, which every form has, or {@code null} when absent */
+    public Boolean broadcastGenerationIdentity() {
+        return get("broadcast_generation_identity", Json::bool);
+    }
+
+    /** @return JSON field {@code broadcast_generation_request_context}, which every form has, or {@code null} when absent */
+    public Boolean broadcastGenerationRequestContext() {
+        return get("broadcast_generation_request_context", Json::bool);
+    }
+
+    /** @return JSON field {@code created_at}, which every form has, or {@code null} when absent */
+    public String createdAt() {
+        return get("created_at", Json::string);
+    }
+
+    /** @return JSON field {@code enabled}, which every form has, or {@code null} when absent */
+    public Boolean enabled() {
+        return get("enabled", Json::bool);
+    }
+
+    /** @return JSON field {@code filter_rules}, which every form has, or {@code null} when absent */
+    public ObservabilityFilterRulesConfig filterRules() {
+        return get("filter_rules", ObservabilityFilterRulesConfig::of);
+    }
+
+    /** @return JSON field {@code id}, which every form has, or {@code null} when absent */
+    public String id() {
+        return get("id", Json::string);
+    }
+
+    /** @return JSON field {@code name}, which every form has, or {@code null} when absent */
+    public String name() {
+        return get("name", Json::string);
+    }
+
+    /** @return JSON field {@code privacy_mode}, which every form has, or {@code null} when absent */
+    public Boolean privacyMode() {
+        return get("privacy_mode", Json::bool);
+    }
+
+    /** @return JSON field {@code regions}, which every form has, or {@code null} when absent */
+    public List<ObservabilityDataRegion> regions() {
+        return getList("regions", Json.list(ObservabilityDataRegion::of));
+    }
+
+    /** @return JSON field {@code sampling_rate}, which every form has, or {@code null} when absent */
+    public Double samplingRate() {
+        return get("sampling_rate", Json::number);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
+
+    /** @return JSON field {@code updated_at}, which every form has, or {@code null} when absent */
+    public String updatedAt() {
+        return get("updated_at", Json::string);
+    }
+
+    /** @return JSON field {@code workspace_id}, which every form has, or {@code null} when absent */
+    public String workspaceId() {
+        return get("workspace_id", Json::string);
+    }
 }

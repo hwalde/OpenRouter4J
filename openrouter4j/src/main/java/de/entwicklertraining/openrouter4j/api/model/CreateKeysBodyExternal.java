@@ -22,13 +22,13 @@ public final class CreateKeysBodyExternal extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "user") && raw != null;
     }
 
     /**
      * Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it.
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -62,7 +62,7 @@ public final class CreateKeysBodyExternal extends JsonValue {
 
             Json.require(json, "user");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

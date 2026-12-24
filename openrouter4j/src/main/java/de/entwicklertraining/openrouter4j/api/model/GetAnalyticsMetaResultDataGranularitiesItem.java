@@ -22,13 +22,13 @@ public final class GetAnalyticsMetaResultDataGranularitiesItem extends JsonValue
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "display_label") && Json.has(raw, "name") && raw != null;
     }
 
     /**
      * Human-readable label
      *
-     * @return JSON field {@code display_label}, or {@code null} when absent
+     * @return JSON field {@code display_label}, {@code null} (a list or map: empty) when absent
      */
     public String displayLabel() {
         return get("display_label", Json::string);
@@ -37,7 +37,7 @@ public final class GetAnalyticsMetaResultDataGranularitiesItem extends JsonValue
     /**
      * Granularity identifier
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -79,7 +79,7 @@ public final class GetAnalyticsMetaResultDataGranularitiesItem extends JsonValue
 
             Json.require(json, "name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

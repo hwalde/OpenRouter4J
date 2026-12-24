@@ -22,13 +22,13 @@ public final class AnthropicContainerSkill extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.is(raw, "type", "anthropic", "custom") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code skill_id}, or {@code null} when absent
+     * @return JSON field {@code skill_id}, {@code null} (a list or map: empty) when absent
      */
     public String skillId() {
         return get("skill_id", Json::string);
@@ -37,7 +37,7 @@ public final class AnthropicContainerSkill extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -46,7 +46,7 @@ public final class AnthropicContainerSkill extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code version}, or {@code null} when absent
+     * @return JSON field {@code version}, {@code null} (a list or map: empty) when absent
      */
     public String version() {
         return get("version", Json::string);
@@ -96,7 +96,7 @@ public final class AnthropicContainerSkill extends JsonValue {
 
             Json.require(json, "version");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

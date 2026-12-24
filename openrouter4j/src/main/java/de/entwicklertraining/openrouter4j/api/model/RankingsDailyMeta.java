@@ -28,7 +28,7 @@ public final class RankingsDailyMeta extends JsonValue {
     /**
      * ISO-8601 timestamp of when the response was generated. Reflects data-freshness because the underlying materialized view continuously ingests upstream events.
      *
-     * @return JSON field {@code as_of}, or {@code null} when absent
+     * @return JSON field {@code as_of}, {@code null} (a list or map: empty) when absent
      */
     public String asOf() {
         return get("as_of", Json::string);
@@ -37,7 +37,7 @@ public final class RankingsDailyMeta extends JsonValue {
     /**
      * Resolved end of the date window (UTC, inclusive).
      *
-     * @return JSON field {@code end_date}, or {@code null} when absent
+     * @return JSON field {@code end_date}, {@code null} (a list or map: empty) when absent
      */
     public String endDate() {
         return get("end_date", Json::string);
@@ -46,7 +46,7 @@ public final class RankingsDailyMeta extends JsonValue {
     /**
      * Resolved start of the date window (UTC, inclusive).
      *
-     * @return JSON field {@code start_date}, or {@code null} when absent
+     * @return JSON field {@code start_date}, {@code null} (a list or map: empty) when absent
      */
     public String startDate() {
         return get("start_date", Json::string);
@@ -55,7 +55,7 @@ public final class RankingsDailyMeta extends JsonValue {
     /**
      * Dataset version. Field names and grain are stable for the life of `v1`.
      *
-     * @return JSON field {@code version}, or {@code null} when absent
+     * @return JSON field {@code version}, {@code null} (a list or map: empty) when absent
      */
     public String version() {
         return get("version", Json::string);
@@ -114,7 +114,7 @@ public final class RankingsDailyMeta extends JsonValue {
 
             Json.require(json, "version");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

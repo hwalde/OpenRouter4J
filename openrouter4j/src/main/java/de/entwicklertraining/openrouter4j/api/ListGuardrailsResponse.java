@@ -25,16 +25,16 @@ public final class ListGuardrailsResponse extends OpenRouterResponse<ListGuardra
     /**
      * List of guardrails
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<Guardrail> data() {
-        return Json.get(json, "data", Json.list(Guardrail::of));
+        return Json.getList(json, "data", Json.list(Guardrail::of));
     }
 
     /**
      * Total number of guardrails
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return Json.get(json, "total_count", Json::integer);

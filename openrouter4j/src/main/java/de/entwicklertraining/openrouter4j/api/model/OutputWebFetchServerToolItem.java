@@ -28,7 +28,7 @@ public final class OutputWebFetchServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public String content() {
         return get("content", Json::string);
@@ -37,7 +37,7 @@ public final class OutputWebFetchServerToolItem extends JsonValue {
     /**
      * The error message if the fetch failed.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -46,7 +46,7 @@ public final class OutputWebFetchServerToolItem extends JsonValue {
     /**
      * The HTTP status code returned by the upstream URL fetch.
      *
-     * @return JSON field {@code httpStatus}, or {@code null} when absent
+     * @return JSON field {@code httpStatus}, {@code null} (a list or map: empty) when absent
      */
     public Long httpStatus() {
         return get("httpStatus", Json::integer);
@@ -55,7 +55,7 @@ public final class OutputWebFetchServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class OutputWebFetchServerToolItem extends JsonValue {
     /**
      * The time the content was fetched, as an ISO 8601 timestamp.
      *
-     * @return JSON field {@code retrieved_at}, or {@code null} when absent
+     * @return JSON field {@code retrieved_at}, {@code null} (a list or map: empty) when absent
      */
     public String retrievedAt() {
         return get("retrieved_at", Json::string);
@@ -73,7 +73,7 @@ public final class OutputWebFetchServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public ToolCallStatus status() {
         return get("status", ToolCallStatus::of);
@@ -82,7 +82,7 @@ public final class OutputWebFetchServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code title}, or {@code null} when absent
+     * @return JSON field {@code title}, {@code null} (a list or map: empty) when absent
      */
     public String title() {
         return get("title", Json::string);
@@ -91,7 +91,7 @@ public final class OutputWebFetchServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -100,7 +100,7 @@ public final class OutputWebFetchServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -197,7 +197,7 @@ public final class OutputWebFetchServerToolItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -83,6 +83,12 @@ public final class UpdateCapacityPolicyRequest extends OpenRouterRequest<UpdateC
             return this;
         }
 
+        /** Adds one entry to {@code api_key_hashes}. Complete new list of assigned API keys. Send together with `member_ids`, or omit both to keep the stored assignments. */
+        public Builder addApiKeyHash(String value) {
+            Json.add(json, "api_key_hashes", value);
+            return this;
+        }
+
         /** Sets {@code config}.  */
         public Builder config(GuardrailCapacityPolicyAuthoringConfig value) {
             Json.put(json, "config", value);
@@ -119,6 +125,12 @@ public final class UpdateCapacityPolicyRequest extends OpenRouterRequest<UpdateC
             return this;
         }
 
+        /** Adds one entry to {@code member_ids}. Complete new list of assigned members. Send together with `api_key_hashes`, or omit both to keep the stored assignments. */
+        public Builder addMemberId(String value) {
+            Json.add(json, "member_ids", value);
+            return this;
+        }
+
         /** Sets {@code name}. Policy name */
         public Builder name(String value) {
             Json.put(json, "name", value);
@@ -137,6 +149,12 @@ public final class UpdateCapacityPolicyRequest extends OpenRouterRequest<UpdateC
             return this;
         }
 
+        /** Adds one entry to {@code opted_out_api_key_hashes}. API key hashes */
+        public Builder addOptedOutApiKeyHash(String value) {
+            Json.add(json, "opted_out_api_key_hashes", value);
+            return this;
+        }
+
         /** Sets {@code opted_out_member_ids}. Organization member user IDs */
         public Builder optedOutMemberIds(List<String> value) {
             Json.put(json, "opted_out_member_ids", value);
@@ -146,6 +164,12 @@ public final class UpdateCapacityPolicyRequest extends OpenRouterRequest<UpdateC
         /** Sets {@code opted_out_member_ids}. Organization member user IDs */
         public Builder optedOutMemberIds(String... values) {
             Json.put(json, "opted_out_member_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code opted_out_member_ids}. Organization member user IDs */
+        public Builder addOptedOutMemberId(String value) {
+            Json.add(json, "opted_out_member_ids", value);
             return this;
         }
 

@@ -28,7 +28,7 @@ public final class ModelInputModalityV2AudioSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code formats}, or {@code null} when absent
+     * @return JSON field {@code formats}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2AudioSupportedInputsFormats formats() {
         return get("formats", ModelInputModalityV2AudioSupportedInputsFormats::of);
@@ -37,7 +37,7 @@ public final class ModelInputModalityV2AudioSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_content_size_bytes}, or {@code null} when absent
+     * @return JSON field {@code max_content_size_bytes}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2AudioSupportedInputsMaxContentSizeBytes maxContentSizeBytes() {
         return get("max_content_size_bytes", ModelInputModalityV2AudioSupportedInputsMaxContentSizeBytes::of);
@@ -46,7 +46,7 @@ public final class ModelInputModalityV2AudioSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_duration_seconds}, or {@code null} when absent
+     * @return JSON field {@code max_duration_seconds}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2AudioSupportedInputsMaxDurationSeconds maxDurationSeconds() {
         return get("max_duration_seconds", ModelInputModalityV2AudioSupportedInputsMaxDurationSeconds::of);
@@ -55,7 +55,7 @@ public final class ModelInputModalityV2AudioSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sources}, or {@code null} when absent
+     * @return JSON field {@code sources}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2AudioSupportedInputsSources sources() {
         return get("sources", ModelInputModalityV2AudioSupportedInputsSources::of);
@@ -129,7 +129,7 @@ public final class ModelInputModalityV2AudioSupportedInputs extends JsonValue {
 
         public ModelInputModalityV2AudioSupportedInputs build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

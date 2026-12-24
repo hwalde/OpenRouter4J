@@ -1,9 +1,10 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.OpenRouterTraceConfig;
-import de.entwicklertraining.openrouter4j.rerank.OpenRouterRerankResponse;
-import de.entwicklertraining.openrouter4j.rerank.OpenRouterRerankResult;
+import de.entwicklertraining.openrouter4j.api.CreateRerankResponse;
+import de.entwicklertraining.openrouter4j.api.model.CreateRerankBodyDocumentsItem;
+import de.entwicklertraining.openrouter4j.api.model.CreateRerankBodyDocumentsItemObject;
+import de.entwicklertraining.openrouter4j.api.model.CreateRerankResultResultsItem;
 
 /**
  * Demonstrates POST /rerank - reranking documents against a query by
@@ -15,25 +16,33 @@ public class OpenRouterRerankExample {
     public static void main(String[] args) {
         OpenRouterClient client = new OpenRouterClient();
 
-        OpenRouterRerankResponse response = client.rerank()
+        CreateRerankResponse response = client.rerank()
                 .model("cohere/rerank-v3.5")
                 .query("What is the capital of France?")
-                .addDocument("Paris is the capital of France.")
-                .addDocument("Berlin is the capital of Germany.")
-                .addDocument("The Eiffel Tower is in Paris.", "https://example.com/eiffel-tower.png")
+                // Plain strings alone are just .documents("A", "B"); a
+                // document that carries an image uses the typed form.
+                .documents(
+                        CreateRerankBodyDocumentsItem.of("Paris is the capital of France."),
+                        CreateRerankBodyDocumentsItem.of("Berlin is the capital of Germany."),
+                        CreateRerankBodyDocumentsItem.of(CreateRerankBodyDocumentsItemObject.builder()
+                                .text("The Eiffel Tower is in Paris.")
+                                .image("https://example.com/eiffel-tower.png")
+                                .build()))
                 .topN(2)
                 // Observability: end-user id and broadcast trace metadata.
                 .user("end-user-42")
-                .trace(OpenRouterTraceConfig.builder().traceId("rerank-jobs").build())
+                .trace(t -> t.traceId("rerank-jobs"))
                 .execute();
 
         System.out.println("Model:        " + response.model());
         System.out.println("Provider:     " + response.provider());
-        System.out.println("Search units: " + response.searchUnits());
-        for (OpenRouterRerankResult result : response.results()) {
+        if (response.usage() != null) {
+            System.out.println("Search units: " + response.usage().searchUnits());
+        }
+        for (CreateRerankResultResultsItem result : response.results()) {
             System.out.println("index=" + result.index()
                     + " score=" + result.relevanceScore()
-                    + " text=" + result.documentText());
+                    + " text=" + result.document().text());
         }
     }
 }

@@ -28,7 +28,7 @@ public final class ChatToolMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public ChatToolMessageContent content() {
         return get("content", ChatToolMessageContent::of);
@@ -37,7 +37,7 @@ public final class ChatToolMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -46,7 +46,7 @@ public final class ChatToolMessage extends JsonValue {
     /**
      * ID of the assistant message tool call this message responds to
      *
-     * @return JSON field {@code tool_call_id}, or {@code null} when absent
+     * @return JSON field {@code tool_call_id}, {@code null} (a list or map: empty) when absent
      */
     public String toolCallId() {
         return get("tool_call_id", Json::string);
@@ -115,7 +115,7 @@ public final class ChatToolMessage extends JsonValue {
 
             Json.require(json, "tool_call_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

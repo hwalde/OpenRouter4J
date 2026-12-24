@@ -28,7 +28,7 @@ public final class ToolSearchServerToolConfig extends JsonValue {
     /**
      * Maximum tools returned by one search. Defaults to 5.
      *
-     * @return JSON field {@code max_results}, or {@code null} when absent
+     * @return JSON field {@code max_results}, {@code null} (a list or map: empty) when absent
      */
     public Long maxResults() {
         return get("max_results", Json::integer);
@@ -66,7 +66,7 @@ public final class ToolSearchServerToolConfig extends JsonValue {
 
         public ToolSearchServerToolConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

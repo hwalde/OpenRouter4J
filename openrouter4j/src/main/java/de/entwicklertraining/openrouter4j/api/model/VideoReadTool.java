@@ -28,7 +28,7 @@ public final class VideoReadTool extends JsonValue {
     /**
      * Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them.
      *
-     * @return JSON field {@code execution}, or {@code null} when absent
+     * @return JSON field {@code execution}, {@code null} (a list or map: empty) when absent
      */
     public String execution() {
         return get("execution", Json::string);
@@ -37,7 +37,7 @@ public final class VideoReadTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -81,7 +81,7 @@ public final class VideoReadTool extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class AnthropicWebSearchResultBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code encrypted_content}, or {@code null} when absent
+     * @return JSON field {@code encrypted_content}, {@code null} (a list or map: empty) when absent
      */
     public String encryptedContent() {
         return get("encrypted_content", Json::string);
@@ -37,7 +37,7 @@ public final class AnthropicWebSearchResultBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code page_age}, or {@code null} when absent
+     * @return JSON field {@code page_age}, {@code null} (a list or map: empty) when absent
      */
     public String pageAge() {
         return get("page_age", Json::string);
@@ -46,7 +46,7 @@ public final class AnthropicWebSearchResultBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code title}, or {@code null} when absent
+     * @return JSON field {@code title}, {@code null} (a list or map: empty) when absent
      */
     public String title() {
         return get("title", Json::string);
@@ -55,7 +55,7 @@ public final class AnthropicWebSearchResultBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -64,7 +64,7 @@ public final class AnthropicWebSearchResultBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -135,7 +135,7 @@ public final class AnthropicWebSearchResultBlockParam extends JsonValue {
 
             Json.require(json, "url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,22 +22,22 @@ public final class OutputShellServerToolItemAction extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "commands") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code commands}, or {@code null} when absent
+     * @return JSON field {@code commands}, {@code null} (a list or map: empty) when absent
      */
     public List<String> commands() {
-        return get("commands", Json.list(Json::string));
+        return getList("commands", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code max_output_length}, or {@code null} when absent
+     * @return JSON field {@code max_output_length}, {@code null} (a list or map: empty) when absent
      */
     public Long maxOutputLength() {
         return get("max_output_length", Json::integer);
@@ -46,7 +46,7 @@ public final class OutputShellServerToolItemAction extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code timeout_ms}, or {@code null} when absent
+     * @return JSON field {@code timeout_ms}, {@code null} (a list or map: empty) when absent
      */
     public Long timeoutMs() {
         return get("timeout_ms", Json::integer);
@@ -73,6 +73,12 @@ public final class OutputShellServerToolItemAction extends JsonValue {
         /** Sets {@code commands}.  */
         public Builder commands(String... values) {
             Json.put(json, "commands", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code commands}.  */
+        public Builder addCommand(String value) {
+            Json.add(json, "commands", value);
             return this;
         }
 
@@ -122,7 +128,7 @@ public final class OutputShellServerToolItemAction extends JsonValue {
 
             Json.require(json, "commands");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class ChatUsagePromptTokensDetails extends JsonValue {
     /**
      * Audio input tokens
      *
-     * @return JSON field {@code audio_tokens}, or {@code null} when absent
+     * @return JSON field {@code audio_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long audioTokens() {
         return get("audio_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class ChatUsagePromptTokensDetails extends JsonValue {
     /**
      * Tokens written to cache. Only returned for models with explicit caching and cache write pricing.
      *
-     * @return JSON field {@code cache_write_tokens}, or {@code null} when absent
+     * @return JSON field {@code cache_write_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long cacheWriteTokens() {
         return get("cache_write_tokens", Json::integer);
@@ -46,7 +46,7 @@ public final class ChatUsagePromptTokensDetails extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_write_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code cache_write_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public CacheWriteTokensDetails cacheWriteTokensDetails() {
         return get("cache_write_tokens_details", CacheWriteTokensDetails::of);
@@ -55,7 +55,7 @@ public final class ChatUsagePromptTokensDetails extends JsonValue {
     /**
      * Cached prompt tokens
      *
-     * @return JSON field {@code cached_tokens}, or {@code null} when absent
+     * @return JSON field {@code cached_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long cachedTokens() {
         return get("cached_tokens", Json::integer);
@@ -64,7 +64,7 @@ public final class ChatUsagePromptTokensDetails extends JsonValue {
     /**
      * Video input tokens
      *
-     * @return JSON field {@code video_tokens}, or {@code null} when absent
+     * @return JSON field {@code video_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long videoTokens() {
         return get("video_tokens", Json::integer);
@@ -156,7 +156,7 @@ public final class ChatUsagePromptTokensDetails extends JsonValue {
 
         public ChatUsagePromptTokensDetails build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

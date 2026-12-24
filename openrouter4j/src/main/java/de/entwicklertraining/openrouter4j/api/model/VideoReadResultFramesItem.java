@@ -22,13 +22,13 @@ public final class VideoReadResultFramesItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "image_url") && Json.has(raw, "timestamp_seconds") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code image_url}, or {@code null} when absent
+     * @return JSON field {@code image_url}, {@code null} (a list or map: empty) when absent
      */
     public String imageUrl() {
         return get("image_url", Json::string);
@@ -37,7 +37,7 @@ public final class VideoReadResultFramesItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code timestamp_seconds}, or {@code null} when absent
+     * @return JSON field {@code timestamp_seconds}, {@code null} (a list or map: empty) when absent
      */
     public Double timestampSeconds() {
         return get("timestamp_seconds", Json::number);
@@ -85,7 +85,7 @@ public final class VideoReadResultFramesItem extends JsonValue {
 
             Json.require(json, "timestamp_seconds");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

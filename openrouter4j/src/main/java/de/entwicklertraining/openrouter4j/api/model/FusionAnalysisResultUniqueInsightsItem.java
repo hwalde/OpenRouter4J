@@ -22,13 +22,13 @@ public final class FusionAnalysisResultUniqueInsightsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "insight") && Json.has(raw, "model") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code insight}, or {@code null} when absent
+     * @return JSON field {@code insight}, {@code null} (a list or map: empty) when absent
      */
     public String insight() {
         return get("insight", Json::string);
@@ -37,7 +37,7 @@ public final class FusionAnalysisResultUniqueInsightsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -79,7 +79,7 @@ public final class FusionAnalysisResultUniqueInsightsItem extends JsonValue {
 
             Json.require(json, "model");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

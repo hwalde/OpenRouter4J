@@ -25,16 +25,16 @@ public final class ListToolsResponse extends OpenRouterResponse<ListToolsRequest
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ServerTool> data() {
-        return Json.get(json, "data", Json.list(ServerTool::of));
+        return Json.getList(json, "data", Json.list(ServerTool::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code links}, or {@code null} when absent
+     * @return JSON field {@code links}, {@code null} (a list or map: empty) when absent
      */
     public ListToolsResponseLinks links() {
         return Json.get(json, "links", ListToolsResponseLinks::of);
@@ -43,7 +43,7 @@ public final class ListToolsResponse extends OpenRouterResponse<ListToolsRequest
     /**
      * Total number of tools
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return Json.get(json, "total_count", Json::integer);

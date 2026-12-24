@@ -22,22 +22,22 @@ public final class VaultRoutingTableGoogle extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "accounts") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code accounts}, or {@code null} when absent
+     * @return JSON field {@code accounts}, {@code null} (a list or map: empty) when absent
      */
     public List<VaultRoutingTableGoogleAccountsItem> accounts() {
-        return get("accounts", Json.list(VaultRoutingTableGoogleAccountsItem::of));
+        return getList("accounts", Json.list(VaultRoutingTableGoogleAccountsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code can_suggest_link}, or {@code null} when absent
+     * @return JSON field {@code can_suggest_link}, {@code null} (a list or map: empty) when absent
      */
     public Boolean canSuggestLink() {
         return get("can_suggest_link", Json::bool);
@@ -67,6 +67,18 @@ public final class VaultRoutingTableGoogle extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code accounts}.  */
+        public Builder addAccount(VaultRoutingTableGoogleAccountsItem value) {
+            Json.add(json, "accounts", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code accounts}.  */
+        public Builder addAccount(UnaryOperator<VaultRoutingTableGoogleAccountsItem.Builder> spec) {
+            Json.add(json, "accounts", spec.apply(VaultRoutingTableGoogleAccountsItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code can_suggest_link}.  */
         public Builder canSuggestLink(Boolean value) {
             Json.put(json, "can_suggest_link", value);
@@ -89,7 +101,7 @@ public final class VaultRoutingTableGoogle extends JsonValue {
 
             Json.require(json, "accounts");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

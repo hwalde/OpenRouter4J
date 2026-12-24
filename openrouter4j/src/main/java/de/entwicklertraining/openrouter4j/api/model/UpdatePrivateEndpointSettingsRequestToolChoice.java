@@ -28,7 +28,7 @@ public final class UpdatePrivateEndpointSettingsRequestToolChoice extends JsonVa
     /**
      * Accepts `tool_choice: "auto"`.
      *
-     * @return JSON field {@code auto}, or {@code null} when absent
+     * @return JSON field {@code auto}, {@code null} (a list or map: empty) when absent
      */
     public Boolean auto() {
         return get("auto", Json::bool);
@@ -37,7 +37,7 @@ public final class UpdatePrivateEndpointSettingsRequestToolChoice extends JsonVa
     /**
      * Accepts a named function in `tool_choice`.
      *
-     * @return JSON field {@code function}, or {@code null} when absent
+     * @return JSON field {@code function}, {@code null} (a list or map: empty) when absent
      */
     public Boolean function() {
         return get("function", Json::bool);
@@ -46,7 +46,7 @@ public final class UpdatePrivateEndpointSettingsRequestToolChoice extends JsonVa
     /**
      * Accepts `tool_choice: "none"`.
      *
-     * @return JSON field {@code none}, or {@code null} when absent
+     * @return JSON field {@code none}, {@code null} (a list or map: empty) when absent
      */
     public Boolean none() {
         return get("none", Json::bool);
@@ -55,7 +55,7 @@ public final class UpdatePrivateEndpointSettingsRequestToolChoice extends JsonVa
     /**
      * Accepts `tool_choice: "required"`.
      *
-     * @return JSON field {@code required}, or {@code null} when absent
+     * @return JSON field {@code required}, {@code null} (a list or map: empty) when absent
      */
     public Boolean required() {
         return get("required", Json::bool);
@@ -129,7 +129,7 @@ public final class UpdatePrivateEndpointSettingsRequestToolChoice extends JsonVa
 
         public UpdatePrivateEndpointSettingsRequestToolChoice build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

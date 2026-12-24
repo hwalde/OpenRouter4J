@@ -25,7 +25,7 @@ public final class ExchangeAuthCodeForAPIKeyResponse extends OpenRouterResponse<
     /**
      * The API key to use for OpenRouter requests
      *
-     * @return JSON field {@code key}, or {@code null} when absent
+     * @return JSON field {@code key}, {@code null} (a list or map: empty) when absent
      */
     public String key() {
         return Json.get(json, "key", Json::string);
@@ -34,7 +34,7 @@ public final class ExchangeAuthCodeForAPIKeyResponse extends OpenRouterResponse<
     /**
      * User ID associated with the API key
      *
-     * @return JSON field {@code user_id}, or {@code null} when absent
+     * @return JSON field {@code user_id}, {@code null} (a list or map: empty) when absent
      */
     public String userId() {
         return Json.get(json, "user_id", Json::string);

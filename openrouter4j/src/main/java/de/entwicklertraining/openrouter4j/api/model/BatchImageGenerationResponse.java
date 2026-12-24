@@ -22,13 +22,13 @@ public final class BatchImageGenerationResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created") && Json.has(raw, "data") && Json.has(raw, "expires_at") && raw != null;
     }
 
     /**
      * Unix timestamp (seconds) when the image was generated
      *
-     * @return JSON field {@code created}, or {@code null} when absent
+     * @return JSON field {@code created}, {@code null} (a list or map: empty) when absent
      */
     public Long created() {
         return get("created", Json::integer);
@@ -37,16 +37,16 @@ public final class BatchImageGenerationResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchImageGenerationImage> data() {
-        return get("data", Json.list(BatchImageGenerationImage::of));
+        return getList("data", Json.list(BatchImageGenerationImage::of));
     }
 
     /**
      * Unix timestamp (seconds) when the image URLs in `data` stop working. Download the images before then.
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public Long expiresAt() {
         return get("expires_at", Json::integer);
@@ -55,7 +55,7 @@ public final class BatchImageGenerationResponse extends JsonValue {
     /**
      * Generation ID of this request. Look up its cost and details with `GET /api/v1/generation?id=&lt;id&gt;`.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,16 +64,16 @@ public final class BatchImageGenerationResponse extends JsonValue {
     /**
      * Images the provider returned without usable image data. Present only when some images of the request are missing; `data` lists the rest.
      *
-     * @return JSON field {@code missing_images}, or {@code null} when absent
+     * @return JSON field {@code missing_images}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchImageGenerationMissingImage> missingImages() {
-        return get("missing_images", Json.list(BatchImageGenerationMissingImage::of));
+        return getList("missing_images", Json.list(BatchImageGenerationMissingImage::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationUsage usage() {
         return get("usage", ImageGenerationUsage::of);
@@ -115,6 +115,18 @@ public final class BatchImageGenerationResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(BatchImageGenerationImage value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnaryOperator<BatchImageGenerationImage.Builder> spec) {
+            Json.add(json, "data", spec.apply(BatchImageGenerationImage.builder()).build());
+            return this;
+        }
+
         /** Sets {@code expires_at}. Unix timestamp (seconds) when the image URLs in `data` stop working. Download the images before then. */
         public Builder expiresAt(Long value) {
             Json.put(json, "expires_at", value);
@@ -145,6 +157,18 @@ public final class BatchImageGenerationResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code missing_images}. Images the provider returned without usable image data. Present only when some images of the request are missing; `data` lists the rest. */
+        public Builder addMissingImage(BatchImageGenerationMissingImage value) {
+            Json.add(json, "missing_images", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code missing_images}. Images the provider returned without usable image data. Present only when some images of the request are missing; `data` lists the rest. */
+        public Builder addMissingImage(UnaryOperator<BatchImageGenerationMissingImage.Builder> spec) {
+            Json.add(json, "missing_images", spec.apply(BatchImageGenerationMissingImage.builder()).build());
+            return this;
+        }
+
         /** Sets {@code usage}.  */
         public Builder usage(ImageGenerationUsage value) {
             Json.put(json, "usage", value);
@@ -171,7 +195,7 @@ public final class BatchImageGenerationResponse extends JsonValue {
 
             Json.require(json, "expires_at");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

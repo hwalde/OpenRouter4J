@@ -165,6 +165,18 @@ public final class CreateKeysRequest extends OpenRouterRequest<CreateKeysRespons
             return this;
         }
 
+        /** Adds one entry to {@code tags}. Custom key-value tags for the API key (at most 5, each tag key at most once). Keys are 1-32 characters of letters, numbers, spaces and - _ . /; the optional value is 1-64 characters and may also contain ':'. Matching is case-insensitive. Your plan limits how many distinct tag keys your account uses and how many distinct values each key has. */
+        public Builder addTag(CreateKeysBodyTagsItem value) {
+            Json.add(json, "tags", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tags}. Custom key-value tags for the API key (at most 5, each tag key at most once). Keys are 1-32 characters of letters, numbers, spaces and - _ . /; the optional value is 1-64 characters and may also contain ':'. Matching is case-insensitive. Your plan limits how many distinct tag keys your account uses and how many distinct values each key has. */
+        public Builder addTag(UnaryOperator<CreateKeysBodyTagsItem.Builder> spec) {
+            Json.add(json, "tags", spec.apply(CreateKeysBodyTagsItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code workspace_id}. The workspace to create the API key in. Defaults to the default workspace for an organization-scoped management key, or to the management key's own workspace for a workspace-scoped one, which cannot create keys elsewhere. */
         public Builder workspaceId(String value) {
             Json.put(json, "workspace_id", value);

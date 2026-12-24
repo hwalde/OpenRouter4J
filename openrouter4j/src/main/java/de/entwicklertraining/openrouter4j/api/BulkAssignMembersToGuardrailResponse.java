@@ -25,7 +25,7 @@ public final class BulkAssignMembersToGuardrailResponse extends OpenRouterRespon
     /**
      * Number of members successfully assigned
      *
-     * @return JSON field {@code assigned_count}, or {@code null} when absent
+     * @return JSON field {@code assigned_count}, {@code null} (a list or map: empty) when absent
      */
     public Long assignedCount() {
         return Json.get(json, "assigned_count", Json::integer);

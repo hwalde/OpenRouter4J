@@ -28,7 +28,7 @@ public final class StopServerToolsWhenMaxCost extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_cost_in_dollars}, or {@code null} when absent
+     * @return JSON field {@code max_cost_in_dollars}, {@code null} (a list or map: empty) when absent
      */
     public Double maxCostInDollars() {
         return get("max_cost_in_dollars", Json::number);
@@ -37,7 +37,7 @@ public final class StopServerToolsWhenMaxCost extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -86,7 +86,7 @@ public final class StopServerToolsWhenMaxCost extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

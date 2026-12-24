@@ -28,7 +28,7 @@ public final class TokenExchangeResponse extends JsonValue {
     /**
      * A short-lived JWT to send as `Authorization: Bearer` to the inference API.
      *
-     * @return JSON field {@code access_token}, or {@code null} when absent
+     * @return JSON field {@code access_token}, {@code null} (a list or map: empty) when absent
      */
     public String accessToken() {
         return get("access_token", Json::string);
@@ -37,7 +37,7 @@ public final class TokenExchangeResponse extends JsonValue {
     /**
      * Seconds until the access token expires: at most 15 minutes, and never later than the subject token expires.
      *
-     * @return JSON field {@code expires_in}, or {@code null} when absent
+     * @return JSON field {@code expires_in}, {@code null} (a list or map: empty) when absent
      */
     public Long expiresIn() {
         return get("expires_in", Json::integer);
@@ -46,7 +46,7 @@ public final class TokenExchangeResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code issued_token_type}, or {@code null} when absent
+     * @return JSON field {@code issued_token_type}, {@code null} (a list or map: empty) when absent
      */
     public String issuedTokenType() {
         return get("issued_token_type", Json::string);
@@ -55,7 +55,7 @@ public final class TokenExchangeResponse extends JsonValue {
     /**
      * The one capability the token grants, fixed by the kind of key the policy acts as: `inference` or `management`.
      *
-     * @return JSON field {@code scope}, or {@code null} when absent
+     * @return JSON field {@code scope}, {@code null} (a list or map: empty) when absent
      */
     public String scope() {
         return get("scope", Json::string);
@@ -64,7 +64,7 @@ public final class TokenExchangeResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code token_type}, or {@code null} when absent
+     * @return JSON field {@code token_type}, {@code null} (a list or map: empty) when absent
      */
     public String tokenType() {
         return get("token_type", Json::string);
@@ -138,7 +138,7 @@ public final class TokenExchangeResponse extends JsonValue {
 
             Json.require(json, "token_type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

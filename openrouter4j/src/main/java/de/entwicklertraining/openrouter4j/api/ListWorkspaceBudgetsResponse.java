@@ -25,16 +25,16 @@ public final class ListWorkspaceBudgetsResponse extends OpenRouterResponse<ListW
     /**
      * List of budgets configured for the workspace
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<WorkspaceBudget> data() {
-        return Json.get(json, "data", Json.list(WorkspaceBudget::of));
+        return Json.getList(json, "data", Json.list(WorkspaceBudget::of));
     }
 
     /**
      * Whether BYOK (bring-your-own-key) spend is included when enforcing the workspace's budgets. This is a workspace-wide setting that applies to all budget intervals (daily, weekly, monthly, and lifetime).
      *
-     * @return JSON field {@code include_byok_in_budgets}, or {@code null} when absent
+     * @return JSON field {@code include_byok_in_budgets}, {@code null} (a list or map: empty) when absent
      */
     public Boolean includeByokInBudgets() {
         return Json.get(json, "include_byok_in_budgets", Json::bool);

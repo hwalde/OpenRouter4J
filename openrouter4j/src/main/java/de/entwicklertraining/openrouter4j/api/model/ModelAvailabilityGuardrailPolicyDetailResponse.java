@@ -22,13 +22,13 @@ public final class ModelAvailabilityGuardrailPolicyDetailResponse extends JsonVa
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public ModelAvailabilityGuardrailPolicyDetail data() {
         return get("data", ModelAvailabilityGuardrailPolicyDetail::of);
@@ -68,7 +68,7 @@ public final class ModelAvailabilityGuardrailPolicyDetailResponse extends JsonVa
 
             Json.require(json, "data");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

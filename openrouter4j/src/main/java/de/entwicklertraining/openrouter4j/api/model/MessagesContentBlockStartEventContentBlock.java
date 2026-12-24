@@ -204,4 +204,9 @@ public final class MessagesContentBlockStartEventContentBlock extends JsonValue 
     public MessagesContentBlockStartEventContentBlockCompaction asMessagesContentBlockStartEventContentBlockCompaction() {
         return Json.<MessagesContentBlockStartEventContentBlockCompaction>as(raw(), MessagesContentBlockStartEventContentBlockCompaction::matches, MessagesContentBlockStartEventContentBlockCompaction::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

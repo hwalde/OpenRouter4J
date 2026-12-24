@@ -22,13 +22,13 @@ public final class SpeechModelResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created") && Json.has(raw, "description") && Json.has(raw, "endpoints") && Json.has(raw, "id") && Json.has(raw, "input_modalities") && Json.has(raw, "name") && Json.has(raw, "output_modalities") && raw != null;
     }
 
     /**
      * Unix timestamp (seconds) of when the model was created
      *
-     * @return JSON field {@code created}, or {@code null} when absent
+     * @return JSON field {@code created}, {@code null} (a list or map: empty) when absent
      */
     public Long created() {
         return get("created", Json::integer);
@@ -37,7 +37,7 @@ public final class SpeechModelResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -46,16 +46,16 @@ public final class SpeechModelResponse extends JsonValue {
     /**
      * Each endpoint serving the model, with exactly the inputs and parameters it accepts. Some endpoints route only after the caller accepts a provider requirement such as a self-attestation; until then, a request to them is rejected with a 403 that names the requirement.
      *
-     * @return JSON field {@code endpoints}, or {@code null} when absent
+     * @return JSON field {@code endpoints}, {@code null} (a list or map: empty) when absent
      */
     public List<SpeechModelEndpoint> endpoints() {
-        return get("endpoints", Json.list(SpeechModelEndpoint::of));
+        return getList("endpoints", Json.list(SpeechModelEndpoint::of));
     }
 
     /**
      * Model slug
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,16 +64,16 @@ public final class SpeechModelResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_modalities}, or {@code null} when absent
+     * @return JSON field {@code input_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<SpeechInputModality> inputModalities() {
-        return get("input_modalities", Json.list(SpeechInputModality::of));
+        return getList("input_modalities", Json.list(SpeechInputModality::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -82,10 +82,10 @@ public final class SpeechModelResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_modalities}, or {@code null} when absent
+     * @return JSON field {@code output_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<SpeechOutputModality> outputModalities() {
-        return get("output_modalities", Json.list(SpeechOutputModality::of));
+        return getList("output_modalities", Json.list(SpeechOutputModality::of));
     }
 
     public static Builder builder() {
@@ -130,6 +130,18 @@ public final class SpeechModelResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code endpoints}. Each endpoint serving the model, with exactly the inputs and parameters it accepts. Some endpoints route only after the caller accepts a provider requirement such as a self-attestation; until then, a request to them is rejected with a 403 that names the requirement. */
+        public Builder addEndpoint(SpeechModelEndpoint value) {
+            Json.add(json, "endpoints", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code endpoints}. Each endpoint serving the model, with exactly the inputs and parameters it accepts. Some endpoints route only after the caller accepts a provider requirement such as a self-attestation; until then, a request to them is rejected with a 403 that names the requirement. */
+        public Builder addEndpoint(UnaryOperator<SpeechModelEndpoint.Builder> spec) {
+            Json.add(json, "endpoints", spec.apply(SpeechModelEndpoint.builder()).build());
+            return this;
+        }
+
         /** Sets {@code id}. Model slug */
         public Builder id(String value) {
             Json.put(json, "id", value);
@@ -148,6 +160,36 @@ public final class SpeechModelResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code input_modalities}.  */
+        public Builder addInputModality(SpeechInputModality value) {
+            Json.add(json, "input_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}.  */
+        public Builder addInputModality(SpeechInputModalityText value) {
+            Json.add(json, "input_modalities", SpeechInputModality.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}.  */
+        public Builder addInputModality(SpeechInputModalityAudio value) {
+            Json.add(json, "input_modalities", SpeechInputModality.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}.  */
+        public Builder addInputModality(SpeechInputModalityImage value) {
+            Json.add(json, "input_modalities", SpeechInputModality.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}.  */
+        public Builder addInputModality(SpeechInputModalityVideo value) {
+            Json.add(json, "input_modalities", SpeechInputModality.of(value));
+            return this;
+        }
+
         /** Sets {@code name}.  */
         public Builder name(String value) {
             Json.put(json, "name", value);
@@ -163,6 +205,18 @@ public final class SpeechModelResponse extends JsonValue {
         /** Sets {@code output_modalities}.  */
         public Builder outputModalities(SpeechOutputModality... values) {
             Json.put(json, "output_modalities", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}.  */
+        public Builder addOutputModality(SpeechOutputModality value) {
+            Json.add(json, "output_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}.  */
+        public Builder addOutputModality(UnaryOperator<SpeechOutputModality.Builder> spec) {
+            Json.add(json, "output_modalities", spec.apply(SpeechOutputModality.builder()).build());
             return this;
         }
 
@@ -188,7 +242,7 @@ public final class SpeechModelResponse extends JsonValue {
 
             Json.require(json, "output_modalities");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class ApplyPatchCreateFileOperation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code diff}, or {@code null} when absent
+     * @return JSON field {@code diff}, {@code null} (a list or map: empty) when absent
      */
     public String diff() {
         return get("diff", Json::string);
@@ -37,7 +37,7 @@ public final class ApplyPatchCreateFileOperation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code path}, or {@code null} when absent
+     * @return JSON field {@code path}, {@code null} (a list or map: empty) when absent
      */
     public String path() {
         return get("path", Json::string);
@@ -46,7 +46,7 @@ public final class ApplyPatchCreateFileOperation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -97,7 +97,7 @@ public final class ApplyPatchCreateFileOperation extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

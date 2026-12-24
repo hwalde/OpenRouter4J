@@ -22,22 +22,22 @@ public final class VaultEffectiveSecretListResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "has_more") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<VaultEffectiveSecret> data() {
-        return get("data", Json.list(VaultEffectiveSecret::of));
+        return getList("data", Json.list(VaultEffectiveSecret::of));
     }
 
     /**
      * True when more secrets exist beyond this page. Request the next page with `offset` increased by the number of returned entries.
      *
-     * @return JSON field {@code has_more}, or {@code null} when absent
+     * @return JSON field {@code has_more}, {@code null} (a list or map: empty) when absent
      */
     public Boolean hasMore() {
         return get("has_more", Json::bool);
@@ -67,6 +67,18 @@ public final class VaultEffectiveSecretListResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(VaultEffectiveSecret value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnaryOperator<VaultEffectiveSecret.Builder> spec) {
+            Json.add(json, "data", spec.apply(VaultEffectiveSecret.builder()).build());
+            return this;
+        }
+
         /** Sets {@code has_more}. True when more secrets exist beyond this page. Request the next page with `offset` increased by the number of returned entries. */
         public Builder hasMore(Boolean value) {
             Json.put(json, "has_more", value);
@@ -91,7 +103,7 @@ public final class VaultEffectiveSecretListResponse extends JsonValue {
 
             Json.require(json, "has_more");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,16 +28,16 @@ public final class MessagesMcpServerToolConfiguration extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code allowed_tools}, or {@code null} when absent
+     * @return JSON field {@code allowed_tools}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedTools() {
-        return get("allowed_tools", Json.list(Json::string));
+        return getList("allowed_tools", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code enabled}, or {@code null} when absent
+     * @return JSON field {@code enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enabled() {
         return get("enabled", Json::bool);
@@ -64,6 +64,12 @@ public final class MessagesMcpServerToolConfiguration extends JsonValue {
         /** Sets {@code allowed_tools}.  */
         public Builder allowedTools(String... values) {
             Json.put(json, "allowed_tools", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_tools}.  */
+        public Builder addAllowedTool(String value) {
+            Json.add(json, "allowed_tools", value);
             return this;
         }
 
@@ -99,7 +105,7 @@ public final class MessagesMcpServerToolConfiguration extends JsonValue {
 
         public MessagesMcpServerToolConfiguration build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -44,4 +44,9 @@ public final class ClassifierFiltersFilter extends JsonValue {
     public ClassifierSetFilter asClassifierSetFilter() {
         return Json.<ClassifierSetFilter>as(raw(), ClassifierSetFilter::matches, ClassifierSetFilter::of);
     }
+
+    /** @return JSON field {@code field}, which every form has, or {@code null} when absent */
+    public String field_() {
+        return get("field", Json::string);
+    }
 }

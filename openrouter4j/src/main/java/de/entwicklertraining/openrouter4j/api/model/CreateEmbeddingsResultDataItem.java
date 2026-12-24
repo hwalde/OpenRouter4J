@@ -28,7 +28,7 @@ public final class CreateEmbeddingsResultDataItem extends JsonValue {
     /**
      * Index of the source document when `input` was a list of documents (contextual embeddings). Absent otherwise.
      *
-     * @return JSON field {@code document_index}, or {@code null} when absent
+     * @return JSON field {@code document_index}, {@code null} (a list or map: empty) when absent
      */
     public Long documentIndex() {
         return get("document_index", Json::integer);
@@ -37,7 +37,7 @@ public final class CreateEmbeddingsResultDataItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code embedding}, or {@code null} when absent
+     * @return JSON field {@code embedding}, {@code null} (a list or map: empty) when absent
      */
     public CreateEmbeddingsResultDataItemEmbedding embedding() {
         return get("embedding", CreateEmbeddingsResultDataItemEmbedding::of);
@@ -46,7 +46,7 @@ public final class CreateEmbeddingsResultDataItem extends JsonValue {
     /**
      * Index of the embedding in the input list
      *
-     * @return JSON field {@code index}, or {@code null} when absent
+     * @return JSON field {@code index}, {@code null} (a list or map: empty) when absent
      */
     public Long index() {
         return get("index", Json::integer);
@@ -55,7 +55,7 @@ public final class CreateEmbeddingsResultDataItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -140,7 +140,7 @@ public final class CreateEmbeddingsResultDataItem extends JsonValue {
 
             Json.require(json, "object");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

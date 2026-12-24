@@ -83,6 +83,12 @@ public final class BulkAddWorkspaceMembersRequest extends OpenRouterRequest<Bulk
             return this;
         }
 
+        /** Adds one entry to {@code user_ids}. List of user IDs to add to the workspace. New members are assigned the workspace role that matches their organization role; users already in the workspace keep their current role. */
+        public Builder addUserId(String value) {
+            Json.add(json, "user_ids", value);
+            return this;
+        }
+
         /** Sets any request header; {@code null} removes it. */
         public Builder header(String name, String value) {
             if (value == null) {

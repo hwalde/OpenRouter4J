@@ -28,7 +28,7 @@ public final class ImageGenerationServerToolInputImageMask extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code file_id}, or {@code null} when absent
+     * @return JSON field {@code file_id}, {@code null} (a list or map: empty) when absent
      */
     public String fileId() {
         return get("file_id", Json::string);
@@ -37,7 +37,7 @@ public final class ImageGenerationServerToolInputImageMask extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code image_url}, or {@code null} when absent
+     * @return JSON field {@code image_url}, {@code null} (a list or map: empty) when absent
      */
     public String imageUrl() {
         return get("image_url", Json::string);
@@ -75,7 +75,7 @@ public final class ImageGenerationServerToolInputImageMask extends JsonValue {
 
         public ImageGenerationServerToolInputImageMask build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

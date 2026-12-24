@@ -54,4 +54,9 @@ public final class OutputItemWebSearchCallAction extends JsonValue {
     public OutputItemWebSearchCallActionFindInPage asOutputItemWebSearchCallActionFindInPage() {
         return Json.<OutputItemWebSearchCallActionFindInPage>as(raw(), OutputItemWebSearchCallActionFindInPage::matches, OutputItemWebSearchCallActionFindInPage::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

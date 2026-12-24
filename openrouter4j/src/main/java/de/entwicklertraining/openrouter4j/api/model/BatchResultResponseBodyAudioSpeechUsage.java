@@ -22,13 +22,13 @@ public final class BatchResultResponseBodyAudioSpeechUsage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "completion_tokens") && Json.has(raw, "prompt_tokens") && Json.has(raw, "total_tokens") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code completion_tokens}, or {@code null} when absent
+     * @return JSON field {@code completion_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long completionTokens() {
         return get("completion_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class BatchResultResponseBodyAudioSpeechUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_tokens}, or {@code null} when absent
+     * @return JSON field {@code prompt_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long promptTokens() {
         return get("prompt_tokens", Json::integer);
@@ -46,7 +46,7 @@ public final class BatchResultResponseBodyAudioSpeechUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code total_tokens}, or {@code null} when absent
+     * @return JSON field {@code total_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long totalTokens() {
         return get("total_tokens", Json::integer);
@@ -114,7 +114,7 @@ public final class BatchResultResponseBodyAudioSpeechUsage extends JsonValue {
 
             Json.require(json, "total_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

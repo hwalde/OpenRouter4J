@@ -22,13 +22,13 @@ public final class PipelineStage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "name") && Json.has(raw, "type") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cost_usd}, or {@code null} when absent
+     * @return JSON field {@code cost_usd}, {@code null} (a list or map: empty) when absent
      */
     public Double costUsd() {
         return get("cost_usd", Json::number);
@@ -37,16 +37,16 @@ public final class PipelineStage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> data() {
-        return get("data", Json.map(Json::any));
+        return getMap("data", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code guardrail_id}, or {@code null} when absent
+     * @return JSON field {@code guardrail_id}, {@code null} (a list or map: empty) when absent
      */
     public String guardrailId() {
         return get("guardrail_id", Json::string);
@@ -55,7 +55,7 @@ public final class PipelineStage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code guardrail_scope}, or {@code null} when absent
+     * @return JSON field {@code guardrail_scope}, {@code null} (a list or map: empty) when absent
      */
     public String guardrailScope() {
         return get("guardrail_scope", Json::string);
@@ -64,7 +64,7 @@ public final class PipelineStage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -73,7 +73,7 @@ public final class PipelineStage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code summary}, or {@code null} when absent
+     * @return JSON field {@code summary}, {@code null} (a list or map: empty) when absent
      */
     public String summary() {
         return get("summary", Json::string);
@@ -82,7 +82,7 @@ public final class PipelineStage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public PipelineStageType type() {
         return get("type", PipelineStageType::of);
@@ -127,6 +127,12 @@ public final class PipelineStage extends JsonValue {
         /** Sets {@code data}.  */
         public Builder data(org.json.JSONObject value) {
             Json.put(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(String key, Object value) {
+            Json.entry(json, "data", key, value);
             return this;
         }
 
@@ -178,7 +184,7 @@ public final class PipelineStage extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

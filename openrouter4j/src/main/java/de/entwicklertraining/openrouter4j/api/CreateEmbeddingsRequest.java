@@ -92,26 +92,26 @@ public final class CreateEmbeddingsRequest extends OpenRouterRequest<CreateEmbed
         }
 
         /** Sets {@code input}.  */
-        public Builder input(CreateEmbeddingsBodyInput value) {
+        public Builder input(EmbeddingsInput value) {
             Json.put(json, "input", value);
             return this;
         }
 
         /** Sets {@code input}.  */
         public Builder input(String value) {
-            Json.put(json, "input", CreateEmbeddingsBodyInput.of(value));
+            Json.put(json, "input", EmbeddingsInput.of(value));
             return this;
         }
 
         /** Sets {@code input}.  */
         public Builder input(List<String> value) {
-            Json.put(json, "input", CreateEmbeddingsBodyInput.ofListString(value));
+            Json.put(json, "input", EmbeddingsInput.ofListString(value));
             return this;
         }
 
         /** Sets {@code input}.  */
         public Builder input(String... values) {
-            Json.put(json, "input", CreateEmbeddingsBodyInput.ofListString(java.util.Arrays.asList(values)));
+            Json.put(json, "input", EmbeddingsInput.ofListString(java.util.Arrays.asList(values)));
             return this;
         }
 

@@ -25,14 +25,14 @@ public final class EasyInputMessageContent extends JsonValue {
         return raw != null;
     }
 
-    /** Creates this value from its {@code List<EasyInputMessageContentListItem>} form. */
-    public static EasyInputMessageContent ofListEasyInputMessageContentListItem(List<EasyInputMessageContentListItem> value) {
+    /** Creates this value from its {@code List<EasyInputMessageContentObjectListItem>} form. */
+    public static EasyInputMessageContent ofListEasyInputMessageContentObjectListItem(List<EasyInputMessageContentObjectListItem> value) {
         return of((Object) value);
     }
 
-    /** @return this value as {@code List<EasyInputMessageContentListItem>}, or {@code null} when it has another form */
-    public List<EasyInputMessageContentListItem> asListEasyInputMessageContentListItem() {
-        return Json.<List<EasyInputMessageContentListItem>>as(raw(), raw -> true, Json.list(EasyInputMessageContentListItem::of));
+    /** @return this value as {@code List<EasyInputMessageContentObjectListItem>}, or {@code null} when it has another form */
+    public List<EasyInputMessageContentObjectListItem> asListEasyInputMessageContentObjectListItem() {
+        return Json.<List<EasyInputMessageContentObjectListItem>>as(raw(), raw -> true, Json.list(EasyInputMessageContentObjectListItem::of));
     }
 
     /** Creates this value from its {@code String} form. */

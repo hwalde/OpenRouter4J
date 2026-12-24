@@ -28,7 +28,7 @@ public final class StopServerToolsWhenMaxTokensUsed extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxTokens() {
         return get("max_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class StopServerToolsWhenMaxTokensUsed extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -86,7 +86,7 @@ public final class StopServerToolsWhenMaxTokensUsed extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

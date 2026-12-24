@@ -30,7 +30,7 @@ public final class STTRequestProvider extends JsonValue {
      * - true: (default) when the primary provider (or your custom providers in "order") is unavailable, use the next best provider.
      * - false: use only the primary/custom provider, and return the upstream error if it's unavailable.
      *
-     * @return JSON field {@code allow_fallbacks}, or {@code null} when absent
+     * @return JSON field {@code allow_fallbacks}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowFallbacks() {
         return get("allow_fallbacks", Json::bool);
@@ -42,7 +42,7 @@ public final class STTRequestProvider extends JsonValue {
      *
      * - deny: use only providers which do not collect user data.
      *
-     * @return JSON field {@code data_collection}, or {@code null} when absent
+     * @return JSON field {@code data_collection}, {@code null} (a list or map: empty) when absent
      */
     public String dataCollection() {
         return get("data_collection", Json::string);
@@ -51,25 +51,25 @@ public final class STTRequestProvider extends JsonValue {
     /**
      * List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.
      *
-     * @return JSON field {@code ignore}, or {@code null} when absent
+     * @return JSON field {@code ignore}, {@code null} (a list or map: empty) when absent
      */
     public List<STTRequestProviderIgnoreItem> ignore() {
-        return get("ignore", Json.list(STTRequestProviderIgnoreItem::of));
+        return getList("ignore", Json.list(STTRequestProviderIgnoreItem::of));
     }
 
     /**
      * List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.
      *
-     * @return JSON field {@code only}, or {@code null} when absent
+     * @return JSON field {@code only}, {@code null} (a list or map: empty) when absent
      */
     public List<STTRequestProviderOnlyItem> only() {
-        return get("only", Json.list(STTRequestProviderOnlyItem::of));
+        return getList("only", Json.list(STTRequestProviderOnlyItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code options}, or {@code null} when absent
+     * @return JSON field {@code options}, {@code null} (a list or map: empty) when absent
      */
     public ProviderOptions options() {
         return get("options", ProviderOptions::of);
@@ -78,16 +78,16 @@ public final class STTRequestProvider extends JsonValue {
     /**
      * An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.
      *
-     * @return JSON field {@code order}, or {@code null} when absent
+     * @return JSON field {@code order}, {@code null} (a list or map: empty) when absent
      */
     public List<STTRequestProviderOrderItem> order() {
-        return get("order", Json.list(STTRequestProviderOrderItem::of));
+        return getList("order", Json.list(STTRequestProviderOrderItem::of));
     }
 
     /**
      * Whether to restrict routing to only ZDR (Zero Data Retention) endpoints. When true, only endpoints that do not retain prompts will be used.
      *
-     * @return JSON field {@code zdr}, or {@code null} when absent
+     * @return JSON field {@code zdr}, {@code null} (a list or map: empty) when absent
      */
     public Boolean zdr() {
         return get("zdr", Json::bool);
@@ -160,6 +160,24 @@ public final class STTRequestProvider extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
+        public Builder addIgnore(STTRequestProviderIgnoreItem value) {
+            Json.add(json, "ignore", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
+        public Builder addIgnore(ProviderName value) {
+            Json.add(json, "ignore", STTRequestProviderIgnoreItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
+        public Builder addIgnore(String value) {
+            Json.add(json, "ignore", STTRequestProviderIgnoreItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code ignore}. */
         public Builder ignoreNull() {
             json.put("ignore", JSONObject.NULL);
@@ -181,6 +199,24 @@ public final class STTRequestProvider extends JsonValue {
         /** Sets {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
         public Builder only(String... values) {
             Json.put(json, "only", java.util.Arrays.stream(values).map(STTRequestProviderOnlyItem::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(STTRequestProviderOnlyItem value) {
+            Json.add(json, "only", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(ProviderName value) {
+            Json.add(json, "only", STTRequestProviderOnlyItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(String value) {
+            Json.add(json, "only", STTRequestProviderOnlyItem.of(value));
             return this;
         }
 
@@ -220,6 +256,24 @@ public final class STTRequestProvider extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
+        public Builder addOrder(STTRequestProviderOrderItem value) {
+            Json.add(json, "order", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
+        public Builder addOrder(ProviderName value) {
+            Json.add(json, "order", STTRequestProviderOrderItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
+        public Builder addOrder(String value) {
+            Json.add(json, "order", STTRequestProviderOrderItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code order}. */
         public Builder orderNull() {
             json.put("order", JSONObject.NULL);
@@ -252,7 +306,7 @@ public final class STTRequestProvider extends JsonValue {
 
         public STTRequestProvider build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

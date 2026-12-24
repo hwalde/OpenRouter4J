@@ -22,13 +22,13 @@ public final class CreditPurchase extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created_at") && Json.has(raw, "credit_amount_usd") && Json.has(raw, "failure_reason") && Json.has(raw, "id") && Json.has(raw, "network") && Json.has(raw, "platform_fee_usd") && Json.has(raw, "protocol") && Json.has(raw, "status") && Json.has(raw, "total_charged_usd") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -37,7 +37,7 @@ public final class CreditPurchase extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code credit_amount_usd}, or {@code null} when absent
+     * @return JSON field {@code credit_amount_usd}, {@code null} (a list or map: empty) when absent
      */
     public String creditAmountUsd() {
         return get("credit_amount_usd", Json::string);
@@ -46,7 +46,7 @@ public final class CreditPurchase extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code failure_reason}, or {@code null} when absent
+     * @return JSON field {@code failure_reason}, {@code null} (a list or map: empty) when absent
      */
     public String failureReason() {
         return get("failure_reason", Json::string);
@@ -55,7 +55,7 @@ public final class CreditPurchase extends JsonValue {
     /**
      * Purchase id, the Stripe PaymentIntent that owns the deposit address.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class CreditPurchase extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code network}, or {@code null} when absent
+     * @return JSON field {@code network}, {@code null} (a list or map: empty) when absent
      */
     public String network() {
         return get("network", Json::string);
@@ -73,7 +73,7 @@ public final class CreditPurchase extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code platform_fee_usd}, or {@code null} when absent
+     * @return JSON field {@code platform_fee_usd}, {@code null} (a list or map: empty) when absent
      */
     public String platformFeeUsd() {
         return get("platform_fee_usd", Json::string);
@@ -82,7 +82,7 @@ public final class CreditPurchase extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code protocol}, or {@code null} when absent
+     * @return JSON field {@code protocol}, {@code null} (a list or map: empty) when absent
      */
     public String protocol() {
         return get("protocol", Json::string);
@@ -91,7 +91,7 @@ public final class CreditPurchase extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -100,7 +100,7 @@ public final class CreditPurchase extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code total_charged_usd}, or {@code null} when absent
+     * @return JSON field {@code total_charged_usd}, {@code null} (a list or map: empty) when absent
      */
     public String totalChargedUsd() {
         return get("total_charged_usd", Json::string);
@@ -204,7 +204,7 @@ public final class CreditPurchase extends JsonValue {
 
             Json.require(json, "total_charged_usd");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

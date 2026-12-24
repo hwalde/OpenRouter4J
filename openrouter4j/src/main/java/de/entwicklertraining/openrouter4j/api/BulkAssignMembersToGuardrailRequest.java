@@ -83,6 +83,12 @@ public final class BulkAssignMembersToGuardrailRequest extends OpenRouterRequest
             return this;
         }
 
+        /** Adds one entry to {@code member_user_ids}. Array of member user IDs to assign to the guardrail */
+        public Builder addMemberUserId(String value) {
+            Json.add(json, "member_user_ids", value);
+            return this;
+        }
+
         /** Sets any request header; {@code null} removes it. */
         public Builder header(String name, String value) {
             if (value == null) {

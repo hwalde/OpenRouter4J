@@ -28,7 +28,7 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
     /**
      * The JSON arguments of the model call, verbatim. Replaying the item reuses them.
      *
-     * @return JSON field {@code arguments}, or {@code null} when absent
+     * @return JSON field {@code arguments}, {@code null} (a list or map: empty) when absent
      */
     public String arguments() {
         return get("arguments", Json::string);
@@ -37,7 +37,7 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
     /**
      * The ID of the model call that ran the search. Replaying the item reuses it.
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -46,7 +46,7 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
     /**
      * What the announced index added and removed since the previous one, when the request opted into `announce_catalog_changes` and the catalog changed between model turns. Replaying the item shows the same lines.
      *
-     * @return JSON field {@code catalog_changes}, or {@code null} when absent
+     * @return JSON field {@code catalog_changes}, {@code null} (a list or map: empty) when absent
      */
     public String catalogChanges() {
         return get("catalog_changes", Json::string);
@@ -55,7 +55,7 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
     /**
      * The deferred-tool index the router showed the model with a pre-search, listing tool sources and names. Replaying the item shows the same index.
      *
-     * @return JSON field {@code catalog_index}, or {@code null} when absent
+     * @return JSON field {@code catalog_index}, {@code null} (a list or map: empty) when absent
      */
     public String catalogIndex() {
         return get("catalog_index", Json::string);
@@ -64,7 +64,7 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
     /**
      * Whether the model read, after the catalog index, that the listed sources are those connected so far. Replaying the item shows that note only when this is true. Its wording follows the replaying request: it names `WaitForMcpServers` only while that request carries the tool.
      *
-     * @return JSON field {@code catalog_index_note}, or {@code null} when absent
+     * @return JSON field {@code catalog_index_note}, {@code null} (a list or map: empty) when absent
      */
     public Boolean catalogIndexNote() {
         return get("catalog_index_note", Json::bool);
@@ -73,7 +73,7 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
     /**
      * The error message when the tool call failed before producing a result. Set together with `status: 'failed'`; absent on a successful call.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -82,7 +82,7 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
     /**
      * How the model saw the matches. `compact` means each tool by name, description, and input shape, plus a call example. Replaying the item renders the same result.
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public String format() {
         return get("format", Json::string);
@@ -91,7 +91,7 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
     /**
      * The guidance the model got when the search matched no tools.
      *
-     * @return JSON field {@code hint}, or {@code null} when absent
+     * @return JSON field {@code hint}, {@code null} (a list or map: empty) when absent
      */
     public String hint() {
         return get("hint", Json::string);
@@ -100,7 +100,7 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -109,16 +109,16 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code matches}, or {@code null} when absent
+     * @return JSON field {@code matches}, {@code null} (a list or map: empty) when absent
      */
     public List<OutputToolSearchServerToolItemMatchesItem> matches_() {
-        return get("matches", Json.list(OutputToolSearchServerToolItemMatchesItem::of));
+        return getList("matches", Json.list(OutputToolSearchServerToolItemMatchesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code query}, or {@code null} when absent
+     * @return JSON field {@code query}, {@code null} (a list or map: empty) when absent
      */
     public String query() {
         return get("query", Json::string);
@@ -127,16 +127,16 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
     /**
      * The other deferred tools of each source a match came from, by name, when the search listed siblings. Replaying the item shows the same names.
      *
-     * @return JSON field {@code sources}, or {@code null} when absent
+     * @return JSON field {@code sources}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, List<String>> sources() {
-        return get("sources", Json.map(Json.list(Json::string)));
+        return getMap("sources", Json.map(Json.list(Json::string)));
     }
 
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public FailableToolCallStatus status() {
         return get("status", FailableToolCallStatus::of);
@@ -145,16 +145,16 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
     /**
      * The IDs of every tool call in the model response that ran the search, in order. Replaying the item keeps those calls in one turn.
      *
-     * @return JSON field {@code turn_call_ids}, or {@code null} when absent
+     * @return JSON field {@code turn_call_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> turnCallIds() {
-        return get("turn_call_ids", Json.list(Json::string));
+        return getList("turn_call_ids", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -245,6 +245,18 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code matches}.  */
+        public Builder addMatches_(OutputToolSearchServerToolItemMatchesItem value) {
+            Json.add(json, "matches", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code matches}.  */
+        public Builder addMatches_(UnaryOperator<OutputToolSearchServerToolItemMatchesItem.Builder> spec) {
+            Json.add(json, "matches", spec.apply(OutputToolSearchServerToolItemMatchesItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code query}.  */
         public Builder query(String value) {
             Json.put(json, "query", value);
@@ -254,6 +266,12 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
         /** Sets {@code sources}. The other deferred tools of each source a match came from, by name, when the search listed siblings. Replaying the item shows the same names. */
         public Builder sources(Map<String, List<String>> value) {
             Json.put(json, "sources", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code sources}. The other deferred tools of each source a match came from, by name, when the search listed siblings. Replaying the item shows the same names. */
+        public Builder addSource(String key, List<String> value) {
+            Json.entry(json, "sources", key, value);
             return this;
         }
 
@@ -281,6 +299,12 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code turn_call_ids}. The IDs of every tool call in the model response that ran the search, in order. Replaying the item keeps those calls in one turn. */
+        public Builder addTurnCallId(String value) {
+            Json.add(json, "turn_call_ids", value);
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -299,7 +323,7 @@ public final class OutputToolSearchServerToolItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

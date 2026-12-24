@@ -28,7 +28,7 @@ public final class WebSearchConfig extends JsonValue {
     /**
      * Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.
      *
-     * @return JSON field {@code allow_uncapped_native}, or {@code null} when absent
+     * @return JSON field {@code allow_uncapped_native}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowUncappedNative() {
         return get("allow_uncapped_native", Json::bool);
@@ -37,16 +37,16 @@ public final class WebSearchConfig extends JsonValue {
     /**
      * Limit search results to these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, and most native providers (Anthropic, OpenAI, SpaceXSI). Cannot be used with excluded_domains.
      *
-     * @return JSON field {@code allowed_domains}, or {@code null} when absent
+     * @return JSON field {@code allowed_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedDomains() {
-        return get("allowed_domains", Json.list(Json::string));
+        return getList("allowed_domains", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code engine}, or {@code null} when absent
+     * @return JSON field {@code engine}, {@code null} (a list or map: empty) when absent
      */
     public WebSearchEngineEnum engine() {
         return get("engine", WebSearchEngineEnum::of);
@@ -55,34 +55,34 @@ public final class WebSearchConfig extends JsonValue {
     /**
      * Alias of `excluded_domains`, matching the name the `web` plugin uses. Cannot be set together with `excluded_domains`.
      *
-     * @return JSON field {@code exclude_domains}, or {@code null} when absent
+     * @return JSON field {@code exclude_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> excludeDomains() {
-        return get("exclude_domains", Json.list(Json::string));
+        return getList("exclude_domains", Json.list(Json::string));
     }
 
     /**
      * Exclude search results from these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, Anthropic, OpenAI, and SpaceXSI. Cannot be used with allowed_domains.
      *
-     * @return JSON field {@code excluded_domains}, or {@code null} when absent
+     * @return JSON field {@code excluded_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> excludedDomains() {
-        return get("excluded_domains", Json.list(Json::string));
+        return getList("excluded_domains", Json.list(Json::string));
     }
 
     /**
      * Alias of `allowed_domains`, matching the name the `web` plugin uses. Cannot be set together with `allowed_domains`.
      *
-     * @return JSON field {@code include_domains}, or {@code null} when absent
+     * @return JSON field {@code include_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> includeDomains() {
-        return get("include_domains", Json.list(Json::string));
+        return getList("include_domains", Json.list(Json::string));
     }
 
     /**
      * Exact maximum number of characters of content per search result. Applies to the Exa, Parallel, and Perplexity engines; ignored with native provider search and Firecrawl. For Exa, caps highlight content per result. For Parallel, caps excerpt content per result (default 1,500 when omitted). For Perplexity, maps to the native `max_tokens_per_page` parameter (converted from characters to tokens) and trims the response to the exact character cap. When both `max_characters` and `search_context_size` are set, `max_characters` takes precedence. When omitted, falls back to `search_context_size` mapping (Exa) or engine defaults (Parallel, Perplexity).
      *
-     * @return JSON field {@code max_characters}, or {@code null} when absent
+     * @return JSON field {@code max_characters}, {@code null} (a list or map: empty) when absent
      */
     public Long maxCharacters() {
         return get("max_characters", Json::integer);
@@ -91,7 +91,7 @@ public final class WebSearchConfig extends JsonValue {
     /**
      * Maximum number of search results to return per search call. Defaults to 5. Applies to Exa, Firecrawl, Parallel, and Perplexity engines; ignored with native provider search. Perplexity supports a maximum of 20; values above 20 are clamped.
      *
-     * @return JSON field {@code max_results}, or {@code null} when absent
+     * @return JSON field {@code max_results}, {@code null} (a list or map: empty) when absent
      */
     public Long maxResults() {
         return get("max_results", Json::integer);
@@ -100,7 +100,7 @@ public final class WebSearchConfig extends JsonValue {
     /**
      * Maximum total number of search results across all search calls in a single request. Once this limit is reached, the tool will stop returning new results. Useful for controlling cost and context size in agentic loops. Defaults to 50 when not specified.
      *
-     * @return JSON field {@code max_total_results}, or {@code null} when absent
+     * @return JSON field {@code max_total_results}, {@code null} (a list or map: empty) when absent
      */
     public Long maxTotalResults() {
         return get("max_total_results", Json::integer);
@@ -109,7 +109,7 @@ public final class WebSearchConfig extends JsonValue {
     /**
      * Maximum number of web searches the model may perform in a single request. Once reached, further search calls return an error result instead of executing. Applies to the Exa, Firecrawl, Parallel, and Perplexity engines. With native provider search, forwarded only to Anthropic (as `max_uses`); other native search providers have no equivalent parameter and ignore it.
      *
-     * @return JSON field {@code max_uses}, or {@code null} when absent
+     * @return JSON field {@code max_uses}, {@code null} (a list or map: empty) when absent
      */
     public Long maxUses() {
         return get("max_uses", Json::integer);
@@ -118,7 +118,7 @@ public final class WebSearchConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code mode}, or {@code null} when absent
+     * @return JSON field {@code mode}, {@code null} (a list or map: empty) when absent
      */
     public WebSearchMode mode() {
         return get("mode", WebSearchMode::of);
@@ -127,7 +127,7 @@ public final class WebSearchConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code search_context_size}, or {@code null} when absent
+     * @return JSON field {@code search_context_size}, {@code null} (a list or map: empty) when absent
      */
     public SearchQualityLevel searchContextSize() {
         return get("search_context_size", SearchQualityLevel::of);
@@ -136,7 +136,7 @@ public final class WebSearchConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code user_location}, or {@code null} when absent
+     * @return JSON field {@code user_location}, {@code null} (a list or map: empty) when absent
      */
     public WebSearchUserLocationServerTool userLocation() {
         return get("user_location", WebSearchUserLocationServerTool::of);
@@ -145,7 +145,7 @@ public final class WebSearchConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code x_search}, or {@code null} when absent
+     * @return JSON field {@code x_search}, {@code null} (a list or map: empty) when absent
      */
     public XSearchOptions xSearch() {
         return get("x_search", XSearchOptions::of);
@@ -187,6 +187,12 @@ public final class WebSearchConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_domains}. Limit search results to these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, and most native providers (Anthropic, OpenAI, SpaceXSI). Cannot be used with excluded_domains. */
+        public Builder addAllowedDomain(String value) {
+            Json.add(json, "allowed_domains", value);
+            return this;
+        }
+
         /** Sets {@code engine}.  */
         public Builder engine(WebSearchEngineEnum value) {
             Json.put(json, "engine", value);
@@ -211,6 +217,12 @@ public final class WebSearchConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code exclude_domains}. Alias of `excluded_domains`, matching the name the `web` plugin uses. Cannot be set together with `excluded_domains`. */
+        public Builder addExcludeDomain(String value) {
+            Json.add(json, "exclude_domains", value);
+            return this;
+        }
+
         /** Sets {@code excluded_domains}. Exclude search results from these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, Anthropic, OpenAI, and SpaceXSI. Cannot be used with allowed_domains. */
         public Builder excludedDomains(List<String> value) {
             Json.put(json, "excluded_domains", value);
@@ -223,6 +235,12 @@ public final class WebSearchConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code excluded_domains}. Exclude search results from these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, Anthropic, OpenAI, and SpaceXSI. Cannot be used with allowed_domains. */
+        public Builder addExcludedDomain(String value) {
+            Json.add(json, "excluded_domains", value);
+            return this;
+        }
+
         /** Sets {@code include_domains}. Alias of `allowed_domains`, matching the name the `web` plugin uses. Cannot be set together with `allowed_domains`. */
         public Builder includeDomains(List<String> value) {
             Json.put(json, "include_domains", value);
@@ -232,6 +250,12 @@ public final class WebSearchConfig extends JsonValue {
         /** Sets {@code include_domains}. Alias of `allowed_domains`, matching the name the `web` plugin uses. Cannot be set together with `allowed_domains`. */
         public Builder includeDomains(String... values) {
             Json.put(json, "include_domains", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code include_domains}. Alias of `allowed_domains`, matching the name the `web` plugin uses. Cannot be set together with `allowed_domains`. */
+        public Builder addIncludeDomain(String value) {
+            Json.add(json, "include_domains", value);
             return this;
         }
 
@@ -339,7 +363,7 @@ public final class WebSearchConfig extends JsonValue {
 
         public WebSearchConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

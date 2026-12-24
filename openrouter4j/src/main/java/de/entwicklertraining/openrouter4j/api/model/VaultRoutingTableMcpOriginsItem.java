@@ -22,13 +22,13 @@ public final class VaultRoutingTableMcpOriginsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "account_key") && Json.has(raw, "host") && Json.has(raw, "is_personal") && Json.has(raw, "routes") && Json.has(raw, "status") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code account_key}, or {@code null} when absent
+     * @return JSON field {@code account_key}, {@code null} (a list or map: empty) when absent
      */
     public String accountKey() {
         return get("account_key", Json::string);
@@ -37,7 +37,7 @@ public final class VaultRoutingTableMcpOriginsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code host}, or {@code null} when absent
+     * @return JSON field {@code host}, {@code null} (a list or map: empty) when absent
      */
     public String host() {
         return get("host", Json::string);
@@ -46,7 +46,7 @@ public final class VaultRoutingTableMcpOriginsItem extends JsonValue {
     /**
      * Members' own accounts, matched to the acting member per turn.
      *
-     * @return JSON field {@code is_personal}, or {@code null} when absent
+     * @return JSON field {@code is_personal}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isPersonal() {
         return get("is_personal", Json::bool);
@@ -55,16 +55,16 @@ public final class VaultRoutingTableMcpOriginsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code routes}, or {@code null} when absent
+     * @return JSON field {@code routes}, {@code null} (a list or map: empty) when absent
      */
     public List<VaultRoutingTableMcpOriginsItemRoutesItem> routes() {
-        return get("routes", Json.list(VaultRoutingTableMcpOriginsItemRoutesItem::of));
+        return getList("routes", Json.list(VaultRoutingTableMcpOriginsItemRoutesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public VaultRoutingTableMcpOriginsItemStatus status() {
         return get("status", VaultRoutingTableMcpOriginsItemStatus::of);
@@ -124,6 +124,18 @@ public final class VaultRoutingTableMcpOriginsItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code routes}.  */
+        public Builder addRoute(VaultRoutingTableMcpOriginsItemRoutesItem value) {
+            Json.add(json, "routes", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code routes}.  */
+        public Builder addRoute(UnaryOperator<VaultRoutingTableMcpOriginsItemRoutesItem.Builder> spec) {
+            Json.add(json, "routes", spec.apply(VaultRoutingTableMcpOriginsItemRoutesItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code status}.  */
         public Builder status(VaultRoutingTableMcpOriginsItemStatus value) {
             Json.put(json, "status", value);
@@ -160,7 +172,7 @@ public final class VaultRoutingTableMcpOriginsItem extends JsonValue {
 
             Json.require(json, "status");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

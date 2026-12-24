@@ -28,7 +28,7 @@ public final class MessagesRequestThinkingAdaptive extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code block_binding}, or {@code null} when absent
+     * @return JSON field {@code block_binding}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicThinkingBlockBinding blockBinding() {
         return get("block_binding", AnthropicThinkingBlockBinding::of);
@@ -37,7 +37,7 @@ public final class MessagesRequestThinkingAdaptive extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code display}, or {@code null} when absent
+     * @return JSON field {@code display}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicThinkingDisplay display() {
         return get("display", AnthropicThinkingDisplay::of);
@@ -46,7 +46,7 @@ public final class MessagesRequestThinkingAdaptive extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -117,7 +117,7 @@ public final class MessagesRequestThinkingAdaptive extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

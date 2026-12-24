@@ -28,7 +28,7 @@ public final class SubagentServerToolConfig extends JsonValue {
     /**
      * EXPERIMENTAL — subject to change without notice. When true, the subagent inherits every client function defined in the request's top-level `tools` list. Supported on the Responses API (`/api/v1/responses`) only; other APIs reject it with a `400`.
      *
-     * @return JSON field {@code inherit_functions}, or {@code null} when absent
+     * @return JSON field {@code inherit_functions}, {@code null} (a list or map: empty) when absent
      */
     public Boolean inheritFunctions() {
         return get("inherit_functions", Json::bool);
@@ -37,16 +37,16 @@ public final class SubagentServerToolConfig extends JsonValue {
     /**
      * EXPERIMENTAL — subject to change without notice. Names of the top-level function tools that the subagent will inherit. Any tool that matches by name will be copied fully into the tools array of the subagent. When `inherit_functions` is `true`, this list does nothing, because every client function will be inherited by default. Names are trimmed before validation, so a whitespace-only name is rejected with a `400`. Supported on the Responses API (`/api/v1/responses`) only; other APIs reject it with a `400`.
      *
-     * @return JSON field {@code inherited_function_names}, or {@code null} when absent
+     * @return JSON field {@code inherited_function_names}, {@code null} (a list or map: empty) when absent
      */
     public List<String> inheritedFunctionNames() {
-        return get("inherited_function_names", Json.list(Json::string));
+        return getList("inherited_function_names", Json.list(Json::string));
     }
 
     /**
      * System instructions for the subagent. When omitted, the subagent responds with no system prompt of its own.
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public String instructions() {
         return get("instructions", Json::string);
@@ -55,7 +55,7 @@ public final class SubagentServerToolConfig extends JsonValue {
     /**
      * Maximum number of output tokens (including reasoning) the subagent may produce. When omitted, the provider's default applies.
      *
-     * @return JSON field {@code max_completion_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_completion_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxCompletionTokens() {
         return get("max_completion_tokens", Json::integer);
@@ -64,7 +64,7 @@ public final class SubagentServerToolConfig extends JsonValue {
     /**
      * Maximum number of tool-calling steps the subagent may take during its agentic loop. Capped at 25. Only relevant when the subagent is given tools. Forwarded to the subagent call as `max_tool_calls`.
      *
-     * @return JSON field {@code max_tool_calls}, or {@code null} when absent
+     * @return JSON field {@code max_tool_calls}, {@code null} (a list or map: empty) when absent
      */
     public Long maxToolCalls() {
         return get("max_tool_calls", Json::integer);
@@ -73,7 +73,7 @@ public final class SubagentServerToolConfig extends JsonValue {
     /**
      * Slug of the model that executes delegated tasks (any OpenRouter model). Typically a smaller, cheaper, faster model than the one delegating. When omitted, the model from the outer API request is used. The subagent tool itself cannot be the subagent model.
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -82,7 +82,7 @@ public final class SubagentServerToolConfig extends JsonValue {
     /**
      * Optional name for this subagent. The model sees one tool per named subagent (and one default for an unnamed entry). Names must be unique across subagent entries. Letters, digits, spaces, underscores, and dashes; trimmed; 1–64 chars.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -91,7 +91,7 @@ public final class SubagentServerToolConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reasoning}, or {@code null} when absent
+     * @return JSON field {@code reasoning}, {@code null} (a list or map: empty) when absent
      */
     public SubagentReasoning reasoning() {
         return get("reasoning", SubagentReasoning::of);
@@ -100,7 +100,7 @@ public final class SubagentServerToolConfig extends JsonValue {
     /**
      * Sampling temperature forwarded to the subagent call. When omitted, the provider's default applies.
      *
-     * @return JSON field {@code temperature}, or {@code null} when absent
+     * @return JSON field {@code temperature}, {@code null} (a list or map: empty) when absent
      */
     public Double temperature() {
         return get("temperature", Json::number);
@@ -109,10 +109,10 @@ public final class SubagentServerToolConfig extends JsonValue {
     /**
      * Tools the subagent may use while executing a delegated task. The subagent runs as an agentic sub-agent over these tools, then returns its outcome. Only OpenRouter server tools are supported — function tools are rejected — and the list must not include the subagent tool itself.
      *
-     * @return JSON field {@code tools}, or {@code null} when absent
+     * @return JSON field {@code tools}, {@code null} (a list or map: empty) when absent
      */
     public List<SubagentNestedTool> tools() {
-        return get("tools", Json.list(SubagentNestedTool::of));
+        return getList("tools", Json.list(SubagentNestedTool::of));
     }
 
     public static Builder builder() {
@@ -148,6 +148,12 @@ public final class SubagentServerToolConfig extends JsonValue {
         /** Sets {@code inherited_function_names}. EXPERIMENTAL — subject to change without notice. Names of the top-level function tools that the subagent will inherit. Any tool that matches by name will be copied fully into the tools array of the subagent. When `inherit_functions` is `true`, this list does nothing, because every client function will be inherited by default. Names are trimmed before validation, so a whitespace-only name is rejected with a `400`. Supported on the Responses API (`/api/v1/responses`) only; other APIs reject it with a `400`. */
         public Builder inheritedFunctionNames(String... values) {
             Json.put(json, "inherited_function_names", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code inherited_function_names}. EXPERIMENTAL — subject to change without notice. Names of the top-level function tools that the subagent will inherit. Any tool that matches by name will be copied fully into the tools array of the subagent. When `inherit_functions` is `true`, this list does nothing, because every client function will be inherited by default. Names are trimmed before validation, so a whitespace-only name is rejected with a `400`. Supported on the Responses API (`/api/v1/responses`) only; other APIs reject it with a `400`. */
+        public Builder addInheritedFunctionName(String value) {
+            Json.add(json, "inherited_function_names", value);
             return this;
         }
 
@@ -229,6 +235,18 @@ public final class SubagentServerToolConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tools}. Tools the subagent may use while executing a delegated task. The subagent runs as an agentic sub-agent over these tools, then returns its outcome. Only OpenRouter server tools are supported — function tools are rejected — and the list must not include the subagent tool itself. */
+        public Builder addTool(SubagentNestedTool value) {
+            Json.add(json, "tools", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Tools the subagent may use while executing a delegated task. The subagent runs as an agentic sub-agent over these tools, then returns its outcome. Only OpenRouter server tools are supported — function tools are rejected — and the list must not include the subagent tool itself. */
+        public Builder addTool(UnaryOperator<SubagentNestedTool.Builder> spec) {
+            Json.add(json, "tools", spec.apply(SubagentNestedTool.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -237,7 +255,7 @@ public final class SubagentServerToolConfig extends JsonValue {
 
         public SubagentServerToolConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

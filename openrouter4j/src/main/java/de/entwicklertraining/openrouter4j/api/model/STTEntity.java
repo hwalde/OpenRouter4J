@@ -22,13 +22,13 @@ public final class STTEntity extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "end_char") && Json.has(raw, "start_char") && Json.has(raw, "text") && Json.has(raw, "type") && raw != null;
     }
 
     /**
      * Zero-based exclusive character offset of the entity end within the response-level text (not seconds)
      *
-     * @return JSON field {@code end_char}, or {@code null} when absent
+     * @return JSON field {@code end_char}, {@code null} (a list or map: empty) when absent
      */
     public Long endChar() {
         return get("end_char", Json::integer);
@@ -37,7 +37,7 @@ public final class STTEntity extends JsonValue {
     /**
      * Zero-based character offset of the entity start within the response-level text (not seconds)
      *
-     * @return JSON field {@code start_char}, or {@code null} when absent
+     * @return JSON field {@code start_char}, {@code null} (a list or map: empty) when absent
      */
     public Long startChar() {
         return get("start_char", Json::integer);
@@ -46,7 +46,7 @@ public final class STTEntity extends JsonValue {
     /**
      * Entity text as it appears in the transcript
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -55,7 +55,7 @@ public final class STTEntity extends JsonValue {
     /**
      * Provider entity type label
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -125,7 +125,7 @@ public final class STTEntity extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

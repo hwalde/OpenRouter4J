@@ -22,13 +22,13 @@ public final class FusionSource extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "title") && Json.has(raw, "url") && raw != null;
     }
 
     /**
      * Title of the retrieved web page.
      *
-     * @return JSON field {@code title}, or {@code null} when absent
+     * @return JSON field {@code title}, {@code null} (a list or map: empty) when absent
      */
     public String title() {
         return get("title", Json::string);
@@ -37,7 +37,7 @@ public final class FusionSource extends JsonValue {
     /**
      * URL of the web page a panel or the analyst retrieved during the run.
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -79,7 +79,7 @@ public final class FusionSource extends JsonValue {
 
             Json.require(json, "url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

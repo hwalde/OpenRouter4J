@@ -22,22 +22,22 @@ public final class ListScimOrganizationRoleMappingsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "role_mapping_enabled") && Json.has(raw, "total_count") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ScimOrganizationRoleMapping> data() {
-        return get("data", Json.list(ScimOrganizationRoleMapping::of));
+        return getList("data", Json.list(ScimOrganizationRoleMapping::of));
     }
 
     /**
      * Whether organization role mapping is enabled for the SCIM directory. Enable it in the dashboard before creating or deleting mappings.
      *
-     * @return JSON field {@code role_mapping_enabled}, or {@code null} when absent
+     * @return JSON field {@code role_mapping_enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean roleMappingEnabled() {
         return get("role_mapping_enabled", Json::bool);
@@ -46,7 +46,7 @@ public final class ListScimOrganizationRoleMappingsResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return get("total_count", Json::integer);
@@ -73,6 +73,18 @@ public final class ListScimOrganizationRoleMappingsResponse extends JsonValue {
         /** Sets {@code data}.  */
         public Builder data(ScimOrganizationRoleMapping... values) {
             Json.put(json, "data", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(ScimOrganizationRoleMapping value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnaryOperator<ScimOrganizationRoleMapping.Builder> spec) {
+            Json.add(json, "data", spec.apply(ScimOrganizationRoleMapping.builder()).build());
             return this;
         }
 
@@ -114,7 +126,7 @@ public final class ListScimOrganizationRoleMappingsResponse extends JsonValue {
 
             Json.require(json, "total_count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

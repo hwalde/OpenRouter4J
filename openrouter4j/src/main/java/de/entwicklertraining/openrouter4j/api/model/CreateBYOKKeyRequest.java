@@ -22,40 +22,40 @@ public final class CreateBYOKKeyRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "key") && Json.has(raw, "provider") && raw != null;
     }
 
     /**
      * Optional allowlist of OpenRouter API key hashes (`api_keys.hash`) that may use this credential. `null` means no restriction. Must contain at least one hash if provided. Hashes that do not belong to your account return a 400; for a credential pinned to a workspace, so do hashes of API keys outside that workspace.
      *
-     * @return JSON field {@code allowed_api_key_hashes}, or {@code null} when absent
+     * @return JSON field {@code allowed_api_key_hashes}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedApiKeyHashes() {
-        return get("allowed_api_key_hashes", Json.list(Json::string));
+        return getList("allowed_api_key_hashes", Json.list(Json::string));
     }
 
     /**
      * Optional allowlist of model slugs this credential may be used for. `null` means no restriction.
      *
-     * @return JSON field {@code allowed_models}, or {@code null} when absent
+     * @return JSON field {@code allowed_models}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedModels() {
-        return get("allowed_models", Json.list(Json::string));
+        return getList("allowed_models", Json.list(Json::string));
     }
 
     /**
      * Optional allowlist of user IDs that may use this credential. `null` means no restriction.
      *
-     * @return JSON field {@code allowed_user_ids}, or {@code null} when absent
+     * @return JSON field {@code allowed_user_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedUserIds() {
-        return get("allowed_user_ids", Json.list(Json::string));
+        return getList("allowed_user_ids", Json.list(Json::string));
     }
 
     /**
      * Your declaration of the data region in which the upstream provider account behind this credential processes requests, used for routing eligibility on OpenRouter's regional hosts. `null` means undeclared and `global` is behaviorally identical: the credential follows the region OpenRouter records for the endpoint. `europe` or `us` lets requests to `eu.openrouter.ai` or `us.openrouter.ai` use this credential for that provider (private endpoints, endpoints pinned to another cloud region, cross-region inference profiles and video models are excluded). Self-declared and not verified by OpenRouter. For OpenAI and Fireworks the region comes from the key material (a `{"api_key": ..., "region": ...}` key), so the value must match the key's region. Among other providers, Azure accepts `europe` or `us` and Anthropic accepts `us` only. Defaults to the key's region for OpenAI and Fireworks, otherwise `null`.
      *
-     * @return JSON field {@code declared_region}, or {@code null} when absent
+     * @return JSON field {@code declared_region}, {@code null} (a list or map: empty) when absent
      */
     public String declaredRegion() {
         return get("declared_region", Json::string);
@@ -64,7 +64,7 @@ public final class CreateBYOKKeyRequest extends JsonValue {
     /**
      * Your declaration of whether the upstream provider account behind this credential has zero data retention (ZDR). `null` inherits OpenRouter's data policy for the provider's endpoint; `true` declares the account ZDR so requests that require ZDR may route to this credential even when the shared endpoint retains data; `false` declares it non-ZDR so such requests never route to it. Self-declared and not verified by OpenRouter. Defaults to `null`.
      *
-     * @return JSON field {@code declared_zdr}, or {@code null} when absent
+     * @return JSON field {@code declared_zdr}, {@code null} (a list or map: empty) when absent
      */
     public Boolean declaredZdr() {
         return get("declared_zdr", Json::bool);
@@ -73,7 +73,7 @@ public final class CreateBYOKKeyRequest extends JsonValue {
     /**
      * Whether this credential should be created in a disabled state.
      *
-     * @return JSON field {@code disabled}, or {@code null} when absent
+     * @return JSON field {@code disabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean disabled() {
         return get("disabled", Json::bool);
@@ -82,7 +82,7 @@ public final class CreateBYOKKeyRequest extends JsonValue {
     /**
      * Whether OpenRouter's shared endpoints on this provider are removed for every model, including models outside `allowed_models` and after all of your keys for the provider fail. The provider is skipped instead of spending OpenRouter credits. Only valid on non-fallback credentials. Defaults to `false`.
      *
-     * @return JSON field {@code is_byok_only}, or {@code null} when absent
+     * @return JSON field {@code is_byok_only}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isByokOnly() {
         return get("is_byok_only", Json::bool);
@@ -91,7 +91,7 @@ public final class CreateBYOKKeyRequest extends JsonValue {
     /**
      * Whether requests for the models this credential covers run only on exclusive credentials covering that model: never on another provider, a non-exclusive key, or OpenRouter's shared capacity. Every exclusive credential that covers the model and is eligible for the request may serve it, so two exclusive credentials with overlapping models share those models. Only credentials eligible for the request (its API key and member restrictions) count, so a request no exclusive credential is eligible for uses normal routing. A request for a model that an eligible exclusive credential covers returns a 404 when none of those credentials can serve it. The covered models are `allowed_models` when non-empty; with no or an empty `allowed_models`, an OpenAI, Anthropic, or Google credential covers every closed-weight model by that lab (for example every `openai/*` model except open-weight models such as `openai/gpt-oss-120b`, which stay on normal routing unless listed), and other providers must set a non-empty `allowed_models`. Only valid on non-fallback credentials. Defaults to `false`.
      *
-     * @return JSON field {@code is_exclusive}, or {@code null} when absent
+     * @return JSON field {@code is_exclusive}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isExclusive() {
         return get("is_exclusive", Json::bool);
@@ -100,7 +100,7 @@ public final class CreateBYOKKeyRequest extends JsonValue {
     /**
      * Whether this credential is treated as a fallback — used only after non-fallback keys for the same provider have been tried. Cannot be combined with `is_byok_only`.
      *
-     * @return JSON field {@code is_fallback}, or {@code null} when absent
+     * @return JSON field {@code is_fallback}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isFallback() {
         return get("is_fallback", Json::bool);
@@ -109,7 +109,7 @@ public final class CreateBYOKKeyRequest extends JsonValue {
     /**
      * Whether OpenRouter's shared endpoints on this provider are removed for the models this credential applies to (its `allowed_models`, or every model when `null`). Requests for those models run only on your keys; models outside the allowlist may still fall back to shared capacity on this provider. Defaults to `false`.
      *
-     * @return JSON field {@code is_required}, or {@code null} when absent
+     * @return JSON field {@code is_required}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isRequired() {
         return get("is_required", Json::bool);
@@ -118,7 +118,7 @@ public final class CreateBYOKKeyRequest extends JsonValue {
     /**
      * The raw provider API key or credential. This value is encrypted at rest and never returned in API responses. Amazon Bedrock key JSON with an `authMode` field (IAM role keys) can only be added in the OpenRouter dashboard, which generates their external ID; this endpoint rejects it with a 400.
      *
-     * @return JSON field {@code key}, or {@code null} when absent
+     * @return JSON field {@code key}, {@code null} (a list or map: empty) when absent
      */
     public String key() {
         return get("key", Json::string);
@@ -127,7 +127,7 @@ public final class CreateBYOKKeyRequest extends JsonValue {
     /**
      * Optional human-readable name for the credential.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -136,7 +136,7 @@ public final class CreateBYOKKeyRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public BYOKProviderSlug provider() {
         return get("provider", BYOKProviderSlug::of);
@@ -145,7 +145,7 @@ public final class CreateBYOKKeyRequest extends JsonValue {
     /**
      * Optional workspace ID to scope the credential to. When omitted, a workspace-scoped management key creates it in its own workspace. An organization management key creates it in the account's default workspace; if that default has been deleted, the request returns a 400 and you must pass `workspace_id` explicitly.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -175,6 +175,12 @@ public final class CreateBYOKKeyRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_api_key_hashes}. Optional allowlist of OpenRouter API key hashes (`api_keys.hash`) that may use this credential. `null` means no restriction. Must contain at least one hash if provided. Hashes that do not belong to your account return a 400; for a credential pinned to a workspace, so do hashes of API keys outside that workspace. */
+        public Builder addAllowedApiKeyHash(String value) {
+            Json.add(json, "allowed_api_key_hashes", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code allowed_api_key_hashes}. */
         public Builder allowedApiKeyHashesNull() {
             json.put("allowed_api_key_hashes", JSONObject.NULL);
@@ -193,6 +199,12 @@ public final class CreateBYOKKeyRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_models}. Optional allowlist of model slugs this credential may be used for. `null` means no restriction. */
+        public Builder addAllowedModel(String value) {
+            Json.add(json, "allowed_models", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code allowed_models}. */
         public Builder allowedModelsNull() {
             json.put("allowed_models", JSONObject.NULL);
@@ -208,6 +220,12 @@ public final class CreateBYOKKeyRequest extends JsonValue {
         /** Sets {@code allowed_user_ids}. Optional allowlist of user IDs that may use this credential. `null` means no restriction. */
         public Builder allowedUserIds(String... values) {
             Json.put(json, "allowed_user_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_user_ids}. Optional allowlist of user IDs that may use this credential. `null` means no restriction. */
+        public Builder addAllowedUserId(String value) {
+            Json.add(json, "allowed_user_ids", value);
             return this;
         }
 
@@ -355,7 +373,7 @@ public final class CreateBYOKKeyRequest extends JsonValue {
 
             Json.require(json, "provider");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

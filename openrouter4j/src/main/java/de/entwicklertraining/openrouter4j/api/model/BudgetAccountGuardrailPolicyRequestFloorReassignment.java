@@ -22,13 +22,13 @@ public final class BudgetAccountGuardrailPolicyRequestFloorReassignment extends 
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "policy_id") && Json.has(raw, "workspace_ids") && raw != null;
     }
 
     /**
      * Policy ID
      *
-     * @return JSON field {@code policy_id}, or {@code null} when absent
+     * @return JSON field {@code policy_id}, {@code null} (a list or map: empty) when absent
      */
     public String policyId() {
         return get("policy_id", Json::string);
@@ -37,10 +37,10 @@ public final class BudgetAccountGuardrailPolicyRequestFloorReassignment extends 
     /**
      *
      *
-     * @return JSON field {@code workspace_ids}, or {@code null} when absent
+     * @return JSON field {@code workspace_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> workspaceIds() {
-        return get("workspace_ids", Json.list(Json::string));
+        return getList("workspace_ids", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -73,6 +73,12 @@ public final class BudgetAccountGuardrailPolicyRequestFloorReassignment extends 
             return this;
         }
 
+        /** Adds one entry to {@code workspace_ids}.  */
+        public Builder addWorkspaceId(String value) {
+            Json.add(json, "workspace_ids", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -85,7 +91,7 @@ public final class BudgetAccountGuardrailPolicyRequestFloorReassignment extends 
 
             Json.require(json, "workspace_ids");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

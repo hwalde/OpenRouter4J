@@ -225,6 +225,28 @@ class GeneratedApiTest {
         assertThat(part.asChatContentImage()).as("other variant").isNull();
     }
 
+    @Test
+    void entriesCanBeAddedOneByOne() {
+        assertBody(client.rerank().model("m").query("q").addDocument("A").addDocument("B").build().getBody(),
+                "{\"model\":\"m\",\"query\":\"q\",\"documents\":[\"A\",\"B\"]}");
+        assertBody(client.decisions().model("m").state("s")
+                        .addQuestion("ok", DecisionsNoulQuestion.builder().instructions("i").build()).build().getBody(),
+                "{\"model\":\"m\",\"state\":\"s\",\"questions\":{\"ok\":{\"type\":\"noul\",\"instructions\":\"i\"}}}");
+    }
+
+    @Test
+    void aBuiltValueDoesNotChangeWithItsBuilder() {
+        ProviderPreferences.Builder builder = ProviderPreferences.builder().addOrder("A");
+        ProviderPreferences first = builder.build();
+        builder.addOrder("B").zdr(true);
+        assertThat(first.toString()).isEqualTo("{\"order\":[\"A\"]}");
+    }
+
+    @Test
+    void absentListsReadAsEmpty() {
+        assertThat(client.models().execute().data()).isEmpty();
+    }
+
     // ---- typed fields on the handwritten builders ------------------------------------------------------------------
 
     @Test

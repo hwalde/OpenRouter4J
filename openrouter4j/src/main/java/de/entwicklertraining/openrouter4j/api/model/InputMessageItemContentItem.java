@@ -84,4 +84,9 @@ public final class InputMessageItemContentItem extends JsonValue {
     public InputVideoReference asInputVideoReference() {
         return Json.<InputVideoReference>as(raw(), InputVideoReference::matches, InputVideoReference::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

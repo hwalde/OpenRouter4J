@@ -64,4 +64,9 @@ public final class MessagesRequestThinking extends JsonValue {
     public MessagesRequestThinkingBetweenTools asMessagesRequestThinkingBetweenTools() {
         return Json.<MessagesRequestThinkingBetweenTools>as(raw(), MessagesRequestThinkingBetweenTools::matches, MessagesRequestThinkingBetweenTools::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

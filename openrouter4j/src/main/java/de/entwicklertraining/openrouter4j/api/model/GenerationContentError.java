@@ -22,13 +22,13 @@ public final class GenerationContentError extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "message") && Json.has(raw, "previous_errors") && Json.has(raw, "provider_name") && Json.has(raw, "raw") && Json.has(raw, "status") && raw != null;
     }
 
     /**
      * Error message returned to the client
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public String message() {
         return get("message", Json::string);
@@ -37,16 +37,16 @@ public final class GenerationContentError extends JsonValue {
     /**
      * Every upstream attempt that failed before the returned error, in attempt order
      *
-     * @return JSON field {@code previous_errors}, or {@code null} when absent
+     * @return JSON field {@code previous_errors}, {@code null} (a list or map: empty) when absent
      */
     public List<GenerationContentErrorAttempt> previousErrors() {
-        return get("previous_errors", Json.list(GenerationContentErrorAttempt::of));
+        return getList("previous_errors", Json.list(GenerationContentErrorAttempt::of));
     }
 
     /**
      * Provider whose error was returned to the client, when known
      *
-     * @return JSON field {@code provider_name}, or {@code null} when absent
+     * @return JSON field {@code provider_name}, {@code null} (a list or map: empty) when absent
      */
     public String providerName() {
         return get("provider_name", Json::string);
@@ -55,7 +55,7 @@ public final class GenerationContentError extends JsonValue {
     /**
      * Raw error body behind the returned error, when stored
      *
-     * @return JSON field {@code raw}, or {@code null} when absent
+     * @return JSON field {@code raw}, {@code null} (a list or map: empty) when absent
      */
     public String raw_() {
         return get("raw", Json::string);
@@ -64,7 +64,7 @@ public final class GenerationContentError extends JsonValue {
     /**
      * HTTP status returned to the client
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public Long status() {
         return get("status", Json::integer);
@@ -103,6 +103,18 @@ public final class GenerationContentError extends JsonValue {
         /** Sets {@code previous_errors}. Every upstream attempt that failed before the returned error, in attempt order */
         public Builder previousErrors(GenerationContentErrorAttempt... values) {
             Json.put(json, "previous_errors", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code previous_errors}. Every upstream attempt that failed before the returned error, in attempt order */
+        public Builder addPreviousError(GenerationContentErrorAttempt value) {
+            Json.add(json, "previous_errors", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code previous_errors}. Every upstream attempt that failed before the returned error, in attempt order */
+        public Builder addPreviousError(UnaryOperator<GenerationContentErrorAttempt.Builder> spec) {
+            Json.add(json, "previous_errors", spec.apply(GenerationContentErrorAttempt.builder()).build());
             return this;
         }
 
@@ -166,7 +178,7 @@ public final class GenerationContentError extends JsonValue {
 
             Json.require(json, "status");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

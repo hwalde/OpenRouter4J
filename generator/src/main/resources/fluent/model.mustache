@@ -26,7 +26,7 @@ public final class {{classname}} extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return {{#vendorExtensions.x-constants}}Json.is(raw, "{{{baseName}}}", {{{vendorExtensions.x-constant}}}) && {{/vendorExtensions.x-constants}}raw != null;
+        return {{#vendorExtensions.x-constants}}Json.is(raw, "{{{baseName}}}", {{{vendorExtensions.x-constant}}}) && {{/vendorExtensions.x-constants}}{{#vendorExtensions.x-choices}}Json.is(raw, "{{{key}}}", {{{values}}}) && {{/vendorExtensions.x-choices}}{{#vendorExtensions.x-needs}}Json.has(raw, "{{{baseName}}}") && {{/vendorExtensions.x-needs}}raw != null;
     }
 {{#vendorExtensions.x-variants}}
 
@@ -45,12 +45,29 @@ public final class {{classname}} extends JsonValue {
     /**
      * {{{vendorExtensions.x-doc}}}
      *
-     * @return JSON field {@code {{{baseName}}}}, or {@code null} when absent
+     * @return JSON field {@code {{{baseName}}}}, {@code null} (a list or map: empty) when absent
      */
+{{#deprecated}}
+    @Deprecated
+{{/deprecated}}
     public {{{vendorExtensions.x-type}}} {{vendorExtensions.x-name}}() {
-        return get("{{{baseName}}}", {{{vendorExtensions.x-reader}}});
+        return {{vendorExtensions.x-get}}("{{{baseName}}}", {{{vendorExtensions.x-reader}}});
     }
+{{#vendorExtensions.x-base64}}
+
+    /** @return the decoded {@code {{{baseName}}}}, or {@code null} when absent */
+    public byte[] {{vendorExtensions.x-name}}Bytes() {
+        return Json.base64({{vendorExtensions.x-name}}());
+    }
+{{/vendorExtensions.x-base64}}
 {{/vendorExtensions.x-members}}
+{{#vendorExtensions.x-shared}}
+
+    /** @return JSON field {@code {{{key}}}}, which every form has, or {@code null} when absent */
+    public {{{type}}} {{name}}() {
+        return {{get}}("{{{key}}}", {{{reader}}});
+    }
+{{/vendorExtensions.x-shared}}
 {{#vendorExtensions.x-builder}}
 
     public static Builder builder() {
@@ -70,11 +87,21 @@ public final class {{classname}} extends JsonValue {
 {{#vendorExtensions.x-members}}{{#vendorExtensions.x-setters}}
 
         /** Sets {@code {{{baseName}}}}. {{{vendorExtensions.x-doc}}} */
+{{#deprecated}}
+        @Deprecated
+{{/deprecated}}
         public Builder {{vendorExtensions.x-name}}({{{param}}}) {
             Json.put(json, "{{{baseName}}}", {{{value}}});
             return this;
         }
-{{/vendorExtensions.x-setters}}{{#vendorExtensions.x-nullable}}
+{{/vendorExtensions.x-setters}}{{#vendorExtensions.x-adders}}
+
+        /** Adds one entry to {@code {{{baseName}}}}. {{{vendorExtensions.x-doc}}} */
+        public Builder {{name}}({{{param}}}) {
+            {{{call}}}(json, "{{{baseName}}}", {{{value}}});
+            return this;
+        }
+{{/vendorExtensions.x-adders}}{{#vendorExtensions.x-nullable}}
 
         /** Sends an explicit JSON {@code null} for {@code {{{baseName}}}}. */
         public Builder {{vendorExtensions.x-name}}Null() {
@@ -93,7 +120,7 @@ public final class {{classname}} extends JsonValue {
 {{#vendorExtensions.x-members}}{{#required}}
             Json.require(json, "{{{baseName}}}");
 {{/required}}{{/vendorExtensions.x-members}}
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 {{/vendorExtensions.x-builder}}

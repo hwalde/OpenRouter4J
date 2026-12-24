@@ -22,31 +22,31 @@ public final class GetCurrentKeyResultData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "allowed_data_regions") && Json.has(raw, "budgets") && Json.has(raw, "byok_usage") && Json.has(raw, "byok_usage_daily") && Json.has(raw, "byok_usage_monthly") && Json.has(raw, "byok_usage_weekly") && Json.has(raw, "creator_user_id") && Json.has(raw, "data_policy") && Json.has(raw, "effective_budget") && Json.has(raw, "free_model_daily_requests") && Json.has(raw, "include_byok_in_limit") && Json.has(raw, "is_free_tier") && Json.has(raw, "is_management_key") && Json.has(raw, "is_provisioning_key") && Json.has(raw, "label") && Json.has(raw, "limit") && Json.has(raw, "limit_remaining") && Json.has(raw, "limit_reset") && Json.has(raw, "organization_id") && Json.has(raw, "rate_limit") && Json.has(raw, "usage") && Json.has(raw, "usage_daily") && Json.has(raw, "usage_monthly") && Json.has(raw, "usage_weekly") && Json.has(raw, "workspace_id") && raw != null;
     }
 
     /**
      * Data regions permitted for this API key by the guardrail policies on the key and the account regional-routing entitlement. Empty when no region is permitted. Reflects region policy only: other key restrictions, such as management keys being blocked from inference, still apply.
      *
-     * @return JSON field {@code allowed_data_regions}, or {@code null} when absent
+     * @return JSON field {@code allowed_data_regions}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedDataRegions() {
-        return get("allowed_data_regions", Json.list(Json::string));
+        return getList("allowed_data_regions", Json.list(Json::string));
     }
 
     /**
      * Every budget layer enforcement checks for requests made with this key, in the order it checks them: guardrail budgets, workspace budgets, then the key's own limit. Empty when nothing is budgeted. `effective_budget` is the budget that blocks requests first: the entry enforcement rejects on when one is already spent, otherwise the entry with the least `remaining_usd`; null when nothing is budgeted. `limit` and `limit_remaining` above describe only the key's own limit.
      *
-     * @return JSON field {@code budgets}, or {@code null} when absent
+     * @return JSON field {@code budgets}, {@code null} (a list or map: empty) when absent
      */
     public List<KeyBudget> budgets() {
-        return get("budgets", Json.list(KeyBudget::of));
+        return getList("budgets", Json.list(KeyBudget::of));
     }
 
     /**
      * Total external BYOK usage (in USD) for the API key
      *
-     * @return JSON field {@code byok_usage}, or {@code null} when absent
+     * @return JSON field {@code byok_usage}, {@code null} (a list or map: empty) when absent
      */
     public Double byokUsage() {
         return get("byok_usage", Json::number);
@@ -55,7 +55,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * External BYOK usage (in USD) for the current UTC day
      *
-     * @return JSON field {@code byok_usage_daily}, or {@code null} when absent
+     * @return JSON field {@code byok_usage_daily}, {@code null} (a list or map: empty) when absent
      */
     public Double byokUsageDaily() {
         return get("byok_usage_daily", Json::number);
@@ -64,7 +64,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * External BYOK usage (in USD) for current UTC month
      *
-     * @return JSON field {@code byok_usage_monthly}, or {@code null} when absent
+     * @return JSON field {@code byok_usage_monthly}, {@code null} (a list or map: empty) when absent
      */
     public Double byokUsageMonthly() {
         return get("byok_usage_monthly", Json::number);
@@ -73,7 +73,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
      *
-     * @return JSON field {@code byok_usage_weekly}, or {@code null} when absent
+     * @return JSON field {@code byok_usage_weekly}, {@code null} (a list or map: empty) when absent
      */
     public Double byokUsageWeekly() {
         return get("byok_usage_weekly", Json::number);
@@ -82,7 +82,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
      *
-     * @return JSON field {@code creator_user_id}, or {@code null} when absent
+     * @return JSON field {@code creator_user_id}, {@code null} (a list or map: empty) when absent
      */
     public String creatorUserId() {
         return get("creator_user_id", Json::string);
@@ -91,7 +91,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code data_policy}, or {@code null} when absent
+     * @return JSON field {@code data_policy}, {@code null} (a list or map: empty) when absent
      */
     public KeyDataPolicy dataPolicy() {
         return get("data_policy", KeyDataPolicy::of);
@@ -100,7 +100,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code effective_budget}, or {@code null} when absent
+     * @return JSON field {@code effective_budget}, {@code null} (a list or map: empty) when absent
      */
     public KeyBudget effectiveBudget() {
         return get("effective_budget", KeyBudget::of);
@@ -109,7 +109,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * ISO 8601 UTC timestamp when the API key expires, or null if no expiration
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public String expiresAt() {
         return get("expires_at", Json::string);
@@ -118,7 +118,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code free_model_daily_requests}, or {@code null} when absent
+     * @return JSON field {@code free_model_daily_requests}, {@code null} (a list or map: empty) when absent
      */
     public FreeModelDailyRequests freeModelDailyRequests() {
         return get("free_model_daily_requests", FreeModelDailyRequests::of);
@@ -127,7 +127,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * Whether to include external BYOK usage in the credit limit
      *
-     * @return JSON field {@code include_byok_in_limit}, or {@code null} when absent
+     * @return JSON field {@code include_byok_in_limit}, {@code null} (a list or map: empty) when absent
      */
     public Boolean includeByokInLimit() {
         return get("include_byok_in_limit", Json::bool);
@@ -136,7 +136,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * Whether this is a free tier API key
      *
-     * @return JSON field {@code is_free_tier}, or {@code null} when absent
+     * @return JSON field {@code is_free_tier}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isFreeTier() {
         return get("is_free_tier", Json::bool);
@@ -145,7 +145,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * Whether this is a management key
      *
-     * @return JSON field {@code is_management_key}, or {@code null} when absent
+     * @return JSON field {@code is_management_key}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isManagementKey() {
         return get("is_management_key", Json::bool);
@@ -154,8 +154,9 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * Whether this is a management key
      *
-     * @return JSON field {@code is_provisioning_key}, or {@code null} when absent
+     * @return JSON field {@code is_provisioning_key}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public Boolean isProvisioningKey() {
         return get("is_provisioning_key", Json::bool);
     }
@@ -163,7 +164,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * Human-readable label for the API key
      *
-     * @return JSON field {@code label}, or {@code null} when absent
+     * @return JSON field {@code label}, {@code null} (a list or map: empty) when absent
      */
     public String label() {
         return get("label", Json::string);
@@ -172,7 +173,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * Spending limit for the API key in USD
      *
-     * @return JSON field {@code limit}, or {@code null} when absent
+     * @return JSON field {@code limit}, {@code null} (a list or map: empty) when absent
      */
     public Double limit() {
         return get("limit", Json::number);
@@ -181,7 +182,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * Remaining spending limit in USD
      *
-     * @return JSON field {@code limit_remaining}, or {@code null} when absent
+     * @return JSON field {@code limit_remaining}, {@code null} (a list or map: empty) when absent
      */
     public Double limitRemaining() {
         return get("limit_remaining", Json::number);
@@ -190,7 +191,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * Type of limit reset for the API key
      *
-     * @return JSON field {@code limit_reset}, or {@code null} when absent
+     * @return JSON field {@code limit_reset}, {@code null} (a list or map: empty) when absent
      */
     public String limitReset() {
         return get("limit_reset", Json::string);
@@ -199,7 +200,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * The ID of the organization that owns this API key, or null when an individual account owns it.
      *
-     * @return JSON field {@code organization_id}, or {@code null} when absent
+     * @return JSON field {@code organization_id}, {@code null} (a list or map: empty) when absent
      */
     public String organizationId() {
         return get("organization_id", Json::string);
@@ -208,8 +209,9 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code rate_limit}, or {@code null} when absent
+     * @return JSON field {@code rate_limit}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public GetCurrentKeyResultDataRateLimit rateLimit() {
         return get("rate_limit", GetCurrentKeyResultDataRateLimit::of);
     }
@@ -217,7 +219,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * Total OpenRouter credit usage (in USD) for the API key
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public Double usage() {
         return get("usage", Json::number);
@@ -226,7 +228,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * OpenRouter credit usage (in USD) for the current UTC day
      *
-     * @return JSON field {@code usage_daily}, or {@code null} when absent
+     * @return JSON field {@code usage_daily}, {@code null} (a list or map: empty) when absent
      */
     public Double usageDaily() {
         return get("usage_daily", Json::number);
@@ -235,7 +237,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * OpenRouter credit usage (in USD) for the current UTC month
      *
-     * @return JSON field {@code usage_monthly}, or {@code null} when absent
+     * @return JSON field {@code usage_monthly}, {@code null} (a list or map: empty) when absent
      */
     public Double usageMonthly() {
         return get("usage_monthly", Json::number);
@@ -244,7 +246,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
      *
-     * @return JSON field {@code usage_weekly}, or {@code null} when absent
+     * @return JSON field {@code usage_weekly}, {@code null} (a list or map: empty) when absent
      */
     public Double usageWeekly() {
         return get("usage_weekly", Json::number);
@@ -253,7 +255,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
     /**
      * The ID of the workspace this API key spends in, or null when no active workspace resolved for it, for example because the key's workspace was deleted.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -283,6 +285,12 @@ public final class GetCurrentKeyResultData extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_data_regions}. Data regions permitted for this API key by the guardrail policies on the key and the account regional-routing entitlement. Empty when no region is permitted. Reflects region policy only: other key restrictions, such as management keys being blocked from inference, still apply. */
+        public Builder addAllowedDataRegion(String value) {
+            Json.add(json, "allowed_data_regions", value);
+            return this;
+        }
+
         /** Sets {@code budgets}. Every budget layer enforcement checks for requests made with this key, in the order it checks them: guardrail budgets, workspace budgets, then the key's own limit. Empty when nothing is budgeted. `effective_budget` is the budget that blocks requests first: the entry enforcement rejects on when one is already spent, otherwise the entry with the least `remaining_usd`; null when nothing is budgeted. `limit` and `limit_remaining` above describe only the key's own limit. */
         public Builder budgets(List<KeyBudget> value) {
             Json.put(json, "budgets", value);
@@ -292,6 +300,18 @@ public final class GetCurrentKeyResultData extends JsonValue {
         /** Sets {@code budgets}. Every budget layer enforcement checks for requests made with this key, in the order it checks them: guardrail budgets, workspace budgets, then the key's own limit. Empty when nothing is budgeted. `effective_budget` is the budget that blocks requests first: the entry enforcement rejects on when one is already spent, otherwise the entry with the least `remaining_usd`; null when nothing is budgeted. `limit` and `limit_remaining` above describe only the key's own limit. */
         public Builder budgets(KeyBudget... values) {
             Json.put(json, "budgets", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code budgets}. Every budget layer enforcement checks for requests made with this key, in the order it checks them: guardrail budgets, workspace budgets, then the key's own limit. Empty when nothing is budgeted. `effective_budget` is the budget that blocks requests first: the entry enforcement rejects on when one is already spent, otherwise the entry with the least `remaining_usd`; null when nothing is budgeted. `limit` and `limit_remaining` above describe only the key's own limit. */
+        public Builder addBudget(KeyBudget value) {
+            Json.add(json, "budgets", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code budgets}. Every budget layer enforcement checks for requests made with this key, in the order it checks them: guardrail budgets, workspace budgets, then the key's own limit. Empty when nothing is budgeted. `effective_budget` is the budget that blocks requests first: the entry enforcement rejects on when one is already spent, otherwise the entry with the least `remaining_usd`; null when nothing is budgeted. `limit` and `limit_remaining` above describe only the key's own limit. */
+        public Builder addBudget(UnaryOperator<KeyBudget.Builder> spec) {
+            Json.add(json, "budgets", spec.apply(KeyBudget.builder()).build());
             return this;
         }
 
@@ -452,12 +472,14 @@ public final class GetCurrentKeyResultData extends JsonValue {
         }
 
         /** Sets {@code is_provisioning_key}. Whether this is a management key */
+        @Deprecated
         public Builder isProvisioningKey(Boolean value) {
             Json.put(json, "is_provisioning_key", value);
             return this;
         }
 
         /** Sets {@code is_provisioning_key}. Whether this is a management key */
+        @Deprecated
         public Builder isProvisioningKey(boolean value) {
             Json.put(json, "is_provisioning_key", value);
             return this;
@@ -530,12 +552,14 @@ public final class GetCurrentKeyResultData extends JsonValue {
         }
 
         /** Sets {@code rate_limit}.  */
+        @Deprecated
         public Builder rateLimit(GetCurrentKeyResultDataRateLimit value) {
             Json.put(json, "rate_limit", value);
             return this;
         }
 
         /** Sets {@code rate_limit}.  */
+        @Deprecated
         public Builder rateLimit(UnaryOperator<GetCurrentKeyResultDataRateLimit.Builder> spec) {
             Json.put(json, "rate_limit", spec.apply(GetCurrentKeyResultDataRateLimit.builder()).build());
             return this;
@@ -659,7 +683,7 @@ public final class GetCurrentKeyResultData extends JsonValue {
 
             Json.require(json, "workspace_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

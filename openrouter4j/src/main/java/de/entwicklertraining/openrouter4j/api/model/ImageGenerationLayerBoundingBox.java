@@ -22,25 +22,25 @@ public final class ImageGenerationLayerBoundingBox extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "absolute") && Json.has(raw, "normalized") && raw != null;
     }
 
     /**
      * Layer box in pixels of the base image, as `[x_min, y_min, x_max, y_max]`
      *
-     * @return JSON field {@code absolute}, or {@code null} when absent
+     * @return JSON field {@code absolute}, {@code null} (a list or map: empty) when absent
      */
     public List<Long> absolute() {
-        return get("absolute", Json.list(Json::integer));
+        return getList("absolute", Json.list(Json::integer));
     }
 
     /**
      * Layer box scaled to 0-1000 on each axis, as `[x_min, y_min, x_max, y_max]`
      *
-     * @return JSON field {@code normalized}, or {@code null} when absent
+     * @return JSON field {@code normalized}, {@code null} (a list or map: empty) when absent
      */
     public List<Long> normalized() {
-        return get("normalized", Json.list(Json::integer));
+        return getList("normalized", Json.list(Json::integer));
     }
 
     public static Builder builder() {
@@ -67,6 +67,12 @@ public final class ImageGenerationLayerBoundingBox extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code absolute}. Layer box in pixels of the base image, as `[x_min, y_min, x_max, y_max]` */
+        public Builder addAbsolute(Long value) {
+            Json.add(json, "absolute", value);
+            return this;
+        }
+
         /** Sets {@code normalized}. Layer box scaled to 0-1000 on each axis, as `[x_min, y_min, x_max, y_max]` */
         public Builder normalized(List<Long> value) {
             Json.put(json, "normalized", value);
@@ -76,6 +82,12 @@ public final class ImageGenerationLayerBoundingBox extends JsonValue {
         /** Sets {@code normalized}. Layer box scaled to 0-1000 on each axis, as `[x_min, y_min, x_max, y_max]` */
         public Builder normalized(Long... values) {
             Json.put(json, "normalized", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code normalized}. Layer box scaled to 0-1000 on each axis, as `[x_min, y_min, x_max, y_max]` */
+        public Builder addNormalized(Long value) {
+            Json.add(json, "normalized", value);
             return this;
         }
 
@@ -91,7 +103,7 @@ public final class ImageGenerationLayerBoundingBox extends JsonValue {
 
             Json.require(json, "normalized");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

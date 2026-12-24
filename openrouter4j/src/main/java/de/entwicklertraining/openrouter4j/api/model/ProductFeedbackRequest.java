@@ -22,13 +22,13 @@ public final class ProductFeedbackRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.is(raw, "type", "bug", "friction", "feature", "docs", "praise", "other") && raw != null;
     }
 
     /**
      * What happened instead. Up to 500 characters after trimming.
      *
-     * @return JSON field {@code actual}, or {@code null} when absent
+     * @return JSON field {@code actual}, {@code null} (a list or map: empty) when absent
      */
     public String actual() {
         return get("actual", Json::string);
@@ -37,7 +37,7 @@ public final class ProductFeedbackRequest extends JsonValue {
     /**
      * Explain what happened without including secrets or personal data. Placeholders such as "test" or "n/a" are rejected. Up to 2180 characters after trimming.
      *
-     * @return JSON field {@code details}, or {@code null} when absent
+     * @return JSON field {@code details}, {@code null} (a list or map: empty) when absent
      */
     public String details() {
         return get("details", Json::string);
@@ -46,7 +46,7 @@ public final class ProductFeedbackRequest extends JsonValue {
     /**
      * What you expected to happen. Up to 500 characters after trimming.
      *
-     * @return JSON field {@code expected}, or {@code null} when absent
+     * @return JSON field {@code expected}, {@code null} (a list or map: empty) when absent
      */
     public String expected() {
         return get("expected", Json::string);
@@ -55,7 +55,7 @@ public final class ProductFeedbackRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code impact}, or {@code null} when absent
+     * @return JSON field {@code impact}, {@code null} (a list or map: empty) when absent
      */
     public String impact() {
         return get("impact", Json::string);
@@ -64,7 +64,7 @@ public final class ProductFeedbackRequest extends JsonValue {
     /**
      * A custom category of one to three whitespace-separated words after trimming. Up to 40 characters after trimming.
      *
-     * @return JSON field {@code other_type}, or {@code null} when absent
+     * @return JSON field {@code other_type}, {@code null} (a list or map: empty) when absent
      */
     public String otherType() {
         return get("other_type", Json::string);
@@ -73,7 +73,7 @@ public final class ProductFeedbackRequest extends JsonValue {
     /**
      * The surface the feedback came from; defaults to api.
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public String source() {
         return get("source", Json::string);
@@ -82,7 +82,7 @@ public final class ProductFeedbackRequest extends JsonValue {
     /**
      * Idempotency UUID
      *
-     * @return JSON field {@code submission_id}, or {@code null} when absent
+     * @return JSON field {@code submission_id}, {@code null} (a list or map: empty) when absent
      */
     public String submissionId() {
         return get("submission_id", Json::string);
@@ -91,7 +91,7 @@ public final class ProductFeedbackRequest extends JsonValue {
     /**
      * Summarize your feedback. Placeholders such as "test" or "n/a" are rejected. Up to 300 characters after trimming.
      *
-     * @return JSON field {@code summary}, or {@code null} when absent
+     * @return JSON field {@code summary}, {@code null} (a list or map: empty) when absent
      */
     public String summary() {
         return get("summary", Json::string);
@@ -100,7 +100,7 @@ public final class ProductFeedbackRequest extends JsonValue {
     /**
      * What you were trying to do. Up to 300 characters after trimming.
      *
-     * @return JSON field {@code task}, or {@code null} when absent
+     * @return JSON field {@code task}, {@code null} (a list or map: empty) when absent
      */
     public String task() {
         return get("task", Json::string);
@@ -109,7 +109,7 @@ public final class ProductFeedbackRequest extends JsonValue {
     /**
      * A tool name or API path, up to 120 characters after trimming.
      *
-     * @return JSON field {@code tool}, or {@code null} when absent
+     * @return JSON field {@code tool}, {@code null} (a list or map: empty) when absent
      */
     public String tool() {
         return get("tool", Json::string);
@@ -118,7 +118,7 @@ public final class ProductFeedbackRequest extends JsonValue {
     /**
      * Use ori for Ori feedback. Other or omitted topics go to general product review.
      *
-     * @return JSON field {@code topic}, or {@code null} when absent
+     * @return JSON field {@code topic}, {@code null} (a list or map: empty) when absent
      */
     public String topic() {
         return get("topic", Json::string);
@@ -127,7 +127,7 @@ public final class ProductFeedbackRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -136,7 +136,7 @@ public final class ProductFeedbackRequest extends JsonValue {
     /**
      * Legacy explicit consent flag
      *
-     * @return JSON field {@code user_consented}, or {@code null} when absent
+     * @return JSON field {@code user_consented}, {@code null} (a list or map: empty) when absent
      */
     public Boolean userConsented() {
         return get("user_consented", Json::bool);
@@ -254,7 +254,7 @@ public final class ProductFeedbackRequest extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

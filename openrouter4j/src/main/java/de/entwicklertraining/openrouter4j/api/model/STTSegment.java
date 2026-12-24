@@ -22,13 +22,13 @@ public final class STTSegment extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "end") && Json.has(raw, "id") && Json.has(raw, "start") && Json.has(raw, "text") && raw != null;
     }
 
     /**
      * Average log probability of the segment
      *
-     * @return JSON field {@code avg_logprob}, or {@code null} when absent
+     * @return JSON field {@code avg_logprob}, {@code null} (a list or map: empty) when absent
      */
     public Double avgLogprob() {
         return get("avg_logprob", Json::number);
@@ -37,7 +37,7 @@ public final class STTSegment extends JsonValue {
     /**
      * Zero-based audio channel index for the segment, present when the provider transcribes channels separately
      *
-     * @return JSON field {@code channel}, or {@code null} when absent
+     * @return JSON field {@code channel}, {@code null} (a list or map: empty) when absent
      */
     public Long channel() {
         return get("channel", Json::integer);
@@ -46,7 +46,7 @@ public final class STTSegment extends JsonValue {
     /**
      * Compression ratio of the segment
      *
-     * @return JSON field {@code compression_ratio}, or {@code null} when absent
+     * @return JSON field {@code compression_ratio}, {@code null} (a list or map: empty) when absent
      */
     public Double compressionRatio() {
         return get("compression_ratio", Json::number);
@@ -55,7 +55,7 @@ public final class STTSegment extends JsonValue {
     /**
      * Segment end time in seconds
      *
-     * @return JSON field {@code end}, or {@code null} when absent
+     * @return JSON field {@code end}, {@code null} (a list or map: empty) when absent
      */
     public Double end() {
         return get("end", Json::number);
@@ -64,7 +64,7 @@ public final class STTSegment extends JsonValue {
     /**
      * Segment index within the transcript
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public Long id() {
         return get("id", Json::integer);
@@ -73,7 +73,7 @@ public final class STTSegment extends JsonValue {
     /**
      * Probability the segment contains no speech
      *
-     * @return JSON field {@code no_speech_prob}, or {@code null} when absent
+     * @return JSON field {@code no_speech_prob}, {@code null} (a list or map: empty) when absent
      */
     public Double noSpeechProb() {
         return get("no_speech_prob", Json::number);
@@ -82,7 +82,7 @@ public final class STTSegment extends JsonValue {
     /**
      * Seek offset of the segment
      *
-     * @return JSON field {@code seek}, or {@code null} when absent
+     * @return JSON field {@code seek}, {@code null} (a list or map: empty) when absent
      */
     public Long seek() {
         return get("seek", Json::integer);
@@ -91,7 +91,7 @@ public final class STTSegment extends JsonValue {
     /**
      * Speaker index for the segment, present when the provider returns diarization data
      *
-     * @return JSON field {@code speaker}, or {@code null} when absent
+     * @return JSON field {@code speaker}, {@code null} (a list or map: empty) when absent
      */
     public Long speaker() {
         return get("speaker", Json::integer);
@@ -100,7 +100,7 @@ public final class STTSegment extends JsonValue {
     /**
      * Provider speaker label for the segment, present when the provider labels speakers with a string
      *
-     * @return JSON field {@code speaker_label}, or {@code null} when absent
+     * @return JSON field {@code speaker_label}, {@code null} (a list or map: empty) when absent
      */
     public String speakerLabel() {
         return get("speaker_label", Json::string);
@@ -109,7 +109,7 @@ public final class STTSegment extends JsonValue {
     /**
      * Segment start time in seconds
      *
-     * @return JSON field {@code start}, or {@code null} when absent
+     * @return JSON field {@code start}, {@code null} (a list or map: empty) when absent
      */
     public Double start() {
         return get("start", Json::number);
@@ -118,7 +118,7 @@ public final class STTSegment extends JsonValue {
     /**
      * Temperature used for the segment
      *
-     * @return JSON field {@code temperature}, or {@code null} when absent
+     * @return JSON field {@code temperature}, {@code null} (a list or map: empty) when absent
      */
     public Double temperature() {
         return get("temperature", Json::number);
@@ -127,7 +127,7 @@ public final class STTSegment extends JsonValue {
     /**
      * Transcribed text of the segment
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -136,10 +136,10 @@ public final class STTSegment extends JsonValue {
     /**
      * Token IDs of the segment
      *
-     * @return JSON field {@code tokens}, or {@code null} when absent
+     * @return JSON field {@code tokens}, {@code null} (a list or map: empty) when absent
      */
     public List<Long> tokens() {
-        return get("tokens", Json.list(Json::integer));
+        return getList("tokens", Json.list(Json::integer));
     }
 
     public static Builder builder() {
@@ -298,6 +298,12 @@ public final class STTSegment extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tokens}. Token IDs of the segment */
+        public Builder addToken(Long value) {
+            Json.add(json, "tokens", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -314,7 +320,7 @@ public final class STTSegment extends JsonValue {
 
             Json.require(json, "text");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

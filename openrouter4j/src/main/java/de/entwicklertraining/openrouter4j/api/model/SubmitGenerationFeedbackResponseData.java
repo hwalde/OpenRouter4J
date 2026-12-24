@@ -22,13 +22,13 @@ public final class SubmitGenerationFeedbackResponseData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "success") && raw != null;
     }
 
     /**
      * Whether the feedback was recorded
      *
-     * @return JSON field {@code success}, or {@code null} when absent
+     * @return JSON field {@code success}, {@code null} (a list or map: empty) when absent
      */
     public Boolean success() {
         return get("success", Json::bool);
@@ -68,7 +68,7 @@ public final class SubmitGenerationFeedbackResponseData extends JsonValue {
 
             Json.require(json, "success");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

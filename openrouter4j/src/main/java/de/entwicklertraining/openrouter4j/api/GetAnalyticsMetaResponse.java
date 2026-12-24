@@ -25,7 +25,7 @@ public final class GetAnalyticsMetaResponse extends OpenRouterResponse<GetAnalyt
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public GetAnalyticsMetaResultData data() {
         return Json.get(json, "data", GetAnalyticsMetaResultData::of);

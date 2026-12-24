@@ -22,13 +22,13 @@ public final class STTWord extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "end") && Json.has(raw, "start") && Json.has(raw, "word") && raw != null;
     }
 
     /**
      * Zero-based audio channel index for the word, present when the provider transcribes channels separately
      *
-     * @return JSON field {@code channel}, or {@code null} when absent
+     * @return JSON field {@code channel}, {@code null} (a list or map: empty) when absent
      */
     public Long channel() {
         return get("channel", Json::integer);
@@ -37,7 +37,7 @@ public final class STTWord extends JsonValue {
     /**
      * Provider confidence for the word from 0 to 1, present when the provider returns per-word confidence
      *
-     * @return JSON field {@code confidence}, or {@code null} when absent
+     * @return JSON field {@code confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double confidence() {
         return get("confidence", Json::number);
@@ -46,7 +46,7 @@ public final class STTWord extends JsonValue {
     /**
      * Word end time in seconds
      *
-     * @return JSON field {@code end}, or {@code null} when absent
+     * @return JSON field {@code end}, {@code null} (a list or map: empty) when absent
      */
     public Double end() {
         return get("end", Json::number);
@@ -55,7 +55,7 @@ public final class STTWord extends JsonValue {
     /**
      * Speaker index for the word, present when the provider returns diarization data
      *
-     * @return JSON field {@code speaker}, or {@code null} when absent
+     * @return JSON field {@code speaker}, {@code null} (a list or map: empty) when absent
      */
     public Long speaker() {
         return get("speaker", Json::integer);
@@ -64,7 +64,7 @@ public final class STTWord extends JsonValue {
     /**
      * Provider speaker label for the word, present when the provider labels speakers with a string
      *
-     * @return JSON field {@code speaker_label}, or {@code null} when absent
+     * @return JSON field {@code speaker_label}, {@code null} (a list or map: empty) when absent
      */
     public String speakerLabel() {
         return get("speaker_label", Json::string);
@@ -73,7 +73,7 @@ public final class STTWord extends JsonValue {
     /**
      * Word start time in seconds
      *
-     * @return JSON field {@code start}, or {@code null} when absent
+     * @return JSON field {@code start}, {@code null} (a list or map: empty) when absent
      */
     public Double start() {
         return get("start", Json::number);
@@ -82,7 +82,7 @@ public final class STTWord extends JsonValue {
     /**
      * Kind of entry; omitted or "word" for spoken words, "audio_event" for non-speech sounds the provider tags with timestamps
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -91,7 +91,7 @@ public final class STTWord extends JsonValue {
     /**
      * The transcribed word, or the event tag such as "(laughter)" when type is audio_event
      *
-     * @return JSON field {@code word}, or {@code null} when absent
+     * @return JSON field {@code word}, {@code null} (a list or map: empty) when absent
      */
     public String word() {
         return get("word", Json::string);
@@ -201,7 +201,7 @@ public final class STTWord extends JsonValue {
 
             Json.require(json, "word");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

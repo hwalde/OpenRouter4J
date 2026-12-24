@@ -22,13 +22,13 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItemCoverage exte
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "checked_at") && Json.has(raw, "repository_count") && Json.has(raw, "selection") && raw != null;
     }
 
     /**
      * When GitHub answered, through the installation token the vault holds.
      *
-     * @return JSON field {@code checked_at}, or {@code null} when absent
+     * @return JSON field {@code checked_at}, {@code null} (a list or map: empty) when absent
      */
     public String checkedAt() {
         return get("checked_at", Json::string);
@@ -37,7 +37,7 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItemCoverage exte
     /**
      * Repositories the installation covers; null when GitHub did not count them.
      *
-     * @return JSON field {@code repository_count}, or {@code null} when absent
+     * @return JSON field {@code repository_count}, {@code null} (a list or map: empty) when absent
      */
     public Long repositoryCount() {
         return get("repository_count", Json::integer);
@@ -46,7 +46,7 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItemCoverage exte
     /**
      *
      *
-     * @return JSON field {@code selection}, or {@code null} when absent
+     * @return JSON field {@code selection}, {@code null} (a list or map: empty) when absent
      */
     public String selection() {
         return get("selection", Json::string);
@@ -108,7 +108,7 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItemCoverage exte
 
             Json.require(json, "selection");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

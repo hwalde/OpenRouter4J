@@ -28,7 +28,7 @@ public final class BatchResultResponseBodyAudioSpeech extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code audio}, or {@code null} when absent
+     * @return JSON field {@code audio}, {@code null} (a list or map: empty) when absent
      */
     public BatchResultResponseBodyAudioSpeechAudio audio() {
         return get("audio", BatchResultResponseBodyAudioSpeechAudio::of);
@@ -37,7 +37,7 @@ public final class BatchResultResponseBodyAudioSpeech extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -46,7 +46,7 @@ public final class BatchResultResponseBodyAudioSpeech extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -55,7 +55,7 @@ public final class BatchResultResponseBodyAudioSpeech extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public BatchResultResponseBodyAudioSpeechUsage usage() {
         return get("usage", BatchResultResponseBodyAudioSpeechUsage::of);
@@ -132,7 +132,7 @@ public final class BatchResultResponseBodyAudioSpeech extends JsonValue {
 
             Json.require(json, "usage");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

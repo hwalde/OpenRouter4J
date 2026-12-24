@@ -28,7 +28,7 @@ public final class DecisionsNoulQuestion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code criteria}, or {@code null} when absent
+     * @return JSON field {@code criteria}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsNoulQuestionCriteria criteria() {
         return get("criteria", DecisionsNoulQuestionCriteria::of);
@@ -37,7 +37,7 @@ public final class DecisionsNoulQuestion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsNoulQuestionInstructions instructions() {
         return get("instructions", DecisionsNoulQuestionInstructions::of);
@@ -46,7 +46,7 @@ public final class DecisionsNoulQuestion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -123,7 +123,7 @@ public final class DecisionsNoulQuestion extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

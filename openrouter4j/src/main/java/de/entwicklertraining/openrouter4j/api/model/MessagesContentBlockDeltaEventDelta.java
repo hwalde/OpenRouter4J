@@ -84,4 +84,9 @@ public final class MessagesContentBlockDeltaEventDelta extends JsonValue {
     public MessagesContentBlockDeltaEventDeltaCompactionDelta asMessagesContentBlockDeltaEventDeltaCompactionDelta() {
         return Json.<MessagesContentBlockDeltaEventDeltaCompactionDelta>as(raw(), MessagesContentBlockDeltaEventDeltaCompactionDelta::matches, MessagesContentBlockDeltaEventDeltaCompactionDelta::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

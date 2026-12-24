@@ -28,7 +28,7 @@ public final class DecisionsBoxAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code box}, or {@code null} when absent
+     * @return JSON field {@code box}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsBoxAnswerBox box() {
         return get("box", DecisionsBoxAnswerBox::of);
@@ -37,7 +37,7 @@ public final class DecisionsBoxAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code confidence}, or {@code null} when absent
+     * @return JSON field {@code confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double confidence() {
         return get("confidence", Json::number);
@@ -46,7 +46,7 @@ public final class DecisionsBoxAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -107,7 +107,7 @@ public final class DecisionsBoxAnswer extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

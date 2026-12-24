@@ -1,13 +1,10 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.files.OpenRouterFile;
-import de.entwicklertraining.openrouter4j.files.OpenRouterFileContentResponse;
-import de.entwicklertraining.openrouter4j.files.OpenRouterFileDeleteResponse;
-import de.entwicklertraining.openrouter4j.files.OpenRouterFileGetResponse;
-import de.entwicklertraining.openrouter4j.files.OpenRouterFileListRequest;
-import de.entwicklertraining.openrouter4j.files.OpenRouterFileListResponse;
-import de.entwicklertraining.openrouter4j.files.OpenRouterFileUploadResponse;
+import de.entwicklertraining.openrouter4j.api.model.OpenRouterFile;
+import de.entwicklertraining.openrouter4j.api.model.OpenRouterFileDeleted;
+import de.entwicklertraining.openrouter4j.api.model.OpenRouterFileList;
+import de.entwicklertraining.openrouter4j.api.model.Upload;
 
 import java.nio.charset.StandardCharsets;
 
@@ -18,33 +15,35 @@ import java.nio.charset.StandardCharsets;
  * (GET /files/{file_id}/content) and delete it again
  * (DELETE /files/{file_id} - irreversible). The document shape is
  * negotiated per request via the {@code _shape} field
- * (openrouter / openai / anthropic).
+ * (openrouter / openai / anthropic), so {@code body()} is a union:
+ * {@code asOpenRouterFile()} reads the default shape and answers {@code null}
+ * for the other two.
  */
 public class OpenRouterFilesExample {
 
     public static void main(String[] args) throws Exception {
         OpenRouterClient client = new OpenRouterClient();
 
-        // 1. Upload a small text file from raw bytes (fileByPath(Path) reads
+        // 1. Upload a small text file from raw bytes (Upload.of(Path) reads
         //    a local file instead). workspace_id and provider travel as
         //    query parameters; provider is free-form (openai, anthropic, ...).
-        OpenRouterFileUploadResponse uploaded = client.files().upload()
-                .fileByBytes("Hello from OpenRouter4J.".getBytes(StandardCharsets.UTF_8), "hello.txt")
+        OpenRouterFile uploaded = client.files().upload()
+                .file(Upload.of("Hello from OpenRouter4J.".getBytes(StandardCharsets.UTF_8), "hello.txt"))
                 .provider("openai")
-                .execute();
-
-        OpenRouterFile uploadedFile = uploaded.file();
-        System.out.println("Uploaded: " + uploadedFile.id()
-                + " filename=" + uploadedFile.filename()
-                + " size=" + uploadedFile.sizeBytes()
-                + " shape=" + uploadedFile.shape());
+                .execute()
+                .body().asOpenRouterFile();
+        System.out.println("Uploaded: " + uploaded.id()
+                + " filename=" + uploaded.filename()
+                + " size=" + uploaded.sizeBytes()
+                + " shape=" + uploaded.shape());
 
         // 2. List the files of the workspace (limit 1-1000).
-        OpenRouterFileListResponse<OpenRouterFileListRequest> list = client.files().list()
+        OpenRouterFileList list = client.files().list()
                 .limit(10)
-                .execute();
-        System.out.println("Files (" + list.files().size() + "), hasMore=" + list.hasMore() + ":");
-        for (OpenRouterFile file : list.files()) {
+                .execute()
+                .body().asOpenRouterFileList();
+        System.out.println("Files (" + list.data().size() + "), hasMore=" + list.hasMore() + ":");
+        for (OpenRouterFile file : list.data()) {
             System.out.println("- " + file.id() + " filename=" + file.filename());
         }
 
@@ -53,25 +52,26 @@ public class OpenRouterFilesExample {
         //    multi-workspace/multi-provider setup, address the file with
         //    workspaceId(...) / provider(...) - without them the request hits
         //    the default scope and a scoped file answers 404 there.
-        OpenRouterFileGetResponse metadata = client.files().get(uploadedFile.id())
+        OpenRouterFile metadata = client.files().get(uploaded.id())
                 .provider("openai")
-                .execute();
-        System.out.println("Metadata: downloadable=" + metadata.file().downloadable()
-                + " createdAt=" + metadata.file().createdAt());
+                .execute()
+                .body().asOpenRouterFile();
+        System.out.println("Metadata: downloadable=" + metadata.downloadable()
+                + " createdAt=" + metadata.createdAt());
 
         // 4. Download the raw file bytes (same scope rules as the metadata read).
-        OpenRouterFileContentResponse content = client.files().content(uploadedFile.id())
+        //    saveTo(Path) writes them to disk instead.
+        byte[] content = client.files().content(uploaded.id())
                 .provider("openai")
-                .execute();
-        System.out.println("Downloaded " + content.length() + " bytes");
+                .execute()
+                .bytes();
+        System.out.println("Downloaded " + content.length + " bytes");
 
-        // 5. Delete the file again (irreversible - guarded so a missing file
-        //    does not fail the example).
-        if (uploadedFile.id() != null) {
-            OpenRouterFileDeleteResponse deleted = client.files().delete(uploadedFile.id())
-                    .provider("openai")
-                    .execute();
-            System.out.println("Deleted: " + deleted.isDeleted() + " (" + deleted.type() + ")");
-        }
+        // 5. Delete the file again (irreversible).
+        OpenRouterFileDeleted deleted = client.files().delete(uploaded.id())
+                .provider("openai")
+                .execute()
+                .body().asOpenRouterFileDeleted();
+        System.out.println("Deleted: " + deleted.id() + " (" + deleted.type() + ")");
     }
 }

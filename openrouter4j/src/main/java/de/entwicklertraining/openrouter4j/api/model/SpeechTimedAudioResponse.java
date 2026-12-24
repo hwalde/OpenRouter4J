@@ -22,13 +22,13 @@ public final class SpeechTimedAudioResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "audio") && Json.has(raw, "media_type") && raw != null;
     }
 
     /**
      * Base64-encoded audio in the format named by `media_type`.
      *
-     * @return JSON field {@code audio}, or {@code null} when absent
+     * @return JSON field {@code audio}, {@code null} (a list or map: empty) when absent
      */
     public String audio() {
         return get("audio", Json::string);
@@ -37,16 +37,16 @@ public final class SpeechTimedAudioResponse extends JsonValue {
     /**
      * Character timings, present when `timestamp_granularities` includes `character`.
      *
-     * @return JSON field {@code characters}, or {@code null} when absent
+     * @return JSON field {@code characters}, {@code null} (a list or map: empty) when absent
      */
     public List<SpeechTimestamp> characters() {
-        return get("characters", Json.list(SpeechTimestamp::of));
+        return getList("characters", Json.list(SpeechTimestamp::of));
     }
 
     /**
      * MIME type of the generated audio (for example `audio/mpeg` for mp3 or `audio/pcm;rate=24000;channels=1` for pcm).
      *
-     * @return JSON field {@code media_type}, or {@code null} when absent
+     * @return JSON field {@code media_type}, {@code null} (a list or map: empty) when absent
      */
     public String mediaType() {
         return get("media_type", Json::string);
@@ -55,10 +55,10 @@ public final class SpeechTimedAudioResponse extends JsonValue {
     /**
      * Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run.
      *
-     * @return JSON field {@code words}, or {@code null} when absent
+     * @return JSON field {@code words}, {@code null} (a list or map: empty) when absent
      */
     public List<SpeechTimestamp> words() {
-        return get("words", Json.list(SpeechTimestamp::of));
+        return getList("words", Json.list(SpeechTimestamp::of));
     }
 
     public static Builder builder() {
@@ -91,6 +91,18 @@ public final class SpeechTimedAudioResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code characters}. Character timings, present when `timestamp_granularities` includes `character`. */
+        public Builder addCharacter(SpeechTimestamp value) {
+            Json.add(json, "characters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code characters}. Character timings, present when `timestamp_granularities` includes `character`. */
+        public Builder addCharacter(UnaryOperator<SpeechTimestamp.Builder> spec) {
+            Json.add(json, "characters", spec.apply(SpeechTimestamp.builder()).build());
+            return this;
+        }
+
         /** Sets {@code media_type}. MIME type of the generated audio (for example `audio/mpeg` for mp3 or `audio/pcm;rate=24000;channels=1` for pcm). */
         public Builder mediaType(String value) {
             Json.put(json, "media_type", value);
@@ -109,6 +121,18 @@ public final class SpeechTimedAudioResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code words}. Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run. */
+        public Builder addWord(SpeechTimestamp value) {
+            Json.add(json, "words", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code words}. Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run. */
+        public Builder addWord(UnaryOperator<SpeechTimestamp.Builder> spec) {
+            Json.add(json, "words", spec.apply(SpeechTimestamp.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -121,7 +145,7 @@ public final class SpeechTimedAudioResponse extends JsonValue {
 
             Json.require(json, "media_type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

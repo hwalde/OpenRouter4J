@@ -22,13 +22,13 @@ public final class ImageGenStreamErrorEventError extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "message") && raw != null;
     }
 
     /**
      * Provider error code, when supplied
      *
-     * @return JSON field {@code code}, or {@code null} when absent
+     * @return JSON field {@code code}, {@code null} (a list or map: empty) when absent
      */
     public String code() {
         return get("code", Json::string);
@@ -37,7 +37,7 @@ public final class ImageGenStreamErrorEventError extends JsonValue {
     /**
      * Provider error message
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public String message() {
         return get("message", Json::string);
@@ -46,7 +46,7 @@ public final class ImageGenStreamErrorEventError extends JsonValue {
     /**
      * Request parameter associated with the error, when supplied
      *
-     * @return JSON field {@code param}, or {@code null} when absent
+     * @return JSON field {@code param}, {@code null} (a list or map: empty) when absent
      */
     public String param() {
         return get("param", Json::string);
@@ -55,7 +55,7 @@ public final class ImageGenStreamErrorEventError extends JsonValue {
     /**
      * Provider error type, when supplied
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -125,7 +125,7 @@ public final class ImageGenStreamErrorEventError extends JsonValue {
 
             Json.require(json, "message");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

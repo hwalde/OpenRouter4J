@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "reason": "The operationId 'list' says nothing about keys and would name the classes ListRequest and ListResponse.",
+    "op": "set",
+    "at": "/paths/~1keys/get/operationId",
+    "value": "listKeys"
+  },
+  {
+    "reason": "Readable class names: the path to this anonymous type would give CreateEmbeddingsBodyInput...",
+    "op": "set",
+    "at": "/paths/~1embeddings/post/requestBody/content/application~1json/schema/properties/input/x-class",
+    "value": "EmbeddingsInput"
+  }
+]

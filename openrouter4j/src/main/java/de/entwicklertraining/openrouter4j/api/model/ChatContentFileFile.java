@@ -28,7 +28,7 @@ public final class ChatContentFileFile extends JsonValue {
     /**
      * File content as base64 data URL or URL
      *
-     * @return JSON field {@code file_data}, or {@code null} when absent
+     * @return JSON field {@code file_data}, {@code null} (a list or map: empty) when absent
      */
     public String fileData() {
         return get("file_data", Json::string);
@@ -37,7 +37,7 @@ public final class ChatContentFileFile extends JsonValue {
     /**
      * File ID for previously uploaded files
      *
-     * @return JSON field {@code file_id}, or {@code null} when absent
+     * @return JSON field {@code file_id}, {@code null} (a list or map: empty) when absent
      */
     public String fileId() {
         return get("file_id", Json::string);
@@ -46,7 +46,7 @@ public final class ChatContentFileFile extends JsonValue {
     /**
      * Original filename
      *
-     * @return JSON field {@code filename}, or {@code null} when absent
+     * @return JSON field {@code filename}, {@code null} (a list or map: empty) when absent
      */
     public String filename() {
         return get("filename", Json::string);
@@ -90,7 +90,7 @@ public final class ChatContentFileFile extends JsonValue {
 
         public ChatContentFileFile build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

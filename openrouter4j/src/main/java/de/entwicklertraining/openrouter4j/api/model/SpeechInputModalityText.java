@@ -28,7 +28,7 @@ public final class SpeechInputModalityText extends JsonValue {
     /**
      * `optional`: `input` may also be a multi-speaker turn array, which cannot be combined with `input_references`. `required`: `input` must be a turn array with at least two distinct voices. Absent: `input` is a string.
      *
-     * @return JSON field {@code turns}, or {@code null} when absent
+     * @return JSON field {@code turns}, {@code null} (a list or map: empty) when absent
      */
     public String turns() {
         return get("turns", Json::string);
@@ -37,7 +37,7 @@ public final class SpeechInputModalityText extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -78,7 +78,7 @@ public final class SpeechInputModalityText extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

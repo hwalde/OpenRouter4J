@@ -25,16 +25,16 @@ public final class CreateEmbeddingsResponse extends OpenRouterResponse<CreateEmb
     /**
      * List of embedding objects
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<CreateEmbeddingsResultDataItem> data() {
-        return Json.get(json, "data", Json.list(CreateEmbeddingsResultDataItem::of));
+        return Json.getList(json, "data", Json.list(CreateEmbeddingsResultDataItem::of));
     }
 
     /**
      * Unique identifier for the embeddings response
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return Json.get(json, "id", Json::string);
@@ -43,7 +43,7 @@ public final class CreateEmbeddingsResponse extends OpenRouterResponse<CreateEmb
     /**
      * The model used for embeddings
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return Json.get(json, "model", Json::string);
@@ -52,7 +52,7 @@ public final class CreateEmbeddingsResponse extends OpenRouterResponse<CreateEmb
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return Json.get(json, "object", Json::string);
@@ -61,7 +61,7 @@ public final class CreateEmbeddingsResponse extends OpenRouterResponse<CreateEmb
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public CreateEmbeddingsResultUsage usage() {
         return Json.get(json, "usage", CreateEmbeddingsResultUsage::of);

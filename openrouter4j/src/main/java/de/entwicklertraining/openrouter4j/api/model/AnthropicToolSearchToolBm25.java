@@ -22,22 +22,22 @@ public final class AnthropicToolSearchToolBm25 extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return Json.is(raw, "name", "tool_search_tool_bm25") && raw != null;
+        return Json.is(raw, "name", "tool_search_tool_bm25") && Json.is(raw, "type", "tool_search_tool_bm25_20251119", "tool_search_tool_bm25") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code allowed_callers}, or {@code null} when absent
+     * @return JSON field {@code allowed_callers}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedCallers() {
-        return get("allowed_callers", Json.list(Json::string));
+        return getList("allowed_callers", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheControlDirective cacheControl() {
         return get("cache_control", AnthropicCacheControlDirective::of);
@@ -46,7 +46,7 @@ public final class AnthropicToolSearchToolBm25 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code defer_loading}, or {@code null} when absent
+     * @return JSON field {@code defer_loading}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deferLoading() {
         return get("defer_loading", Json::bool);
@@ -55,7 +55,7 @@ public final class AnthropicToolSearchToolBm25 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -64,7 +64,7 @@ public final class AnthropicToolSearchToolBm25 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code strict}, or {@code null} when absent
+     * @return JSON field {@code strict}, {@code null} (a list or map: empty) when absent
      */
     public Boolean strict() {
         return get("strict", Json::bool);
@@ -73,7 +73,7 @@ public final class AnthropicToolSearchToolBm25 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -101,6 +101,12 @@ public final class AnthropicToolSearchToolBm25 extends JsonValue {
         /** Sets {@code allowed_callers}.  */
         public Builder allowedCallers(String... values) {
             Json.put(json, "allowed_callers", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_callers}.  */
+        public Builder addAllowedCaller(String value) {
+            Json.add(json, "allowed_callers", value);
             return this;
         }
 
@@ -164,7 +170,7 @@ public final class AnthropicToolSearchToolBm25 extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

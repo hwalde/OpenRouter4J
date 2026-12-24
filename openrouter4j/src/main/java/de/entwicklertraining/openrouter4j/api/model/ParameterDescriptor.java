@@ -22,13 +22,13 @@ public final class ParameterDescriptor extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.is(raw, "type", "range", "integer", "boolean", "enum", "array", "object", "unknown") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code default}, or {@code null} when absent
+     * @return JSON field {@code default}, {@code null} (a list or map: empty) when absent
      */
     public ParameterDescriptorDefault default_() {
         return get("default", ParameterDescriptorDefault::of);
@@ -37,7 +37,7 @@ public final class ParameterDescriptor extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code items}, or {@code null} when absent
+     * @return JSON field {@code items}, {@code null} (a list or map: empty) when absent
      */
     public ParameterDescriptor items() {
         return get("items", ParameterDescriptor::of);
@@ -46,7 +46,7 @@ public final class ParameterDescriptor extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max}, or {@code null} when absent
+     * @return JSON field {@code max}, {@code null} (a list or map: empty) when absent
      */
     public Double max() {
         return get("max", Json::number);
@@ -55,7 +55,7 @@ public final class ParameterDescriptor extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_items}, or {@code null} when absent
+     * @return JSON field {@code max_items}, {@code null} (a list or map: empty) when absent
      */
     public Long maxItems() {
         return get("max_items", Json::integer);
@@ -64,7 +64,7 @@ public final class ParameterDescriptor extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code min}, or {@code null} when absent
+     * @return JSON field {@code min}, {@code null} (a list or map: empty) when absent
      */
     public Double min() {
         return get("min", Json::number);
@@ -73,16 +73,16 @@ public final class ParameterDescriptor extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code properties}, or {@code null} when absent
+     * @return JSON field {@code properties}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, ParameterDescriptor> properties() {
-        return get("properties", Json.map(ParameterDescriptor::of));
+        return getMap("properties", Json.map(ParameterDescriptor::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -91,7 +91,7 @@ public final class ParameterDescriptor extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code unit}, or {@code null} when absent
+     * @return JSON field {@code unit}, {@code null} (a list or map: empty) when absent
      */
     public String unit() {
         return get("unit", Json::string);
@@ -100,10 +100,10 @@ public final class ParameterDescriptor extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code values}, or {@code null} when absent
+     * @return JSON field {@code values}, {@code null} (a list or map: empty) when absent
      */
     public List<ParameterDescriptorValuesItem> values() {
-        return get("values", Json.list(ParameterDescriptorValuesItem::of));
+        return getList("values", Json.list(ParameterDescriptorValuesItem::of));
     }
 
     public static Builder builder() {
@@ -208,6 +208,18 @@ public final class ParameterDescriptor extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code properties}.  */
+        public Builder addProperty(String key, ParameterDescriptor value) {
+            Json.entry(json, "properties", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code properties}.  */
+        public Builder addProperty(String key, UnaryOperator<ParameterDescriptor.Builder> spec) {
+            Json.entry(json, "properties", key, spec.apply(ParameterDescriptor.builder()).build());
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -238,6 +250,24 @@ public final class ParameterDescriptor extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code values}.  */
+        public Builder addValue(ParameterDescriptorValuesItem value) {
+            Json.add(json, "values", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code values}.  */
+        public Builder addValue(String value) {
+            Json.add(json, "values", ParameterDescriptorValuesItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code values}.  */
+        public Builder addValue(Double value) {
+            Json.add(json, "values", ParameterDescriptorValuesItem.of(value));
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -248,7 +278,7 @@ public final class ParameterDescriptor extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -25,7 +25,7 @@ public final class CreateImagesResponse extends OpenRouterResponse<CreateImagesR
     /**
      * Unix timestamp (seconds) when the image was generated
      *
-     * @return JSON field {@code created}, or {@code null} when absent
+     * @return JSON field {@code created}, {@code null} (a list or map: empty) when absent
      */
     public Long created() {
         return Json.get(json, "created", Json::integer);
@@ -34,16 +34,16 @@ public final class CreateImagesResponse extends OpenRouterResponse<CreateImagesR
     /**
      * Generated images
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageGenerationResponseDataItem> data() {
-        return Json.get(json, "data", Json.list(ImageGenerationResponseDataItem::of));
+        return Json.getList(json, "data", Json.list(ImageGenerationResponseDataItem::of));
     }
 
     /**
      * Unix timestamp (seconds) of the earliest expiry among the `url`s in `data`; treat every URL as expired after it. Present only when URLs were issued.
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public Long expiresAt() {
         return Json.get(json, "expires_at", Json::integer);
@@ -52,7 +52,7 @@ public final class CreateImagesResponse extends OpenRouterResponse<CreateImagesR
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationUsage usage() {
         return Json.get(json, "usage", ImageGenerationUsage::of);

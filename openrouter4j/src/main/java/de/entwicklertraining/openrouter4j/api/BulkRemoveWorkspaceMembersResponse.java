@@ -25,7 +25,7 @@ public final class BulkRemoveWorkspaceMembersResponse extends OpenRouterResponse
     /**
      * Number of members removed
      *
-     * @return JSON field {@code removed_count}, or {@code null} when absent
+     * @return JSON field {@code removed_count}, {@code null} (a list or map: empty) when absent
      */
     public Long removedCount() {
         return Json.get(json, "removed_count", Json::integer);

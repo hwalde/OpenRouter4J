@@ -28,7 +28,7 @@ public final class ProviderRoutingListRefWithLevel extends JsonValue {
     /**
      * Default provider list for the workspace
      *
-     * @return JSON field {@code level}, or {@code null} when absent
+     * @return JSON field {@code level}, {@code null} (a list or map: empty) when absent
      */
     public String level() {
         return get("level", Json::string);
@@ -63,7 +63,7 @@ public final class ProviderRoutingListRefWithLevel extends JsonValue {
 
             Json.require(json, "level");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

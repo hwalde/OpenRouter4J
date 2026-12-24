@@ -28,17 +28,18 @@ public final class AutoBetaRouterPlugin extends JsonValue {
     /**
      * List of model patterns to filter which models the auto-beta-router can route between. Supports wildcards (e.g., "anthropic/*" matches all Anthropic models). Up to 1024 patterns, each at most 1024 characters, with 65536 total characters across all patterns. When not specified, every model ranked for the classified task type is a candidate, falling back to a default model set when rankings are unavailable.
      *
-     * @return JSON field {@code allowed_models}, or {@code null} when absent
+     * @return JSON field {@code allowed_models}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedModels() {
-        return get("allowed_models", Json.list(Json::string));
+        return getList("allowed_models", Json.list(Json::string));
     }
 
     /**
      * Deprecated: Use cost_tier instead. Balances routing between cost and quality on a 0-10 scale. The auto-beta-router ranks models for the classified task type by community spend share, then filters candidates by their average cost per generation for that task. Higher values favor cheaper models: 10 keeps only models around the cheapest 10th percentile, while 0 permits models up to the 90th percentile for cost. Defaults to 9 when no cost setting is provided. It remains supported and retains ceiling behavior, but cost_tier takes precedence when both are provided.
      *
-     * @return JSON field {@code cost_quality_tradeoff}, or {@code null} when absent
+     * @return JSON field {@code cost_quality_tradeoff}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public Long costQualityTradeoff() {
         return get("cost_quality_tradeoff", Json::integer);
     }
@@ -46,7 +47,7 @@ public final class AutoBetaRouterPlugin extends JsonValue {
     /**
      * Named cost/quality setting. For auto-beta-router, tiers select cost-percentile bands: low = [0, 20), medium = [20, 40), high = [40, 60), xhigh = [60, 80), and max = [80, 100]. Takes precedence over the deprecated numeric cost_quality_tradeoff when both are provided.
      *
-     * @return JSON field {@code cost_tier}, or {@code null} when absent
+     * @return JSON field {@code cost_tier}, {@code null} (a list or map: empty) when absent
      */
     public String costTier() {
         return get("cost_tier", Json::string);
@@ -55,7 +56,7 @@ public final class AutoBetaRouterPlugin extends JsonValue {
     /**
      * Set to false to disable the auto-beta-router plugin for this request. Defaults to true.
      *
-     * @return JSON field {@code enabled}, or {@code null} when absent
+     * @return JSON field {@code enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enabled() {
         return get("enabled", Json::bool);
@@ -64,16 +65,16 @@ public final class AutoBetaRouterPlugin extends JsonValue {
     /**
      * List of model patterns to exclude from auto-beta-router selection. Supports wildcards (e.g., "meta-llama/*" excludes all Llama models). Up to 1024 patterns, each at most 1024 characters, with 65536 total characters across all patterns. Applied after allowed_models, so an excluded pattern always wins over an allowed one.
      *
-     * @return JSON field {@code excluded_models}, or {@code null} when absent
+     * @return JSON field {@code excluded_models}, {@code null} (a list or map: empty) when absent
      */
     public List<String> excludedModels() {
-        return get("excluded_models", Json.list(Json::string));
+        return getList("excluded_models", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -104,13 +105,21 @@ public final class AutoBetaRouterPlugin extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_models}. List of model patterns to filter which models the auto-beta-router can route between. Supports wildcards (e.g., "anthropic/*" matches all Anthropic models). Up to 1024 patterns, each at most 1024 characters, with 65536 total characters across all patterns. When not specified, every model ranked for the classified task type is a candidate, falling back to a default model set when rankings are unavailable. */
+        public Builder addAllowedModel(String value) {
+            Json.add(json, "allowed_models", value);
+            return this;
+        }
+
         /** Sets {@code cost_quality_tradeoff}. Deprecated: Use cost_tier instead. Balances routing between cost and quality on a 0-10 scale. The auto-beta-router ranks models for the classified task type by community spend share, then filters candidates by their average cost per generation for that task. Higher values favor cheaper models: 10 keeps only models around the cheapest 10th percentile, while 0 permits models up to the 90th percentile for cost. Defaults to 9 when no cost setting is provided. It remains supported and retains ceiling behavior, but cost_tier takes precedence when both are provided. */
+        @Deprecated
         public Builder costQualityTradeoff(Long value) {
             Json.put(json, "cost_quality_tradeoff", value);
             return this;
         }
 
         /** Sets {@code cost_quality_tradeoff}. Deprecated: Use cost_tier instead. Balances routing between cost and quality on a 0-10 scale. The auto-beta-router ranks models for the classified task type by community spend share, then filters candidates by their average cost per generation for that task. Higher values favor cheaper models: 10 keeps only models around the cheapest 10th percentile, while 0 permits models up to the 90th percentile for cost. Defaults to 9 when no cost setting is provided. It remains supported and retains ceiling behavior, but cost_tier takes precedence when both are provided. */
+        @Deprecated
         public Builder costQualityTradeoff(long value) {
             Json.put(json, "cost_quality_tradeoff", value);
             return this;
@@ -146,6 +155,12 @@ public final class AutoBetaRouterPlugin extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code excluded_models}. List of model patterns to exclude from auto-beta-router selection. Supports wildcards (e.g., "meta-llama/*" excludes all Llama models). Up to 1024 patterns, each at most 1024 characters, with 65536 total characters across all patterns. Applied after allowed_models, so an excluded pattern always wins over an allowed one. */
+        public Builder addExcludedModel(String value) {
+            Json.add(json, "excluded_models", value);
+            return this;
+        }
+
         /** Sets {@code id}.  */
         public Builder id(String value) {
             Json.put(json, "id", value);
@@ -162,7 +177,7 @@ public final class AutoBetaRouterPlugin extends JsonValue {
 
             Json.require(json, "id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

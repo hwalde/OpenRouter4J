@@ -22,13 +22,13 @@ public final class UpdateProviderRoutingConfigRequestModelsValueItemWithProvider
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.is(raw, "type", "public", "byok", "onprem") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public String provider() {
         return get("provider", Json::string);
@@ -37,7 +37,7 @@ public final class UpdateProviderRoutingConfigRequestModelsValueItemWithProvider
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -79,7 +79,7 @@ public final class UpdateProviderRoutingConfigRequestModelsValueItemWithProvider
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

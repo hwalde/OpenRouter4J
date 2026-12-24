@@ -22,13 +22,13 @@ public final class ProviderRoutingConfigSummaryRequestOverrides extends JsonValu
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "default_action") && Json.has(raw, "fields") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code default_action}, or {@code null} when absent
+     * @return JSON field {@code default_action}, {@code null} (a list or map: empty) when absent
      */
     public String defaultAction() {
         return get("default_action", Json::string);
@@ -37,7 +37,7 @@ public final class ProviderRoutingConfigSummaryRequestOverrides extends JsonValu
     /**
      *
      *
-     * @return JSON field {@code fields}, or {@code null} when absent
+     * @return JSON field {@code fields}, {@code null} (a list or map: empty) when absent
      */
     public ProviderRoutingConfigSummaryRequestOverridesFields fields() {
         return get("fields", ProviderRoutingConfigSummaryRequestOverridesFields::of);
@@ -85,7 +85,7 @@ public final class ProviderRoutingConfigSummaryRequestOverrides extends JsonValu
 
             Json.require(json, "fields");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

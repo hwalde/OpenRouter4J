@@ -22,13 +22,13 @@ public final class DeletePrivateEndpointResponseData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "id") && raw != null;
     }
 
     /**
      * Stable identifier of the private endpoint.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -62,7 +62,7 @@ public final class DeletePrivateEndpointResponseData extends JsonValue {
 
             Json.require(json, "id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

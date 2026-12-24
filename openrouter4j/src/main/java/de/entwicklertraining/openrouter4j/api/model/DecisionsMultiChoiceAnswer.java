@@ -28,16 +28,16 @@ public final class DecisionsMultiChoiceAnswer extends JsonValue {
     /**
      * Every selected option key; empty when no option applies.
      *
-     * @return JSON field {@code choices}, or {@code null} when absent
+     * @return JSON field {@code choices}, {@code null} (a list or map: empty) when absent
      */
     public List<String> choices() {
-        return get("choices", Json.list(Json::string));
+        return getList("choices", Json.list(Json::string));
     }
 
     /**
      * The probability that `choices` is exactly the right set.
      *
-     * @return JSON field {@code confidence}, or {@code null} when absent
+     * @return JSON field {@code confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double confidence() {
         return get("confidence", Json::number);
@@ -46,16 +46,16 @@ public final class DecisionsMultiChoiceAnswer extends JsonValue {
     /**
      * The probability that each option applies, judged on its own; they need not sum to 1.
      *
-     * @return JSON field {@code probabilities}, or {@code null} when absent
+     * @return JSON field {@code probabilities}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Double> probabilities() {
-        return get("probabilities", Json.map(Json::number));
+        return getMap("probabilities", Json.map(Json::number));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -86,6 +86,12 @@ public final class DecisionsMultiChoiceAnswer extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code choices}. Every selected option key; empty when no option applies. */
+        public Builder addChoice(String value) {
+            Json.add(json, "choices", value);
+            return this;
+        }
+
         /** Sets {@code confidence}. The probability that `choices` is exactly the right set. */
         public Builder confidence(Double value) {
             Json.put(json, "confidence", value);
@@ -101,6 +107,12 @@ public final class DecisionsMultiChoiceAnswer extends JsonValue {
         /** Sets {@code probabilities}. The probability that each option applies, judged on its own; they need not sum to 1. */
         public Builder probabilities(Map<String, Double> value) {
             Json.put(json, "probabilities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code probabilities}. The probability that each option applies, judged on its own; they need not sum to 1. */
+        public Builder addProbability(String key, Double value) {
+            Json.entry(json, "probabilities", key, value);
             return this;
         }
 
@@ -122,7 +134,7 @@ public final class DecisionsMultiChoiceAnswer extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -84,4 +84,9 @@ public final class DecisionsResponseAnswersValue extends JsonValue {
     public DecisionsRefusalAnswer asDecisionsRefusalAnswer() {
         return Json.<DecisionsRefusalAnswer>as(raw(), DecisionsRefusalAnswer::matches, DecisionsRefusalAnswer::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

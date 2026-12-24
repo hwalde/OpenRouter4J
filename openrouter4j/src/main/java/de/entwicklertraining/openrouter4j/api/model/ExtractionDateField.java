@@ -28,7 +28,7 @@ public final class ExtractionDateField extends JsonValue {
     /**
      * What the field should contain.
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public String instructions() {
         return get("instructions", Json::string);
@@ -37,7 +37,7 @@ public final class ExtractionDateField extends JsonValue {
     /**
      * Probability of null above which `value` is null. Default 0.5.
      *
-     * @return JSON field {@code null_threshold}, or {@code null} when absent
+     * @return JSON field {@code null_threshold}, {@code null} (a list or map: empty) when absent
      */
     public Double nullThreshold() {
         return get("null_threshold", Json::number);
@@ -46,7 +46,7 @@ public final class ExtractionDateField extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -55,7 +55,7 @@ public final class ExtractionDateField extends JsonValue {
     /**
      * Unit label for the value.
      *
-     * @return JSON field {@code unit}, or {@code null} when absent
+     * @return JSON field {@code unit}, {@code null} (a list or map: empty) when absent
      */
     public String unit() {
         return get("unit", Json::string);
@@ -114,7 +114,7 @@ public final class ExtractionDateField extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

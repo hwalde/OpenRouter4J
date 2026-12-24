@@ -22,13 +22,13 @@ public final class VaultRoutingTableGithubTokensItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "holds_token") && Json.has(raw, "login") && Json.has(raw, "owner") && Json.has(raw, "repository_count") && Json.has(raw, "scope") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code holds_token}, or {@code null} when absent
+     * @return JSON field {@code holds_token}, {@code null} (a list or map: empty) when absent
      */
     public Boolean holdsToken() {
         return get("holds_token", Json::bool);
@@ -37,7 +37,7 @@ public final class VaultRoutingTableGithubTokensItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code login}, or {@code null} when absent
+     * @return JSON field {@code login}, {@code null} (a list or map: empty) when absent
      */
     public String login() {
         return get("login", Json::string);
@@ -46,7 +46,7 @@ public final class VaultRoutingTableGithubTokensItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code owner}, or {@code null} when absent
+     * @return JSON field {@code owner}, {@code null} (a list or map: empty) when absent
      */
     public String owner() {
         return get("owner", Json::string);
@@ -55,7 +55,7 @@ public final class VaultRoutingTableGithubTokensItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code repository_count}, or {@code null} when absent
+     * @return JSON field {@code repository_count}, {@code null} (a list or map: empty) when absent
      */
     public Long repositoryCount() {
         return get("repository_count", Json::integer);
@@ -64,7 +64,7 @@ public final class VaultRoutingTableGithubTokensItem extends JsonValue {
     /**
      * `workspace` applies to every intern of the workspace; `intern` to this intern alone.
      *
-     * @return JSON field {@code scope}, or {@code null} when absent
+     * @return JSON field {@code scope}, {@code null} (a list or map: empty) when absent
      */
     public String scope() {
         return get("scope", Json::string);
@@ -154,7 +154,7 @@ public final class VaultRoutingTableGithubTokensItem extends JsonValue {
 
             Json.require(json, "scope");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

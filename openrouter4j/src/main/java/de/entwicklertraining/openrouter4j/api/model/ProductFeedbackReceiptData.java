@@ -22,13 +22,13 @@ public final class ProductFeedbackReceiptData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "feedback_item_id") && Json.has(raw, "review_required") && Json.has(raw, "success") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code feedback_item_id}, or {@code null} when absent
+     * @return JSON field {@code feedback_item_id}, {@code null} (a list or map: empty) when absent
      */
     public String feedbackItemId() {
         return get("feedback_item_id", Json::string);
@@ -37,7 +37,7 @@ public final class ProductFeedbackReceiptData extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code review_required}, or {@code null} when absent
+     * @return JSON field {@code review_required}, {@code null} (a list or map: empty) when absent
      */
     public Boolean reviewRequired() {
         return get("review_required", Json::bool);
@@ -46,7 +46,7 @@ public final class ProductFeedbackReceiptData extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code success}, or {@code null} when absent
+     * @return JSON field {@code success}, {@code null} (a list or map: empty) when absent
      */
     public Boolean success() {
         return get("success", Json::bool);
@@ -108,7 +108,7 @@ public final class ProductFeedbackReceiptData extends JsonValue {
 
             Json.require(json, "success");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

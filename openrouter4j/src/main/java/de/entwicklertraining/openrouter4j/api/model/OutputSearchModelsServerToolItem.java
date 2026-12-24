@@ -28,7 +28,7 @@ public final class OutputSearchModelsServerToolItem extends JsonValue {
     /**
      * The JSON arguments submitted to the search tool (e.g. {"query":"Claude"})
      *
-     * @return JSON field {@code arguments}, or {@code null} when absent
+     * @return JSON field {@code arguments}, {@code null} (a list or map: empty) when absent
      */
     public String arguments() {
         return get("arguments", Json::string);
@@ -37,7 +37,7 @@ public final class OutputSearchModelsServerToolItem extends JsonValue {
     /**
      * The error message when the tool call failed before producing a result. Set together with `status: 'failed'`; absent on a successful call.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -46,7 +46,7 @@ public final class OutputSearchModelsServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class OutputSearchModelsServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code query}, or {@code null} when absent
+     * @return JSON field {@code query}, {@code null} (a list or map: empty) when absent
      */
     public String query() {
         return get("query", Json::string);
@@ -64,7 +64,7 @@ public final class OutputSearchModelsServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public FailableToolCallStatus status() {
         return get("status", FailableToolCallStatus::of);
@@ -73,7 +73,7 @@ public final class OutputSearchModelsServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -146,7 +146,7 @@ public final class OutputSearchModelsServerToolItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

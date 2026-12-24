@@ -22,13 +22,13 @@ public final class SpeechTimestamp extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "end") && Json.has(raw, "start") && Json.has(raw, "text") && raw != null;
     }
 
     /**
      * End time in seconds from the beginning of the audio
      *
-     * @return JSON field {@code end}, or {@code null} when absent
+     * @return JSON field {@code end}, {@code null} (a list or map: empty) when absent
      */
     public Double end() {
         return get("end", Json::number);
@@ -37,7 +37,7 @@ public final class SpeechTimestamp extends JsonValue {
     /**
      * Start time in seconds from the beginning of the audio
      *
-     * @return JSON field {@code start}, or {@code null} when absent
+     * @return JSON field {@code start}, {@code null} (a list or map: empty) when absent
      */
     public Double start() {
         return get("start", Json::number);
@@ -46,7 +46,7 @@ public final class SpeechTimestamp extends JsonValue {
     /**
      * The aligned input word or character (follows the input text, not normalized spoken text)
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -108,7 +108,7 @@ public final class SpeechTimestamp extends JsonValue {
 
             Json.require(json, "text");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

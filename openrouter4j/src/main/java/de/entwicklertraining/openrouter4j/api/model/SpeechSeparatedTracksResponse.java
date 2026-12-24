@@ -22,16 +22,16 @@ public final class SpeechSeparatedTracksResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "tracks") && raw != null;
     }
 
     /**
      * The separated tracks in provider order (up to six). Each carries base64 `audio`, or `url` and `expires_at` when `output_delivery` is `url` and a signed URL could be issued.
      *
-     * @return JSON field {@code tracks}, or {@code null} when absent
+     * @return JSON field {@code tracks}, {@code null} (a list or map: empty) when absent
      */
     public List<SpeechSeparatedTracksResponseTracksItem> tracks() {
-        return get("tracks", Json.list(SpeechSeparatedTracksResponseTracksItem::of));
+        return getList("tracks", Json.list(SpeechSeparatedTracksResponseTracksItem::of));
     }
 
     public static Builder builder() {
@@ -58,6 +58,24 @@ public final class SpeechSeparatedTracksResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tracks}. The separated tracks in provider order (up to six). Each carries base64 `audio`, or `url` and `expires_at` when `output_delivery` is `url` and a signed URL could be issued. */
+        public Builder addTrack(SpeechSeparatedTracksResponseTracksItem value) {
+            Json.add(json, "tracks", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tracks}. The separated tracks in provider order (up to six). Each carries base64 `audio`, or `url` and `expires_at` when `output_delivery` is `url` and a signed URL could be issued. */
+        public Builder addTrack(SpeechAudioTrack value) {
+            Json.add(json, "tracks", SpeechSeparatedTracksResponseTracksItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tracks}. The separated tracks in provider order (up to six). Each carries base64 `audio`, or `url` and `expires_at` when `output_delivery` is `url` and a signed URL could be issued. */
+        public Builder addTrack(SpeechAudioTrackUrl value) {
+            Json.add(json, "tracks", SpeechSeparatedTracksResponseTracksItem.of(value));
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +86,7 @@ public final class SpeechSeparatedTracksResponse extends JsonValue {
 
             Json.require(json, "tracks");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

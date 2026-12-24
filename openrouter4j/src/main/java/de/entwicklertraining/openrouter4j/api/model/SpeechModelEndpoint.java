@@ -22,31 +22,31 @@ public final class SpeechModelEndpoint extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "input_modalities") && Json.has(raw, "output_modalities") && Json.has(raw, "provider_name") && Json.has(raw, "provider_slug") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code input_modalities}, or {@code null} when absent
+     * @return JSON field {@code input_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<SpeechInputModality> inputModalities() {
-        return get("input_modalities", Json.list(SpeechInputModality::of));
+        return getList("input_modalities", Json.list(SpeechInputModality::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code output_modalities}, or {@code null} when absent
+     * @return JSON field {@code output_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<SpeechOutputModality> outputModalities() {
-        return get("output_modalities", Json.list(SpeechOutputModality::of));
+        return getList("output_modalities", Json.list(SpeechOutputModality::of));
     }
 
     /**
      * Provider display name
      *
-     * @return JSON field {@code provider_name}, or {@code null} when absent
+     * @return JSON field {@code provider_name}, {@code null} (a list or map: empty) when absent
      */
     public String providerName() {
         return get("provider_name", Json::string);
@@ -55,7 +55,7 @@ public final class SpeechModelEndpoint extends JsonValue {
     /**
      * Provider slug
      *
-     * @return JSON field {@code provider_slug}, or {@code null} when absent
+     * @return JSON field {@code provider_slug}, {@code null} (a list or map: empty) when absent
      */
     public String providerSlug() {
         return get("provider_slug", Json::string);
@@ -85,6 +85,36 @@ public final class SpeechModelEndpoint extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code input_modalities}.  */
+        public Builder addInputModality(SpeechInputModality value) {
+            Json.add(json, "input_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}.  */
+        public Builder addInputModality(SpeechInputModalityText value) {
+            Json.add(json, "input_modalities", SpeechInputModality.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}.  */
+        public Builder addInputModality(SpeechInputModalityAudio value) {
+            Json.add(json, "input_modalities", SpeechInputModality.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}.  */
+        public Builder addInputModality(SpeechInputModalityImage value) {
+            Json.add(json, "input_modalities", SpeechInputModality.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}.  */
+        public Builder addInputModality(SpeechInputModalityVideo value) {
+            Json.add(json, "input_modalities", SpeechInputModality.of(value));
+            return this;
+        }
+
         /** Sets {@code output_modalities}.  */
         public Builder outputModalities(List<SpeechOutputModality> value) {
             Json.put(json, "output_modalities", value);
@@ -94,6 +124,18 @@ public final class SpeechModelEndpoint extends JsonValue {
         /** Sets {@code output_modalities}.  */
         public Builder outputModalities(SpeechOutputModality... values) {
             Json.put(json, "output_modalities", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}.  */
+        public Builder addOutputModality(SpeechOutputModality value) {
+            Json.add(json, "output_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}.  */
+        public Builder addOutputModality(UnaryOperator<SpeechOutputModality.Builder> spec) {
+            Json.add(json, "output_modalities", spec.apply(SpeechOutputModality.builder()).build());
             return this;
         }
 
@@ -125,7 +167,7 @@ public final class SpeechModelEndpoint extends JsonValue {
 
             Json.require(json, "provider_slug");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

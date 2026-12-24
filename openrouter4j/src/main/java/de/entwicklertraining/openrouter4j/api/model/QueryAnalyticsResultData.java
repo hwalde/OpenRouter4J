@@ -22,13 +22,13 @@ public final class QueryAnalyticsResultData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "metadata") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cachedAt}, or {@code null} when absent
+     * @return JSON field {@code cachedAt}, {@code null} (a list or map: empty) when absent
      */
     public Double cachedAt() {
         return get("cachedAt", Json::number);
@@ -37,16 +37,16 @@ public final class QueryAnalyticsResultData extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<Object> data() {
-        return get("data", Json.list(Json::any));
+        return getList("data", Json.list(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code metadata}, or {@code null} when absent
+     * @return JSON field {@code metadata}, {@code null} (a list or map: empty) when absent
      */
     public QueryAnalyticsResultDataMetadata metadata() {
         return get("metadata", QueryAnalyticsResultDataMetadata::of);
@@ -55,10 +55,10 @@ public final class QueryAnalyticsResultData extends JsonValue {
     /**
      * Warnings about filter resolution issues (e.g. unresolvable api_key_id hashes). The query still runs normally; these inform the caller that some filter values could not be resolved.
      *
-     * @return JSON field {@code warnings}, or {@code null} when absent
+     * @return JSON field {@code warnings}, {@code null} (a list or map: empty) when absent
      */
     public List<String> warnings() {
-        return get("warnings", Json.list(Json::string));
+        return getList("warnings", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -97,6 +97,12 @@ public final class QueryAnalyticsResultData extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(Object value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
         /** Sets {@code metadata}.  */
         public Builder metadata(QueryAnalyticsResultDataMetadata value) {
             Json.put(json, "metadata", value);
@@ -121,6 +127,12 @@ public final class QueryAnalyticsResultData extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code warnings}. Warnings about filter resolution issues (e.g. unresolvable api_key_id hashes). The query still runs normally; these inform the caller that some filter values could not be resolved. */
+        public Builder addWarning(String value) {
+            Json.add(json, "warnings", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -133,7 +145,7 @@ public final class QueryAnalyticsResultData extends JsonValue {
 
             Json.require(json, "metadata");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class ChatUserMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public ChatUserMessageContent content() {
         return get("content", ChatUserMessageContent::of);
@@ -37,7 +37,7 @@ public final class ChatUserMessage extends JsonValue {
     /**
      * Optional name for the user
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -46,7 +46,7 @@ public final class ChatUserMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -113,7 +113,7 @@ public final class ChatUserMessage extends JsonValue {
 
             Json.require(json, "role");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

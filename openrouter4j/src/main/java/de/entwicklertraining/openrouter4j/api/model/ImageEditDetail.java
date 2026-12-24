@@ -28,7 +28,7 @@ public final class ImageEditDetail extends JsonValue {
     /**
      * Opaque provider state. Pass it back unchanged.
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public String data() {
         return get("data", Json::string);
@@ -37,7 +37,7 @@ public final class ImageEditDetail extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public String format() {
         return get("format", Json::string);
@@ -46,7 +46,7 @@ public final class ImageEditDetail extends JsonValue {
     /**
      * Provider identifier of the generation the state belongs to, when it returns one.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class ImageEditDetail extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -112,7 +112,7 @@ public final class ImageEditDetail extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

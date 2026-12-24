@@ -25,7 +25,7 @@ public final class DeleteProviderRoutingConfigResponse extends OpenRouterRespons
     /**
      * True when the request deleted the routing configuration
      *
-     * @return JSON field {@code deleted}, or {@code null} when absent
+     * @return JSON field {@code deleted}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deleted() {
         return Json.get(json, "deleted", Json::bool);
@@ -34,7 +34,7 @@ public final class DeleteProviderRoutingConfigResponse extends OpenRouterRespons
     /**
      * Unique identifier of the deleted routing configuration
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return Json.get(json, "id", Json::string);

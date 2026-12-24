@@ -22,13 +22,13 @@ public final class CreateScimOrganizationRoleMappingRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "role") && Json.has(raw, "scim_group_id") && raw != null;
     }
 
     /**
      * Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -37,7 +37,7 @@ public final class CreateScimOrganizationRoleMappingRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code scim_group_id}, or {@code null} when absent
+     * @return JSON field {@code scim_group_id}, {@code null} (a list or map: empty) when absent
      */
     public String scimGroupId() {
         return get("scim_group_id", Json::string);
@@ -79,7 +79,7 @@ public final class CreateScimOrganizationRoleMappingRequest extends JsonValue {
 
             Json.require(json, "scim_group_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

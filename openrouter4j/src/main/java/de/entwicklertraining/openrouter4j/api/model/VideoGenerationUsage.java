@@ -28,7 +28,7 @@ public final class VideoGenerationUsage extends JsonValue {
     /**
      * The cost of the video generation in USD.
      *
-     * @return JSON field {@code cost}, or {@code null} when absent
+     * @return JSON field {@code cost}, {@code null} (a list or map: empty) when absent
      */
     public Double cost() {
         return get("cost", Json::number);
@@ -37,7 +37,7 @@ public final class VideoGenerationUsage extends JsonValue {
     /**
      * Whether the request was made using a Bring Your Own Key configuration.
      *
-     * @return JSON field {@code is_byok}, or {@code null} when absent
+     * @return JSON field {@code is_byok}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isByok() {
         return get("is_byok", Json::bool);
@@ -93,7 +93,7 @@ public final class VideoGenerationUsage extends JsonValue {
 
         public VideoGenerationUsage build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

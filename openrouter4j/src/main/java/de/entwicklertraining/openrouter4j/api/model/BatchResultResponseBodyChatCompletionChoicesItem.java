@@ -22,13 +22,13 @@ public final class BatchResultResponseBodyChatCompletionChoicesItem extends Json
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "finish_reason") && Json.has(raw, "index") && Json.has(raw, "logprobs") && Json.has(raw, "message") && Json.has(raw, "native_finish_reason") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code finish_reason}, or {@code null} when absent
+     * @return JSON field {@code finish_reason}, {@code null} (a list or map: empty) when absent
      */
     public FinishReason finishReason() {
         return get("finish_reason", FinishReason::of);
@@ -37,7 +37,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItem extends Json
     /**
      *
      *
-     * @return JSON field {@code index}, or {@code null} when absent
+     * @return JSON field {@code index}, {@code null} (a list or map: empty) when absent
      */
     public Long index() {
         return get("index", Json::integer);
@@ -46,7 +46,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItem extends Json
     /**
      *
      *
-     * @return JSON field {@code logprobs}, or {@code null} when absent
+     * @return JSON field {@code logprobs}, {@code null} (a list or map: empty) when absent
      */
     public BatchResultResponseBodyChatCompletionChoicesItemLogprobs logprobs() {
         return get("logprobs", BatchResultResponseBodyChatCompletionChoicesItemLogprobs::of);
@@ -55,7 +55,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItem extends Json
     /**
      *
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public BatchResultResponseBodyChatCompletionChoicesItemMessage message() {
         return get("message", BatchResultResponseBodyChatCompletionChoicesItemMessage::of);
@@ -64,7 +64,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItem extends Json
     /**
      *
      *
-     * @return JSON field {@code native_finish_reason}, or {@code null} when absent
+     * @return JSON field {@code native_finish_reason}, {@code null} (a list or map: empty) when absent
      */
     public String nativeFinishReason() {
         return get("native_finish_reason", Json::string);
@@ -166,7 +166,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItem extends Json
 
             Json.require(json, "native_finish_reason");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

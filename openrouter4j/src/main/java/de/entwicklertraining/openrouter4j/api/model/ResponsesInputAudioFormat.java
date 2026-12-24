@@ -22,13 +22,13 @@ public final class ResponsesInputAudioFormat extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.is(raw, "type", "audio/wav", "audio/mpeg", "audio/mp4", "audio/webm", "audio/ogg", "audio/pcm") && raw != null;
     }
 
     /**
      * Sample rate in Hz. Required only for raw PCM.
      *
-     * @return JSON field {@code sample_rate}, or {@code null} when absent
+     * @return JSON field {@code sample_rate}, {@code null} (a list or map: empty) when absent
      */
     public Long sampleRate() {
         return get("sample_rate", Json::integer);
@@ -37,7 +37,7 @@ public final class ResponsesInputAudioFormat extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -83,7 +83,7 @@ public final class ResponsesInputAudioFormat extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

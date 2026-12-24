@@ -28,7 +28,7 @@ public final class FusionCallPanelCompletedEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public String content() {
         return get("content", Json::string);
@@ -37,7 +37,7 @@ public final class FusionCallPanelCompletedEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code item_id}, or {@code null} when absent
+     * @return JSON field {@code item_id}, {@code null} (a list or map: empty) when absent
      */
     public String itemId() {
         return get("item_id", Json::string);
@@ -46,7 +46,7 @@ public final class FusionCallPanelCompletedEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -55,7 +55,7 @@ public final class FusionCallPanelCompletedEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_index}, or {@code null} when absent
+     * @return JSON field {@code output_index}, {@code null} (a list or map: empty) when absent
      */
     public Long outputIndex() {
         return get("output_index", Json::integer);
@@ -64,7 +64,7 @@ public final class FusionCallPanelCompletedEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sequence_number}, or {@code null} when absent
+     * @return JSON field {@code sequence_number}, {@code null} (a list or map: empty) when absent
      */
     public Long sequenceNumber() {
         return get("sequence_number", Json::integer);
@@ -73,7 +73,7 @@ public final class FusionCallPanelCompletedEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -160,7 +160,7 @@ public final class FusionCallPanelCompletedEvent extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

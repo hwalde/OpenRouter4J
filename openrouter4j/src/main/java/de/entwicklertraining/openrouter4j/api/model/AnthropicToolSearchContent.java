@@ -44,4 +44,9 @@ public final class AnthropicToolSearchContent extends JsonValue {
     public AnthropicToolSearchResult asAnthropicToolSearchResult() {
         return Json.<AnthropicToolSearchResult>as(raw(), AnthropicToolSearchResult::matches, AnthropicToolSearchResult::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

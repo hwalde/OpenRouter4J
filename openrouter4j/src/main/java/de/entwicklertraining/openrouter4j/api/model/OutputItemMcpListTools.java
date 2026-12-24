@@ -28,7 +28,7 @@ public final class OutputItemMcpListTools extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -37,7 +37,7 @@ public final class OutputItemMcpListTools extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class OutputItemMcpListTools extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code server_label}, or {@code null} when absent
+     * @return JSON field {@code server_label}, {@code null} (a list or map: empty) when absent
      */
     public String serverLabel() {
         return get("server_label", Json::string);
@@ -55,16 +55,16 @@ public final class OutputItemMcpListTools extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tools}, or {@code null} when absent
+     * @return JSON field {@code tools}, {@code null} (a list or map: empty) when absent
      */
     public List<OutputItemMcpListToolsToolsItem> tools() {
-        return get("tools", Json.list(OutputItemMcpListToolsToolsItem::of));
+        return getList("tools", Json.list(OutputItemMcpListToolsToolsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -119,6 +119,18 @@ public final class OutputItemMcpListTools extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(OutputItemMcpListToolsToolsItem value) {
+            Json.add(json, "tools", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(UnaryOperator<OutputItemMcpListToolsToolsItem.Builder> spec) {
+            Json.add(json, "tools", spec.apply(OutputItemMcpListToolsToolsItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -141,7 +153,7 @@ public final class OutputItemMcpListTools extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,25 +28,25 @@ public final class LocalShellCallItemAction extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code command}, or {@code null} when absent
+     * @return JSON field {@code command}, {@code null} (a list or map: empty) when absent
      */
     public List<String> command() {
-        return get("command", Json.list(Json::string));
+        return getList("command", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code env}, or {@code null} when absent
+     * @return JSON field {@code env}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> env() {
-        return get("env", Json.map(Json::string));
+        return getMap("env", Json.map(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code timeout_ms}, or {@code null} when absent
+     * @return JSON field {@code timeout_ms}, {@code null} (a list or map: empty) when absent
      */
     public Long timeoutMs() {
         return get("timeout_ms", Json::integer);
@@ -55,7 +55,7 @@ public final class LocalShellCallItemAction extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -64,7 +64,7 @@ public final class LocalShellCallItemAction extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -73,7 +73,7 @@ public final class LocalShellCallItemAction extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code working_directory}, or {@code null} when absent
+     * @return JSON field {@code working_directory}, {@code null} (a list or map: empty) when absent
      */
     public String workingDirectory() {
         return get("working_directory", Json::string);
@@ -104,9 +104,21 @@ public final class LocalShellCallItemAction extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code command}.  */
+        public Builder addCommand(String value) {
+            Json.add(json, "command", value);
+            return this;
+        }
+
         /** Sets {@code env}.  */
         public Builder env(Map<String, String> value) {
             Json.put(json, "env", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code env}.  */
+        public Builder addEnv(String key, String value) {
+            Json.entry(json, "env", key, value);
             return this;
         }
 
@@ -172,7 +184,7 @@ public final class LocalShellCallItemAction extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

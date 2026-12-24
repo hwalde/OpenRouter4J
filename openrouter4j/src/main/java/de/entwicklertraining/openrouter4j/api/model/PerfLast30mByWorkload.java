@@ -28,7 +28,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code 3d_generation}, or {@code null} when absent
+     * @return JSON field {@code 3d_generation}, {@code null} (a list or map: empty) when absent
      */
     public ThreeDGeneration n3dGeneration() {
         return get("3d_generation", ThreeDGeneration::of);
@@ -37,7 +37,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code decisions}, or {@code null} when absent
+     * @return JSON field {@code decisions}, {@code null} (a list or map: empty) when absent
      */
     public Decisions decisions() {
         return get("decisions", Decisions::of);
@@ -46,7 +46,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code embeddings}, or {@code null} when absent
+     * @return JSON field {@code embeddings}, {@code null} (a list or map: empty) when absent
      */
     public Embeddings embeddings() {
         return get("embeddings", Embeddings::of);
@@ -55,7 +55,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code extractions}, or {@code null} when absent
+     * @return JSON field {@code extractions}, {@code null} (a list or map: empty) when absent
      */
     public Extractions extractions() {
         return get("extractions", Extractions::of);
@@ -64,7 +64,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code image_generation}, or {@code null} when absent
+     * @return JSON field {@code image_generation}, {@code null} (a list or map: empty) when absent
      */
     public ImageGeneration imageGeneration() {
         return get("image_generation", ImageGeneration::of);
@@ -73,7 +73,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code realtime}, or {@code null} when absent
+     * @return JSON field {@code realtime}, {@code null} (a list or map: empty) when absent
      */
     public Realtime realtime() {
         return get("realtime", Realtime::of);
@@ -82,7 +82,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code rerank}, or {@code null} when absent
+     * @return JSON field {@code rerank}, {@code null} (a list or map: empty) when absent
      */
     public Rerank rerank() {
         return get("rerank", Rerank::of);
@@ -91,7 +91,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stt}, or {@code null} when absent
+     * @return JSON field {@code stt}, {@code null} (a list or map: empty) when absent
      */
     public STT stt() {
         return get("stt", STT::of);
@@ -100,7 +100,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code text_generation}, or {@code null} when absent
+     * @return JSON field {@code text_generation}, {@code null} (a list or map: empty) when absent
      */
     public TextGeneration textGeneration() {
         return get("text_generation", TextGeneration::of);
@@ -109,7 +109,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tts}, or {@code null} when absent
+     * @return JSON field {@code tts}, {@code null} (a list or map: empty) when absent
      */
     public TTS tts() {
         return get("tts", TTS::of);
@@ -118,7 +118,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code unknown}, or {@code null} when absent
+     * @return JSON field {@code unknown}, {@code null} (a list or map: empty) when absent
      */
     public Unknown unknown() {
         return get("unknown", Unknown::of);
@@ -127,7 +127,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code video_generation}, or {@code null} when absent
+     * @return JSON field {@code video_generation}, {@code null} (a list or map: empty) when absent
      */
     public VideoGeneration videoGeneration() {
         return get("video_generation", VideoGeneration::of);
@@ -297,7 +297,7 @@ public final class PerfLast30mByWorkload extends JsonValue {
 
         public PerfLast30mByWorkload build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

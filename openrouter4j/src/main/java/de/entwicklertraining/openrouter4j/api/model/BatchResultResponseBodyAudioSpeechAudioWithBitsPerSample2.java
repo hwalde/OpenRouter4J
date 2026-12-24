@@ -28,7 +28,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample2 ext
     /**
      *
      *
-     * @return JSON field {@code bits_per_sample}, or {@code null} when absent
+     * @return JSON field {@code bits_per_sample}, {@code null} (a list or map: empty) when absent
      */
     public Double bitsPerSample() {
         return get("bits_per_sample", Json::number);
@@ -37,7 +37,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample2 ext
     /**
      *
      *
-     * @return JSON field {@code byte_length}, or {@code null} when absent
+     * @return JSON field {@code byte_length}, {@code null} (a list or map: empty) when absent
      */
     public Long byteLength() {
         return get("byte_length", Json::integer);
@@ -46,7 +46,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample2 ext
     /**
      *
      *
-     * @return JSON field {@code channels}, or {@code null} when absent
+     * @return JSON field {@code channels}, {@code null} (a list or map: empty) when absent
      */
     public Long channels() {
         return get("channels", Json::integer);
@@ -55,7 +55,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample2 ext
     /**
      *
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public String format() {
         return get("format", Json::string);
@@ -64,7 +64,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample2 ext
     /**
      *
      *
-     * @return JSON field {@code sample_rate}, or {@code null} when absent
+     * @return JSON field {@code sample_rate}, {@code null} (a list or map: empty) when absent
      */
     public Long sampleRate() {
         return get("sample_rate", Json::integer);
@@ -73,7 +73,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample2 ext
     /**
      *
      *
-     * @return JSON field {@code sha256}, or {@code null} when absent
+     * @return JSON field {@code sha256}, {@code null} (a list or map: empty) when absent
      */
     public String sha256() {
         return get("sha256", Json::string);
@@ -172,7 +172,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample2 ext
 
             Json.require(json, "sha256");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

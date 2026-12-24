@@ -22,13 +22,13 @@ public final class UnifiedBenchmarksDAItemTournamentStats extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "first_place") && Json.has(raw, "fourth_place") && Json.has(raw, "second_place") && Json.has(raw, "third_place") && Json.has(raw, "total") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code first_place}, or {@code null} when absent
+     * @return JSON field {@code first_place}, {@code null} (a list or map: empty) when absent
      */
     public Long firstPlace() {
         return get("first_place", Json::integer);
@@ -37,7 +37,7 @@ public final class UnifiedBenchmarksDAItemTournamentStats extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code fourth_place}, or {@code null} when absent
+     * @return JSON field {@code fourth_place}, {@code null} (a list or map: empty) when absent
      */
     public Long fourthPlace() {
         return get("fourth_place", Json::integer);
@@ -46,7 +46,7 @@ public final class UnifiedBenchmarksDAItemTournamentStats extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code second_place}, or {@code null} when absent
+     * @return JSON field {@code second_place}, {@code null} (a list or map: empty) when absent
      */
     public Long secondPlace() {
         return get("second_place", Json::integer);
@@ -55,7 +55,7 @@ public final class UnifiedBenchmarksDAItemTournamentStats extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code third_place}, or {@code null} when absent
+     * @return JSON field {@code third_place}, {@code null} (a list or map: empty) when absent
      */
     public Long thirdPlace() {
         return get("third_place", Json::integer);
@@ -64,7 +64,7 @@ public final class UnifiedBenchmarksDAItemTournamentStats extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code total}, or {@code null} when absent
+     * @return JSON field {@code total}, {@code null} (a list or map: empty) when absent
      */
     public Long total() {
         return get("total", Json::integer);
@@ -190,7 +190,7 @@ public final class UnifiedBenchmarksDAItemTournamentStats extends JsonValue {
 
             Json.require(json, "total");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

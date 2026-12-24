@@ -22,13 +22,13 @@ public final class MultimodalMedia extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public String data() {
         return get("data", Json::string);
@@ -37,7 +37,7 @@ public final class MultimodalMedia extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public String format() {
         return get("format", Json::string);
@@ -77,7 +77,7 @@ public final class MultimodalMedia extends JsonValue {
 
             Json.require(json, "data");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class OutputFusionServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code analysis}, or {@code null} when absent
+     * @return JSON field {@code analysis}, {@code null} (a list or map: empty) when absent
      */
     public FusionAnalysisResult analysis() {
         return get("analysis", FusionAnalysisResult::of);
@@ -37,7 +37,7 @@ public final class OutputFusionServerToolItem extends JsonValue {
     /**
      * Error message when the fusion run did not produce an analysis result.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -46,16 +46,16 @@ public final class OutputFusionServerToolItem extends JsonValue {
     /**
      * Models that were requested as part of the analysis panel but did not produce a response. Present when at least one requested analysis model failed. On a completed item the fusion result is still usable but was produced from a degraded panel; on a failed item it lists the panels that failed before the run stopped, so the caller can see which models were attempted even though no analysis was produced.
      *
-     * @return JSON field {@code failed_models}, or {@code null} when absent
+     * @return JSON field {@code failed_models}, {@code null} (a list or map: empty) when absent
      */
     public List<OutputFusionServerToolItemFailedModelsItem> failedModels() {
-        return get("failed_models", Json.list(OutputFusionServerToolItemFailedModelsItem::of));
+        return getList("failed_models", Json.list(OutputFusionServerToolItemFailedModelsItem::of));
     }
 
     /**
      * Typed failure reason when the fusion run failed. Possible values include: all_panels_failed, insufficient_credits, rate_limited, invalid_model, judge_not_valid_json, judge_schema_mismatch, judge_upstream_error, judge_empty_completion. The four analysis-stage codes keep their pre-rename `judge_` spelling so existing consumers keep matching. The consumer-cancellation code is `cancelled`.
      *
-     * @return JSON field {@code failure_reason}, or {@code null} when absent
+     * @return JSON field {@code failure_reason}, {@code null} (a list or map: empty) when absent
      */
     public String failureReason() {
         return get("failure_reason", Json::string);
@@ -64,7 +64,7 @@ public final class OutputFusionServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -73,25 +73,25 @@ public final class OutputFusionServerToolItem extends JsonValue {
     /**
      * Analysis models that produced a response in this fusion run, with each model's full panel content.
      *
-     * @return JSON field {@code responses}, or {@code null} when absent
+     * @return JSON field {@code responses}, {@code null} (a list or map: empty) when absent
      */
     public List<OutputFusionServerToolItemResponsesItem> responses() {
-        return get("responses", Json.list(OutputFusionServerToolItemResponsesItem::of));
+        return getList("responses", Json.list(OutputFusionServerToolItemResponsesItem::of));
     }
 
     /**
      * Web pages the analysis panels and analyst retrieved via web search during this fusion run, deduplicated by URL across the whole run. Present when at least one model cited a source.
      *
-     * @return JSON field {@code sources}, or {@code null} when absent
+     * @return JSON field {@code sources}, {@code null} (a list or map: empty) when absent
      */
     public List<FusionSource> sources() {
-        return get("sources", Json.list(FusionSource::of));
+        return getList("sources", Json.list(FusionSource::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public ToolCallStatus status() {
         return get("status", ToolCallStatus::of);
@@ -100,7 +100,7 @@ public final class OutputFusionServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -149,6 +149,18 @@ public final class OutputFusionServerToolItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code failed_models}. Models that were requested as part of the analysis panel but did not produce a response. Present when at least one requested analysis model failed. On a completed item the fusion result is still usable but was produced from a degraded panel; on a failed item it lists the panels that failed before the run stopped, so the caller can see which models were attempted even though no analysis was produced. */
+        public Builder addFailedModel(OutputFusionServerToolItemFailedModelsItem value) {
+            Json.add(json, "failed_models", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code failed_models}. Models that were requested as part of the analysis panel but did not produce a response. Present when at least one requested analysis model failed. On a completed item the fusion result is still usable but was produced from a degraded panel; on a failed item it lists the panels that failed before the run stopped, so the caller can see which models were attempted even though no analysis was produced. */
+        public Builder addFailedModel(UnaryOperator<OutputFusionServerToolItemFailedModelsItem.Builder> spec) {
+            Json.add(json, "failed_models", spec.apply(OutputFusionServerToolItemFailedModelsItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code failure_reason}. Typed failure reason when the fusion run failed. Possible values include: all_panels_failed, insufficient_credits, rate_limited, invalid_model, judge_not_valid_json, judge_schema_mismatch, judge_upstream_error, judge_empty_completion. The four analysis-stage codes keep their pre-rename `judge_` spelling so existing consumers keep matching. The consumer-cancellation code is `cancelled`. */
         public Builder failureReason(String value) {
             Json.put(json, "failure_reason", value);
@@ -173,6 +185,18 @@ public final class OutputFusionServerToolItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code responses}. Analysis models that produced a response in this fusion run, with each model's full panel content. */
+        public Builder addResponse(OutputFusionServerToolItemResponsesItem value) {
+            Json.add(json, "responses", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code responses}. Analysis models that produced a response in this fusion run, with each model's full panel content. */
+        public Builder addResponse(UnaryOperator<OutputFusionServerToolItemResponsesItem.Builder> spec) {
+            Json.add(json, "responses", spec.apply(OutputFusionServerToolItemResponsesItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code sources}. Web pages the analysis panels and analyst retrieved via web search during this fusion run, deduplicated by URL across the whole run. Present when at least one model cited a source. */
         public Builder sources(List<FusionSource> value) {
             Json.put(json, "sources", value);
@@ -182,6 +206,18 @@ public final class OutputFusionServerToolItem extends JsonValue {
         /** Sets {@code sources}. Web pages the analysis panels and analyst retrieved via web search during this fusion run, deduplicated by URL across the whole run. Present when at least one model cited a source. */
         public Builder sources(FusionSource... values) {
             Json.put(json, "sources", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code sources}. Web pages the analysis panels and analyst retrieved via web search during this fusion run, deduplicated by URL across the whole run. Present when at least one model cited a source. */
+        public Builder addSource(FusionSource value) {
+            Json.add(json, "sources", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code sources}. Web pages the analysis panels and analyst retrieved via web search during this fusion run, deduplicated by URL across the whole run. Present when at least one model cited a source. */
+        public Builder addSource(UnaryOperator<FusionSource.Builder> spec) {
+            Json.add(json, "sources", spec.apply(FusionSource.builder()).build());
             return this;
         }
 
@@ -215,7 +251,7 @@ public final class OutputFusionServerToolItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class MessagesContentBlockDeltaEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code delta}, or {@code null} when absent
+     * @return JSON field {@code delta}, {@code null} (a list or map: empty) when absent
      */
     public MessagesContentBlockDeltaEventDelta delta() {
         return get("delta", MessagesContentBlockDeltaEventDelta::of);
@@ -37,7 +37,7 @@ public final class MessagesContentBlockDeltaEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code index}, or {@code null} when absent
+     * @return JSON field {@code index}, {@code null} (a list or map: empty) when absent
      */
     public Long index() {
         return get("index", Json::integer);
@@ -46,7 +46,7 @@ public final class MessagesContentBlockDeltaEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -139,7 +139,7 @@ public final class MessagesContentBlockDeltaEvent extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

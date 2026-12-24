@@ -28,7 +28,7 @@ public final class MessagesContentBlockDeltaEventDeltaCitationsDelta extends Jso
     /**
      *
      *
-     * @return JSON field {@code citation}, or {@code null} when absent
+     * @return JSON field {@code citation}, {@code null} (a list or map: empty) when absent
      */
     public MessagesContentBlockDeltaEventDeltaCitationsDeltaCitation citation() {
         return get("citation", MessagesContentBlockDeltaEventDeltaCitationsDeltaCitation::of);
@@ -37,7 +37,7 @@ public final class MessagesContentBlockDeltaEventDeltaCitationsDelta extends Jso
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -110,7 +110,7 @@ public final class MessagesContentBlockDeltaEventDeltaCitationsDelta extends Jso
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class BatchImageGenerationMissingImage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "index") && Json.has(raw, "message") && raw != null;
     }
 
     /**
      * Position of the image among the images returned for this request, from 0
      *
-     * @return JSON field {@code index}, or {@code null} when absent
+     * @return JSON field {@code index}, {@code null} (a list or map: empty) when absent
      */
     public Long index() {
         return get("index", Json::integer);
@@ -37,7 +37,7 @@ public final class BatchImageGenerationMissingImage extends JsonValue {
     /**
      * Why the image is missing
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public String message() {
         return get("message", Json::string);
@@ -85,7 +85,7 @@ public final class BatchImageGenerationMissingImage extends JsonValue {
 
             Json.require(json, "message");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

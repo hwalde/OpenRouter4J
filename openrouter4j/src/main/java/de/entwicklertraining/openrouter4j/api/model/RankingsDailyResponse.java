@@ -22,22 +22,22 @@ public final class RankingsDailyResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "meta") && raw != null;
     }
 
     /**
      * Up to 51 rows per day — the top 50 public models by `total_tokens` for each UTC calendar date in the window, plus one aggregated `other` row summing every model outside that top 50 (omitted when the long tail is empty). Rows are sorted by `date` ascending, then by `total_tokens` descending, with `other` pinned last within its date. Ties between real models break alphabetically on `model_permaslug` so the order is stable across requests.
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<RankingsDailyItem> data() {
-        return get("data", Json.list(RankingsDailyItem::of));
+        return getList("data", Json.list(RankingsDailyItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code meta}, or {@code null} when absent
+     * @return JSON field {@code meta}, {@code null} (a list or map: empty) when absent
      */
     public RankingsDailyMeta meta() {
         return get("meta", RankingsDailyMeta::of);
@@ -67,6 +67,18 @@ public final class RankingsDailyResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}. Up to 51 rows per day — the top 50 public models by `total_tokens` for each UTC calendar date in the window, plus one aggregated `other` row summing every model outside that top 50 (omitted when the long tail is empty). Rows are sorted by `date` ascending, then by `total_tokens` descending, with `other` pinned last within its date. Ties between real models break alphabetically on `model_permaslug` so the order is stable across requests. */
+        public Builder addData(RankingsDailyItem value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. Up to 51 rows per day — the top 50 public models by `total_tokens` for each UTC calendar date in the window, plus one aggregated `other` row summing every model outside that top 50 (omitted when the long tail is empty). Rows are sorted by `date` ascending, then by `total_tokens` descending, with `other` pinned last within its date. Ties between real models break alphabetically on `model_permaslug` so the order is stable across requests. */
+        public Builder addData(UnaryOperator<RankingsDailyItem.Builder> spec) {
+            Json.add(json, "data", spec.apply(RankingsDailyItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code meta}.  */
         public Builder meta(RankingsDailyMeta value) {
             Json.put(json, "meta", value);
@@ -91,7 +103,7 @@ public final class RankingsDailyResponse extends JsonValue {
 
             Json.require(json, "meta");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

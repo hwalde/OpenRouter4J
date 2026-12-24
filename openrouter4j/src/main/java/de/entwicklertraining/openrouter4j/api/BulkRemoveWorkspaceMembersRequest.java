@@ -83,6 +83,12 @@ public final class BulkRemoveWorkspaceMembersRequest extends OpenRouterRequest<B
             return this;
         }
 
+        /** Adds one entry to {@code user_ids}. List of user IDs to remove from the workspace */
+        public Builder addUserId(String value) {
+            Json.add(json, "user_ids", value);
+            return this;
+        }
+
         /** Sets any request header; {@code null} removes it. */
         public Builder header(String name, String value) {
             if (value == null) {

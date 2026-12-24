@@ -28,7 +28,7 @@ public final class AnthropicFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code _shape}, or {@code null} when absent
+     * @return JSON field {@code _shape}, {@code null} (a list or map: empty) when absent
      */
     public String shape() {
         return get("_shape", Json::string);
@@ -37,7 +37,7 @@ public final class AnthropicFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -46,7 +46,7 @@ public final class AnthropicFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code downloadable}, or {@code null} when absent
+     * @return JSON field {@code downloadable}, {@code null} (a list or map: empty) when absent
      */
     public Boolean downloadable() {
         return get("downloadable", Json::bool);
@@ -55,7 +55,7 @@ public final class AnthropicFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code filename}, or {@code null} when absent
+     * @return JSON field {@code filename}, {@code null} (a list or map: empty) when absent
      */
     public String filename() {
         return get("filename", Json::string);
@@ -64,7 +64,7 @@ public final class AnthropicFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -73,7 +73,7 @@ public final class AnthropicFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code mime_type}, or {@code null} when absent
+     * @return JSON field {@code mime_type}, {@code null} (a list or map: empty) when absent
      */
     public String mimeType() {
         return get("mime_type", Json::string);
@@ -82,7 +82,7 @@ public final class AnthropicFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code size_bytes}, or {@code null} when absent
+     * @return JSON field {@code size_bytes}, {@code null} (a list or map: empty) when absent
      */
     public Long sizeBytes() {
         return get("size_bytes", Json::integer);
@@ -91,7 +91,7 @@ public final class AnthropicFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -195,7 +195,7 @@ public final class AnthropicFile extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

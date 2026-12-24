@@ -28,7 +28,7 @@ public final class LocalShellCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code action}, or {@code null} when absent
+     * @return JSON field {@code action}, {@code null} (a list or map: empty) when absent
      */
     public LocalShellCallItemAction action() {
         return get("action", LocalShellCallItemAction::of);
@@ -37,7 +37,7 @@ public final class LocalShellCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -46,7 +46,7 @@ public final class LocalShellCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class LocalShellCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public ToolCallStatus status() {
         return get("status", ToolCallStatus::of);
@@ -64,7 +64,7 @@ public final class LocalShellCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -143,7 +143,7 @@ public final class LocalShellCallItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

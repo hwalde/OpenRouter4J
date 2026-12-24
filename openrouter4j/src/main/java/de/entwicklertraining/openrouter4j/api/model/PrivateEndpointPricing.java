@@ -22,13 +22,13 @@ public final class PrivateEndpointPricing extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "completion") && Json.has(raw, "prompt") && raw != null;
     }
 
     /**
      * USD per cache-read prompt token, as a decimal string. When omitted, inherited from the public endpoint of the same model and provider: scaled by its cache-read to prompt ratio, or left at the pricing strategy default when it publishes no cache-read rate. Required when there is no such endpoint and the provider bills cache reads.
      *
-     * @return JSON field {@code cache_read}, or {@code null} when absent
+     * @return JSON field {@code cache_read}, {@code null} (a list or map: empty) when absent
      */
     public String cacheRead() {
         return get("cache_read", Json::string);
@@ -37,7 +37,7 @@ public final class PrivateEndpointPricing extends JsonValue {
     /**
      * USD per cache-write prompt token, as a decimal string. When omitted, inherited from the public endpoint of the same model and provider: scaled by its cache-write to prompt ratio, or left at the pricing strategy default when it publishes no cache-write rate. Required when there is no such endpoint and the provider bills cache writes.
      *
-     * @return JSON field {@code cache_write}, or {@code null} when absent
+     * @return JSON field {@code cache_write}, {@code null} (a list or map: empty) when absent
      */
     public String cacheWrite() {
         return get("cache_write", Json::string);
@@ -46,7 +46,7 @@ public final class PrivateEndpointPricing extends JsonValue {
     /**
      * USD per completion token, as a decimal string.
      *
-     * @return JSON field {@code completion}, or {@code null} when absent
+     * @return JSON field {@code completion}, {@code null} (a list or map: empty) when absent
      */
     public String completion() {
         return get("completion", Json::string);
@@ -55,7 +55,7 @@ public final class PrivateEndpointPricing extends JsonValue {
     /**
      * USD per prompt token, as a decimal string.
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public String prompt() {
         return get("prompt", Json::string);
@@ -109,7 +109,7 @@ public final class PrivateEndpointPricing extends JsonValue {
 
             Json.require(json, "prompt");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

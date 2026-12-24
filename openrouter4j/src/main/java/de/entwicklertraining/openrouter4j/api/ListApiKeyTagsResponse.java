@@ -25,9 +25,9 @@ public final class ListApiKeyTagsResponse extends OpenRouterResponse<ListApiKeyT
     /**
      * Defined tag keys, sorted by key
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ApiKeyTag> data() {
-        return Json.get(json, "data", Json.list(ApiKeyTag::of));
+        return Json.getList(json, "data", Json.list(ApiKeyTag::of));
     }
 }

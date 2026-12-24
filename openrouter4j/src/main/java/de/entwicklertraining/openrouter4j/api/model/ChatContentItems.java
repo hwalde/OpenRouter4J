@@ -84,4 +84,9 @@ public final class ChatContentItems extends JsonValue {
     public ChatContentFile asChatContentFile() {
         return Json.<ChatContentFile>as(raw(), ChatContentFile::matches, ChatContentFile::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

@@ -22,22 +22,22 @@ public final class FusionAnalysisResultPartialCoverageItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "models") && Json.has(raw, "point") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code models}, or {@code null} when absent
+     * @return JSON field {@code models}, {@code null} (a list or map: empty) when absent
      */
     public List<String> models() {
-        return get("models", Json.list(Json::string));
+        return getList("models", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code point}, or {@code null} when absent
+     * @return JSON field {@code point}, {@code null} (a list or map: empty) when absent
      */
     public String point() {
         return get("point", Json::string);
@@ -67,6 +67,12 @@ public final class FusionAnalysisResultPartialCoverageItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code models}.  */
+        public Builder addModel(String value) {
+            Json.add(json, "models", value);
+            return this;
+        }
+
         /** Sets {@code point}.  */
         public Builder point(String value) {
             Json.put(json, "point", value);
@@ -85,7 +91,7 @@ public final class FusionAnalysisResultPartialCoverageItem extends JsonValue {
 
             Json.require(json, "point");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class InputAudioInputAudio extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "format") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public String data() {
         return get("data", Json::string);
@@ -37,7 +37,7 @@ public final class InputAudioInputAudio extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public String format() {
         return get("format", Json::string);
@@ -46,7 +46,7 @@ public final class InputAudioInputAudio extends JsonValue {
     /**
      * Sample rate in Hz. Required only for raw PCM.
      *
-     * @return JSON field {@code sample_rate}, or {@code null} when absent
+     * @return JSON field {@code sample_rate}, {@code null} (a list or map: empty) when absent
      */
     public Object sampleRate() {
         return get("sample_rate", Json::any);
@@ -100,7 +100,7 @@ public final class InputAudioInputAudio extends JsonValue {
 
             Json.require(json, "format");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

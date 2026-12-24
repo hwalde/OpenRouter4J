@@ -22,13 +22,13 @@ public final class ChangeGuardrailPolicyAssignmentRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.is(raw, "policy_type", "budget", "model_availability", "moderation", "rate_limit") && raw != null;
     }
 
     /**
      * `true` assigns the policy to the subject, `false` removes it
      *
-     * @return JSON field {@code assigned}, or {@code null} when absent
+     * @return JSON field {@code assigned}, {@code null} (a list or map: empty) when absent
      */
     public Boolean assigned() {
         return get("assigned", Json::bool);
@@ -37,7 +37,7 @@ public final class ChangeGuardrailPolicyAssignmentRequest extends JsonValue {
     /**
      * The assignment state last read for the subject. The request fails with 409 if it changed since.
      *
-     * @return JSON field {@code expected_assignment}, or {@code null} when absent
+     * @return JSON field {@code expected_assignment}, {@code null} (a list or map: empty) when absent
      */
     public GuardrailPolicyAssignmentState expectedAssignment() {
         return get("expected_assignment", GuardrailPolicyAssignmentState::of);
@@ -46,7 +46,7 @@ public final class ChangeGuardrailPolicyAssignmentRequest extends JsonValue {
     /**
      * Policy ID
      *
-     * @return JSON field {@code policy_id}, or {@code null} when absent
+     * @return JSON field {@code policy_id}, {@code null} (a list or map: empty) when absent
      */
     public String policyId() {
         return get("policy_id", Json::string);
@@ -55,7 +55,7 @@ public final class ChangeGuardrailPolicyAssignmentRequest extends JsonValue {
     /**
      * Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.
      *
-     * @return JSON field {@code policy_type}, or {@code null} when absent
+     * @return JSON field {@code policy_type}, {@code null} (a list or map: empty) when absent
      */
     public String policyType() {
         return get("policy_type", Json::string);
@@ -64,7 +64,7 @@ public final class ChangeGuardrailPolicyAssignmentRequest extends JsonValue {
     /**
      * Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -140,7 +140,7 @@ public final class ChangeGuardrailPolicyAssignmentRequest extends JsonValue {
 
             Json.require(json, "policy_type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

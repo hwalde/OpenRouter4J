@@ -22,13 +22,13 @@ public final class ModelLinks extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "details") && raw != null;
     }
 
     /**
      * URL for the model details/endpoints API
      *
-     * @return JSON field {@code details}, or {@code null} when absent
+     * @return JSON field {@code details}, {@code null} (a list or map: empty) when absent
      */
     public String details() {
         return get("details", Json::string);
@@ -62,7 +62,7 @@ public final class ModelLinks extends JsonValue {
 
             Json.require(json, "details");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

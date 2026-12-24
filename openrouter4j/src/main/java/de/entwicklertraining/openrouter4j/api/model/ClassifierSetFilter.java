@@ -22,13 +22,13 @@ public final class ClassifierSetFilter extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "field") && Json.has(raw, "operator") && Json.has(raw, "value") && raw != null;
     }
 
     /**
      * Classifier dimension name to filter on (snake_case identifier, e.g. "department", "work_type").
      *
-     * @return JSON field {@code field}, or {@code null} when absent
+     * @return JSON field {@code field}, {@code null} (a list or map: empty) when absent
      */
     public String field_() {
         return get("field", Json::string);
@@ -37,7 +37,7 @@ public final class ClassifierSetFilter extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code operator}, or {@code null} when absent
+     * @return JSON field {@code operator}, {@code null} (a list or map: empty) when absent
      */
     public ClassifierSetFilterOperator operator() {
         return get("operator", ClassifierSetFilterOperator::of);
@@ -46,10 +46,10 @@ public final class ClassifierSetFilter extends JsonValue {
     /**
      * Array of scalar filter values.
      *
-     * @return JSON field {@code value}, or {@code null} when absent
+     * @return JSON field {@code value}, {@code null} (a list or map: empty) when absent
      */
     public List<ClassifierSetFilterValueItem> value() {
-        return get("value", Json.list(ClassifierSetFilterValueItem::of));
+        return getList("value", Json.list(ClassifierSetFilterValueItem::of));
     }
 
     public static Builder builder() {
@@ -100,6 +100,24 @@ public final class ClassifierSetFilter extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code value}. Array of scalar filter values. */
+        public Builder addValue(ClassifierSetFilterValueItem value) {
+            Json.add(json, "value", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code value}. Array of scalar filter values. */
+        public Builder addValue(String value) {
+            Json.add(json, "value", ClassifierSetFilterValueItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code value}. Array of scalar filter values. */
+        public Builder addValue(Double value) {
+            Json.add(json, "value", ClassifierSetFilterValueItem.of(value));
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -114,7 +132,7 @@ public final class ClassifierSetFilter extends JsonValue {
 
             Json.require(json, "value");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

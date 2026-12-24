@@ -22,13 +22,13 @@ public final class QueryAnalyticsBodyOrderBy extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "direction") && Json.has(raw, "field") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code direction}, or {@code null} when absent
+     * @return JSON field {@code direction}, {@code null} (a list or map: empty) when absent
      */
     public String direction() {
         return get("direction", Json::string);
@@ -37,7 +37,7 @@ public final class QueryAnalyticsBodyOrderBy extends JsonValue {
     /**
      * Field to order by: a metric included in `metrics` (or "request_count", which may be ordered by without being requested), a requested dimension, or "date".
      *
-     * @return JSON field {@code field}, or {@code null} when absent
+     * @return JSON field {@code field}, {@code null} (a list or map: empty) when absent
      */
     public String field_() {
         return get("field", Json::string);
@@ -79,7 +79,7 @@ public final class QueryAnalyticsBodyOrderBy extends JsonValue {
 
             Json.require(json, "field");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

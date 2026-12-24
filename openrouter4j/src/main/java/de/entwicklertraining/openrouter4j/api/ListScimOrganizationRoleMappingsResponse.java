@@ -25,16 +25,16 @@ public final class ListScimOrganizationRoleMappingsResponse extends OpenRouterRe
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ScimOrganizationRoleMapping> data() {
-        return Json.get(json, "data", Json.list(ScimOrganizationRoleMapping::of));
+        return Json.getList(json, "data", Json.list(ScimOrganizationRoleMapping::of));
     }
 
     /**
      * Whether organization role mapping is enabled for the SCIM directory. Enable it in the dashboard before creating or deleting mappings.
      *
-     * @return JSON field {@code role_mapping_enabled}, or {@code null} when absent
+     * @return JSON field {@code role_mapping_enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean roleMappingEnabled() {
         return Json.get(json, "role_mapping_enabled", Json::bool);
@@ -43,7 +43,7 @@ public final class ListScimOrganizationRoleMappingsResponse extends OpenRouterRe
     /**
      *
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return Json.get(json, "total_count", Json::integer);

@@ -28,7 +28,7 @@ public final class MessagesContentBlockDeltaEventDeltaThinkingDelta extends Json
     /**
      *
      *
-     * @return JSON field {@code estimated_tokens}, or {@code null} when absent
+     * @return JSON field {@code estimated_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long estimatedTokens() {
         return get("estimated_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class MessagesContentBlockDeltaEventDeltaThinkingDelta extends Json
     /**
      *
      *
-     * @return JSON field {@code thinking}, or {@code null} when absent
+     * @return JSON field {@code thinking}, {@code null} (a list or map: empty) when absent
      */
     public String thinking() {
         return get("thinking", Json::string);
@@ -46,7 +46,7 @@ public final class MessagesContentBlockDeltaEventDeltaThinkingDelta extends Json
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -107,7 +107,7 @@ public final class MessagesContentBlockDeltaEventDeltaThinkingDelta extends Json
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ToolChoiceSupport extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "auto") && Json.has(raw, "function") && Json.has(raw, "none") && Json.has(raw, "required") && raw != null;
     }
 
     /**
      * Whether the endpoint supports `"tool_choice": "auto"`.
      *
-     * @return JSON field {@code auto}, or {@code null} when absent
+     * @return JSON field {@code auto}, {@code null} (a list or map: empty) when absent
      */
     public Boolean auto() {
         return get("auto", Json::bool);
@@ -37,7 +37,7 @@ public final class ToolChoiceSupport extends JsonValue {
     /**
      * Whether the endpoint supports naming a function, `"tool_choice": {"type": "function", ...}`.
      *
-     * @return JSON field {@code function}, or {@code null} when absent
+     * @return JSON field {@code function}, {@code null} (a list or map: empty) when absent
      */
     public Boolean function() {
         return get("function", Json::bool);
@@ -46,7 +46,7 @@ public final class ToolChoiceSupport extends JsonValue {
     /**
      * Whether the endpoint supports `"tool_choice": "none"`.
      *
-     * @return JSON field {@code none}, or {@code null} when absent
+     * @return JSON field {@code none}, {@code null} (a list or map: empty) when absent
      */
     public Boolean none() {
         return get("none", Json::bool);
@@ -55,7 +55,7 @@ public final class ToolChoiceSupport extends JsonValue {
     /**
      * Whether the endpoint supports `"tool_choice": "required"`.
      *
-     * @return JSON field {@code required}, or {@code null} when absent
+     * @return JSON field {@code required}, {@code null} (a list or map: empty) when absent
      */
     public Boolean required() {
         return get("required", Json::bool);
@@ -137,7 +137,7 @@ public final class ToolChoiceSupport extends JsonValue {
 
             Json.require(json, "required");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

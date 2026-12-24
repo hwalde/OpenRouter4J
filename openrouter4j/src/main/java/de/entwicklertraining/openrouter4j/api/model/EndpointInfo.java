@@ -22,13 +22,13 @@ public final class EndpointInfo extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "model") && Json.has(raw, "provider") && Json.has(raw, "selected") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -37,7 +37,7 @@ public final class EndpointInfo extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public String provider() {
         return get("provider", Json::string);
@@ -46,7 +46,7 @@ public final class EndpointInfo extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code selected}, or {@code null} when absent
+     * @return JSON field {@code selected}, {@code null} (a list or map: empty) when absent
      */
     public Boolean selected() {
         return get("selected", Json::bool);
@@ -102,7 +102,7 @@ public final class EndpointInfo extends JsonValue {
 
             Json.require(json, "selected");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

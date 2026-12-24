@@ -25,16 +25,16 @@ public final class ListGuardrailMemberAssignmentsResponse extends OpenRouterResp
     /**
      * List of member assignments
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<MemberAssignment> data() {
-        return Json.get(json, "data", Json.list(MemberAssignment::of));
+        return Json.getList(json, "data", Json.list(MemberAssignment::of));
     }
 
     /**
      * Total number of member assignments
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return Json.get(json, "total_count", Json::integer);

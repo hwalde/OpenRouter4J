@@ -28,7 +28,7 @@ public final class OutputBashServerToolItem extends JsonValue {
     /**
      * The raw tool-call arguments string as emitted by the model.
      *
-     * @return JSON field {@code arguments}, or {@code null} when absent
+     * @return JSON field {@code arguments}, {@code null} (a list or map: empty) when absent
      */
     public String arguments() {
         return get("arguments", Json::string);
@@ -37,7 +37,7 @@ public final class OutputBashServerToolItem extends JsonValue {
     /**
      * The model-generated tool call id from the originating turn.
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -46,7 +46,7 @@ public final class OutputBashServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code command}, or {@code null} when absent
+     * @return JSON field {@code command}, {@code null} (a list or map: empty) when absent
      */
     public String command() {
         return get("command", Json::string);
@@ -55,7 +55,7 @@ public final class OutputBashServerToolItem extends JsonValue {
     /**
      * The canonical container id the command ran under — the `{container_id}` for the Container Files API, reusable as a `container_reference` in later requests. Present on every sandbox-executed call, even when no files changed.
      *
-     * @return JSON field {@code container_id}, or {@code null} when absent
+     * @return JSON field {@code container_id}, {@code null} (a list or map: empty) when absent
      */
     public String containerId() {
         return get("container_id", Json::string);
@@ -64,7 +64,7 @@ public final class OutputBashServerToolItem extends JsonValue {
     /**
      * The error message when the sandbox call failed before producing a result (for example, the per-user container limit was reached). Set together with `status: 'failed'`; absent on a successful call. A non-zero `exitCode` is a command failure, not a tool failure.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -73,7 +73,7 @@ public final class OutputBashServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code exitCode}, or {@code null} when absent
+     * @return JSON field {@code exitCode}, {@code null} (a list or map: empty) when absent
      */
     public Long exitCode() {
         return get("exitCode", Json::integer);
@@ -82,16 +82,16 @@ public final class OutputBashServerToolItem extends JsonValue {
     /**
      * Citations for the files the sandbox command created or modified, most-recently-touched first (at most 10). Retrieve them via the Container Files API.
      *
-     * @return JSON field {@code files}, or {@code null} when absent
+     * @return JSON field {@code files}, {@code null} (a list or map: empty) when absent
      */
     public List<OutputBashServerToolItemFilesItem> files() {
-        return get("files", Json.list(OutputBashServerToolItemFilesItem::of));
+        return getList("files", Json.list(OutputBashServerToolItemFilesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -100,7 +100,7 @@ public final class OutputBashServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public FailableToolCallStatus status() {
         return get("status", FailableToolCallStatus::of);
@@ -109,7 +109,7 @@ public final class OutputBashServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stderr}, or {@code null} when absent
+     * @return JSON field {@code stderr}, {@code null} (a list or map: empty) when absent
      */
     public String stderr() {
         return get("stderr", Json::string);
@@ -118,7 +118,7 @@ public final class OutputBashServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stdout}, or {@code null} when absent
+     * @return JSON field {@code stdout}, {@code null} (a list or map: empty) when absent
      */
     public String stdout() {
         return get("stdout", Json::string);
@@ -127,7 +127,7 @@ public final class OutputBashServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -212,6 +212,18 @@ public final class OutputBashServerToolItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code files}. Citations for the files the sandbox command created or modified, most-recently-touched first (at most 10). Retrieve them via the Container Files API. */
+        public Builder addFile(OutputBashServerToolItemFilesItem value) {
+            Json.add(json, "files", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code files}. Citations for the files the sandbox command created or modified, most-recently-touched first (at most 10). Retrieve them via the Container Files API. */
+        public Builder addFile(UnaryOperator<OutputBashServerToolItemFilesItem.Builder> spec) {
+            Json.add(json, "files", spec.apply(OutputBashServerToolItemFilesItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code id}.  */
         public Builder id(String value) {
             Json.put(json, "id", value);
@@ -260,7 +272,7 @@ public final class OutputBashServerToolItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

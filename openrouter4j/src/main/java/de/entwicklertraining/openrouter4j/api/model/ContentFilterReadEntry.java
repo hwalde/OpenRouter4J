@@ -22,13 +22,13 @@ public final class ContentFilterReadEntry extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "action") && Json.has(raw, "pattern") && Json.has(raw, "is_enforced") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code action}, or {@code null} when absent
+     * @return JSON field {@code action}, {@code null} (a list or map: empty) when absent
      */
     public ContentFilterAction action() {
         return get("action", ContentFilterAction::of);
@@ -37,7 +37,7 @@ public final class ContentFilterReadEntry extends JsonValue {
     /**
      * Optional label used in redaction placeholders or error messages
      *
-     * @return JSON field {@code label}, or {@code null} when absent
+     * @return JSON field {@code label}, {@code null} (a list or map: empty) when absent
      */
     public String label() {
         return get("label", Json::string);
@@ -46,7 +46,7 @@ public final class ContentFilterReadEntry extends JsonValue {
     /**
      * Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -55,7 +55,7 @@ public final class ContentFilterReadEntry extends JsonValue {
     /**
      * A regex pattern to match against request content
      *
-     * @return JSON field {@code pattern}, or {@code null} when absent
+     * @return JSON field {@code pattern}, {@code null} (a list or map: empty) when absent
      */
     public String pattern() {
         return get("pattern", Json::string);
@@ -64,7 +64,7 @@ public final class ContentFilterReadEntry extends JsonValue {
     /**
      * Whether inference applies this pattern. False for a pattern saved before pattern validation that is too complex to run safely; it is kept but skipped until replaced.
      *
-     * @return JSON field {@code is_enforced}, or {@code null} when absent
+     * @return JSON field {@code is_enforced}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isEnforced() {
         return get("is_enforced", Json::bool);
@@ -150,7 +150,7 @@ public final class ContentFilterReadEntry extends JsonValue {
 
             Json.require(json, "is_enforced");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

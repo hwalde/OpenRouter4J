@@ -64,4 +64,9 @@ public final class SpeechInputModality extends JsonValue {
     public SpeechInputModalityVideo asSpeechInputModalityVideo() {
         return Json.<SpeechInputModalityVideo>as(raw(), SpeechInputModalityVideo::matches, SpeechInputModalityVideo::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

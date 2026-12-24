@@ -22,16 +22,16 @@ public final class ListScimGroupPolicyAssignmentsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ScimGroupPolicyAssignment> data() {
-        return get("data", Json.list(ScimGroupPolicyAssignment::of));
+        return getList("data", Json.list(ScimGroupPolicyAssignment::of));
     }
 
     public static Builder builder() {
@@ -58,6 +58,18 @@ public final class ListScimGroupPolicyAssignmentsResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(ScimGroupPolicyAssignment value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnaryOperator<ScimGroupPolicyAssignment.Builder> spec) {
+            Json.add(json, "data", spec.apply(ScimGroupPolicyAssignment.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +80,7 @@ public final class ListScimGroupPolicyAssignmentsResponse extends JsonValue {
 
             Json.require(json, "data");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

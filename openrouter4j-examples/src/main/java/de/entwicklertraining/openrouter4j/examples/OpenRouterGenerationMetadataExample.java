@@ -1,10 +1,10 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
+import de.entwicklertraining.openrouter4j.api.model.GenerationContentData;
+import de.entwicklertraining.openrouter4j.api.model.GenerationContentDataInputWithMessages;
+import de.entwicklertraining.openrouter4j.api.model.GenerationResponseData;
 import de.entwicklertraining.openrouter4j.chat.completion.OpenRouterChatCompletionResponse;
-import de.entwicklertraining.openrouter4j.generation.OpenRouterGenerationContentResponse;
-import de.entwicklertraining.openrouter4j.generation.OpenRouterGenerationFeedbackResponse;
-import de.entwicklertraining.openrouter4j.generation.OpenRouterGenerationResponse;
 
 /**
  * Demonstrates the generation-metadata endpoints around one chat completion:
@@ -37,7 +37,7 @@ public class OpenRouterGenerationMetadataExample {
         Thread.sleep(5000); // let OpenRouter settle the metadata
 
         // 1. Request/usage metadata - the post-mortem surface.
-        OpenRouterGenerationResponse metadata = client.generation(generationId).execute();
+        GenerationResponseData metadata = client.generation(generationId).execute().data();
         System.out.println("Provider:            " + metadata.providerName());
         System.out.println("Model:               " + metadata.model());
         System.out.println("Router:              " + metadata.router());
@@ -69,16 +69,20 @@ public class OpenRouterGenerationMetadataExample {
         System.out.println("Provider attempts:    " + metadata.providerResponses().size());
 
         // 2. The stored prompt and completion.
-        OpenRouterGenerationContentResponse content = client.generationContent(generationId).execute();
-        System.out.println("Stored input messages: " + content.inputMessages().size());
-        System.out.println("Stored completion:     " + content.outputCompletion());
+        //    The input is either a message list or a plain prompt, depending on
+        //    how the generation was requested - a chat completion has messages.
+        GenerationContentData content = client.generationContent(generationId).execute().data();
+        GenerationContentDataInputWithMessages input = content.input().asGenerationContentDataInputWithMessages();
+        System.out.println("Stored input messages: " + input.messages().size());
+        System.out.println("Stored completion:     " + content.output().completion());
 
         // 3. Structured feedback on the generation.
-        OpenRouterGenerationFeedbackResponse feedback = client.generationFeedback()
-                        .generationId(generationId)
-                        .category("other")
-                        .comment("Example feedback: the answer followed the instruction.")
-                        .execute();
-        System.out.println("Feedback recorded: " + feedback.success());
+        Boolean recorded = client.generationFeedback()
+                .generationId(generationId)
+                .category("other")
+                .comment("Example feedback: the answer followed the instruction.")
+                .execute()
+                .data().success();
+        System.out.println("Feedback recorded: " + recorded);
     }
 }

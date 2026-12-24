@@ -22,13 +22,13 @@ public final class ConfigurationUpdateReasoning extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "effort") && raw != null;
     }
 
     /**
      * Reasoning effort to apply from this point in the conversation onward
      *
-     * @return JSON field {@code effort}, or {@code null} when absent
+     * @return JSON field {@code effort}, {@code null} (a list or map: empty) when absent
      */
     public String effort() {
         return get("effort", Json::string);
@@ -62,7 +62,7 @@ public final class ConfigurationUpdateReasoning extends JsonValue {
 
             Json.require(json, "effort");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class OutputFilesServerToolItem extends JsonValue {
     /**
      * The raw tool-call arguments string as emitted by the model.
      *
-     * @return JSON field {@code arguments}, or {@code null} when absent
+     * @return JSON field {@code arguments}, {@code null} (a list or map: empty) when absent
      */
     public String arguments() {
         return get("arguments", Json::string);
@@ -37,7 +37,7 @@ public final class OutputFilesServerToolItem extends JsonValue {
     /**
      * The model-generated tool call id from the originating turn.
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -46,7 +46,7 @@ public final class OutputFilesServerToolItem extends JsonValue {
     /**
      * Error message when the file operation failed.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -55,7 +55,7 @@ public final class OutputFilesServerToolItem extends JsonValue {
     /**
      * The target file id supplied in the tool-call arguments.
      *
-     * @return JSON field {@code file_id}, or {@code null} when absent
+     * @return JSON field {@code file_id}, {@code null} (a list or map: empty) when absent
      */
     public String fileId() {
         return get("file_id", Json::string);
@@ -64,7 +64,7 @@ public final class OutputFilesServerToolItem extends JsonValue {
     /**
      * The target filename supplied in the tool-call arguments.
      *
-     * @return JSON field {@code filename}, or {@code null} when absent
+     * @return JSON field {@code filename}, {@code null} (a list or map: empty) when absent
      */
     public String filename() {
         return get("filename", Json::string);
@@ -73,7 +73,7 @@ public final class OutputFilesServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -82,7 +82,7 @@ public final class OutputFilesServerToolItem extends JsonValue {
     /**
      * The file operation performed (list, read, write, or edit).
      *
-     * @return JSON field {@code operation}, or {@code null} when absent
+     * @return JSON field {@code operation}, {@code null} (a list or map: empty) when absent
      */
     public String operation() {
         return get("operation", Json::string);
@@ -91,7 +91,7 @@ public final class OutputFilesServerToolItem extends JsonValue {
     /**
      * JSON-serialized result of the file operation.
      *
-     * @return JSON field {@code result}, or {@code null} when absent
+     * @return JSON field {@code result}, {@code null} (a list or map: empty) when absent
      */
     public String result() {
         return get("result", Json::string);
@@ -100,7 +100,7 @@ public final class OutputFilesServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public ToolCallStatus status() {
         return get("status", ToolCallStatus::of);
@@ -109,7 +109,7 @@ public final class OutputFilesServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -218,7 +218,7 @@ public final class OutputFilesServerToolItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

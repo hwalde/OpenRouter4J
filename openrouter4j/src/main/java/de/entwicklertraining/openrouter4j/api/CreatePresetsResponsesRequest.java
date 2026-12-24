@@ -129,6 +129,18 @@ public final class CreatePresetsResponsesRequest extends OpenRouterRequest<Creat
             return this;
         }
 
+        /** Adds one entry to {@code context_management}. Server-side context management (compaction). Supported for OpenAI models served by OpenAI or Azure, which return `compaction` output items. Providers translated to another API format drop it. Replay returned `compaction` items in `input` on later turns. */
+        public Builder addContextManagement(ResponsesContextManagement value) {
+            Json.add(json, "context_management", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code context_management}. Server-side context management (compaction). Supported for OpenAI models served by OpenAI or Azure, which return `compaction` output items. Providers translated to another API format drop it. Replay returned `compaction` items in `input` on later turns. */
+        public Builder addContextManagement(UnaryOperator<ResponsesContextManagement.Builder> spec) {
+            Json.add(json, "context_management", spec.apply(ResponsesContextManagement.builder()).build());
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code context_management}. */
         public Builder contextManagementNull() {
             json.put("context_management", JSONObject.NULL);
@@ -183,6 +195,30 @@ public final class CreatePresetsResponsesRequest extends OpenRouterRequest<Creat
             return this;
         }
 
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, ImageConfigValue value) {
+            Json.entry(json, "image_config", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, String value) {
+            Json.entry(json, "image_config", key, ImageConfigValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, Double value) {
+            Json.entry(json, "image_config", key, ImageConfigValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, Boolean value) {
+            Json.entry(json, "image_config", key, ImageConfigValue.of(value));
+            return this;
+        }
+
         /** Sets {@code include}.  */
         public Builder include(List<ResponseIncludesEnum> value) {
             Json.put(json, "include", value);
@@ -198,6 +234,18 @@ public final class CreatePresetsResponsesRequest extends OpenRouterRequest<Creat
         /** Sets {@code include}.  */
         public Builder include(String... values) {
             Json.put(json, "include", java.util.Arrays.stream(values).map(ResponseIncludesEnum::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code include}.  */
+        public Builder addInclude(ResponseIncludesEnum value) {
+            Json.add(json, "include", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code include}.  */
+        public Builder addInclude(String value) {
+            Json.add(json, "include", ResponseIncludesEnum.of(value));
             return this;
         }
 
@@ -220,14 +268,14 @@ public final class CreatePresetsResponsesRequest extends OpenRouterRequest<Creat
         }
 
         /** Sets {@code input}.  */
-        public Builder input(List<InputsListItem> value) {
-            Json.put(json, "input", Inputs.ofListInputsListItem(value));
+        public Builder input(List<InputsObjectListItem> value) {
+            Json.put(json, "input", Inputs.ofListInputsObjectListItem(value));
             return this;
         }
 
         /** Sets {@code input}.  */
-        public Builder input(InputsListItem... values) {
-            Json.put(json, "input", Inputs.ofListInputsListItem(java.util.Arrays.asList(values)));
+        public Builder input(InputsObjectListItem... values) {
+            Json.put(json, "input", Inputs.ofListInputsObjectListItem(java.util.Arrays.asList(values)));
             return this;
         }
 
@@ -285,6 +333,12 @@ public final class CreatePresetsResponsesRequest extends OpenRouterRequest<Creat
             return this;
         }
 
+        /** Adds one entry to {@code metadata}. Metadata key-value pairs for the request. Keys must be ≤64 characters and cannot contain brackets. Values must be ≤512 characters. Maximum 16 pairs allowed. */
+        public Builder addMetadata(String key, String value) {
+            Json.entry(json, "metadata", key, value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code metadata}. */
         public Builder metadataNull() {
             json.put("metadata", JSONObject.NULL);
@@ -309,6 +363,18 @@ public final class CreatePresetsResponsesRequest extends OpenRouterRequest<Creat
             return this;
         }
 
+        /** Adds one entry to {@code modalities}. Output modalities for the response. Supported values are "text" and "image". */
+        public Builder addModality(OutputModalityEnum value) {
+            Json.add(json, "modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code modalities}. Output modalities for the response. Supported values are "text" and "image". */
+        public Builder addModality(String value) {
+            Json.add(json, "modalities", OutputModalityEnum.of(value));
+            return this;
+        }
+
         /** Sets {@code model}.  */
         public Builder model(String value) {
             Json.put(json, "model", value);
@@ -324,6 +390,12 @@ public final class CreatePresetsResponsesRequest extends OpenRouterRequest<Creat
         /** Sets {@code models}.  */
         public Builder models(String... values) {
             Json.put(json, "models", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code models}.  */
+        public Builder addModel(String value) {
+            Json.add(json, "models", value);
             return this;
         }
 
@@ -354,6 +426,96 @@ public final class CreatePresetsResponsesRequest extends OpenRouterRequest<Creat
         /** Sets {@code plugins}. Plugins you want to enable for this request, including their settings. */
         public Builder plugins(ResponsesRequestPluginsItem... values) {
             Json.put(json, "plugins", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ResponsesRequestPluginsItem value) {
+            Json.add(json, "plugins", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(AutoRouterPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(AutoBetaRouterPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ModerationPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(WebSearchPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(WebFetchPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(FileParserPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ResponseHealingPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ContextCompressionPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ParetoRouterPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(FusionPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(SwitchyardRouterPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(JevRouterPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(AlignmentPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ArmorPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
             return this;
         }
 
@@ -472,12 +634,14 @@ public final class CreatePresetsResponsesRequest extends OpenRouterRequest<Creat
         }
 
         /** Sets {@code route}.  */
+        @Deprecated
         public Builder route(DeprecatedRoute value) {
             Json.put(json, "route", value);
             return this;
         }
 
         /** Sets {@code route}.  */
+        @Deprecated
         public Builder route(String value) {
             Json.put(json, "route", DeprecatedRoute.of(value));
             return this;
@@ -558,6 +722,42 @@ public final class CreatePresetsResponsesRequest extends OpenRouterRequest<Creat
         /** Sets {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
         public Builder stopServerToolsWhen(StopServerToolsWhenCondition... values) {
             Json.put(json, "stop_server_tools_when", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenCondition value) {
+            Json.add(json, "stop_server_tools_when", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenStepCountIs value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenHasToolCall value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenMaxTokensUsed value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenMaxCost value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenFinishReasonIs value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
             return this;
         }
 
@@ -678,6 +878,198 @@ public final class CreatePresetsResponsesRequest extends OpenRouterRequest<Creat
         /** Sets {@code tools}.  */
         public Builder tools(ResponsesRequestToolsItem... values) {
             Json.put(json, "tools", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ResponsesRequestToolsItem value) {
+            Json.add(json, "tools", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ResponsesRequestToolsItemObject value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(PreviewWebSearchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(Preview20250311WebSearchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(LegacyWebSearchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(WebSearchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(FileSearchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ComputerUseServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(CodeInterpreterServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(McpServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ImageGenerationServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(CodexLocalShellTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ShellServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ApplyPatchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(CustomTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(NamespaceTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(AdvisorServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(SubagentServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(DatetimeServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(FilesServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(FusionServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ImageGenerationServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(SearchModelsServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(WebFetchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(WebSearchServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ApplyPatchServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(BashServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ShellServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ToolSearchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(McpServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ClockTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(VideoReadTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
             return this;
         }
 

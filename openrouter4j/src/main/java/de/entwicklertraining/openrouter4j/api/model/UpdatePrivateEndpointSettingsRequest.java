@@ -28,7 +28,7 @@ public final class UpdatePrivateEndpointSettingsRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code completions}, or {@code null} when absent
+     * @return JSON field {@code completions}, {@code null} (a list or map: empty) when absent
      */
     public UpdatePrivateEndpointSettingsRequestCompletions completions() {
         return get("completions", UpdatePrivateEndpointSettingsRequestCompletions::of);
@@ -37,7 +37,7 @@ public final class UpdatePrivateEndpointSettingsRequest extends JsonValue {
     /**
      * Longest prompt plus completion, in tokens, or `null` to keep the model default.
      *
-     * @return JSON field {@code context_length}, or {@code null} when absent
+     * @return JSON field {@code context_length}, {@code null} (a list or map: empty) when absent
      */
     public Long contextLength() {
         return get("context_length", Json::integer);
@@ -46,16 +46,16 @@ public final class UpdatePrivateEndpointSettingsRequest extends JsonValue {
     /**
      * Request parameters the upstream rejects even though the model supports them; requests using one do not route here. Cannot name a tested parameter.
      *
-     * @return JSON field {@code excluded_parameters}, or {@code null} when absent
+     * @return JSON field {@code excluded_parameters}, {@code null} (a list or map: empty) when absent
      */
     public List<String> excludedParameters() {
-        return get("excluded_parameters", Json.list(Json::string));
+        return getList("excluded_parameters", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code inputs}, or {@code null} when absent
+     * @return JSON field {@code inputs}, {@code null} (a list or map: empty) when absent
      */
     public UpdatePrivateEndpointSettingsRequestInputs inputs() {
         return get("inputs", UpdatePrivateEndpointSettingsRequestInputs::of);
@@ -64,7 +64,7 @@ public final class UpdatePrivateEndpointSettingsRequest extends JsonValue {
     /**
      * Longest completion the upstream returns, in tokens, or `null` to keep the model default.
      *
-     * @return JSON field {@code max_completion_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_completion_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxCompletionTokens() {
         return get("max_completion_tokens", Json::integer);
@@ -73,7 +73,7 @@ public final class UpdatePrivateEndpointSettingsRequest extends JsonValue {
     /**
      * Longest prompt, in tokens, or `null` for no cap below the context length. Cannot exceed `context_length`, or the model context length while `context_length` is `null`.
      *
-     * @return JSON field {@code max_prompt_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_prompt_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxPromptTokens() {
         return get("max_prompt_tokens", Json::integer);
@@ -82,7 +82,7 @@ public final class UpdatePrivateEndpointSettingsRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_caching}, or {@code null} when absent
+     * @return JSON field {@code prompt_caching}, {@code null} (a list or map: empty) when absent
      */
     public UpdatePrivateEndpointPromptCaching promptCaching() {
         return get("prompt_caching", UpdatePrivateEndpointPromptCaching::of);
@@ -91,7 +91,7 @@ public final class UpdatePrivateEndpointSettingsRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code quantization}, or {@code null} when absent
+     * @return JSON field {@code quantization}, {@code null} (a list or map: empty) when absent
      */
     public PrivateEndpointQuantization quantization() {
         return get("quantization", PrivateEndpointQuantization::of);
@@ -100,7 +100,7 @@ public final class UpdatePrivateEndpointSettingsRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reasoning}, or {@code null} when absent
+     * @return JSON field {@code reasoning}, {@code null} (a list or map: empty) when absent
      */
     public UpdatePrivateEndpointSettingsRequestReasoning reasoning() {
         return get("reasoning", UpdatePrivateEndpointSettingsRequestReasoning::of);
@@ -109,7 +109,7 @@ public final class UpdatePrivateEndpointSettingsRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tool_choice}, or {@code null} when absent
+     * @return JSON field {@code tool_choice}, {@code null} (a list or map: empty) when absent
      */
     public UpdatePrivateEndpointSettingsRequestToolChoice toolChoice() {
         return get("tool_choice", UpdatePrivateEndpointSettingsRequestToolChoice::of);
@@ -166,6 +166,12 @@ public final class UpdatePrivateEndpointSettingsRequest extends JsonValue {
         /** Sets {@code excluded_parameters}. Request parameters the upstream rejects even though the model supports them; requests using one do not route here. Cannot name a tested parameter. */
         public Builder excludedParameters(String... values) {
             Json.put(json, "excluded_parameters", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code excluded_parameters}. Request parameters the upstream rejects even though the model supports them; requests using one do not route here. Cannot name a tested parameter. */
+        public Builder addExcludedParameter(String value) {
+            Json.add(json, "excluded_parameters", value);
             return this;
         }
 
@@ -273,7 +279,7 @@ public final class UpdatePrivateEndpointSettingsRequest extends JsonValue {
 
         public UpdatePrivateEndpointSettingsRequest build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

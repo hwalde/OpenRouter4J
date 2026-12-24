@@ -28,16 +28,16 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
     /**
      * API key hashes
      *
-     * @return JSON field {@code api_key_hashes}, or {@code null} when absent
+     * @return JSON field {@code api_key_hashes}, {@code null} (a list or map: empty) when absent
      */
     public List<String> apiKeyHashes() {
-        return get("api_key_hashes", Json.list(Json::string));
+        return getList("api_key_hashes", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code config}, or {@code null} when absent
+     * @return JSON field {@code config}, {@code null} (a list or map: empty) when absent
      */
     public GuardrailBudgetPolicyConfig config() {
         return get("config", GuardrailBudgetPolicyConfig::of);
@@ -46,7 +46,7 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
     /**
      * Policy ID
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code is_workspace_default}, or {@code null} when absent
+     * @return JSON field {@code is_workspace_default}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isWorkspaceDefault() {
         return get("is_workspace_default", Json::bool);
@@ -64,16 +64,16 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
     /**
      * Organization member user IDs
      *
-     * @return JSON field {@code member_ids}, or {@code null} when absent
+     * @return JSON field {@code member_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> memberIds() {
-        return get("member_ids", Json.list(Json::string));
+        return getList("member_ids", Json.list(Json::string));
     }
 
     /**
      * Policy name
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -82,43 +82,43 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
     /**
      * API key hashes
      *
-     * @return JSON field {@code opted_out_api_key_hashes}, or {@code null} when absent
+     * @return JSON field {@code opted_out_api_key_hashes}, {@code null} (a list or map: empty) when absent
      */
     public List<String> optedOutApiKeyHashes() {
-        return get("opted_out_api_key_hashes", Json.list(Json::string));
+        return getList("opted_out_api_key_hashes", Json.list(Json::string));
     }
 
     /**
      * Organization member user IDs
      *
-     * @return JSON field {@code opted_out_member_ids}, or {@code null} when absent
+     * @return JSON field {@code opted_out_member_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> optedOutMemberIds() {
-        return get("opted_out_member_ids", Json.list(Json::string));
+        return getList("opted_out_member_ids", Json.list(Json::string));
     }
 
     /**
      * API keys that have a different policy of this type assigned directly
      *
-     * @return JSON field {@code overridden_api_key_hashes}, or {@code null} when absent
+     * @return JSON field {@code overridden_api_key_hashes}, {@code null} (a list or map: empty) when absent
      */
     public List<String> overriddenApiKeyHashes() {
-        return get("overridden_api_key_hashes", Json.list(Json::string));
+        return getList("overridden_api_key_hashes", Json.list(Json::string));
     }
 
     /**
      * Members that have a different policy of this type assigned directly
      *
-     * @return JSON field {@code overridden_member_ids}, or {@code null} when absent
+     * @return JSON field {@code overridden_member_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> overriddenMemberIds() {
-        return get("overridden_member_ids", Json.list(Json::string));
+        return getList("overridden_member_ids", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code policy_type}, or {@code null} when absent
+     * @return JSON field {@code policy_type}, {@code null} (a list or map: empty) when absent
      */
     public String policyType() {
         return get("policy_type", Json::string);
@@ -127,7 +127,7 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
     /**
      * `legacy_mapping` when the policy is synced from a v1 guardrail, `account_default` when it is an account-wide default, otherwise `null`
      *
-     * @return JSON field {@code reference}, or {@code null} when absent
+     * @return JSON field {@code reference}, {@code null} (a list or map: empty) when absent
      */
     public String reference() {
         return get("reference", Json::string);
@@ -136,7 +136,7 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
     /**
      * Whether this workspace copy replaced a v1 workspace default guardrail that still exists; it cannot be deleted
      *
-     * @return JSON field {@code replaces_legacy_default}, or {@code null} when absent
+     * @return JSON field {@code replaces_legacy_default}, {@code null} (a list or map: empty) when absent
      */
     public Boolean replacesLegacyDefault() {
         return get("replaces_legacy_default", Json::bool);
@@ -145,7 +145,7 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -173,6 +173,12 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
         /** Sets {@code api_key_hashes}. API key hashes */
         public Builder apiKeyHashes(String... values) {
             Json.put(json, "api_key_hashes", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code api_key_hashes}. API key hashes */
+        public Builder addApiKeyHash(String value) {
+            Json.add(json, "api_key_hashes", value);
             return this;
         }
 
@@ -218,6 +224,12 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code member_ids}. Organization member user IDs */
+        public Builder addMemberId(String value) {
+            Json.add(json, "member_ids", value);
+            return this;
+        }
+
         /** Sets {@code name}. Policy name */
         public Builder name(String value) {
             Json.put(json, "name", value);
@@ -236,6 +248,12 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code opted_out_api_key_hashes}. API key hashes */
+        public Builder addOptedOutApiKeyHash(String value) {
+            Json.add(json, "opted_out_api_key_hashes", value);
+            return this;
+        }
+
         /** Sets {@code opted_out_member_ids}. Organization member user IDs */
         public Builder optedOutMemberIds(List<String> value) {
             Json.put(json, "opted_out_member_ids", value);
@@ -245,6 +263,12 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
         /** Sets {@code opted_out_member_ids}. Organization member user IDs */
         public Builder optedOutMemberIds(String... values) {
             Json.put(json, "opted_out_member_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code opted_out_member_ids}. Organization member user IDs */
+        public Builder addOptedOutMemberId(String value) {
+            Json.add(json, "opted_out_member_ids", value);
             return this;
         }
 
@@ -260,6 +284,12 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code overridden_api_key_hashes}. API keys that have a different policy of this type assigned directly */
+        public Builder addOverriddenApiKeyHash(String value) {
+            Json.add(json, "overridden_api_key_hashes", value);
+            return this;
+        }
+
         /** Sets {@code overridden_member_ids}. Members that have a different policy of this type assigned directly */
         public Builder overriddenMemberIds(List<String> value) {
             Json.put(json, "overridden_member_ids", value);
@@ -269,6 +299,12 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
         /** Sets {@code overridden_member_ids}. Members that have a different policy of this type assigned directly */
         public Builder overriddenMemberIds(String... values) {
             Json.put(json, "overridden_member_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code overridden_member_ids}. Members that have a different policy of this type assigned directly */
+        public Builder addOverriddenMemberId(String value) {
+            Json.add(json, "overridden_member_ids", value);
             return this;
         }
 
@@ -340,7 +376,7 @@ public final class BudgetGuardrailPolicyDetail extends JsonValue {
 
             Json.require(json, "updated_at");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -64,4 +64,24 @@ public final class ReasoningDetailUnion extends JsonValue {
     public ReasoningDetailServerToolCall asReasoningDetailServerToolCall() {
         return Json.<ReasoningDetailServerToolCall>as(raw(), ReasoningDetailServerToolCall::matches, ReasoningDetailServerToolCall::of);
     }
+
+    /** @return JSON field {@code format}, which every form has, or {@code null} when absent */
+    public String format() {
+        return get("format", Json::string);
+    }
+
+    /** @return JSON field {@code id}, which every form has, or {@code null} when absent */
+    public String id() {
+        return get("id", Json::string);
+    }
+
+    /** @return JSON field {@code index}, which every form has, or {@code null} when absent */
+    public Long index() {
+        return get("index", Json::integer);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

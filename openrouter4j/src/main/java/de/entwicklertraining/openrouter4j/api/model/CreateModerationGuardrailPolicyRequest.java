@@ -28,16 +28,16 @@ public final class CreateModerationGuardrailPolicyRequest extends JsonValue {
     /**
      * API key hashes
      *
-     * @return JSON field {@code api_key_hashes}, or {@code null} when absent
+     * @return JSON field {@code api_key_hashes}, {@code null} (a list or map: empty) when absent
      */
     public List<String> apiKeyHashes() {
-        return get("api_key_hashes", Json.list(Json::string));
+        return getList("api_key_hashes", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code config}, or {@code null} when absent
+     * @return JSON field {@code config}, {@code null} (a list or map: empty) when absent
      */
     public GuardrailModerationPolicyConfig config() {
         return get("config", GuardrailModerationPolicyConfig::of);
@@ -46,7 +46,7 @@ public final class CreateModerationGuardrailPolicyRequest extends JsonValue {
     /**
      * Make this the workspace default for its policy type. Defaults to `false`.
      *
-     * @return JSON field {@code is_workspace_default}, or {@code null} when absent
+     * @return JSON field {@code is_workspace_default}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isWorkspaceDefault() {
         return get("is_workspace_default", Json::bool);
@@ -55,16 +55,16 @@ public final class CreateModerationGuardrailPolicyRequest extends JsonValue {
     /**
      * Organization member user IDs
      *
-     * @return JSON field {@code member_ids}, or {@code null} when absent
+     * @return JSON field {@code member_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> memberIds() {
-        return get("member_ids", Json.list(Json::string));
+        return getList("member_ids", Json.list(Json::string));
     }
 
     /**
      * When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`.
      *
-     * @return JSON field {@code move_existing_assignments}, or {@code null} when absent
+     * @return JSON field {@code move_existing_assignments}, {@code null} (a list or map: empty) when absent
      */
     public Boolean moveExistingAssignments() {
         return get("move_existing_assignments", Json::bool);
@@ -73,7 +73,7 @@ public final class CreateModerationGuardrailPolicyRequest extends JsonValue {
     /**
      * Policy name
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -82,25 +82,25 @@ public final class CreateModerationGuardrailPolicyRequest extends JsonValue {
     /**
      * API keys that should not inherit the policy when it is the workspace default
      *
-     * @return JSON field {@code opted_out_api_key_hashes}, or {@code null} when absent
+     * @return JSON field {@code opted_out_api_key_hashes}, {@code null} (a list or map: empty) when absent
      */
     public List<String> optedOutApiKeyHashes() {
-        return get("opted_out_api_key_hashes", Json.list(Json::string));
+        return getList("opted_out_api_key_hashes", Json.list(Json::string));
     }
 
     /**
      * Members that should not inherit the policy when it is the workspace default
      *
-     * @return JSON field {@code opted_out_member_ids}, or {@code null} when absent
+     * @return JSON field {@code opted_out_member_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> optedOutMemberIds() {
-        return get("opted_out_member_ids", Json.list(Json::string));
+        return getList("opted_out_member_ids", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code policy_type}, or {@code null} when absent
+     * @return JSON field {@code policy_type}, {@code null} (a list or map: empty) when absent
      */
     public String policyType() {
         return get("policy_type", Json::string);
@@ -109,7 +109,7 @@ public final class CreateModerationGuardrailPolicyRequest extends JsonValue {
     /**
      * Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -137,6 +137,12 @@ public final class CreateModerationGuardrailPolicyRequest extends JsonValue {
         /** Sets {@code api_key_hashes}. API key hashes */
         public Builder apiKeyHashes(String... values) {
             Json.put(json, "api_key_hashes", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code api_key_hashes}. API key hashes */
+        public Builder addApiKeyHash(String value) {
+            Json.add(json, "api_key_hashes", value);
             return this;
         }
 
@@ -176,6 +182,12 @@ public final class CreateModerationGuardrailPolicyRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code member_ids}. Organization member user IDs */
+        public Builder addMemberId(String value) {
+            Json.add(json, "member_ids", value);
+            return this;
+        }
+
         /** Sets {@code move_existing_assignments}. When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. */
         public Builder moveExistingAssignments(Boolean value) {
             Json.put(json, "move_existing_assignments", value);
@@ -206,6 +218,12 @@ public final class CreateModerationGuardrailPolicyRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code opted_out_api_key_hashes}. API keys that should not inherit the policy when it is the workspace default */
+        public Builder addOptedOutApiKeyHash(String value) {
+            Json.add(json, "opted_out_api_key_hashes", value);
+            return this;
+        }
+
         /** Sets {@code opted_out_member_ids}. Members that should not inherit the policy when it is the workspace default */
         public Builder optedOutMemberIds(List<String> value) {
             Json.put(json, "opted_out_member_ids", value);
@@ -215,6 +233,12 @@ public final class CreateModerationGuardrailPolicyRequest extends JsonValue {
         /** Sets {@code opted_out_member_ids}. Members that should not inherit the policy when it is the workspace default */
         public Builder optedOutMemberIds(String... values) {
             Json.put(json, "opted_out_member_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code opted_out_member_ids}. Members that should not inherit the policy when it is the workspace default */
+        public Builder addOptedOutMemberId(String value) {
+            Json.add(json, "opted_out_member_ids", value);
             return this;
         }
 
@@ -244,7 +268,7 @@ public final class CreateModerationGuardrailPolicyRequest extends JsonValue {
 
             Json.require(json, "policy_type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

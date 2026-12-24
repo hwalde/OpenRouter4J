@@ -22,13 +22,13 @@ public final class CreateRerankResult extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "model") && Json.has(raw, "results") && raw != null;
     }
 
     /**
      * Unique identifier for the rerank response (ORID format)
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -37,7 +37,7 @@ public final class CreateRerankResult extends JsonValue {
     /**
      * The model used for reranking
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -46,7 +46,7 @@ public final class CreateRerankResult extends JsonValue {
     /**
      * The provider that served the rerank request
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public String provider() {
         return get("provider", Json::string);
@@ -55,16 +55,16 @@ public final class CreateRerankResult extends JsonValue {
     /**
      * List of rerank results sorted by relevance
      *
-     * @return JSON field {@code results}, or {@code null} when absent
+     * @return JSON field {@code results}, {@code null} (a list or map: empty) when absent
      */
     public List<CreateRerankResultResultsItem> results() {
-        return get("results", Json.list(CreateRerankResultResultsItem::of));
+        return getList("results", Json.list(CreateRerankResultResultsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public CreateRerankResultUsage usage() {
         return get("usage", CreateRerankResultUsage::of);
@@ -112,6 +112,18 @@ public final class CreateRerankResult extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code results}. List of rerank results sorted by relevance */
+        public Builder addResult(CreateRerankResultResultsItem value) {
+            Json.add(json, "results", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code results}. List of rerank results sorted by relevance */
+        public Builder addResult(UnaryOperator<CreateRerankResultResultsItem.Builder> spec) {
+            Json.add(json, "results", spec.apply(CreateRerankResultResultsItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code usage}.  */
         public Builder usage(CreateRerankResultUsage value) {
             Json.put(json, "usage", value);
@@ -136,7 +148,7 @@ public final class CreateRerankResult extends JsonValue {
 
             Json.require(json, "results");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

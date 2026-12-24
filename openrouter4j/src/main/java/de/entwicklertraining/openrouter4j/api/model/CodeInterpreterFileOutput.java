@@ -28,7 +28,7 @@ public final class CodeInterpreterFileOutput extends JsonValue {
     /**
      * Provider-issued download URL for the generated file. Typically signed and time-limited (see `expires_at`); fetch promptly rather than persisting the URL.
      *
-     * @return JSON field {@code download_url}, or {@code null} when absent
+     * @return JSON field {@code download_url}, {@code null} (a list or map: empty) when absent
      */
     public String downloadUrl() {
         return get("download_url", Json::string);
@@ -37,7 +37,7 @@ public final class CodeInterpreterFileOutput extends JsonValue {
     /**
      * Provider error code when generating or persisting the file failed; null or absent on success.
      *
-     * @return JSON field {@code error_code}, or {@code null} when absent
+     * @return JSON field {@code error_code}, {@code null} (a list or map: empty) when absent
      */
     public String errorCode() {
         return get("error_code", Json::string);
@@ -46,7 +46,7 @@ public final class CodeInterpreterFileOutput extends JsonValue {
     /**
      * When the `download_url` stops working, as an ISO 8601 timestamp. After this time the file must be regenerated.
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public String expiresAt() {
         return get("expires_at", Json::string);
@@ -55,7 +55,7 @@ public final class CodeInterpreterFileOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code filename}, or {@code null} when absent
+     * @return JSON field {@code filename}, {@code null} (a list or map: empty) when absent
      */
     public String filename() {
         return get("filename", Json::string);
@@ -64,7 +64,7 @@ public final class CodeInterpreterFileOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -73,7 +73,7 @@ public final class CodeInterpreterFileOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code media_type}, or {@code null} when absent
+     * @return JSON field {@code media_type}, {@code null} (a list or map: empty) when absent
      */
     public String mediaType() {
         return get("media_type", Json::string);
@@ -82,7 +82,7 @@ public final class CodeInterpreterFileOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sha256}, or {@code null} when absent
+     * @return JSON field {@code sha256}, {@code null} (a list or map: empty) when absent
      */
     public String sha256() {
         return get("sha256", Json::string);
@@ -91,7 +91,7 @@ public final class CodeInterpreterFileOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code size_bytes}, or {@code null} when absent
+     * @return JSON field {@code size_bytes}, {@code null} (a list or map: empty) when absent
      */
     public Long sizeBytes() {
         return get("size_bytes", Json::integer);
@@ -100,7 +100,7 @@ public final class CodeInterpreterFileOutput extends JsonValue {
     /**
      * Provider-reported readiness of the generated file (e.g. `ready`). Values other than `ready` indicate the artifact may not be downloadable.
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -109,7 +109,7 @@ public final class CodeInterpreterFileOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -210,7 +210,7 @@ public final class CodeInterpreterFileOutput extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

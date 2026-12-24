@@ -28,7 +28,7 @@ public final class OAuthJwksKeysItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code alg}, or {@code null} when absent
+     * @return JSON field {@code alg}, {@code null} (a list or map: empty) when absent
      */
     public String alg() {
         return get("alg", Json::string);
@@ -37,7 +37,7 @@ public final class OAuthJwksKeysItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code crv}, or {@code null} when absent
+     * @return JSON field {@code crv}, {@code null} (a list or map: empty) when absent
      */
     public String crv() {
         return get("crv", Json::string);
@@ -46,7 +46,7 @@ public final class OAuthJwksKeysItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code kid}, or {@code null} when absent
+     * @return JSON field {@code kid}, {@code null} (a list or map: empty) when absent
      */
     public String kid() {
         return get("kid", Json::string);
@@ -55,7 +55,7 @@ public final class OAuthJwksKeysItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code kty}, or {@code null} when absent
+     * @return JSON field {@code kty}, {@code null} (a list or map: empty) when absent
      */
     public String kty() {
         return get("kty", Json::string);
@@ -64,7 +64,7 @@ public final class OAuthJwksKeysItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code use}, or {@code null} when absent
+     * @return JSON field {@code use}, {@code null} (a list or map: empty) when absent
      */
     public String use() {
         return get("use", Json::string);
@@ -73,7 +73,7 @@ public final class OAuthJwksKeysItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code x}, or {@code null} when absent
+     * @return JSON field {@code x}, {@code null} (a list or map: empty) when absent
      */
     public String x() {
         return get("x", Json::string);
@@ -82,7 +82,7 @@ public final class OAuthJwksKeysItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code y}, or {@code null} when absent
+     * @return JSON field {@code y}, {@code null} (a list or map: empty) when absent
      */
     public String y() {
         return get("y", Json::string);
@@ -168,7 +168,7 @@ public final class OAuthJwksKeysItem extends JsonValue {
 
             Json.require(json, "y");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

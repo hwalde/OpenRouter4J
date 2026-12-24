@@ -35,13 +35,13 @@ public final class CustomToolCallOutputItemOutput extends JsonValue {
         return Json.<String>as(raw(), raw -> true, Json::string);
     }
 
-    /** Creates this value from its {@code List<CustomToolCallOutputItemOutputListItem>} form. */
-    public static CustomToolCallOutputItemOutput ofListCustomToolCallOutputItemOutputListItem(List<CustomToolCallOutputItemOutputListItem> value) {
+    /** Creates this value from its {@code List<CustomToolCallOutputItemOutputObjectListItem>} form. */
+    public static CustomToolCallOutputItemOutput ofListCustomToolCallOutputItemOutputObjectListItem(List<CustomToolCallOutputItemOutputObjectListItem> value) {
         return of((Object) value);
     }
 
-    /** @return this value as {@code List<CustomToolCallOutputItemOutputListItem>}, or {@code null} when it has another form */
-    public List<CustomToolCallOutputItemOutputListItem> asListCustomToolCallOutputItemOutputListItem() {
-        return Json.<List<CustomToolCallOutputItemOutputListItem>>as(raw(), raw -> true, Json.list(CustomToolCallOutputItemOutputListItem::of));
+    /** @return this value as {@code List<CustomToolCallOutputItemOutputObjectListItem>}, or {@code null} when it has another form */
+    public List<CustomToolCallOutputItemOutputObjectListItem> asListCustomToolCallOutputItemOutputObjectListItem() {
+        return Json.<List<CustomToolCallOutputItemOutputObjectListItem>>as(raw(), raw -> true, Json.list(CustomToolCallOutputItemOutputObjectListItem::of));
     }
 }

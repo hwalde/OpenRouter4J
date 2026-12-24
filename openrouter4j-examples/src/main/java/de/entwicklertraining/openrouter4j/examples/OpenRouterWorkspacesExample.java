@@ -1,13 +1,11 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.workspace.OpenRouterOrganizationMember;
-import de.entwicklertraining.openrouter4j.workspace.OpenRouterOrganizationSettings;
-import de.entwicklertraining.openrouter4j.workspace.OpenRouterWorkspace;
-import de.entwicklertraining.openrouter4j.workspace.OpenRouterWorkspaceBudget;
-import de.entwicklertraining.openrouter4j.workspace.OpenRouterWorkspaceCreateResponse;
-import de.entwicklertraining.openrouter4j.workspace.OpenRouterWorkspaceMembersListResponse;
-import de.entwicklertraining.openrouter4j.workspace.OpenRouterWorkspacesListResponse;
+import de.entwicklertraining.openrouter4j.api.model.ListOrganizationMembersResultDataItem;
+import de.entwicklertraining.openrouter4j.api.model.OrganizationSettings;
+import de.entwicklertraining.openrouter4j.api.model.Workspace;
+import de.entwicklertraining.openrouter4j.api.model.WorkspaceBudget;
+import de.entwicklertraining.openrouter4j.api.model.WorkspaceMember;
 
 import java.util.List;
 
@@ -28,23 +26,22 @@ public class OpenRouterWorkspacesExample {
         OpenRouterClient client = new OpenRouterClient();
 
         // 1. List the workspaces of the account.
-        OpenRouterWorkspacesListResponse list = client.workspaces().list().execute();
-        List<OpenRouterWorkspace> workspaces = list.items();
+        List<Workspace> workspaces = client.workspaces().list().execute().data();
         System.out.println("Workspaces: " + workspaces.size());
-        for (OpenRouterWorkspace workspace : workspaces) {
+        for (Workspace workspace : workspaces) {
             System.out.printf("  %s (slug %s), default text model: %s%n",
                     workspace.name(), workspace.slug(), workspace.defaultTextModel());
         }
 
         // 2. The members of the organization - their user ids feed the
         //    members add/remove requests and the guardrail assignments.
-        OpenRouterWorkspaceMembersListResponse defaultMembers =
-                client.workspaces().members(workspaces.get(0).id()).limit(10).execute();
-        System.out.println("Members of the first workspace: " + defaultMembers.items().size());
+        List<WorkspaceMember> defaultMembers =
+                client.workspaces().members(workspaces.get(0).id()).limit(10).execute().data();
+        System.out.println("Members of the first workspace: " + defaultMembers.size());
 
         // 3. Create a throwaway workspace (slug is URL-friendly and renameable
         //    later via PATCH /workspaces/{id}).
-        OpenRouterWorkspaceCreateResponse created = client.workspaces().create()
+        Workspace created = client.workspaces().create()
                 .name("Example Workspace")
                 .slug("example-workspace")
                 .description("Created by OpenRouterWorkspacesExample")
@@ -52,15 +49,16 @@ public class OpenRouterWorkspacesExample {
                 // Governance: disable server tools for this workspace - a
                 // request naming a disabled tool is rejected with HTTP 403.
                 .disabledServerTools("openrouter:bash", "openrouter:shell")
-                .execute();
-        String id = created.data() != null ? created.data().id() : null;
+                .execute()
+                .data();
+        String id = created.id();
         System.out.println("Created workspace " + id);
 
         // 4. Upsert a monthly budget of 25 USD (limit must be greater than 0).
         client.workspaces().upsertBudget("example-workspace", "monthly")
                 .limitUsd(25.0)
                 .execute();
-        OpenRouterWorkspaceBudget budget =
+        WorkspaceBudget budget =
                 client.workspaces().budget("example-workspace", "monthly").execute().data();
         System.out.println("Monthly budget: " + (budget != null ? budget.limitUsd() : null) + " USD");
 
@@ -69,17 +67,17 @@ public class OpenRouterWorkspacesExample {
         System.out.println("Deleted: " + deleted);
 
         // 6. The organization members (management key required).
-        List<OpenRouterOrganizationMember> orgMembers = client.organization().members().limit(10).execute().items();
+        List<ListOrganizationMembersResultDataItem> orgMembers =
+                client.organization().members().limit(10).execute().data();
         System.out.println("Organization members: " + orgMembers.size());
 
         // 7. The organization settings (management key required): read them
-        //    and update the single required boolean. The setting controls the
+        //    and update one of them. The setting controls the
         //    model list of the signed-in dashboard only - GET /api/v1/models
         //    with an API key always answers just the models that key can use.
-        OpenRouterOrganizationSettings orgSettings =
-                client.organization().settings().get().execute().data();
+        OrganizationSettings orgSettings = client.organization().get().execute().data();
         System.out.println("Filtered model catalog enabled: "
                 + (orgSettings != null ? orgSettings.isFilteredModelCatalogEnabled() : null));
-        client.organization().settings().update(true).execute();
+        client.organization().update().isFilteredModelCatalogEnabled(true).execute();
     }
 }

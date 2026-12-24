@@ -22,13 +22,13 @@ public final class ClientClosedRequestResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "error") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public ClientClosedRequestResponseErrorData error() {
         return get("error", ClientClosedRequestResponseErrorData::of);
@@ -37,16 +37,16 @@ public final class ClientClosedRequestResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code openrouter_metadata}, or {@code null} when absent
+     * @return JSON field {@code openrouter_metadata}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> openrouterMetadata() {
-        return get("openrouter_metadata", Json.map(Json::any));
+        return getMap("openrouter_metadata", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code user_id}, or {@code null} when absent
+     * @return JSON field {@code user_id}, {@code null} (a list or map: empty) when absent
      */
     public String userId() {
         return get("user_id", Json::string);
@@ -88,6 +88,12 @@ public final class ClientClosedRequestResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code openrouter_metadata}.  */
+        public Builder addOpenrouterMetadata(String key, Object value) {
+            Json.entry(json, "openrouter_metadata", key, value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code openrouter_metadata}. */
         public Builder openrouterMetadataNull() {
             json.put("openrouter_metadata", JSONObject.NULL);
@@ -116,7 +122,7 @@ public final class ClientClosedRequestResponse extends JsonValue {
 
             Json.require(json, "error");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

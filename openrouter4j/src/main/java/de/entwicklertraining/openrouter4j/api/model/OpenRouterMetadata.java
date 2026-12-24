@@ -22,13 +22,13 @@ public final class OpenRouterMetadata extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "attempt") && Json.has(raw, "endpoints") && Json.has(raw, "is_byok") && Json.has(raw, "region") && Json.has(raw, "requested") && Json.has(raw, "strategy") && Json.has(raw, "summary") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code attempt}, or {@code null} when absent
+     * @return JSON field {@code attempt}, {@code null} (a list or map: empty) when absent
      */
     public Long attempt() {
         return get("attempt", Json::integer);
@@ -37,16 +37,16 @@ public final class OpenRouterMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code attempts}, or {@code null} when absent
+     * @return JSON field {@code attempts}, {@code null} (a list or map: empty) when absent
      */
     public List<RouterAttempt> attempts() {
-        return get("attempts", Json.list(RouterAttempt::of));
+        return getList("attempts", Json.list(RouterAttempt::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code endpoints}, or {@code null} when absent
+     * @return JSON field {@code endpoints}, {@code null} (a list or map: empty) when absent
      */
     public EndpointsMetadata endpoints() {
         return get("endpoints", EndpointsMetadata::of);
@@ -55,7 +55,7 @@ public final class OpenRouterMetadata extends JsonValue {
     /**
      * Milliseconds measured for the generation, from dispatching the upstream request until its response body ended. Divide the completion token count by this for throughput. Absent when no upstream request was dispatched.
      *
-     * @return JSON field {@code generation_time}, or {@code null} when absent
+     * @return JSON field {@code generation_time}, {@code null} (a list or map: empty) when absent
      */
     public Long generationTime() {
         return get("generation_time", Json::integer);
@@ -64,7 +64,7 @@ public final class OpenRouterMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code is_byok}, or {@code null} when absent
+     * @return JSON field {@code is_byok}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isByok() {
         return get("is_byok", Json::bool);
@@ -73,7 +73,7 @@ public final class OpenRouterMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code params}, or {@code null} when absent
+     * @return JSON field {@code params}, {@code null} (a list or map: empty) when absent
      */
     public RouterParams params() {
         return get("params", RouterParams::of);
@@ -82,16 +82,16 @@ public final class OpenRouterMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code pipeline}, or {@code null} when absent
+     * @return JSON field {@code pipeline}, {@code null} (a list or map: empty) when absent
      */
     public List<PipelineStage> pipeline() {
-        return get("pipeline", Json.list(PipelineStage::of));
+        return getList("pipeline", Json.list(PipelineStage::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code region}, or {@code null} when absent
+     * @return JSON field {@code region}, {@code null} (a list or map: empty) when absent
      */
     public String region() {
         return get("region", Json::string);
@@ -100,7 +100,7 @@ public final class OpenRouterMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code requested}, or {@code null} when absent
+     * @return JSON field {@code requested}, {@code null} (a list or map: empty) when absent
      */
     public String requested() {
         return get("requested", Json::string);
@@ -109,7 +109,7 @@ public final class OpenRouterMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code strategy}, or {@code null} when absent
+     * @return JSON field {@code strategy}, {@code null} (a list or map: empty) when absent
      */
     public RoutingStrategy strategy() {
         return get("strategy", RoutingStrategy::of);
@@ -118,7 +118,7 @@ public final class OpenRouterMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code summary}, or {@code null} when absent
+     * @return JSON field {@code summary}, {@code null} (a list or map: empty) when absent
      */
     public String summary() {
         return get("summary", Json::string);
@@ -157,6 +157,18 @@ public final class OpenRouterMetadata extends JsonValue {
         /** Sets {@code attempts}.  */
         public Builder attempts(RouterAttempt... values) {
             Json.put(json, "attempts", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code attempts}.  */
+        public Builder addAttempt(RouterAttempt value) {
+            Json.add(json, "attempts", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code attempts}.  */
+        public Builder addAttempt(UnaryOperator<RouterAttempt.Builder> spec) {
+            Json.add(json, "attempts", spec.apply(RouterAttempt.builder()).build());
             return this;
         }
 
@@ -220,6 +232,18 @@ public final class OpenRouterMetadata extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code pipeline}.  */
+        public Builder addPipeline(PipelineStage value) {
+            Json.add(json, "pipeline", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code pipeline}.  */
+        public Builder addPipeline(UnaryOperator<PipelineStage.Builder> spec) {
+            Json.add(json, "pipeline", spec.apply(PipelineStage.builder()).build());
+            return this;
+        }
+
         /** Sets {@code region}.  */
         public Builder region(String value) {
             Json.put(json, "region", value);
@@ -278,7 +302,7 @@ public final class OpenRouterMetadata extends JsonValue {
 
             Json.require(json, "summary");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

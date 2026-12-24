@@ -28,7 +28,7 @@ public final class ModelInputModalityV2VideoSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code formats}, or {@code null} when absent
+     * @return JSON field {@code formats}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2VideoSupportedInputsFormats formats() {
         return get("formats", ModelInputModalityV2VideoSupportedInputsFormats::of);
@@ -37,7 +37,7 @@ public final class ModelInputModalityV2VideoSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_content_size_bytes}, or {@code null} when absent
+     * @return JSON field {@code max_content_size_bytes}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2VideoSupportedInputsMaxContentSizeBytes maxContentSizeBytes() {
         return get("max_content_size_bytes", ModelInputModalityV2VideoSupportedInputsMaxContentSizeBytes::of);
@@ -46,7 +46,7 @@ public final class ModelInputModalityV2VideoSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_duration_seconds}, or {@code null} when absent
+     * @return JSON field {@code max_duration_seconds}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2VideoSupportedInputsMaxDurationSeconds maxDurationSeconds() {
         return get("max_duration_seconds", ModelInputModalityV2VideoSupportedInputsMaxDurationSeconds::of);
@@ -55,7 +55,7 @@ public final class ModelInputModalityV2VideoSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sources}, or {@code null} when absent
+     * @return JSON field {@code sources}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2VideoSupportedInputsSources sources() {
         return get("sources", ModelInputModalityV2VideoSupportedInputsSources::of);
@@ -129,7 +129,7 @@ public final class ModelInputModalityV2VideoSupportedInputs extends JsonValue {
 
         public ModelInputModalityV2VideoSupportedInputs build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

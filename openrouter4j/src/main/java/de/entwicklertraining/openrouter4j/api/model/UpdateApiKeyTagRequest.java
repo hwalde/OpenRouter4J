@@ -28,16 +28,16 @@ public final class UpdateApiKeyTagRequest extends JsonValue {
     /**
      * Approved values for the key, at most 100. Replaces the stored list as a whole.
      *
-     * @return JSON field {@code allowed_values}, or {@code null} when absent
+     * @return JSON field {@code allowed_values}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedValues() {
-        return get("allowed_values", Json.list(Json::string));
+        return getList("allowed_values", Json.list(Json::string));
     }
 
     /**
      * When true, members may give this key only a value from `allowed_values`. Locking a key applies across the whole organization.
      *
-     * @return JSON field {@code is_values_locked}, or {@code null} when absent
+     * @return JSON field {@code is_values_locked}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isValuesLocked() {
         return get("is_values_locked", Json::bool);
@@ -67,6 +67,12 @@ public final class UpdateApiKeyTagRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_values}. Approved values for the key, at most 100. Replaces the stored list as a whole. */
+        public Builder addAllowedValue(String value) {
+            Json.add(json, "allowed_values", value);
+            return this;
+        }
+
         /** Sets {@code is_values_locked}. When true, members may give this key only a value from `allowed_values`. Locking a key applies across the whole organization. */
         public Builder isValuesLocked(Boolean value) {
             Json.put(json, "is_values_locked", value);
@@ -87,7 +93,7 @@ public final class UpdateApiKeyTagRequest extends JsonValue {
 
         public UpdateApiKeyTagRequest build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

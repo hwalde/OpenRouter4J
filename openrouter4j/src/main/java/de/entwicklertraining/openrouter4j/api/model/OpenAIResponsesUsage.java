@@ -22,13 +22,13 @@ public final class OpenAIResponsesUsage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "input_tokens") && Json.has(raw, "input_tokens_details") && Json.has(raw, "output_tokens") && Json.has(raw, "output_tokens_details") && Json.has(raw, "total_tokens") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code input_tokens}, or {@code null} when absent
+     * @return JSON field {@code input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long inputTokens() {
         return get("input_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class OpenAIResponsesUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code input_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public OpenAIResponsesUsageInputTokensDetails inputTokensDetails() {
         return get("input_tokens_details", OpenAIResponsesUsageInputTokensDetails::of);
@@ -46,7 +46,7 @@ public final class OpenAIResponsesUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_tokens}, or {@code null} when absent
+     * @return JSON field {@code output_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long outputTokens() {
         return get("output_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class OpenAIResponsesUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code output_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public OpenAIResponsesUsageOutputTokensDetails outputTokensDetails() {
         return get("output_tokens_details", OpenAIResponsesUsageOutputTokensDetails::of);
@@ -64,7 +64,7 @@ public final class OpenAIResponsesUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code total_tokens}, or {@code null} when absent
+     * @return JSON field {@code total_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long totalTokens() {
         return get("total_tokens", Json::integer);
@@ -160,7 +160,7 @@ public final class OpenAIResponsesUsage extends JsonValue {
 
             Json.require(json, "total_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

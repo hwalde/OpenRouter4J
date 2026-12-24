@@ -22,13 +22,13 @@ public final class BatchPaymentRequiredResponseRequestCounts extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "completed") && Json.has(raw, "failed") && Json.has(raw, "total") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code completed}, or {@code null} when absent
+     * @return JSON field {@code completed}, {@code null} (a list or map: empty) when absent
      */
     public Long completed() {
         return get("completed", Json::integer);
@@ -37,7 +37,7 @@ public final class BatchPaymentRequiredResponseRequestCounts extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code failed}, or {@code null} when absent
+     * @return JSON field {@code failed}, {@code null} (a list or map: empty) when absent
      */
     public Long failed() {
         return get("failed", Json::integer);
@@ -46,7 +46,7 @@ public final class BatchPaymentRequiredResponseRequestCounts extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code total}, or {@code null} when absent
+     * @return JSON field {@code total}, {@code null} (a list or map: empty) when absent
      */
     public Long total() {
         return get("total", Json::integer);
@@ -114,7 +114,7 @@ public final class BatchPaymentRequiredResponseRequestCounts extends JsonValue {
 
             Json.require(json, "total");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

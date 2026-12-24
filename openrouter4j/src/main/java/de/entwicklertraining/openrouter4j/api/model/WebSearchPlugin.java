@@ -28,7 +28,7 @@ public final class WebSearchPlugin extends JsonValue {
     /**
      * Set to false to disable the web-search plugin for this request. Defaults to true.
      *
-     * @return JSON field {@code enabled}, or {@code null} when absent
+     * @return JSON field {@code enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enabled() {
         return get("enabled", Json::bool);
@@ -37,7 +37,7 @@ public final class WebSearchPlugin extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code engine}, or {@code null} when absent
+     * @return JSON field {@code engine}, {@code null} (a list or map: empty) when absent
      */
     public WebSearchEngine engine() {
         return get("engine", WebSearchEngine::of);
@@ -46,16 +46,16 @@ public final class WebSearchPlugin extends JsonValue {
     /**
      * A list of domains to exclude from web search results. Supports wildcards (e.g. "*.substack.com") and path filtering (e.g. "openai.com/blog").
      *
-     * @return JSON field {@code exclude_domains}, or {@code null} when absent
+     * @return JSON field {@code exclude_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> excludeDomains() {
-        return get("exclude_domains", Json.list(Json::string));
+        return getList("exclude_domains", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,16 +64,16 @@ public final class WebSearchPlugin extends JsonValue {
     /**
      * A list of domains to restrict web search results to. Supports wildcards (e.g. "*.substack.com") and path filtering (e.g. "openai.com/blog").
      *
-     * @return JSON field {@code include_domains}, or {@code null} when absent
+     * @return JSON field {@code include_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> includeDomains() {
-        return get("include_domains", Json.list(Json::string));
+        return getList("include_domains", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code max_results}, or {@code null} when absent
+     * @return JSON field {@code max_results}, {@code null} (a list or map: empty) when absent
      */
     public Long maxResults() {
         return get("max_results", Json::integer);
@@ -82,7 +82,7 @@ public final class WebSearchPlugin extends JsonValue {
     /**
      * Maximum number of times the model can invoke web search in a single turn. Passed through to native providers that support it (e.g. Anthropic).
      *
-     * @return JSON field {@code max_uses}, or {@code null} when absent
+     * @return JSON field {@code max_uses}, {@code null} (a list or map: empty) when absent
      */
     public Long maxUses() {
         return get("max_uses", Json::integer);
@@ -91,7 +91,7 @@ public final class WebSearchPlugin extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code mode}, or {@code null} when absent
+     * @return JSON field {@code mode}, {@code null} (a list or map: empty) when absent
      */
     public WebSearchMode mode() {
         return get("mode", WebSearchMode::of);
@@ -100,7 +100,7 @@ public final class WebSearchPlugin extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code search_prompt}, or {@code null} when absent
+     * @return JSON field {@code search_prompt}, {@code null} (a list or map: empty) when absent
      */
     public String searchPrompt() {
         return get("search_prompt", Json::string);
@@ -109,7 +109,7 @@ public final class WebSearchPlugin extends JsonValue {
     /**
      * Approximate user location for location-biased search results. Passed through to native providers that support it (e.g. Anthropic).
      *
-     * @return JSON field {@code user_location}, or {@code null} when absent
+     * @return JSON field {@code user_location}, {@code null} (a list or map: empty) when absent
      */
     public WebSearchUserLocation userLocation() {
         return get("user_location", WebSearchUserLocation::of);
@@ -118,7 +118,7 @@ public final class WebSearchPlugin extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code x_search}, or {@code null} when absent
+     * @return JSON field {@code x_search}, {@code null} (a list or map: empty) when absent
      */
     public XSearchOptions xSearch() {
         return get("x_search", XSearchOptions::of);
@@ -173,6 +173,12 @@ public final class WebSearchPlugin extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code exclude_domains}. A list of domains to exclude from web search results. Supports wildcards (e.g. "*.substack.com") and path filtering (e.g. "openai.com/blog"). */
+        public Builder addExcludeDomain(String value) {
+            Json.add(json, "exclude_domains", value);
+            return this;
+        }
+
         /** Sets {@code id}.  */
         public Builder id(String value) {
             Json.put(json, "id", value);
@@ -188,6 +194,12 @@ public final class WebSearchPlugin extends JsonValue {
         /** Sets {@code include_domains}. A list of domains to restrict web search results to. Supports wildcards (e.g. "*.substack.com") and path filtering (e.g. "openai.com/blog"). */
         public Builder includeDomains(String... values) {
             Json.put(json, "include_domains", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code include_domains}. A list of domains to restrict web search results to. Supports wildcards (e.g. "*.substack.com") and path filtering (e.g. "openai.com/blog"). */
+        public Builder addIncludeDomain(String value) {
+            Json.add(json, "include_domains", value);
             return this;
         }
 
@@ -273,7 +285,7 @@ public final class WebSearchPlugin extends JsonValue {
 
             Json.require(json, "id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

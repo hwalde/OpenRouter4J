@@ -22,13 +22,13 @@ public final class FreeModelDailyRequests extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "limit") && Json.has(raw, "remaining") && Json.has(raw, "used") && raw != null;
     }
 
     /**
      * Free-model requests the account may make per UTC day; the ceiling depends on total credits purchased and is independent of `is_free_tier`
      *
-     * @return JSON field {@code limit}, or {@code null} when absent
+     * @return JSON field {@code limit}, {@code null} (a list or map: empty) when absent
      */
     public Long limit() {
         return get("limit", Json::integer);
@@ -37,7 +37,7 @@ public final class FreeModelDailyRequests extends JsonValue {
     /**
      * Free-model requests left in the current UTC day
      *
-     * @return JSON field {@code remaining}, or {@code null} when absent
+     * @return JSON field {@code remaining}, {@code null} (a list or map: empty) when absent
      */
     public Long remaining() {
         return get("remaining", Json::integer);
@@ -46,7 +46,7 @@ public final class FreeModelDailyRequests extends JsonValue {
     /**
      * Free-model requests recorded for the account so far in the current UTC day
      *
-     * @return JSON field {@code used}, or {@code null} when absent
+     * @return JSON field {@code used}, {@code null} (a list or map: empty) when absent
      */
     public Long used() {
         return get("used", Json::integer);
@@ -114,7 +114,7 @@ public final class FreeModelDailyRequests extends JsonValue {
 
             Json.require(json, "used");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

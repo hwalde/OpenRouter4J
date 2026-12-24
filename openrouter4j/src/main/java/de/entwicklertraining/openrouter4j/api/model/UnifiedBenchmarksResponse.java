@@ -22,22 +22,22 @@ public final class UnifiedBenchmarksResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "meta") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<UnifiedBenchmarksResponseDataItem> data() {
-        return get("data", Json.list(UnifiedBenchmarksResponseDataItem::of));
+        return getList("data", Json.list(UnifiedBenchmarksResponseDataItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code meta}, or {@code null} when absent
+     * @return JSON field {@code meta}, {@code null} (a list or map: empty) when absent
      */
     public UnifiedBenchmarksMeta meta() {
         return get("meta", UnifiedBenchmarksMeta::of);
@@ -67,6 +67,36 @@ public final class UnifiedBenchmarksResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnifiedBenchmarksResponseDataItem value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnifiedBenchmarksAAItem value) {
+            Json.add(json, "data", UnifiedBenchmarksResponseDataItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnifiedBenchmarksDAItem value) {
+            Json.add(json, "data", UnifiedBenchmarksResponseDataItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnifiedBenchmarksORItem value) {
+            Json.add(json, "data", UnifiedBenchmarksResponseDataItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnifiedBenchmarksSearchItem value) {
+            Json.add(json, "data", UnifiedBenchmarksResponseDataItem.of(value));
+            return this;
+        }
+
         /** Sets {@code meta}.  */
         public Builder meta(UnifiedBenchmarksMeta value) {
             Json.put(json, "meta", value);
@@ -91,7 +121,7 @@ public final class UnifiedBenchmarksResponse extends JsonValue {
 
             Json.require(json, "meta");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

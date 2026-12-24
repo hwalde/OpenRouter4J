@@ -54,4 +54,9 @@ public final class ChatAnnotation extends JsonValue {
     public ChatWebSearchCitationAnnotation asChatWebSearchCitationAnnotation() {
         return Json.<ChatWebSearchCitationAnnotation>as(raw(), ChatWebSearchCitationAnnotation::matches, ChatWebSearchCitationAnnotation::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

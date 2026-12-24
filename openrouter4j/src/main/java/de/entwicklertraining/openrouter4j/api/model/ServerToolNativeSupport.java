@@ -22,13 +22,13 @@ public final class ServerToolNativeSupport extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "endpoint_count") && Json.has(raw, "model_count") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code endpoint_count}, or {@code null} when absent
+     * @return JSON field {@code endpoint_count}, {@code null} (a list or map: empty) when absent
      */
     public Long endpointCount() {
         return get("endpoint_count", Json::integer);
@@ -37,7 +37,7 @@ public final class ServerToolNativeSupport extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model_count}, or {@code null} when absent
+     * @return JSON field {@code model_count}, {@code null} (a list or map: empty) when absent
      */
     public Long modelCount() {
         return get("model_count", Json::integer);
@@ -91,7 +91,7 @@ public final class ServerToolNativeSupport extends JsonValue {
 
             Json.require(json, "model_count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

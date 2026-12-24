@@ -28,7 +28,7 @@ public final class ChatContentText extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public ChatContentCacheControl cacheControl() {
         return get("cache_control", ChatContentCacheControl::of);
@@ -37,7 +37,7 @@ public final class ChatContentText extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_cache_breakpoint}, or {@code null} when absent
+     * @return JSON field {@code prompt_cache_breakpoint}, {@code null} (a list or map: empty) when absent
      */
     public PromptCacheBreakpoint promptCacheBreakpoint() {
         return get("prompt_cache_breakpoint", PromptCacheBreakpoint::of);
@@ -46,7 +46,7 @@ public final class ChatContentText extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -55,7 +55,7 @@ public final class ChatContentText extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -128,7 +128,7 @@ public final class ChatContentText extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

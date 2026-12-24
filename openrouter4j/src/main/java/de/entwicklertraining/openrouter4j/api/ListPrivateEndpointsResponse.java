@@ -25,9 +25,9 @@ public final class ListPrivateEndpointsResponse extends OpenRouterResponse<ListP
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<PrivateEndpointListItem> data() {
-        return Json.get(json, "data", Json.list(PrivateEndpointListItem::of));
+        return Json.getList(json, "data", Json.list(PrivateEndpointListItem::of));
     }
 }

@@ -22,13 +22,13 @@ public final class BatchSubmitBody extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "endpoint") && Json.has(raw, "model") && raw != null;
     }
 
     /**
      * HTTPS URL that receives a `batch.completed`, `batch.failed`, `batch.cancelled` or `batch.expired` webhook event when the batch reaches a terminal status. Must appear before `requests` in the request body.
      *
-     * @return JSON field {@code callback_url}, or {@code null} when absent
+     * @return JSON field {@code callback_url}, {@code null} (a list or map: empty) when absent
      */
     public String callbackUrl() {
         return get("callback_url", Json::string);
@@ -37,7 +37,7 @@ public final class BatchSubmitBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code completion_window}, or {@code null} when absent
+     * @return JSON field {@code completion_window}, {@code null} (a list or map: empty) when absent
      */
     public String completionWindow() {
         return get("completion_window", Json::string);
@@ -46,7 +46,7 @@ public final class BatchSubmitBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code endpoint}, or {@code null} when absent
+     * @return JSON field {@code endpoint}, {@code null} (a list or map: empty) when absent
      */
     public String endpoint() {
         return get("endpoint", Json::string);
@@ -55,7 +55,7 @@ public final class BatchSubmitBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input}, or {@code null} when absent
+     * @return JSON field {@code input}, {@code null} (a list or map: empty) when absent
      */
     public BatchInputReference input() {
         return get("input", BatchInputReference::of);
@@ -64,7 +64,7 @@ public final class BatchSubmitBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -73,7 +73,7 @@ public final class BatchSubmitBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public BatchProviderPreferences provider() {
         return get("provider", BatchProviderPreferences::of);
@@ -82,10 +82,10 @@ public final class BatchSubmitBody extends JsonValue {
     /**
      * The batch requests. Send exactly one of `requests` or `input`; `requests` must be the last field in the request body.
      *
-     * @return JSON field {@code requests}, or {@code null} when absent
+     * @return JSON field {@code requests}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchSubmitBodyRequestsItem> requests() {
-        return get("requests", Json.list(BatchSubmitBodyRequestsItem::of));
+        return getList("requests", Json.list(BatchSubmitBodyRequestsItem::of));
     }
 
     public static Builder builder() {
@@ -166,6 +166,18 @@ public final class BatchSubmitBody extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code requests}. The batch requests. Send exactly one of `requests` or `input`; `requests` must be the last field in the request body. */
+        public Builder addRequest(BatchSubmitBodyRequestsItem value) {
+            Json.add(json, "requests", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code requests}. The batch requests. Send exactly one of `requests` or `input`; `requests` must be the last field in the request body. */
+        public Builder addRequest(UnaryOperator<BatchSubmitBodyRequestsItem.Builder> spec) {
+            Json.add(json, "requests", spec.apply(BatchSubmitBodyRequestsItem.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -178,7 +190,7 @@ public final class BatchSubmitBody extends JsonValue {
 
             Json.require(json, "model");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

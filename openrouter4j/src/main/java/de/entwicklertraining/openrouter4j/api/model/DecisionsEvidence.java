@@ -22,13 +22,13 @@ public final class DecisionsEvidence extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "end") && Json.has(raw, "score") && Json.has(raw, "sources") && Json.has(raw, "start") && Json.has(raw, "text") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code end}, or {@code null} when absent
+     * @return JSON field {@code end}, {@code null} (a list or map: empty) when absent
      */
     public Long end() {
         return get("end", Json::integer);
@@ -37,16 +37,16 @@ public final class DecisionsEvidence extends JsonValue {
     /**
      * Original LangSmith references that needed conversion to a path or lacked a complete range. Only references with both offsets also appear in sources.
      *
-     * @return JSON field {@code native_sources}, or {@code null} when absent
+     * @return JSON field {@code native_sources}, {@code null} (a list or map: empty) when absent
      */
     public List<DecisionsNativeEvidenceSource> nativeSources() {
-        return get("native_sources", Json.list(DecisionsNativeEvidenceSource::of));
+        return getList("native_sources", Json.list(DecisionsNativeEvidenceSource::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code score}, or {@code null} when absent
+     * @return JSON field {@code score}, {@code null} (a list or map: empty) when absent
      */
     public Double score() {
         return get("score", Json::number);
@@ -55,16 +55,16 @@ public final class DecisionsEvidence extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sources}, or {@code null} when absent
+     * @return JSON field {@code sources}, {@code null} (a list or map: empty) when absent
      */
     public List<DecisionsEvidenceSource> sources() {
-        return get("sources", Json.list(DecisionsEvidenceSource::of));
+        return getList("sources", Json.list(DecisionsEvidenceSource::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code start}, or {@code null} when absent
+     * @return JSON field {@code start}, {@code null} (a list or map: empty) when absent
      */
     public Long start() {
         return get("start", Json::integer);
@@ -73,7 +73,7 @@ public final class DecisionsEvidence extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -115,6 +115,18 @@ public final class DecisionsEvidence extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code native_sources}. Original LangSmith references that needed conversion to a path or lacked a complete range. Only references with both offsets also appear in sources. */
+        public Builder addNativeSource(DecisionsNativeEvidenceSource value) {
+            Json.add(json, "native_sources", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code native_sources}. Original LangSmith references that needed conversion to a path or lacked a complete range. Only references with both offsets also appear in sources. */
+        public Builder addNativeSource(UnaryOperator<DecisionsNativeEvidenceSource.Builder> spec) {
+            Json.add(json, "native_sources", spec.apply(DecisionsNativeEvidenceSource.builder()).build());
+            return this;
+        }
+
         /** Sets {@code score}.  */
         public Builder score(Double value) {
             Json.put(json, "score", value);
@@ -136,6 +148,18 @@ public final class DecisionsEvidence extends JsonValue {
         /** Sets {@code sources}.  */
         public Builder sources(DecisionsEvidenceSource... values) {
             Json.put(json, "sources", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code sources}.  */
+        public Builder addSource(DecisionsEvidenceSource value) {
+            Json.add(json, "sources", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code sources}.  */
+        public Builder addSource(UnaryOperator<DecisionsEvidenceSource.Builder> spec) {
+            Json.add(json, "sources", spec.apply(DecisionsEvidenceSource.builder()).build());
             return this;
         }
 
@@ -175,7 +199,7 @@ public final class DecisionsEvidence extends JsonValue {
 
             Json.require(json, "text");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

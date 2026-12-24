@@ -28,7 +28,7 @@ public final class ProviderRoutingProblemWithCode3 extends JsonValue {
     /**
      * The provider does not support this entry type (for example, the provider disables or requires BYOK).
      *
-     * @return JSON field {@code code}, or {@code null} when absent
+     * @return JSON field {@code code}, {@code null} (a list or map: empty) when absent
      */
     public String code() {
         return get("code", Json::string);
@@ -37,7 +37,7 @@ public final class ProviderRoutingProblemWithCode3 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code entry}, or {@code null} when absent
+     * @return JSON field {@code entry}, {@code null} (a list or map: empty) when absent
      */
     public ProviderRoutingProblemWithCode3Entry entry() {
         return get("entry", ProviderRoutingProblemWithCode3Entry::of);
@@ -46,7 +46,7 @@ public final class ProviderRoutingProblemWithCode3 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code list}, or {@code null} when absent
+     * @return JSON field {@code list}, {@code null} (a list or map: empty) when absent
      */
     public ProviderRoutingListRef list() {
         return get("list", ProviderRoutingListRef::of);
@@ -115,7 +115,7 @@ public final class ProviderRoutingProblemWithCode3 extends JsonValue {
 
             Json.require(json, "list");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

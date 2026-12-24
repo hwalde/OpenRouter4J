@@ -22,13 +22,13 @@ public final class DecisionsBoxAnswerBox extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "bottom") && Json.has(raw, "left") && Json.has(raw, "right") && Json.has(raw, "top") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code bottom}, or {@code null} when absent
+     * @return JSON field {@code bottom}, {@code null} (a list or map: empty) when absent
      */
     public Double bottom() {
         return get("bottom", Json::number);
@@ -37,7 +37,7 @@ public final class DecisionsBoxAnswerBox extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code left}, or {@code null} when absent
+     * @return JSON field {@code left}, {@code null} (a list or map: empty) when absent
      */
     public Double left() {
         return get("left", Json::number);
@@ -46,7 +46,7 @@ public final class DecisionsBoxAnswerBox extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code right}, or {@code null} when absent
+     * @return JSON field {@code right}, {@code null} (a list or map: empty) when absent
      */
     public Double right() {
         return get("right", Json::number);
@@ -55,7 +55,7 @@ public final class DecisionsBoxAnswerBox extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code top}, or {@code null} when absent
+     * @return JSON field {@code top}, {@code null} (a list or map: empty) when absent
      */
     public Double top() {
         return get("top", Json::number);
@@ -137,7 +137,7 @@ public final class DecisionsBoxAnswerBox extends JsonValue {
 
             Json.require(json, "top");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

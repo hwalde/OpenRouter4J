@@ -275,12 +275,14 @@ public abstract class ChatCompletionFields<B extends ChatCompletionFields<B, R>,
     }
 
     /** Sets {@code route}.  */
+    @Deprecated
     public B route(DeprecatedRoute value) {
         Json.put(specFields, "route", value);
         return self();
     }
 
     /** Sets {@code route}.  */
+    @Deprecated
     public B route(String value) {
         Json.put(specFields, "route", DeprecatedRoute.of(value));
         return self();

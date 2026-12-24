@@ -1,15 +1,15 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.OpenRouterResponse;
-import de.entwicklertraining.openrouter4j.OpenRouterWorkloadPerf;
-import de.entwicklertraining.openrouter4j.models.OpenRouterModel;
-import de.entwicklertraining.openrouter4j.models.OpenRouterModelEndpointsResponse;
-import de.entwicklertraining.openrouter4j.models.OpenRouterModelEndpoint;
-import de.entwicklertraining.openrouter4j.models.OpenRouterModelResponse;
-import de.entwicklertraining.openrouter4j.models.OpenRouterModelsCountResponse;
-import de.entwicklertraining.openrouter4j.models.OpenRouterModelsListResponse;
-import de.entwicklertraining.openrouter4j.models.OpenRouterPricingOverride;
+import de.entwicklertraining.openrouter4j.api.GetModelResponse;
+import de.entwicklertraining.openrouter4j.api.GetModelsResponse;
+import de.entwicklertraining.openrouter4j.api.ListModelsUserResponse;
+import de.entwicklertraining.openrouter4j.api.model.Model;
+import de.entwicklertraining.openrouter4j.api.model.ModelBenchmarks;
+import de.entwicklertraining.openrouter4j.api.model.PricingOverride;
+import de.entwicklertraining.openrouter4j.api.model.PublicEndpoint;
+import de.entwicklertraining.openrouter4j.api.model.PublicPricing;
+import de.entwicklertraining.openrouter4j.api.model.TextGeneration;
 
 import java.util.List;
 
@@ -31,59 +31,59 @@ public class OpenRouterModelsCatalogExample {
         // 1. Full catalog, filtered: models that support structured outputs,
         //    sorted by price. supported_parameters is the catalog question
         //    behind the requireParameters(true) trap of the chat builder.
-        OpenRouterModelsListResponse<?> list = client.models()
+        GetModelsResponse list = client.models()
                 .supportedParameters("response_format")
-                .maxOutputPrice(2.0)
+                .maxOutputPrice("2.0")
                 .sort("pricing-low-to-high")
                 .limit(10)
                 .execute();
 
-        System.out.println("Models supporting response_format (first " + list.models().size() + "):");
-        for (OpenRouterModel model : list.models()) {
-            System.out.printf("  %s (%s) - prompt %s USD/token, output modalities %s%n",
+        System.out.println("Models supporting response_format (first " + list.data().size() + "):");
+        for (Model model : list.data()) {
+            System.out.printf("  %s (%s) - completion %s USD/token, output modalities %s%n",
                     model.id(),
                     model.name(),
-                    model.pricingCompletion(),
-                    model.outputModalities());
+                    model.pricing().completion(),
+                    model.architecture().outputModalities());
         }
 
         // 2. Filter by quality signals: recent models with a tool-calling
         //    success rate of at least 80% (fraction in [0,1]) and a minimum
-        //    Artificial Analysis agentic index.
-        OpenRouterModelsListResponse<?> capable = client.models()
-                .minToolSuccessRate(0.8)
-                .minAgenticIndex(30.0)
+        //    Artificial Analysis intelligence index (0-100).
+        GetModelsResponse capable = client.models()
+                .minToolSuccessRate("0.8")
+                .minIntelligenceIndex("30")
                 .maxAgeDays(365)
                 .limit(10)
                 .execute();
-        System.out.println("Recent capable models (first " + capable.models().size() + "):");
-        for (OpenRouterModel m : capable.models()) {
+        System.out.println("Recent capable models (first " + capable.data().size() + "):");
+        for (Model m : capable.data()) {
             System.out.println("  " + m.id() + " / " + m.name());
         }
 
         // 3. Count.
-        OpenRouterModelsCountResponse count = client.modelsCount().execute();
-        System.out.println("Catalog size: " + count.count());
+        Long count = client.modelsCount().execute().data().count();
+        System.out.println("Catalog size: " + count);
 
         // 4. The models this account may use (filtered by user preferences,
         //    privacy settings, guardrails and optional harness client policy,
         //    sorted server-side).
-        OpenRouterModelsListResponse<?> userModels = client.userModels()
+        ListModelsUserResponse userModels = client.userModels()
                 .sort("pricing-low-to-high")
                 .client("claude_code")
                 .limit(5)
                 .execute();
         System.out.println("First user models (claude_code, cheapest first): "
-                + userModels.models().stream().map(OpenRouterModel::id).toList());
+                + userModels.data().stream().map(Model::id).toList());
 
         // 5. One entry with its typed pricing and architecture data.
-        OpenRouterModelResponse one = client.model("deepseek/deepseek-v4-flash-0731").execute();
-        OpenRouterModel model = one.model();
+        GetModelResponse one = client.model("deepseek/deepseek-v4-flash-0731").execute();
+        Model model = one.data();
         if (model != null) {
             System.out.println("deepseek/deepseek-v4-flash-0731:");
             System.out.println("  context length: " + model.contextLength());
             System.out.println("  supported parameters: " + model.supportedParameters());
-            System.out.println("  top provider moderated: " + model.topProviderIsModerated());
+            System.out.println("  top provider moderated: " + model.topProvider().isModerated());
             System.out.println("  default parameters: " + model.defaultParameters());
             System.out.println("  per-request limits: " + model.perRequestLimits());
             if (model.reasoning() != null) {
@@ -91,24 +91,27 @@ public class OpenRouterModelsCatalogExample {
                         + ", mandatory " + model.reasoning().mandatory()
                         + ", supported efforts " + model.reasoning().supportedEfforts());
             }
-            if (model.benchmarks() != null) {
-                System.out.println("  benchmarks: intelligence index " + model.benchmarks().intelligenceIndex()
-                        + ", coding index " + model.benchmarks().codingIndex()
-                        + ", agentic index " + model.benchmarks().agenticIndex()
-                        + ", design-arena rows " + model.benchmarks().designArenaEntries().size());
+            ModelBenchmarks benchmarks = model.benchmarks();
+            if (benchmarks != null && benchmarks.artificialAnalysis() != null) {
+                System.out.println("  benchmarks: intelligence index " + benchmarks.artificialAnalysis().intelligenceIndex()
+                        + ", coding agent index " + benchmarks.artificialAnalysis().codingAgentIndex());
             }
+            if (benchmarks != null && benchmarks.designArena() != null) {
+                System.out.println("  design-arena rows: " + benchmarks.designArena().size());
+            }
+            PublicPricing pricing = model.pricing();
             // The newer price fields, and the date/size-scoped overrides - a
             // cost estimate must consult the overrides, not only the base
             // prices, whenever any are present.
             System.out.println("  image token/output, audio output, reasoning, web search: "
-                    + model.pricingImageToken() + " / " + model.pricingImageOutput()
-                    + " / " + model.pricingAudioOutput() + " / " + model.pricingInternalReasoning()
-                    + " / " + model.pricingWebSearch());
+                    + pricing.imageToken() + " / " + pricing.imageOutput()
+                    + " / " + pricing.audioOutput() + " / " + pricing.internalReasoning()
+                    + " / " + pricing.webSearch());
             System.out.println("  cache write 1h / input audio cache / discount: "
-                    + model.pricingInputCacheWrite1h() + " / " + model.pricingInputAudioCache()
-                    + " / " + model.pricingDiscount());
-            if (!model.pricingOverrides().isEmpty()) {
-                OpenRouterPricingOverride first = model.pricingOverrides().get(0);
+                    + pricing.inputCacheWrite1h() + " / " + pricing.inputAudioCache()
+                    + " / " + pricing.discount());
+            if (pricing.overrides() != null && !pricing.overrides().isEmpty()) {
+                PricingOverride first = pricing.overrides().get(0);
                 System.out.println("  pricing override for prompt size > " + first.minPromptTokens()
                         + " on " + first.utcDays() + " " + first.utcStart() + "-" + first.utcEnd()
                         + " UTC: prompt " + first.prompt() + " / completion " + first.completion());
@@ -118,11 +121,10 @@ public class OpenRouterModelsCatalogExample {
         // 6. The serving endpoints of that model (per-provider picture: the
         //    limits, prices and routing-relevant reliability numbers of each
         //    endpoint).
-        OpenRouterModelEndpointsResponse endpoints =
-                client.modelEndpoints("deepseek/deepseek-v4-flash-0731").execute();
-        List<OpenRouterModelEndpoint> endpointList = endpoints.endpoints();
+        List<PublicEndpoint> endpointList =
+                client.modelEndpoints("deepseek/deepseek-v4-flash-0731").execute().data().endpoints();
         System.out.println("Endpoints: " + endpointList.size());
-        for (OpenRouterModelEndpoint endpoint : endpointList.stream().limit(5).toList()) {
+        for (PublicEndpoint endpoint : endpointList.stream().limit(5).toList()) {
             System.out.printf("  %s (tag %s, context %d, uptime 30m %s)%n",
                     endpoint.name(),
                     endpoint.tag(),
@@ -130,13 +132,13 @@ public class OpenRouterModelsCatalogExample {
                     endpoint.uptimeLast30m());
             // Latency/throughput percentiles and the per-workload figures
             // behind them - only visible when authenticated.
-            if (endpoint.latency() != null) {
+            if (endpoint.latencyLast30m() != null) {
                 System.out.printf("    latency p50 %s ms / throughput p50 %s tok/s%n",
-                        endpoint.latency().p50(),
-                        endpoint.throughput() != null ? endpoint.throughput().p50() : null);
+                        endpoint.latencyLast30m().p50(),
+                        endpoint.throughputLast30m() != null ? endpoint.throughputLast30m().p50() : null);
             }
-            if (endpoint.perfLast30mByWorkload().containsKey("text_generation")) {
-                OpenRouterWorkloadPerf text = endpoint.perfLast30mByWorkload().get("text_generation");
+            if (endpoint.perfLast30mByWorkload() != null && endpoint.perfLast30mByWorkload().textGeneration() != null) {
+                TextGeneration text = endpoint.perfLast30mByWorkload().textGeneration();
                 System.out.printf("    text_generation: %s requests, latency p50 %s ms%n",
                         text.requestCount(),
                         text.latency() != null ? text.latency().p50() : null);

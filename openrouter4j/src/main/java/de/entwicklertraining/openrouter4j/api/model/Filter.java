@@ -44,4 +44,9 @@ public final class Filter extends JsonValue {
     public SetFilter asSetFilter() {
         return Json.<SetFilter>as(raw(), SetFilter::matches, SetFilter::of);
     }
+
+    /** @return JSON field {@code field}, which every form has, or {@code null} when absent */
+    public String field_() {
+        return get("field", Json::string);
+    }
 }

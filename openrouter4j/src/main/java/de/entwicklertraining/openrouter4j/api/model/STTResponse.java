@@ -22,13 +22,13 @@ public final class STTResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "text") && raw != null;
     }
 
     /**
      * Provider confidence for the whole transcript from 0 to 1, present when response_format is verbose_json and the provider scores the full transcript
      *
-     * @return JSON field {@code confidence}, or {@code null} when absent
+     * @return JSON field {@code confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double confidence() {
         return get("confidence", Json::number);
@@ -37,7 +37,7 @@ public final class STTResponse extends JsonValue {
     /**
      * Duration of the input audio in seconds, present when response_format is verbose_json
      *
-     * @return JSON field {@code duration}, or {@code null} when absent
+     * @return JSON field {@code duration}, {@code null} (a list or map: empty) when absent
      */
     public Double duration() {
         return get("duration", Json::number);
@@ -46,16 +46,16 @@ public final class STTResponse extends JsonValue {
     /**
      * Detected entities with character offsets into text, present when the provider runs entity detection
      *
-     * @return JSON field {@code entities}, or {@code null} when absent
+     * @return JSON field {@code entities}, {@code null} (a list or map: empty) when absent
      */
     public List<STTEntity> entities() {
-        return get("entities", Json.list(STTEntity::of));
+        return getList("entities", Json.list(STTEntity::of));
     }
 
     /**
      * Detected or forced language, present when response_format is verbose_json
      *
-     * @return JSON field {@code language}, or {@code null} when absent
+     * @return JSON field {@code language}, {@code null} (a list or map: empty) when absent
      */
     public String language() {
         return get("language", Json::string);
@@ -64,7 +64,7 @@ public final class STTResponse extends JsonValue {
     /**
      * Provider confidence in the detected language from 0 to 1, present when response_format is verbose_json and the provider scores language detection
      *
-     * @return JSON field {@code language_confidence}, or {@code null} when absent
+     * @return JSON field {@code language_confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double languageConfidence() {
         return get("language_confidence", Json::number);
@@ -73,16 +73,16 @@ public final class STTResponse extends JsonValue {
     /**
      * Timestamped transcript segments, present when response_format is verbose_json
      *
-     * @return JSON field {@code segments}, or {@code null} when absent
+     * @return JSON field {@code segments}, {@code null} (a list or map: empty) when absent
      */
     public List<STTSegment> segments() {
-        return get("segments", Json.list(STTSegment::of));
+        return getList("segments", Json.list(STTSegment::of));
     }
 
     /**
      * The task performed, present when response_format is verbose_json
      *
-     * @return JSON field {@code task}, or {@code null} when absent
+     * @return JSON field {@code task}, {@code null} (a list or map: empty) when absent
      */
     public String task() {
         return get("task", Json::string);
@@ -91,7 +91,7 @@ public final class STTResponse extends JsonValue {
     /**
      * The transcribed text
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -100,7 +100,7 @@ public final class STTResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public STTUsage usage() {
         return get("usage", STTUsage::of);
@@ -109,10 +109,10 @@ public final class STTResponse extends JsonValue {
     /**
      * Timestamped words, present when the provider returns word-level timestamps
      *
-     * @return JSON field {@code words}, or {@code null} when absent
+     * @return JSON field {@code words}, {@code null} (a list or map: empty) when absent
      */
     public List<STTWord> words() {
-        return get("words", Json.list(STTWord::of));
+        return getList("words", Json.list(STTWord::of));
     }
 
     public static Builder builder() {
@@ -163,6 +163,18 @@ public final class STTResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code entities}. Detected entities with character offsets into text, present when the provider runs entity detection */
+        public Builder addEntity(STTEntity value) {
+            Json.add(json, "entities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code entities}. Detected entities with character offsets into text, present when the provider runs entity detection */
+        public Builder addEntity(UnaryOperator<STTEntity.Builder> spec) {
+            Json.add(json, "entities", spec.apply(STTEntity.builder()).build());
+            return this;
+        }
+
         /** Sets {@code language}. Detected or forced language, present when response_format is verbose_json */
         public Builder language(String value) {
             Json.put(json, "language", value);
@@ -190,6 +202,18 @@ public final class STTResponse extends JsonValue {
         /** Sets {@code segments}. Timestamped transcript segments, present when response_format is verbose_json */
         public Builder segments(STTSegment... values) {
             Json.put(json, "segments", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code segments}. Timestamped transcript segments, present when response_format is verbose_json */
+        public Builder addSegment(STTSegment value) {
+            Json.add(json, "segments", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code segments}. Timestamped transcript segments, present when response_format is verbose_json */
+        public Builder addSegment(UnaryOperator<STTSegment.Builder> spec) {
+            Json.add(json, "segments", spec.apply(STTSegment.builder()).build());
             return this;
         }
 
@@ -229,6 +253,18 @@ public final class STTResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code words}. Timestamped words, present when the provider returns word-level timestamps */
+        public Builder addWord(STTWord value) {
+            Json.add(json, "words", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code words}. Timestamped words, present when the provider returns word-level timestamps */
+        public Builder addWord(UnaryOperator<STTWord.Builder> spec) {
+            Json.add(json, "words", spec.apply(STTWord.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -239,7 +275,7 @@ public final class STTResponse extends JsonValue {
 
             Json.require(json, "text");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

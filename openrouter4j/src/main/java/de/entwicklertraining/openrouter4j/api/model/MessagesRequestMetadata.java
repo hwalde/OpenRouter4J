@@ -28,7 +28,7 @@ public final class MessagesRequestMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code user_id}, or {@code null} when absent
+     * @return JSON field {@code user_id}, {@code null} (a list or map: empty) when absent
      */
     public String userId() {
         return get("user_id", Json::string);
@@ -66,7 +66,7 @@ public final class MessagesRequestMetadata extends JsonValue {
 
         public MessagesRequestMetadata build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

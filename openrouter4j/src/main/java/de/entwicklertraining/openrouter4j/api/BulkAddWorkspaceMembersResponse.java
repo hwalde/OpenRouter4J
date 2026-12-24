@@ -25,7 +25,7 @@ public final class BulkAddWorkspaceMembersResponse extends OpenRouterResponse<Bu
     /**
      * Number of workspace memberships created
      *
-     * @return JSON field {@code added_count}, or {@code null} when absent
+     * @return JSON field {@code added_count}, {@code null} (a list or map: empty) when absent
      */
     public Long addedCount() {
         return Json.get(json, "added_count", Json::integer);
@@ -34,9 +34,9 @@ public final class BulkAddWorkspaceMembersResponse extends OpenRouterResponse<Bu
     /**
      * List of added workspace memberships
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<WorkspaceMember> data() {
-        return Json.get(json, "data", Json.list(WorkspaceMember::of));
+        return Json.getList(json, "data", Json.list(WorkspaceMember::of));
     }
 }

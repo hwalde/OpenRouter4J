@@ -22,13 +22,13 @@ public final class ImageGenerationRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "model") && raw != null;
     }
 
     /**
      * Normalized aspect ratio of the generated image. Providers clamp to their supported subset.
      *
-     * @return JSON field {@code aspect_ratio}, or {@code null} when absent
+     * @return JSON field {@code aspect_ratio}, {@code null} (a list or map: empty) when absent
      */
     public String aspectRatio() {
         return get("aspect_ratio", Json::string);
@@ -37,7 +37,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * Background treatment. `transparent` requires an output_format that supports alpha (png or webp).
      *
-     * @return JSON field {@code background}, or {@code null} when absent
+     * @return JSON field {@code background}, {@code null} (a list or map: empty) when absent
      */
     public String background() {
         return get("background", Json::string);
@@ -46,7 +46,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * Number of animation frames (2-64) when `output_format` is `gif`. Only honored by models that produce animations; each accepts its own range and rejects values outside it. Ignored otherwise.
      *
-     * @return JSON field {@code frame_count}, or {@code null} when absent
+     * @return JSON field {@code frame_count}, {@code null} (a list or map: empty) when absent
      */
     public Long frameCount() {
         return get("frame_count", Json::integer);
@@ -55,7 +55,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * Display time of each animation frame in milliseconds (20-2000) when `output_format` is `gif`. Ignored by models that do not produce animations.
      *
-     * @return JSON field {@code frame_duration_ms}, or {@code null} when absent
+     * @return JSON field {@code frame_duration_ms}, {@code null} (a list or map: empty) when absent
      */
     public Long frameDurationMs() {
         return get("frame_duration_ms", Json::integer);
@@ -64,25 +64,25 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`.
      *
-     * @return JSON field {@code image_edit_details}, or {@code null} when absent
+     * @return JSON field {@code image_edit_details}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageEditDetail> imageEditDetails() {
-        return get("image_edit_details", Json.list(ImageEditDetail::of));
+        return getList("image_edit_details", Json.list(ImageEditDetail::of));
     }
 
     /**
      * Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs.
      *
-     * @return JSON field {@code input_references}, or {@code null} when absent
+     * @return JSON field {@code input_references}, {@code null} (a list or map: empty) when absent
      */
     public List<ContentPartImage> inputReferences() {
-        return get("input_references", Json.list(ContentPartImage::of));
+        return getList("input_references", Json.list(ContentPartImage::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code markup}, or {@code null} when absent
+     * @return JSON field {@code markup}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationRequestMarkup markup() {
         return get("markup", ImageGenerationRequestMarkup::of);
@@ -91,7 +91,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * The image generation model to use
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -100,7 +100,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * Upper bound on the number of images to generate (1-10). Providers may return fewer images, and providers that only support single-image generation reject n &gt; 1.
      *
-     * @return JSON field {@code n}, or {@code null} when absent
+     * @return JSON field {@code n}, {@code null} (a list or map: empty) when absent
      */
     public Long n() {
         return get("n", Json::integer);
@@ -109,7 +109,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * Compression level (0-100) for jpeg/webp output. Ignored by providers without a compression knob; providers that honor it may reject it with other output formats (e.g. OpenAI requires output_format "jpeg" or "webp").
      *
-     * @return JSON field {@code output_compression}, or {@code null} when absent
+     * @return JSON field {@code output_compression}, {@code null} (a list or map: empty) when absent
      */
     public Long outputCompression() {
         return get("output_compression", Json::integer);
@@ -118,7 +118,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * Encoding of the returned image bytes. Most models produce raster formats (png, jpeg, webp). SVG is supported by vectorization models (e.g. Quiver) — the SVG markup is UTF-8 base64-encoded in `b64_json`. GIF produces an animation on models that support it (OpenAI gpt-image-2.6; see `frame_count`).
      *
-     * @return JSON field {@code output_format}, or {@code null} when absent
+     * @return JSON field {@code output_format}, {@code null} (a list or map: empty) when absent
      */
     public String outputFormat() {
         return get("output_format", Json::string);
@@ -127,7 +127,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * Text description of the desired image. Required by every model except image-only tools such as background removal, which reject requests without an input image instead.
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public String prompt() {
         return get("prompt", Json::string);
@@ -136,7 +136,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationProviderPreferences provider() {
         return get("provider", ImageGenerationProviderPreferences::of);
@@ -145,7 +145,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * Rendering quality. Providers without a quality knob ignore this.
      *
-     * @return JSON field {@code quality}, or {@code null} when absent
+     * @return JSON field {@code quality}, {@code null} (a list or map: empty) when absent
      */
     public String quality() {
         return get("quality", Json::string);
@@ -154,7 +154,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * Normalized resolution tier of the generated image. Concrete pixel dimensions are derived per-provider.
      *
-     * @return JSON field {@code resolution}, or {@code null} when absent
+     * @return JSON field {@code resolution}, {@code null} (a list or map: empty) when absent
      */
     public String resolution() {
         return get("resolution", Json::string);
@@ -163,7 +163,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * `b64_json` (default) returns the image bytes inline. `url` stores each output in OpenRouter storage and returns a signed download URL in place of the bytes. The URL is a bearer link: anyone holding it can download the image until it expires, up to 24 hours after the image was stored (use `expires_at`); the stored copy is deleted by the storage lifecycle within the following day. The response falls back to `b64_json` when a URL cannot be issued: streaming responses, zero-data-retention requests (account settings, guardrails or `provider.zdr`) or endpoints, or storage being unavailable.
      *
-     * @return JSON field {@code response_format}, or {@code null} when absent
+     * @return JSON field {@code response_format}, {@code null} (a list or map: empty) when absent
      */
     public String responseFormat() {
         return get("response_format", Json::string);
@@ -172,7 +172,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * If specified, the generation will sample deterministically, such that repeated requests with the same seed and parameters should return the same result. Determinism is not guaranteed for all providers.
      *
-     * @return JSON field {@code seed}, or {@code null} when absent
+     * @return JSON field {@code seed}, {@code null} (a list or map: empty) when absent
      */
     public Long seed() {
         return get("seed", Json::integer);
@@ -181,7 +181,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
      *
-     * @return JSON field {@code session_id}, or {@code null} when absent
+     * @return JSON field {@code session_id}, {@code null} (a list or map: empty) when absent
      */
     public String sessionId() {
         return get("session_id", Json::string);
@@ -190,7 +190,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * Optional. A convenience shorthand for output dimensions — pass a tier ("2K", "4K") or explicit pixels ("2048x2048"). A tier size is equivalent to setting `resolution` and combines with `aspect_ratio`. Explicit pixel sizes are provider-dependent: providers that accept them treat the value as authoritative and reject a mismatched `resolution` or `aspect_ratio` alongside it with a 400. xAI and Sourceful V2/V2.5 reject explicit pixel sizes (use `resolution` and `aspect_ratio` there); Sourceful V2.6 supports them within its dimension limits and does not allow combining them with `resolution` or `aspect_ratio`.
      *
-     * @return JSON field {@code size}, or {@code null} when absent
+     * @return JSON field {@code size}, {@code null} (a list or map: empty) when absent
      */
     public String size() {
         return get("size", Json::string);
@@ -199,7 +199,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * If true, returns Server-Sent Events (SSE) on endpoints with `supports_streaming: true`. OpenRouter requests up to 2 partial images automatically on OpenAI streams (`partial_images` is not a separate request parameter), though whether intermediate `image_generation.partial_image` events arrive depends on the upstream model—OpenAI `gpt-image-2*` models emit only the final `image_generation.completed` event with no intermediate partial images. OpenRouter sends SSE comment keepalives while the image renders. Non-streaming endpoints ignore this flag and return a buffered response.
      *
-     * @return JSON field {@code stream}, or {@code null} when absent
+     * @return JSON field {@code stream}, {@code null} (a list or map: empty) when absent
      */
     public Boolean stream() {
         return get("stream", Json::bool);
@@ -208,7 +208,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code trace}, or {@code null} when absent
+     * @return JSON field {@code trace}, {@code null} (a list or map: empty) when absent
      */
     public TraceConfig trace() {
         return get("trace", TraceConfig::of);
@@ -217,7 +217,7 @@ public final class ImageGenerationRequest extends JsonValue {
     /**
      * A stable identifier for your end-users. Used to help detect and prevent abuse. Never sent to providers verbatim: for providers whose data policy requires user IDs, it is folded into a hashed, per-account upstream user identifier.
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -283,6 +283,18 @@ public final class ImageGenerationRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code image_edit_details}. Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`. */
+        public Builder addImageEditDetail(ImageEditDetail value) {
+            Json.add(json, "image_edit_details", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code image_edit_details}. Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`. */
+        public Builder addImageEditDetail(UnaryOperator<ImageEditDetail.Builder> spec) {
+            Json.add(json, "image_edit_details", spec.apply(ImageEditDetail.builder()).build());
+            return this;
+        }
+
         /** Sets {@code input_references}. Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs. */
         public Builder inputReferences(List<ContentPartImage> value) {
             Json.put(json, "input_references", value);
@@ -292,6 +304,18 @@ public final class ImageGenerationRequest extends JsonValue {
         /** Sets {@code input_references}. Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs. */
         public Builder inputReferences(ContentPartImage... values) {
             Json.put(json, "input_references", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_references}. Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs. */
+        public Builder addInputReference(ContentPartImage value) {
+            Json.add(json, "input_references", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_references}. Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs. */
+        public Builder addInputReference(UnaryOperator<ContentPartImage.Builder> spec) {
+            Json.add(json, "input_references", spec.apply(ContentPartImage.builder()).build());
             return this;
         }
 
@@ -443,7 +467,7 @@ public final class ImageGenerationRequest extends JsonValue {
 
             Json.require(json, "model");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

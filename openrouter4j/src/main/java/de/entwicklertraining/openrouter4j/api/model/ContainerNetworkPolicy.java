@@ -44,4 +44,9 @@ public final class ContainerNetworkPolicy extends JsonValue {
     public ContainerNetworkPolicyAllowlist asContainerNetworkPolicyAllowlist() {
         return Json.<ContainerNetworkPolicyAllowlist>as(raw(), ContainerNetworkPolicyAllowlist::matches, ContainerNetworkPolicyAllowlist::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

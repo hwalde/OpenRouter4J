@@ -28,7 +28,7 @@ public final class ModelOutputModalityV2Text extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_length}, or {@code null} when absent
+     * @return JSON field {@code max_length}, {@code null} (a list or map: empty) when absent
      */
     public ModelOutputModalityV2TextMaxLength maxLength() {
         return get("max_length", ModelOutputModalityV2TextMaxLength::of);
@@ -37,16 +37,16 @@ public final class ModelOutputModalityV2Text extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code passthrough_parameters}, or {@code null} when absent
+     * @return JSON field {@code passthrough_parameters}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, ParameterDescriptor> passthroughParameters() {
-        return get("passthrough_parameters", Json.map(ParameterDescriptor::of));
+        return getMap("passthrough_parameters", Json.map(ParameterDescriptor::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code streaming}, or {@code null} when absent
+     * @return JSON field {@code streaming}, {@code null} (a list or map: empty) when absent
      */
     public Boolean streaming() {
         return get("streaming", Json::bool);
@@ -55,16 +55,16 @@ public final class ModelOutputModalityV2Text extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code supported_parameters}, or {@code null} when absent
+     * @return JSON field {@code supported_parameters}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, ParameterDescriptor> supportedParameters() {
-        return get("supported_parameters", Json.map(ParameterDescriptor::of));
+        return getMap("supported_parameters", Json.map(ParameterDescriptor::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -101,6 +101,18 @@ public final class ModelOutputModalityV2Text extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code passthrough_parameters}.  */
+        public Builder addPassthroughParameter(String key, ParameterDescriptor value) {
+            Json.entry(json, "passthrough_parameters", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code passthrough_parameters}.  */
+        public Builder addPassthroughParameter(String key, UnaryOperator<ParameterDescriptor.Builder> spec) {
+            Json.entry(json, "passthrough_parameters", key, spec.apply(ParameterDescriptor.builder()).build());
+            return this;
+        }
+
         /** Sets {@code streaming}.  */
         public Builder streaming(Boolean value) {
             Json.put(json, "streaming", value);
@@ -116,6 +128,18 @@ public final class ModelOutputModalityV2Text extends JsonValue {
         /** Sets {@code supported_parameters}.  */
         public Builder supportedParameters(Map<String, ParameterDescriptor> value) {
             Json.put(json, "supported_parameters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_parameters}.  */
+        public Builder addSupportedParameter(String key, ParameterDescriptor value) {
+            Json.entry(json, "supported_parameters", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_parameters}.  */
+        public Builder addSupportedParameter(String key, UnaryOperator<ParameterDescriptor.Builder> spec) {
+            Json.entry(json, "supported_parameters", key, spec.apply(ParameterDescriptor.builder()).build());
             return this;
         }
 
@@ -137,7 +161,7 @@ public final class ModelOutputModalityV2Text extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -83,6 +83,12 @@ public final class CopyVaultSecretsToInternRequest extends OpenRouterRequest<Cop
             return this;
         }
 
+        /** Adds one entry to {@code names}. Names of workspace secrets to copy, 1 to 100 unique entries. Every name must exist in the workspace scope. */
+        public Builder addName(String value) {
+            Json.add(json, "names", value);
+            return this;
+        }
+
         /** Sets any request header; {@code null} removes it. */
         public Builder header(String name, String value) {
             if (value == null) {

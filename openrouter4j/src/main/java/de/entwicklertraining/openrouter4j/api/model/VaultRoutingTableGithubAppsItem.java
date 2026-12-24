@@ -22,13 +22,13 @@ public final class VaultRoutingTableGithubAppsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "app_id") && Json.has(raw, "app_slug") && Json.has(raw, "installations") && Json.has(raw, "member_links") && Json.has(raw, "scope") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code app_id}, or {@code null} when absent
+     * @return JSON field {@code app_id}, {@code null} (a list or map: empty) when absent
      */
     public String appId() {
         return get("app_id", Json::string);
@@ -37,7 +37,7 @@ public final class VaultRoutingTableGithubAppsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code app_slug}, or {@code null} when absent
+     * @return JSON field {@code app_slug}, {@code null} (a list or map: empty) when absent
      */
     public String appSlug() {
         return get("app_slug", Json::string);
@@ -46,25 +46,25 @@ public final class VaultRoutingTableGithubAppsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code installations}, or {@code null} when absent
+     * @return JSON field {@code installations}, {@code null} (a list or map: empty) when absent
      */
     public List<VaultRoutingTableGithubAppsItemInstallationsItem> installations() {
-        return get("installations", Json.list(VaultRoutingTableGithubAppsItemInstallationsItem::of));
+        return getList("installations", Json.list(VaultRoutingTableGithubAppsItemInstallationsItem::of));
     }
 
     /**
      * Members whose own account the vault would act as on this App's accounts; GitHub still limits a member's token to what that member can reach.
      *
-     * @return JSON field {@code member_links}, or {@code null} when absent
+     * @return JSON field {@code member_links}, {@code null} (a list or map: empty) when absent
      */
     public List<VaultRoutingTableGithubAppsItemMemberLinksItem> memberLinks() {
-        return get("member_links", Json.list(VaultRoutingTableGithubAppsItemMemberLinksItem::of));
+        return getList("member_links", Json.list(VaultRoutingTableGithubAppsItemMemberLinksItem::of));
     }
 
     /**
      * `workspace` applies to every intern of the workspace; `intern` to this intern alone.
      *
-     * @return JSON field {@code scope}, or {@code null} when absent
+     * @return JSON field {@code scope}, {@code null} (a list or map: empty) when absent
      */
     public String scope() {
         return get("scope", Json::string);
@@ -118,6 +118,18 @@ public final class VaultRoutingTableGithubAppsItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code installations}.  */
+        public Builder addInstallation(VaultRoutingTableGithubAppsItemInstallationsItem value) {
+            Json.add(json, "installations", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code installations}.  */
+        public Builder addInstallation(UnaryOperator<VaultRoutingTableGithubAppsItemInstallationsItem.Builder> spec) {
+            Json.add(json, "installations", spec.apply(VaultRoutingTableGithubAppsItemInstallationsItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code member_links}. Members whose own account the vault would act as on this App's accounts; GitHub still limits a member's token to what that member can reach. */
         public Builder memberLinks(List<VaultRoutingTableGithubAppsItemMemberLinksItem> value) {
             Json.put(json, "member_links", value);
@@ -127,6 +139,18 @@ public final class VaultRoutingTableGithubAppsItem extends JsonValue {
         /** Sets {@code member_links}. Members whose own account the vault would act as on this App's accounts; GitHub still limits a member's token to what that member can reach. */
         public Builder memberLinks(VaultRoutingTableGithubAppsItemMemberLinksItem... values) {
             Json.put(json, "member_links", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code member_links}. Members whose own account the vault would act as on this App's accounts; GitHub still limits a member's token to what that member can reach. */
+        public Builder addMemberLink(VaultRoutingTableGithubAppsItemMemberLinksItem value) {
+            Json.add(json, "member_links", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code member_links}. Members whose own account the vault would act as on this App's accounts; GitHub still limits a member's token to what that member can reach. */
+        public Builder addMemberLink(UnaryOperator<VaultRoutingTableGithubAppsItemMemberLinksItem.Builder> spec) {
+            Json.add(json, "member_links", spec.apply(VaultRoutingTableGithubAppsItemMemberLinksItem.builder()).build());
             return this;
         }
 
@@ -154,7 +178,7 @@ public final class VaultRoutingTableGithubAppsItem extends JsonValue {
 
             Json.require(json, "scope");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

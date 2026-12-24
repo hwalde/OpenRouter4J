@@ -25,9 +25,9 @@ public final class ListPrivateProvidersResponse extends OpenRouterResponse<ListP
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<PrivateProvider> data() {
-        return Json.get(json, "data", Json.list(PrivateProvider::of));
+        return Json.getList(json, "data", Json.list(PrivateProvider::of));
     }
 }

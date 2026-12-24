@@ -22,13 +22,13 @@ public final class ChatChoice extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "finish_reason") && Json.has(raw, "index") && Json.has(raw, "message") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code finish_reason}, or {@code null} when absent
+     * @return JSON field {@code finish_reason}, {@code null} (a list or map: empty) when absent
      */
     public ChatFinishReasonEnum finishReason() {
         return get("finish_reason", ChatFinishReasonEnum::of);
@@ -37,7 +37,7 @@ public final class ChatChoice extends JsonValue {
     /**
      * Choice index
      *
-     * @return JSON field {@code index}, or {@code null} when absent
+     * @return JSON field {@code index}, {@code null} (a list or map: empty) when absent
      */
     public Long index() {
         return get("index", Json::integer);
@@ -46,7 +46,7 @@ public final class ChatChoice extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code logprobs}, or {@code null} when absent
+     * @return JSON field {@code logprobs}, {@code null} (a list or map: empty) when absent
      */
     public ChatTokenLogprobs logprobs() {
         return get("logprobs", ChatTokenLogprobs::of);
@@ -55,7 +55,7 @@ public final class ChatChoice extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public ChatAssistantMessage message() {
         return get("message", ChatAssistantMessage::of);
@@ -147,7 +147,7 @@ public final class ChatChoice extends JsonValue {
 
             Json.require(json, "message");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -55,13 +55,13 @@ public final class FileSearchServerToolFiltersWithKeyValue extends JsonValue {
         return Json.<Boolean>as(raw(), raw -> true, Json::bool);
     }
 
-    /** Creates this value from its {@code List<FileSearchServerToolFiltersWithKeyValueListItem>} form. */
-    public static FileSearchServerToolFiltersWithKeyValue ofListFileSearchServerToolFiltersWithKeyValueListItem(List<FileSearchServerToolFiltersWithKeyValueListItem> value) {
+    /** Creates this value from its {@code List<FileSearchServerToolFiltersWithKeyValueObjectListItem>} form. */
+    public static FileSearchServerToolFiltersWithKeyValue ofListFileSearchServerToolFiltersWithKeyValueObjectListItem(List<FileSearchServerToolFiltersWithKeyValueObjectListItem> value) {
         return of((Object) value);
     }
 
-    /** @return this value as {@code List<FileSearchServerToolFiltersWithKeyValueListItem>}, or {@code null} when it has another form */
-    public List<FileSearchServerToolFiltersWithKeyValueListItem> asListFileSearchServerToolFiltersWithKeyValueListItem() {
-        return Json.<List<FileSearchServerToolFiltersWithKeyValueListItem>>as(raw(), raw -> true, Json.list(FileSearchServerToolFiltersWithKeyValueListItem::of));
+    /** @return this value as {@code List<FileSearchServerToolFiltersWithKeyValueObjectListItem>}, or {@code null} when it has another form */
+    public List<FileSearchServerToolFiltersWithKeyValueObjectListItem> asListFileSearchServerToolFiltersWithKeyValueObjectListItem() {
+        return Json.<List<FileSearchServerToolFiltersWithKeyValueObjectListItem>>as(raw(), raw -> true, Json.list(FileSearchServerToolFiltersWithKeyValueObjectListItem::of));
     }
 }

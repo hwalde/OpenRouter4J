@@ -25,16 +25,16 @@ public final class ListImageModelEndpointsResponse extends OpenRouterResponse<Li
     /**
      *
      *
-     * @return JSON field {@code endpoints}, or {@code null} when absent
+     * @return JSON field {@code endpoints}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageEndpoint> endpoints() {
-        return Json.get(json, "endpoints", Json.list(ImageEndpoint::of));
+        return Json.getList(json, "endpoints", Json.list(ImageEndpoint::of));
     }
 
     /**
      * Model slug
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return Json.get(json, "id", Json::string);

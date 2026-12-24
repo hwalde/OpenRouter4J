@@ -30,7 +30,7 @@ public final class ProviderPreferences extends JsonValue {
      * - true: (default) when the primary provider (or your custom providers in "order") is unavailable, use the next best provider.
      * - false: use only the primary/custom provider, and return the upstream error if it's unavailable.
      *
-     * @return JSON field {@code allow_fallbacks}, or {@code null} when absent
+     * @return JSON field {@code allow_fallbacks}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowFallbacks() {
         return get("allow_fallbacks", Json::bool);
@@ -42,7 +42,7 @@ public final class ProviderPreferences extends JsonValue {
      *
      * - deny: use only providers which do not collect user data.
      *
-     * @return JSON field {@code data_collection}, or {@code null} when absent
+     * @return JSON field {@code data_collection}, {@code null} (a list or map: empty) when absent
      */
     public String dataCollection() {
         return get("data_collection", Json::string);
@@ -51,7 +51,7 @@ public final class ProviderPreferences extends JsonValue {
     /**
      * Whether to restrict routing to only models that allow text distillation. When true, only models where the author has allowed distillation will be used.
      *
-     * @return JSON field {@code enforce_distillable_text}, or {@code null} when absent
+     * @return JSON field {@code enforce_distillable_text}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceDistillableText() {
         return get("enforce_distillable_text", Json::bool);
@@ -60,16 +60,16 @@ public final class ProviderPreferences extends JsonValue {
     /**
      * List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.
      *
-     * @return JSON field {@code ignore}, or {@code null} when absent
+     * @return JSON field {@code ignore}, {@code null} (a list or map: empty) when absent
      */
     public List<ProviderPreferencesIgnoreItem> ignore() {
-        return get("ignore", Json.list(ProviderPreferencesIgnoreItem::of));
+        return getList("ignore", Json.list(ProviderPreferencesIgnoreItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code max_price}, or {@code null} when absent
+     * @return JSON field {@code max_price}, {@code null} (a list or map: empty) when absent
      */
     public ProviderPreferencesMaxPrice maxPrice() {
         return get("max_price", ProviderPreferencesMaxPrice::of);
@@ -78,16 +78,16 @@ public final class ProviderPreferences extends JsonValue {
     /**
      * List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.
      *
-     * @return JSON field {@code only}, or {@code null} when absent
+     * @return JSON field {@code only}, {@code null} (a list or map: empty) when absent
      */
     public List<ProviderPreferencesOnlyItem> only() {
-        return get("only", Json.list(ProviderPreferencesOnlyItem::of));
+        return getList("only", Json.list(ProviderPreferencesOnlyItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code options}, or {@code null} when absent
+     * @return JSON field {@code options}, {@code null} (a list or map: empty) when absent
      */
     public ProviderOptions options() {
         return get("options", ProviderOptions::of);
@@ -96,16 +96,16 @@ public final class ProviderPreferences extends JsonValue {
     /**
      * An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.
      *
-     * @return JSON field {@code order}, or {@code null} when absent
+     * @return JSON field {@code order}, {@code null} (a list or map: empty) when absent
      */
     public List<ProviderPreferencesOrderItem> order() {
-        return get("order", Json.list(ProviderPreferencesOrderItem::of));
+        return getList("order", Json.list(ProviderPreferencesOrderItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code preferred_max_latency}, or {@code null} when absent
+     * @return JSON field {@code preferred_max_latency}, {@code null} (a list or map: empty) when absent
      */
     public PreferredMaxLatency preferredMaxLatency() {
         return get("preferred_max_latency", PreferredMaxLatency::of);
@@ -114,7 +114,7 @@ public final class ProviderPreferences extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code preferred_min_throughput}, or {@code null} when absent
+     * @return JSON field {@code preferred_min_throughput}, {@code null} (a list or map: empty) when absent
      */
     public PreferredMinThroughput preferredMinThroughput() {
         return get("preferred_min_throughput", PreferredMinThroughput::of);
@@ -123,16 +123,16 @@ public final class ProviderPreferences extends JsonValue {
     /**
      * A list of quantization levels to filter the provider by.
      *
-     * @return JSON field {@code quantizations}, or {@code null} when absent
+     * @return JSON field {@code quantizations}, {@code null} (a list or map: empty) when absent
      */
     public List<Quantization> quantizations() {
-        return get("quantizations", Json.list(Quantization::of));
+        return getList("quantizations", Json.list(Quantization::of));
     }
 
     /**
      * Whether to filter providers to only those that support the parameters you've provided. If this setting is omitted or set to false, then providers will receive only the parameters they support, and ignore the rest.
      *
-     * @return JSON field {@code require_parameters}, or {@code null} when absent
+     * @return JSON field {@code require_parameters}, {@code null} (a list or map: empty) when absent
      */
     public Boolean requireParameters() {
         return get("require_parameters", Json::bool);
@@ -141,7 +141,7 @@ public final class ProviderPreferences extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sort}, or {@code null} when absent
+     * @return JSON field {@code sort}, {@code null} (a list or map: empty) when absent
      */
     public ProviderPreferencesSort sort() {
         return get("sort", ProviderPreferencesSort::of);
@@ -150,7 +150,7 @@ public final class ProviderPreferences extends JsonValue {
     /**
      * Whether to restrict routing to TEE endpoints, where the request is encrypted to a key held inside the provider enclave. When true, only TEE endpoints will be used.
      *
-     * @return JSON field {@code tee}, or {@code null} when absent
+     * @return JSON field {@code tee}, {@code null} (a list or map: empty) when absent
      */
     public Boolean tee() {
         return get("tee", Json::bool);
@@ -159,7 +159,7 @@ public final class ProviderPreferences extends JsonValue {
     /**
      * Whether to restrict routing to only ZDR (Zero Data Retention) endpoints. When true, only endpoints that do not retain prompts will be used.
      *
-     * @return JSON field {@code zdr}, or {@code null} when absent
+     * @return JSON field {@code zdr}, {@code null} (a list or map: empty) when absent
      */
     public Boolean zdr() {
         return get("zdr", Json::bool);
@@ -250,6 +250,24 @@ public final class ProviderPreferences extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
+        public Builder addIgnore(ProviderPreferencesIgnoreItem value) {
+            Json.add(json, "ignore", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
+        public Builder addIgnore(ProviderName value) {
+            Json.add(json, "ignore", ProviderPreferencesIgnoreItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
+        public Builder addIgnore(String value) {
+            Json.add(json, "ignore", ProviderPreferencesIgnoreItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code ignore}. */
         public Builder ignoreNull() {
             json.put("ignore", JSONObject.NULL);
@@ -286,6 +304,24 @@ public final class ProviderPreferences extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(ProviderPreferencesOnlyItem value) {
+            Json.add(json, "only", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(ProviderName value) {
+            Json.add(json, "only", ProviderPreferencesOnlyItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(String value) {
+            Json.add(json, "only", ProviderPreferencesOnlyItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code only}. */
         public Builder onlyNull() {
             json.put("only", JSONObject.NULL);
@@ -319,6 +355,24 @@ public final class ProviderPreferences extends JsonValue {
         /** Sets {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
         public Builder order(String... values) {
             Json.put(json, "order", java.util.Arrays.stream(values).map(ProviderPreferencesOrderItem::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
+        public Builder addOrder(ProviderPreferencesOrderItem value) {
+            Json.add(json, "order", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
+        public Builder addOrder(ProviderName value) {
+            Json.add(json, "order", ProviderPreferencesOrderItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
+        public Builder addOrder(String value) {
+            Json.add(json, "order", ProviderPreferencesOrderItem.of(value));
             return this;
         }
 
@@ -403,6 +457,18 @@ public final class ProviderPreferences extends JsonValue {
         /** Sets {@code quantizations}. A list of quantization levels to filter the provider by. */
         public Builder quantizations(String... values) {
             Json.put(json, "quantizations", java.util.Arrays.stream(values).map(Quantization::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code quantizations}. A list of quantization levels to filter the provider by. */
+        public Builder addQuantization(Quantization value) {
+            Json.add(json, "quantizations", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code quantizations}. A list of quantization levels to filter the provider by. */
+        public Builder addQuantization(String value) {
+            Json.add(json, "quantizations", Quantization.of(value));
             return this;
         }
 
@@ -498,7 +564,7 @@ public final class ProviderPreferences extends JsonValue {
 
         public ProviderPreferences build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ChatNamedToolChoiceFunction extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "name") && raw != null;
     }
 
     /**
      * Function name to call
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -62,7 +62,7 @@ public final class ChatNamedToolChoiceFunction extends JsonValue {
 
             Json.require(json, "name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

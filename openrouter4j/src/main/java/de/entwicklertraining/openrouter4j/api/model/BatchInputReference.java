@@ -22,13 +22,13 @@ public final class BatchInputReference extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "uri") && raw != null;
     }
 
     /**
      * URI of the batch input: a Cloud Storage file in the form `gs://bucket/object`, or a BigQuery table in the form `bq://project.dataset.table`. The input stays in your project and must already be in the provider batch input format.
      *
-     * @return JSON field {@code uri}, or {@code null} when absent
+     * @return JSON field {@code uri}, {@code null} (a list or map: empty) when absent
      */
     public String uri() {
         return get("uri", Json::string);
@@ -62,7 +62,7 @@ public final class BatchInputReference extends JsonValue {
 
             Json.require(json, "uri");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

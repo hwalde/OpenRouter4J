@@ -22,13 +22,13 @@ public final class PrivateProvider extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "base_url") && Json.has(raw, "created_at") && Json.has(raw, "display_name") && Json.has(raw, "name") && Json.has(raw, "slug") && raw != null;
     }
 
     /**
      * HTTPS base URL of an OpenAI-compatible API, used by private endpoints under this provider that set no URL of their own. Without it, each endpoint must set its own. Private, internal, metadata and OpenRouter hosts are rejected.
      *
-     * @return JSON field {@code base_url}, or {@code null} when absent
+     * @return JSON field {@code base_url}, {@code null} (a list or map: empty) when absent
      */
     public String baseUrl() {
         return get("base_url", Json::string);
@@ -37,7 +37,7 @@ public final class PrivateProvider extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -46,7 +46,7 @@ public final class PrivateProvider extends JsonValue {
     /**
      * Human-readable provider name shown in the UI.
      *
-     * @return JSON field {@code display_name}, or {@code null} when absent
+     * @return JSON field {@code display_name}, {@code null} (a list or map: empty) when absent
      */
     public String displayName() {
         return get("display_name", Json::string);
@@ -55,7 +55,7 @@ public final class PrivateProvider extends JsonValue {
     /**
      * Provider name, shown in your activity, logs and Broadcast output.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -64,7 +64,7 @@ public final class PrivateProvider extends JsonValue {
     /**
      * The slug you chose, unique within your account. Use it as `provider_slug` when creating private endpoints and BYOK keys, and in `provider.order`, `only` and `ignore`.
      *
-     * @return JSON field {@code slug}, or {@code null} when absent
+     * @return JSON field {@code slug}, {@code null} (a list or map: empty) when absent
      */
     public String slug() {
         return get("slug", Json::string);
@@ -136,7 +136,7 @@ public final class PrivateProvider extends JsonValue {
 
             Json.require(json, "slug");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

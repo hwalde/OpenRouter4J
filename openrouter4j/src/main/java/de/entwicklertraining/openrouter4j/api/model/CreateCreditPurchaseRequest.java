@@ -22,13 +22,13 @@ public final class CreateCreditPurchaseRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "credit_amount_usd") && raw != null;
     }
 
     /**
      * Credits to buy, in USD with at most two decimals. The platform fee is added on top and shown in the challenge and the receipt.
      *
-     * @return JSON field {@code credit_amount_usd}, or {@code null} when absent
+     * @return JSON field {@code credit_amount_usd}, {@code null} (a list or map: empty) when absent
      */
     public String creditAmountUsd() {
         return get("credit_amount_usd", Json::string);
@@ -62,7 +62,7 @@ public final class CreateCreditPurchaseRequest extends JsonValue {
 
             Json.require(json, "credit_amount_usd");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

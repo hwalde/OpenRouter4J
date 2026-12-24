@@ -22,13 +22,13 @@ public final class ModelsListResponseLinks extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "next") && raw != null;
     }
 
     /**
      * URL for the next page of results, or null if this is the last page
      *
-     * @return JSON field {@code next}, or {@code null} when absent
+     * @return JSON field {@code next}, {@code null} (a list or map: empty) when absent
      */
     public String next() {
         return get("next", Json::string);
@@ -68,7 +68,7 @@ public final class ModelsListResponseLinks extends JsonValue {
 
             Json.require(json, "next");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

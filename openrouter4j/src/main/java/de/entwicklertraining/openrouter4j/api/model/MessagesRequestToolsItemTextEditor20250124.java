@@ -28,7 +28,7 @@ public final class MessagesRequestToolsItemTextEditor20250124 extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheControlDirective cacheControl() {
         return get("cache_control", AnthropicCacheControlDirective::of);
@@ -37,7 +37,7 @@ public final class MessagesRequestToolsItemTextEditor20250124 extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -46,7 +46,7 @@ public final class MessagesRequestToolsItemTextEditor20250124 extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -102,7 +102,7 @@ public final class MessagesRequestToolsItemTextEditor20250124 extends JsonValue 
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,22 +22,22 @@ public final class ChatTokenLogprobTopLogprobsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "bytes") && Json.has(raw, "logprob") && Json.has(raw, "token") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code bytes}, or {@code null} when absent
+     * @return JSON field {@code bytes}, {@code null} (a list or map: empty) when absent
      */
     public List<Long> bytes() {
-        return get("bytes", Json.list(Json::integer));
+        return getList("bytes", Json.list(Json::integer));
     }
 
     /**
      *
      *
-     * @return JSON field {@code logprob}, or {@code null} when absent
+     * @return JSON field {@code logprob}, {@code null} (a list or map: empty) when absent
      */
     public Double logprob() {
         return get("logprob", Json::number);
@@ -46,7 +46,7 @@ public final class ChatTokenLogprobTopLogprobsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code token}, or {@code null} when absent
+     * @return JSON field {@code token}, {@code null} (a list or map: empty) when absent
      */
     public String token() {
         return get("token", Json::string);
@@ -73,6 +73,12 @@ public final class ChatTokenLogprobTopLogprobsItem extends JsonValue {
         /** Sets {@code bytes}.  */
         public Builder bytes(Long... values) {
             Json.put(json, "bytes", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code bytes}.  */
+        public Builder addByte(Long value) {
+            Json.add(json, "bytes", value);
             return this;
         }
 
@@ -114,7 +120,7 @@ public final class ChatTokenLogprobTopLogprobsItem extends JsonValue {
 
             Json.require(json, "token");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

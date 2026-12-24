@@ -22,13 +22,13 @@ public final class ArmorRule extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "id") && Json.has(raw, "instructions") && raw != null;
     }
 
     /**
      * Stable id, unique within its source; reported as the deciding rule when it fires.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -37,7 +37,7 @@ public final class ArmorRule extends JsonValue {
     /**
      * What the rule matches, written for the classifier.
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public String instructions() {
         return get("instructions", Json::string);
@@ -46,7 +46,7 @@ public final class ArmorRule extends JsonValue {
     /**
      * Display name shown in verdict explanations; defaults to the id.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -55,7 +55,7 @@ public final class ArmorRule extends JsonValue {
     /**
      * Probability at or above which the rule counts as matched. Defaults to 0.6 for hard-deny and soft-deny rules and 0.7 for allow rules (an exception needs stronger evidence to clear a matched soft deny).
      *
-     * @return JSON field {@code threshold}, or {@code null} when absent
+     * @return JSON field {@code threshold}, {@code null} (a list or map: empty) when absent
      */
     public Double threshold() {
         return get("threshold", Json::number);
@@ -115,7 +115,7 @@ public final class ArmorRule extends JsonValue {
 
             Json.require(json, "instructions");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

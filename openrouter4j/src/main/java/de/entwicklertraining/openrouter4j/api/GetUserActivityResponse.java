@@ -25,9 +25,9 @@ public final class GetUserActivityResponse extends OpenRouterResponse<GetUserAct
     /**
      * List of activity items
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ActivityItem> data() {
-        return Json.get(json, "data", Json.list(ActivityItem::of));
+        return Json.getList(json, "data", Json.list(ActivityItem::of));
     }
 }

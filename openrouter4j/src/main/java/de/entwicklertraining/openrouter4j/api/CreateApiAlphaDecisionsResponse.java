@@ -25,25 +25,25 @@ public final class CreateApiAlphaDecisionsResponse extends OpenRouterResponse<Cr
     /**
      * Sources for the request as a whole, when the provider returns them. Not attributed to individual answers.
      *
-     * @return JSON field {@code annotations}, or {@code null} when absent
+     * @return JSON field {@code annotations}, {@code null} (a list or map: empty) when absent
      */
     public List<DecisionsUrlCitationAnnotation> annotations() {
-        return Json.get(json, "annotations", Json.list(DecisionsUrlCitationAnnotation::of));
+        return Json.getList(json, "annotations", Json.list(DecisionsUrlCitationAnnotation::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code answers}, or {@code null} when absent
+     * @return JSON field {@code answers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, DecisionsResponseAnswersValue> answers() {
-        return Json.get(json, "answers", Json.map(DecisionsResponseAnswersValue::of));
+        return Json.getMap(json, "answers", Json.map(DecisionsResponseAnswersValue::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return Json.get(json, "id", Json::string);
@@ -52,7 +52,7 @@ public final class CreateApiAlphaDecisionsResponse extends OpenRouterResponse<Cr
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return Json.get(json, "model", Json::string);
@@ -61,7 +61,7 @@ public final class CreateApiAlphaDecisionsResponse extends OpenRouterResponse<Cr
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public String provider() {
         return Json.get(json, "provider", Json::string);
@@ -70,7 +70,7 @@ public final class CreateApiAlphaDecisionsResponse extends OpenRouterResponse<Cr
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsResponseUsage usage() {
         return Json.get(json, "usage", DecisionsResponseUsage::of);

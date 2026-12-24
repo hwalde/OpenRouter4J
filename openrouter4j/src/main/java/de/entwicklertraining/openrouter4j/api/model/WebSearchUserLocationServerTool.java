@@ -28,7 +28,7 @@ public final class WebSearchUserLocationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code city}, or {@code null} when absent
+     * @return JSON field {@code city}, {@code null} (a list or map: empty) when absent
      */
     public String city() {
         return get("city", Json::string);
@@ -37,7 +37,7 @@ public final class WebSearchUserLocationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code country}, or {@code null} when absent
+     * @return JSON field {@code country}, {@code null} (a list or map: empty) when absent
      */
     public String country() {
         return get("country", Json::string);
@@ -46,7 +46,7 @@ public final class WebSearchUserLocationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code region}, or {@code null} when absent
+     * @return JSON field {@code region}, {@code null} (a list or map: empty) when absent
      */
     public String region() {
         return get("region", Json::string);
@@ -55,7 +55,7 @@ public final class WebSearchUserLocationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code timezone}, or {@code null} when absent
+     * @return JSON field {@code timezone}, {@code null} (a list or map: empty) when absent
      */
     public String timezone() {
         return get("timezone", Json::string);
@@ -64,7 +64,7 @@ public final class WebSearchUserLocationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -144,7 +144,7 @@ public final class WebSearchUserLocationServerTool extends JsonValue {
 
         public WebSearchUserLocationServerTool build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

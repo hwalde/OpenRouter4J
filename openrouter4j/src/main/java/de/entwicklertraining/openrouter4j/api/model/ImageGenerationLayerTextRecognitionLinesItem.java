@@ -22,13 +22,13 @@ public final class ImageGenerationLayerTextRecognitionLinesItem extends JsonValu
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "runs") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code bounding_box}, or {@code null} when absent
+     * @return JSON field {@code bounding_box}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationLayerBoundingBox boundingBox() {
         return get("bounding_box", ImageGenerationLayerBoundingBox::of);
@@ -37,10 +37,10 @@ public final class ImageGenerationLayerTextRecognitionLinesItem extends JsonValu
     /**
      *
      *
-     * @return JSON field {@code runs}, or {@code null} when absent
+     * @return JSON field {@code runs}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageGenerationLayerTextRun> runs() {
-        return get("runs", Json.list(ImageGenerationLayerTextRun::of));
+        return getList("runs", Json.list(ImageGenerationLayerTextRun::of));
     }
 
     public static Builder builder() {
@@ -79,6 +79,18 @@ public final class ImageGenerationLayerTextRecognitionLinesItem extends JsonValu
             return this;
         }
 
+        /** Adds one entry to {@code runs}.  */
+        public Builder addRun(ImageGenerationLayerTextRun value) {
+            Json.add(json, "runs", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code runs}.  */
+        public Builder addRun(UnaryOperator<ImageGenerationLayerTextRun.Builder> spec) {
+            Json.add(json, "runs", spec.apply(ImageGenerationLayerTextRun.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -89,7 +101,7 @@ public final class ImageGenerationLayerTextRecognitionLinesItem extends JsonValu
 
             Json.require(json, "runs");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

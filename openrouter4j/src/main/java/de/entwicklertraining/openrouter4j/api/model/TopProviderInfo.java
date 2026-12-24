@@ -22,13 +22,13 @@ public final class TopProviderInfo extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "is_moderated") && raw != null;
     }
 
     /**
      * Context length from the top provider
      *
-     * @return JSON field {@code context_length}, or {@code null} when absent
+     * @return JSON field {@code context_length}, {@code null} (a list or map: empty) when absent
      */
     public Long contextLength() {
         return get("context_length", Json::integer);
@@ -37,7 +37,7 @@ public final class TopProviderInfo extends JsonValue {
     /**
      * Whether the top provider moderates content
      *
-     * @return JSON field {@code is_moderated}, or {@code null} when absent
+     * @return JSON field {@code is_moderated}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isModerated() {
         return get("is_moderated", Json::bool);
@@ -46,7 +46,7 @@ public final class TopProviderInfo extends JsonValue {
     /**
      * Maximum completion tokens from the top provider. Input and output tokens share the context window, so the effective maximum output for a request is further limited by the context remaining after input tokens.
      *
-     * @return JSON field {@code max_completion_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_completion_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxCompletionTokens() {
         return get("max_completion_tokens", Json::integer);
@@ -122,7 +122,7 @@ public final class TopProviderInfo extends JsonValue {
 
             Json.require(json, "is_moderated");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

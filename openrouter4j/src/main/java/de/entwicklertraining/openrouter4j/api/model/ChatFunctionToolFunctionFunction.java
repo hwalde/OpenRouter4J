@@ -22,13 +22,13 @@ public final class ChatFunctionToolFunctionFunction extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "name") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code defer_loading}, or {@code null} when absent
+     * @return JSON field {@code defer_loading}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deferLoading() {
         return get("defer_loading", Json::bool);
@@ -37,7 +37,7 @@ public final class ChatFunctionToolFunctionFunction extends JsonValue {
     /**
      * Function description for the model
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -46,7 +46,7 @@ public final class ChatFunctionToolFunctionFunction extends JsonValue {
     /**
      * Function name (a-z, A-Z, 0-9, underscores, dashes, max 64 chars)
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -55,16 +55,16 @@ public final class ChatFunctionToolFunctionFunction extends JsonValue {
     /**
      * Function parameters as JSON Schema object
      *
-     * @return JSON field {@code parameters}, or {@code null} when absent
+     * @return JSON field {@code parameters}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> parameters() {
-        return get("parameters", Json.map(Json::any));
+        return getMap("parameters", Json.map(Json::any));
     }
 
     /**
      * Enable strict schema adherence
      *
-     * @return JSON field {@code strict}, or {@code null} when absent
+     * @return JSON field {@code strict}, {@code null} (a list or map: empty) when absent
      */
     public Boolean strict() {
         return get("strict", Json::bool);
@@ -118,6 +118,12 @@ public final class ChatFunctionToolFunctionFunction extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code parameters}. Function parameters as JSON Schema object */
+        public Builder addParameter(String key, Object value) {
+            Json.entry(json, "parameters", key, value);
+            return this;
+        }
+
         /** Sets {@code strict}. Enable strict schema adherence */
         public Builder strict(Boolean value) {
             Json.put(json, "strict", value);
@@ -146,7 +152,7 @@ public final class ChatFunctionToolFunctionFunction extends JsonValue {
 
             Json.require(json, "name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

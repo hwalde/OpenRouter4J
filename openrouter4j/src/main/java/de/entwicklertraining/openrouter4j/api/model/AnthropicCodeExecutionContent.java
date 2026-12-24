@@ -54,4 +54,9 @@ public final class AnthropicCodeExecutionContent extends JsonValue {
     public AnthropicEncryptedCodeExecutionResult asAnthropicEncryptedCodeExecutionResult() {
         return Json.<AnthropicEncryptedCodeExecutionResult>as(raw(), AnthropicEncryptedCodeExecutionResult::matches, AnthropicEncryptedCodeExecutionResult::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

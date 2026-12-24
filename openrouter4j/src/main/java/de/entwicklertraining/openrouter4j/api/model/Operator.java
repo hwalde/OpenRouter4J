@@ -22,13 +22,13 @@ public final class Operator extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.is(raw, "value_type", "scalar", "array") && raw != null;
     }
 
     /**
      * Operator identifier used in filter definitions
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -37,7 +37,7 @@ public final class Operator extends JsonValue {
     /**
      * Whether the operator expects a single value or an array
      *
-     * @return JSON field {@code value_type}, or {@code null} when absent
+     * @return JSON field {@code value_type}, {@code null} (a list or map: empty) when absent
      */
     public String valueType() {
         return get("value_type", Json::string);
@@ -79,7 +79,7 @@ public final class Operator extends JsonValue {
 
             Json.require(json, "value_type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ImageGenerationResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created") && Json.has(raw, "data") && raw != null;
     }
 
     /**
      * Unix timestamp (seconds) when the image was generated
      *
-     * @return JSON field {@code created}, or {@code null} when absent
+     * @return JSON field {@code created}, {@code null} (a list or map: empty) when absent
      */
     public Long created() {
         return get("created", Json::integer);
@@ -37,16 +37,16 @@ public final class ImageGenerationResponse extends JsonValue {
     /**
      * Generated images
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageGenerationResponseDataItem> data() {
-        return get("data", Json.list(ImageGenerationResponseDataItem::of));
+        return getList("data", Json.list(ImageGenerationResponseDataItem::of));
     }
 
     /**
      * Unix timestamp (seconds) of the earliest expiry among the `url`s in `data`; treat every URL as expired after it. Present only when URLs were issued.
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public Long expiresAt() {
         return get("expires_at", Json::integer);
@@ -55,7 +55,7 @@ public final class ImageGenerationResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationUsage usage() {
         return get("usage", ImageGenerationUsage::of);
@@ -97,6 +97,18 @@ public final class ImageGenerationResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}. Generated images */
+        public Builder addData(ImageGenerationResponseDataItem value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. Generated images */
+        public Builder addData(UnaryOperator<ImageGenerationResponseDataItem.Builder> spec) {
+            Json.add(json, "data", spec.apply(ImageGenerationResponseDataItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code expires_at}. Unix timestamp (seconds) of the earliest expiry among the `url`s in `data`; treat every URL as expired after it. Present only when URLs were issued. */
         public Builder expiresAt(Long value) {
             Json.put(json, "expires_at", value);
@@ -133,7 +145,7 @@ public final class ImageGenerationResponse extends JsonValue {
 
             Json.require(json, "data");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

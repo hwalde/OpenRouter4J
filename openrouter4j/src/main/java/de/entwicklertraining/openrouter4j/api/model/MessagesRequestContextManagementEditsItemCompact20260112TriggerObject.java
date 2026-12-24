@@ -28,7 +28,7 @@ public final class MessagesRequestContextManagementEditsItemCompact20260112Trigg
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -37,7 +37,7 @@ public final class MessagesRequestContextManagementEditsItemCompact20260112Trigg
     /**
      *
      *
-     * @return JSON field {@code value}, or {@code null} when absent
+     * @return JSON field {@code value}, {@code null} (a list or map: empty) when absent
      */
     public Long value() {
         return get("value", Json::integer);
@@ -86,7 +86,7 @@ public final class MessagesRequestContextManagementEditsItemCompact20260112Trigg
 
             Json.require(json, "value");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

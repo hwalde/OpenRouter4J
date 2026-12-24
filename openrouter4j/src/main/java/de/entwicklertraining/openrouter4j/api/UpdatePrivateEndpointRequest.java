@@ -95,6 +95,18 @@ public final class UpdatePrivateEndpointRequest extends OpenRouterRequest<Update
             return this;
         }
 
+        /** Adds one entry to {@code declared_parameters}. Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. `tool_choice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it. */
+        public Builder addDeclaredParameter(PrivateEndpointDeclaredParameter value) {
+            Json.add(json, "declared_parameters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code declared_parameters}. Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. `tool_choice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it. */
+        public Builder addDeclaredParameter(String value) {
+            Json.add(json, "declared_parameters", PrivateEndpointDeclaredParameter.of(value));
+            return this;
+        }
+
         /** Sets {@code declared_region}. Attest where this deployment processes data. */
         public Builder declaredRegion(String value) {
             Json.put(json, "declared_region", value);

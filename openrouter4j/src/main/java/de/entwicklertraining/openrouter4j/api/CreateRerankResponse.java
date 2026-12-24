@@ -25,7 +25,7 @@ public final class CreateRerankResponse extends OpenRouterResponse<CreateRerankR
     /**
      * Unique identifier for the rerank response (ORID format)
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return Json.get(json, "id", Json::string);
@@ -34,7 +34,7 @@ public final class CreateRerankResponse extends OpenRouterResponse<CreateRerankR
     /**
      * The model used for reranking
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return Json.get(json, "model", Json::string);
@@ -43,7 +43,7 @@ public final class CreateRerankResponse extends OpenRouterResponse<CreateRerankR
     /**
      * The provider that served the rerank request
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public String provider() {
         return Json.get(json, "provider", Json::string);
@@ -52,16 +52,16 @@ public final class CreateRerankResponse extends OpenRouterResponse<CreateRerankR
     /**
      * List of rerank results sorted by relevance
      *
-     * @return JSON field {@code results}, or {@code null} when absent
+     * @return JSON field {@code results}, {@code null} (a list or map: empty) when absent
      */
     public List<CreateRerankResultResultsItem> results() {
-        return Json.get(json, "results", Json.list(CreateRerankResultResultsItem::of));
+        return Json.getList(json, "results", Json.list(CreateRerankResultResultsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public CreateRerankResultUsage usage() {
         return Json.get(json, "usage", CreateRerankResultUsage::of);

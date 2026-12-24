@@ -143,6 +143,12 @@ public final class UpdateWorkspaceRequest extends OpenRouterRequest<UpdateWorksp
             return this;
         }
 
+        /** Adds one entry to {@code disabled_server_tools}. OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list. */
+        public Builder addDisabledServerTool(String value) {
+            Json.add(json, "disabled_server_tools", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code disabled_server_tools}. */
         public Builder disabledServerToolsNull() {
             json.put("disabled_server_tools", JSONObject.NULL);
@@ -158,6 +164,12 @@ public final class UpdateWorkspaceRequest extends OpenRouterRequest<UpdateWorksp
         /** Sets {@code io_logging_api_key_ids}. Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the stored one returns 403. Change it in the OpenRouter dashboard. */
         public Builder ioLoggingApiKeyIds(Long... values) {
             Json.put(json, "io_logging_api_key_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code io_logging_api_key_ids}. Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the stored one returns 403. Change it in the OpenRouter dashboard. */
+        public Builder addIoLoggingApiKeyId(Long value) {
+            Json.add(json, "io_logging_api_key_ids", value);
             return this;
         }
 

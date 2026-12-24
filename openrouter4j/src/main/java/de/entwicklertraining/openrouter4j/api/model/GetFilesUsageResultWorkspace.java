@@ -22,13 +22,13 @@ public final class GetFilesUsageResultWorkspace extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "file_bytes") && Json.has(raw, "session_bytes") && Json.has(raw, "workspace_id") && raw != null;
     }
 
     /**
      * Bytes held by uploaded and generated files.
      *
-     * @return JSON field {@code file_bytes}, or {@code null} when absent
+     * @return JSON field {@code file_bytes}, {@code null} (a list or map: empty) when absent
      */
     public Long fileBytes() {
         return get("file_bytes", Json::integer);
@@ -37,7 +37,7 @@ public final class GetFilesUsageResultWorkspace extends JsonValue {
     /**
      * Bytes held by sandbox session storage.
      *
-     * @return JSON field {@code session_bytes}, or {@code null} when absent
+     * @return JSON field {@code session_bytes}, {@code null} (a list or map: empty) when absent
      */
     public Long sessionBytes() {
         return get("session_bytes", Json::integer);
@@ -46,7 +46,7 @@ public final class GetFilesUsageResultWorkspace extends JsonValue {
     /**
      * Workspace the bytes belong to.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -108,7 +108,7 @@ public final class GetFilesUsageResultWorkspace extends JsonValue {
 
             Json.require(json, "workspace_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

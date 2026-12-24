@@ -22,22 +22,22 @@ public final class OutputToolSearchServerToolItemMatchesItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "definition") && Json.has(raw, "schema_digest") && Json.has(raw, "tool_id") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code definition}, or {@code null} when absent
+     * @return JSON field {@code definition}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> definition() {
-        return get("definition", Json.map(Json::any));
+        return getMap("definition", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code schema_digest}, or {@code null} when absent
+     * @return JSON field {@code schema_digest}, {@code null} (a list or map: empty) when absent
      */
     public String schemaDigest() {
         return get("schema_digest", Json::string);
@@ -46,7 +46,7 @@ public final class OutputToolSearchServerToolItemMatchesItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tool_id}, or {@code null} when absent
+     * @return JSON field {@code tool_id}, {@code null} (a list or map: empty) when absent
      */
     public String toolId() {
         return get("tool_id", Json::string);
@@ -76,6 +76,12 @@ public final class OutputToolSearchServerToolItemMatchesItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code definition}.  */
+        public Builder addDefinition(String key, Object value) {
+            Json.entry(json, "definition", key, value);
+            return this;
+        }
+
         /** Sets {@code schema_digest}.  */
         public Builder schemaDigest(String value) {
             Json.put(json, "schema_digest", value);
@@ -102,7 +108,7 @@ public final class OutputToolSearchServerToolItemMatchesItem extends JsonValue {
 
             Json.require(json, "tool_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

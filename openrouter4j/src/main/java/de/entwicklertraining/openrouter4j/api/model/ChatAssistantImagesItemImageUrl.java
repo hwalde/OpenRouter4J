@@ -22,13 +22,13 @@ public final class ChatAssistantImagesItemImageUrl extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "url") && raw != null;
     }
 
     /**
      * URL or base64-encoded data of the generated image
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -62,7 +62,7 @@ public final class ChatAssistantImagesItemImageUrl extends JsonValue {
 
             Json.require(json, "url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

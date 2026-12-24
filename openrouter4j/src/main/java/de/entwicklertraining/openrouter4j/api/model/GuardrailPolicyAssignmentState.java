@@ -22,13 +22,13 @@ public final class GuardrailPolicyAssignmentState extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "opted_out") && Json.has(raw, "policy_ids") && Json.has(raw, "workspace_default_policy_ids") && raw != null;
     }
 
     /**
      * Whether the subject is opted out of the workspace default
      *
-     * @return JSON field {@code opted_out}, or {@code null} when absent
+     * @return JSON field {@code opted_out}, {@code null} (a list or map: empty) when absent
      */
     public Boolean optedOut() {
         return get("opted_out", Json::bool);
@@ -37,19 +37,19 @@ public final class GuardrailPolicyAssignmentState extends JsonValue {
     /**
      * Policies of this type assigned directly to the subject
      *
-     * @return JSON field {@code policy_ids}, or {@code null} when absent
+     * @return JSON field {@code policy_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> policyIds() {
-        return get("policy_ids", Json.list(Json::string));
+        return getList("policy_ids", Json.list(Json::string));
     }
 
     /**
      * Workspace default policies of this type the subject inherits
      *
-     * @return JSON field {@code workspace_default_policy_ids}, or {@code null} when absent
+     * @return JSON field {@code workspace_default_policy_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> workspaceDefaultPolicyIds() {
-        return get("workspace_default_policy_ids", Json.list(Json::string));
+        return getList("workspace_default_policy_ids", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -88,6 +88,12 @@ public final class GuardrailPolicyAssignmentState extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code policy_ids}. Policies of this type assigned directly to the subject */
+        public Builder addPolicyId(String value) {
+            Json.add(json, "policy_ids", value);
+            return this;
+        }
+
         /** Sets {@code workspace_default_policy_ids}. Workspace default policies of this type the subject inherits */
         public Builder workspaceDefaultPolicyIds(List<String> value) {
             Json.put(json, "workspace_default_policy_ids", value);
@@ -97,6 +103,12 @@ public final class GuardrailPolicyAssignmentState extends JsonValue {
         /** Sets {@code workspace_default_policy_ids}. Workspace default policies of this type the subject inherits */
         public Builder workspaceDefaultPolicyIds(String... values) {
             Json.put(json, "workspace_default_policy_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code workspace_default_policy_ids}. Workspace default policies of this type the subject inherits */
+        public Builder addWorkspaceDefaultPolicyId(String value) {
+            Json.add(json, "workspace_default_policy_ids", value);
             return this;
         }
 
@@ -114,7 +126,7 @@ public final class GuardrailPolicyAssignmentState extends JsonValue {
 
             Json.require(json, "workspace_default_policy_ids");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

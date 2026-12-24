@@ -75,6 +75,18 @@ public final class CreateSystemoneRequest extends OpenRouterRequest<CreateSystem
             return this;
         }
 
+        /** Adds one entry to {@code assets}. Images keyed by reference string, as in TypeSafe's API. Write a reference wherever the image belongs in `state`, `instructions`, or `criteria`; every asset must be referenced at least once, or the request fails with `400` naming the unused key. TypeSafe Jev endpoints receive `assets` as written and read a reference as a whole string value or inside longer text. Every other provider has each whole-string reference resolved to an `image_url` part before the request is sent, so it is accepted only where that provider reads `image_url` parts (top-level `state` items), and a reference inside longer text fails with `400`. `image_url` parts and `assets` can be mixed in one request. */
+        public Builder addAsset(String key, DecisionsImageAsset value) {
+            Json.entry(json, "assets", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code assets}. Images keyed by reference string, as in TypeSafe's API. Write a reference wherever the image belongs in `state`, `instructions`, or `criteria`; every asset must be referenced at least once, or the request fails with `400` naming the unused key. TypeSafe Jev endpoints receive `assets` as written and read a reference as a whole string value or inside longer text. Every other provider has each whole-string reference resolved to an `image_url` part before the request is sent, so it is accepted only where that provider reads `image_url` parts (top-level `state` items), and a reference inside longer text fails with `400`. `image_url` parts and `assets` can be mixed in one request. */
+        public Builder addAsset(String key, UnaryOperator<DecisionsImageAsset.Builder> spec) {
+            Json.entry(json, "assets", key, spec.apply(DecisionsImageAsset.builder()).build());
+            return this;
+        }
+
         /** Sets {@code model}.  */
         public Builder model(String value) {
             Json.put(json, "model", value);
@@ -102,6 +114,42 @@ public final class CreateSystemoneRequest extends OpenRouterRequest<CreateSystem
         /** Sets {@code questions}.  */
         public Builder questions(Map<String, DecisionsRequestQuestionsValue> value) {
             Json.put(json, "questions", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}.  */
+        public Builder addQuestion(String key, DecisionsRequestQuestionsValue value) {
+            Json.entry(json, "questions", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}.  */
+        public Builder addQuestion(String key, DecisionsNoulQuestion value) {
+            Json.entry(json, "questions", key, DecisionsRequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}.  */
+        public Builder addQuestion(String key, DecisionsChoiceQuestion value) {
+            Json.entry(json, "questions", key, DecisionsRequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}.  */
+        public Builder addQuestion(String key, DecisionsScoreQuestion value) {
+            Json.entry(json, "questions", key, DecisionsRequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}.  */
+        public Builder addQuestion(String key, DecisionsBoxQuestion value) {
+            Json.entry(json, "questions", key, DecisionsRequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}.  */
+        public Builder addQuestion(String key, DecisionsMultiChoiceQuestion value) {
+            Json.entry(json, "questions", key, DecisionsRequestQuestionsValue.of(value));
             return this;
         }
 

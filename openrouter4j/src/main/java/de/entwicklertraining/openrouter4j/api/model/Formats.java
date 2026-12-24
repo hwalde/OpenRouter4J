@@ -54,4 +54,9 @@ public final class Formats extends JsonValue {
     public FormatJsonSchemaConfig asFormatJsonSchemaConfig() {
         return Json.<FormatJsonSchemaConfig>as(raw(), FormatJsonSchemaConfig::matches, FormatJsonSchemaConfig::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

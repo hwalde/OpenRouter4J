@@ -22,22 +22,22 @@ public final class CreateRerankBody extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "documents") && Json.has(raw, "model") && Json.has(raw, "query") && raw != null;
     }
 
     /**
      * The list of documents to rerank. Documents may be plain strings, or structured objects with `text` and/or `image` for multimodal models.
      *
-     * @return JSON field {@code documents}, or {@code null} when absent
+     * @return JSON field {@code documents}, {@code null} (a list or map: empty) when absent
      */
     public List<CreateRerankBodyDocumentsItem> documents() {
-        return get("documents", Json.list(CreateRerankBodyDocumentsItem::of));
+        return getList("documents", Json.list(CreateRerankBodyDocumentsItem::of));
     }
 
     /**
      * The rerank model to use
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -46,7 +46,7 @@ public final class CreateRerankBody extends JsonValue {
     /**
      * Provider routing preferences for the request.
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public ProviderPreferences provider() {
         return get("provider", ProviderPreferences::of);
@@ -55,7 +55,7 @@ public final class CreateRerankBody extends JsonValue {
     /**
      * The search query to rerank documents against
      *
-     * @return JSON field {@code query}, or {@code null} when absent
+     * @return JSON field {@code query}, {@code null} (a list or map: empty) when absent
      */
     public String query() {
         return get("query", Json::string);
@@ -64,7 +64,7 @@ public final class CreateRerankBody extends JsonValue {
     /**
      * A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
      *
-     * @return JSON field {@code session_id}, or {@code null} when absent
+     * @return JSON field {@code session_id}, {@code null} (a list or map: empty) when absent
      */
     public String sessionId() {
         return get("session_id", Json::string);
@@ -73,7 +73,7 @@ public final class CreateRerankBody extends JsonValue {
     /**
      * Number of most relevant documents to return
      *
-     * @return JSON field {@code top_n}, or {@code null} when absent
+     * @return JSON field {@code top_n}, {@code null} (a list or map: empty) when absent
      */
     public Long topN() {
         return get("top_n", Json::integer);
@@ -82,7 +82,7 @@ public final class CreateRerankBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code trace}, or {@code null} when absent
+     * @return JSON field {@code trace}, {@code null} (a list or map: empty) when absent
      */
     public TraceConfig trace() {
         return get("trace", TraceConfig::of);
@@ -91,7 +91,7 @@ public final class CreateRerankBody extends JsonValue {
     /**
      * A unique identifier representing your end-user. Forwarded to Broadcast and private logging as the end-user id; never sent to the provider.
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -124,6 +124,24 @@ public final class CreateRerankBody extends JsonValue {
         /** Sets {@code documents}. The list of documents to rerank. Documents may be plain strings, or structured objects with `text` and/or `image` for multimodal models. */
         public Builder documents(String... values) {
             Json.put(json, "documents", java.util.Arrays.stream(values).map(CreateRerankBodyDocumentsItem::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code documents}. The list of documents to rerank. Documents may be plain strings, or structured objects with `text` and/or `image` for multimodal models. */
+        public Builder addDocument(CreateRerankBodyDocumentsItem value) {
+            Json.add(json, "documents", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code documents}. The list of documents to rerank. Documents may be plain strings, or structured objects with `text` and/or `image` for multimodal models. */
+        public Builder addDocument(String value) {
+            Json.add(json, "documents", CreateRerankBodyDocumentsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code documents}. The list of documents to rerank. Documents may be plain strings, or structured objects with `text` and/or `image` for multimodal models. */
+        public Builder addDocument(CreateRerankBodyDocumentsItemObject value) {
+            Json.add(json, "documents", CreateRerankBodyDocumentsItem.of(value));
             return this;
         }
 
@@ -207,7 +225,7 @@ public final class CreateRerankBody extends JsonValue {
 
             Json.require(json, "query");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

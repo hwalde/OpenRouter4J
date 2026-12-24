@@ -44,4 +44,19 @@ public final class AnthropicDocumentBlockSource extends JsonValue {
     public AnthropicPlainTextSource asAnthropicPlainTextSource() {
         return Json.<AnthropicPlainTextSource>as(raw(), AnthropicPlainTextSource::matches, AnthropicPlainTextSource::of);
     }
+
+    /** @return JSON field {@code data}, which every form has, or {@code null} when absent */
+    public String data() {
+        return get("data", Json::string);
+    }
+
+    /** @return JSON field {@code media_type}, which every form has, or {@code null} when absent */
+    public String mediaType() {
+        return get("media_type", Json::string);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

@@ -22,22 +22,22 @@ public final class ListEndpointsResponseArchitecture extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "input_modalities") && Json.has(raw, "instruct_type") && Json.has(raw, "modality") && Json.has(raw, "output_modalities") && Json.has(raw, "tokenizer") && raw != null;
     }
 
     /**
      * Supported input modalities
      *
-     * @return JSON field {@code input_modalities}, or {@code null} when absent
+     * @return JSON field {@code input_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<InputModality> inputModalities() {
-        return get("input_modalities", Json.list(InputModality::of));
+        return getList("input_modalities", Json.list(InputModality::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code instruct_type}, or {@code null} when absent
+     * @return JSON field {@code instruct_type}, {@code null} (a list or map: empty) when absent
      */
     public InstructType instructType() {
         return get("instruct_type", InstructType::of);
@@ -46,7 +46,7 @@ public final class ListEndpointsResponseArchitecture extends JsonValue {
     /**
      * Primary modality of the model
      *
-     * @return JSON field {@code modality}, or {@code null} when absent
+     * @return JSON field {@code modality}, {@code null} (a list or map: empty) when absent
      */
     public String modality() {
         return get("modality", Json::string);
@@ -55,16 +55,16 @@ public final class ListEndpointsResponseArchitecture extends JsonValue {
     /**
      * Supported output modalities
      *
-     * @return JSON field {@code output_modalities}, or {@code null} when absent
+     * @return JSON field {@code output_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<OutputModality> outputModalities() {
-        return get("output_modalities", Json.list(OutputModality::of));
+        return getList("output_modalities", Json.list(OutputModality::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code tokenizer}, or {@code null} when absent
+     * @return JSON field {@code tokenizer}, {@code null} (a list or map: empty) when absent
      */
     public ModelGroup tokenizer() {
         return get("tokenizer", ModelGroup::of);
@@ -97,6 +97,18 @@ public final class ListEndpointsResponseArchitecture extends JsonValue {
         /** Sets {@code input_modalities}. Supported input modalities */
         public Builder inputModalities(String... values) {
             Json.put(json, "input_modalities", java.util.Arrays.stream(values).map(InputModality::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Supported input modalities */
+        public Builder addInputModality(InputModality value) {
+            Json.add(json, "input_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Supported input modalities */
+        public Builder addInputModality(String value) {
+            Json.add(json, "input_modalities", InputModality.of(value));
             return this;
         }
 
@@ -148,6 +160,18 @@ public final class ListEndpointsResponseArchitecture extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code output_modalities}. Supported output modalities */
+        public Builder addOutputModality(OutputModality value) {
+            Json.add(json, "output_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Supported output modalities */
+        public Builder addOutputModality(String value) {
+            Json.add(json, "output_modalities", OutputModality.of(value));
+            return this;
+        }
+
         /** Sets {@code tokenizer}.  */
         public Builder tokenizer(ModelGroup value) {
             Json.put(json, "tokenizer", value);
@@ -184,7 +208,7 @@ public final class ListEndpointsResponseArchitecture extends JsonValue {
 
             Json.require(json, "tokenizer");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

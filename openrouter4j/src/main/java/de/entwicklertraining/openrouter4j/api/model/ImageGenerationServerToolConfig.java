@@ -28,7 +28,7 @@ public final class ImageGenerationServerToolConfig extends JsonValue {
     /**
      * Which image generation model to use (e.g. "openai/gpt-image-2.6-flare"). Defaults to "openai/gpt-image-2.6-flare".
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -60,7 +60,7 @@ public final class ImageGenerationServerToolConfig extends JsonValue {
 
         public ImageGenerationServerToolConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

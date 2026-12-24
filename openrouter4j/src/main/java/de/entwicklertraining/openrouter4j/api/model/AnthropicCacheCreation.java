@@ -22,13 +22,13 @@ public final class AnthropicCacheCreation extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "ephemeral_1h_input_tokens") && Json.has(raw, "ephemeral_5m_input_tokens") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code ephemeral_1h_input_tokens}, or {@code null} when absent
+     * @return JSON field {@code ephemeral_1h_input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long ephemeral1hInputTokens() {
         return get("ephemeral_1h_input_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class AnthropicCacheCreation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code ephemeral_5m_input_tokens}, or {@code null} when absent
+     * @return JSON field {@code ephemeral_5m_input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long ephemeral5mInputTokens() {
         return get("ephemeral_5m_input_tokens", Json::integer);
@@ -91,7 +91,7 @@ public final class AnthropicCacheCreation extends JsonValue {
 
             Json.require(json, "ephemeral_5m_input_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

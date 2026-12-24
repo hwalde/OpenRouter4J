@@ -22,13 +22,13 @@ public final class ImagePricingEntry extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "billable") && Json.has(raw, "cost_usd") && Json.has(raw, "unit") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code billable}, or {@code null} when absent
+     * @return JSON field {@code billable}, {@code null} (a list or map: empty) when absent
      */
     public String billable() {
         return get("billable", Json::string);
@@ -37,7 +37,7 @@ public final class ImagePricingEntry extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cost_usd}, or {@code null} when absent
+     * @return JSON field {@code cost_usd}, {@code null} (a list or map: empty) when absent
      */
     public Double costUsd() {
         return get("cost_usd", Json::number);
@@ -46,7 +46,7 @@ public final class ImagePricingEntry extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code unit}, or {@code null} when absent
+     * @return JSON field {@code unit}, {@code null} (a list or map: empty) when absent
      */
     public String unit() {
         return get("unit", Json::string);
@@ -55,7 +55,7 @@ public final class ImagePricingEntry extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code variant}, or {@code null} when absent
+     * @return JSON field {@code variant}, {@code null} (a list or map: empty) when absent
      */
     public String variant() {
         return get("variant", Json::string);
@@ -117,7 +117,7 @@ public final class ImagePricingEntry extends JsonValue {
 
             Json.require(json, "unit");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

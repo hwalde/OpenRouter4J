@@ -22,22 +22,22 @@ public final class ObservabilityWebhookDestinationConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "url") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code method}, or {@code null} when absent
+     * @return JSON field {@code method}, {@code null} (a list or map: empty) when absent
      */
     public String method() {
         return get("method", Json::string);
@@ -46,7 +46,7 @@ public final class ObservabilityWebhookDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -67,6 +67,12 @@ public final class ObservabilityWebhookDestinationConfig extends JsonValue {
         /** Sets {@code headers}.  */
         public Builder headers(Map<String, String> value) {
             Json.put(json, "headers", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code headers}.  */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
             return this;
         }
 
@@ -92,7 +98,7 @@ public final class ObservabilityWebhookDestinationConfig extends JsonValue {
 
             Json.require(json, "url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

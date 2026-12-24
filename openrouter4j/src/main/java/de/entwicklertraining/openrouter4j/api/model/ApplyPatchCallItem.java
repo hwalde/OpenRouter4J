@@ -28,7 +28,7 @@ public final class ApplyPatchCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -37,7 +37,7 @@ public final class ApplyPatchCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class ApplyPatchCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code operation}, or {@code null} when absent
+     * @return JSON field {@code operation}, {@code null} (a list or map: empty) when absent
      */
     public ApplyPatchCallOperation operation() {
         return get("operation", ApplyPatchCallOperation::of);
@@ -55,7 +55,7 @@ public final class ApplyPatchCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public ApplyPatchCallStatus status() {
         return get("status", ApplyPatchCallStatus::of);
@@ -64,7 +64,7 @@ public final class ApplyPatchCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -159,7 +159,7 @@ public final class ApplyPatchCallItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

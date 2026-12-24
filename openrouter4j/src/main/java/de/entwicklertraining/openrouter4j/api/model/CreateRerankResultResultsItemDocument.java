@@ -28,7 +28,7 @@ public final class CreateRerankResultResultsItemDocument extends JsonValue {
     /**
      * The image (URL or data URI) from the original document
      *
-     * @return JSON field {@code image}, or {@code null} when absent
+     * @return JSON field {@code image}, {@code null} (a list or map: empty) when absent
      */
     public String image() {
         return get("image", Json::string);
@@ -37,7 +37,7 @@ public final class CreateRerankResultResultsItemDocument extends JsonValue {
     /**
      * The document text
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public String text() {
         return get("text", Json::string);
@@ -75,7 +75,7 @@ public final class CreateRerankResultResultsItemDocument extends JsonValue {
 
         public CreateRerankResultResultsItemDocument build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

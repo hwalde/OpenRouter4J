@@ -22,13 +22,13 @@ public final class QueryAnalyticsBody extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "metrics") && raw != null;
     }
 
     /**
      * Tag key to group by when `dimensions` includes `api_key_tag`, e.g. `team`. Each API key has at most one value per tag key, so groups do not overlap: keys with the tag group under its value, and keys with the tag but no value under the key name. Keys without the tag are left out of the results. Without this field, each `key:value` tag is its own group and a key with several tags counts toward each.
      *
-     * @return JSON field {@code api_key_tag_key}, or {@code null} when absent
+     * @return JSON field {@code api_key_tag_key}, {@code null} (a list or map: empty) when absent
      */
     public String apiKeyTagKey() {
         return get("api_key_tag_key", Json::string);
@@ -37,7 +37,7 @@ public final class QueryAnalyticsBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code classifier_dimensions}, or {@code null} when absent
+     * @return JSON field {@code classifier_dimensions}, {@code null} (a list or map: empty) when absent
      */
     public QueryAnalyticsBodyClassifierDimensions classifierDimensions() {
         return get("classifier_dimensions", QueryAnalyticsBodyClassifierDimensions::of);
@@ -46,7 +46,7 @@ public final class QueryAnalyticsBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code classifier_filters}, or {@code null} when absent
+     * @return JSON field {@code classifier_filters}, {@code null} (a list or map: empty) when absent
      */
     public QueryAnalyticsBodyClassifierFilters classifierFilters() {
         return get("classifier_filters", QueryAnalyticsBodyClassifierFilters::of);
@@ -55,25 +55,25 @@ public final class QueryAnalyticsBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code dimensions}, or {@code null} when absent
+     * @return JSON field {@code dimensions}, {@code null} (a list or map: empty) when absent
      */
     public List<String> dimensions() {
-        return get("dimensions", Json.list(Json::string));
+        return getList("dimensions", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code filters}, or {@code null} when absent
+     * @return JSON field {@code filters}, {@code null} (a list or map: empty) when absent
      */
     public List<Filter> filters() {
-        return get("filters", Json.list(Filter::of));
+        return getList("filters", Json.list(Filter::of));
     }
 
     /**
      * Time granularity
      *
-     * @return JSON field {@code granularity}, or {@code null} when absent
+     * @return JSON field {@code granularity}, {@code null} (a list or map: empty) when absent
      */
     public String granularity() {
         return get("granularity", Json::string);
@@ -82,7 +82,7 @@ public final class QueryAnalyticsBody extends JsonValue {
     /**
      * Maximum rows per distinct combination of dimensions. When omitted on time-series queries (granularity + dimensions), auto-computed to avoid truncating time windows. Explicit values override the default and may truncate time buckets if set lower than the number of buckets in the range. Ignored when no dimensions are specified.
      *
-     * @return JSON field {@code group_limit}, or {@code null} when absent
+     * @return JSON field {@code group_limit}, {@code null} (a list or map: empty) when absent
      */
     public Long groupLimit() {
         return get("group_limit", Json::integer);
@@ -91,7 +91,7 @@ public final class QueryAnalyticsBody extends JsonValue {
     /**
      * Maximum total rows returned. Defaults to 1000. On time-series queries with dimensions and no explicit group_limit, the server may raise this to accommodate the expected number of unique time-bucket/dimension combinations.
      *
-     * @return JSON field {@code limit}, or {@code null} when absent
+     * @return JSON field {@code limit}, {@code null} (a list or map: empty) when absent
      */
     public Long limit() {
         return get("limit", Json::integer);
@@ -100,16 +100,16 @@ public final class QueryAnalyticsBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code metrics}, or {@code null} when absent
+     * @return JSON field {@code metrics}, {@code null} (a list or map: empty) when absent
      */
     public List<String> metrics() {
-        return get("metrics", Json.list(Json::string));
+        return getList("metrics", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code order_by}, or {@code null} when absent
+     * @return JSON field {@code order_by}, {@code null} (a list or map: empty) when absent
      */
     public QueryAnalyticsBodyOrderBy orderBy() {
         return get("order_by", QueryAnalyticsBodyOrderBy::of);
@@ -118,7 +118,7 @@ public final class QueryAnalyticsBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code time_range}, or {@code null} when absent
+     * @return JSON field {@code time_range}, {@code null} (a list or map: empty) when absent
      */
     public QueryAnalyticsBodyTimeRange timeRange() {
         return get("time_range", QueryAnalyticsBodyTimeRange::of);
@@ -178,6 +178,12 @@ public final class QueryAnalyticsBody extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code dimensions}.  */
+        public Builder addDimension(String value) {
+            Json.add(json, "dimensions", value);
+            return this;
+        }
+
         /** Sets {@code filters}.  */
         public Builder filters(List<Filter> value) {
             Json.put(json, "filters", value);
@@ -187,6 +193,24 @@ public final class QueryAnalyticsBody extends JsonValue {
         /** Sets {@code filters}.  */
         public Builder filters(Filter... values) {
             Json.put(json, "filters", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code filters}.  */
+        public Builder addFilter(Filter value) {
+            Json.add(json, "filters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code filters}.  */
+        public Builder addFilter(ScalarFilter value) {
+            Json.add(json, "filters", Filter.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code filters}.  */
+        public Builder addFilter(SetFilter value) {
+            Json.add(json, "filters", Filter.of(value));
             return this;
         }
 
@@ -232,6 +256,12 @@ public final class QueryAnalyticsBody extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code metrics}.  */
+        public Builder addMetric(String value) {
+            Json.add(json, "metrics", value);
+            return this;
+        }
+
         /** Sets {@code order_by}.  */
         public Builder orderBy(QueryAnalyticsBodyOrderBy value) {
             Json.put(json, "order_by", value);
@@ -266,7 +296,7 @@ public final class QueryAnalyticsBody extends JsonValue {
 
             Json.require(json, "metrics");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

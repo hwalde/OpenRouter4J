@@ -28,7 +28,7 @@ public final class MessagesContentBlockDeltaEventDeltaSignatureDelta extends Jso
     /**
      *
      *
-     * @return JSON field {@code signature}, or {@code null} when absent
+     * @return JSON field {@code signature}, {@code null} (a list or map: empty) when absent
      */
     public String signature() {
         return get("signature", Json::string);
@@ -37,7 +37,7 @@ public final class MessagesContentBlockDeltaEventDeltaSignatureDelta extends Jso
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -80,7 +80,7 @@ public final class MessagesContentBlockDeltaEventDeltaSignatureDelta extends Jso
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

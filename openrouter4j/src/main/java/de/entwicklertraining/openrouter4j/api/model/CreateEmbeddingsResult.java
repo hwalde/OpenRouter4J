@@ -28,16 +28,16 @@ public final class CreateEmbeddingsResult extends JsonValue {
     /**
      * List of embedding objects
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<CreateEmbeddingsResultDataItem> data() {
-        return get("data", Json.list(CreateEmbeddingsResultDataItem::of));
+        return getList("data", Json.list(CreateEmbeddingsResultDataItem::of));
     }
 
     /**
      * Unique identifier for the embeddings response
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class CreateEmbeddingsResult extends JsonValue {
     /**
      * The model used for embeddings
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -55,7 +55,7 @@ public final class CreateEmbeddingsResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -64,7 +64,7 @@ public final class CreateEmbeddingsResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public CreateEmbeddingsResultUsage usage() {
         return get("usage", CreateEmbeddingsResultUsage::of);
@@ -92,6 +92,18 @@ public final class CreateEmbeddingsResult extends JsonValue {
         /** Sets {@code data}. List of embedding objects */
         public Builder data(CreateEmbeddingsResultDataItem... values) {
             Json.put(json, "data", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of embedding objects */
+        public Builder addData(CreateEmbeddingsResultDataItem value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of embedding objects */
+        public Builder addData(UnaryOperator<CreateEmbeddingsResultDataItem.Builder> spec) {
+            Json.add(json, "data", spec.apply(CreateEmbeddingsResultDataItem.builder()).build());
             return this;
         }
 
@@ -139,7 +151,7 @@ public final class CreateEmbeddingsResult extends JsonValue {
 
             Json.require(json, "object");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

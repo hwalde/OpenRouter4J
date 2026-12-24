@@ -25,7 +25,7 @@ public final class StoreVaultSecretResponse extends OpenRouterResponse<StoreVaul
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public VaultSecret data() {
         return Json.get(json, "data", VaultSecret::of);

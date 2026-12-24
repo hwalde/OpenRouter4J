@@ -22,13 +22,13 @@ public final class ObservabilityFilterRulesConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "groups") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code enabled}, or {@code null} when absent
+     * @return JSON field {@code enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enabled() {
         return get("enabled", Json::bool);
@@ -37,10 +37,10 @@ public final class ObservabilityFilterRulesConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code groups}, or {@code null} when absent
+     * @return JSON field {@code groups}, {@code null} (a list or map: empty) when absent
      */
     public List<ObservabilityFilterRuleGroup> groups() {
-        return get("groups", Json.list(ObservabilityFilterRuleGroup::of));
+        return getList("groups", Json.list(ObservabilityFilterRuleGroup::of));
     }
 
     public static Builder builder() {
@@ -79,6 +79,18 @@ public final class ObservabilityFilterRulesConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code groups}.  */
+        public Builder addGroup(ObservabilityFilterRuleGroup value) {
+            Json.add(json, "groups", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code groups}.  */
+        public Builder addGroup(UnaryOperator<ObservabilityFilterRuleGroup.Builder> spec) {
+            Json.add(json, "groups", spec.apply(ObservabilityFilterRuleGroup.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -89,7 +101,7 @@ public final class ObservabilityFilterRulesConfig extends JsonValue {
 
             Json.require(json, "groups");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

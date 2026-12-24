@@ -22,13 +22,13 @@ public final class AnthropicTextEditorCodeExecutionViewResult extends JsonValue 
     }
 
     static boolean matches(Object raw) {
-        return Json.is(raw, "type", "text_editor_code_execution_view_result") && raw != null;
+        return Json.is(raw, "type", "text_editor_code_execution_view_result") && Json.is(raw, "file_type", "text", "image", "pdf") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public String content() {
         return get("content", Json::string);
@@ -37,7 +37,7 @@ public final class AnthropicTextEditorCodeExecutionViewResult extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code file_type}, or {@code null} when absent
+     * @return JSON field {@code file_type}, {@code null} (a list or map: empty) when absent
      */
     public String fileType() {
         return get("file_type", Json::string);
@@ -46,7 +46,7 @@ public final class AnthropicTextEditorCodeExecutionViewResult extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code num_lines}, or {@code null} when absent
+     * @return JSON field {@code num_lines}, {@code null} (a list or map: empty) when absent
      */
     public Long numLines() {
         return get("num_lines", Json::integer);
@@ -55,7 +55,7 @@ public final class AnthropicTextEditorCodeExecutionViewResult extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code start_line}, or {@code null} when absent
+     * @return JSON field {@code start_line}, {@code null} (a list or map: empty) when absent
      */
     public Long startLine() {
         return get("start_line", Json::integer);
@@ -64,7 +64,7 @@ public final class AnthropicTextEditorCodeExecutionViewResult extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code total_lines}, or {@code null} when absent
+     * @return JSON field {@code total_lines}, {@code null} (a list or map: empty) when absent
      */
     public Long totalLines() {
         return get("total_lines", Json::integer);
@@ -73,7 +73,7 @@ public final class AnthropicTextEditorCodeExecutionViewResult extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -184,7 +184,7 @@ public final class AnthropicTextEditorCodeExecutionViewResult extends JsonValue 
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,22 +22,22 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefus
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "bytes") && Json.has(raw, "logprob") && Json.has(raw, "token") && Json.has(raw, "top_logprobs") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code bytes}, or {@code null} when absent
+     * @return JSON field {@code bytes}, {@code null} (a list or map: empty) when absent
      */
     public List<Long> bytes() {
-        return get("bytes", Json.list(Json::integer));
+        return getList("bytes", Json.list(Json::integer));
     }
 
     /**
      *
      *
-     * @return JSON field {@code logprob}, or {@code null} when absent
+     * @return JSON field {@code logprob}, {@code null} (a list or map: empty) when absent
      */
     public Double logprob() {
         return get("logprob", Json::number);
@@ -46,7 +46,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefus
     /**
      *
      *
-     * @return JSON field {@code token}, or {@code null} when absent
+     * @return JSON field {@code token}, {@code null} (a list or map: empty) when absent
      */
     public String token() {
         return get("token", Json::string);
@@ -55,10 +55,10 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefus
     /**
      *
      *
-     * @return JSON field {@code top_logprobs}, or {@code null} when absent
+     * @return JSON field {@code top_logprobs}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItemTopLogprobsItem> topLogprobs() {
-        return get("top_logprobs", Json.list(BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItemTopLogprobsItem::of));
+        return getList("top_logprobs", Json.list(BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItemTopLogprobsItem::of));
     }
 
     public static Builder builder() {
@@ -82,6 +82,12 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefus
         /** Sets {@code bytes}.  */
         public Builder bytes(Long... values) {
             Json.put(json, "bytes", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code bytes}.  */
+        public Builder addByte(Long value) {
+            Json.add(json, "bytes", value);
             return this;
         }
 
@@ -121,6 +127,18 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefus
             return this;
         }
 
+        /** Adds one entry to {@code top_logprobs}.  */
+        public Builder addTopLogprob(BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItemTopLogprobsItem value) {
+            Json.add(json, "top_logprobs", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code top_logprobs}.  */
+        public Builder addTopLogprob(UnaryOperator<BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItemTopLogprobsItem.Builder> spec) {
+            Json.add(json, "top_logprobs", spec.apply(BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefusalItemTopLogprobsItem.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -137,7 +155,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemLogprobsRefus
 
             Json.require(json, "top_logprobs");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ScimOrganizationRoleMapping extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created_at") && Json.has(raw, "id") && Json.has(raw, "precedence") && Json.has(raw, "role") && Json.has(raw, "scim_group_display_name") && Json.has(raw, "scim_group_id") && Json.has(raw, "updated_at") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -37,7 +37,7 @@ public final class ScimOrganizationRoleMapping extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class ScimOrganizationRoleMapping extends JsonValue {
     /**
      * Resolution order when a user is in several mapped groups; lower wins.
      *
-     * @return JSON field {@code precedence}, or {@code null} when absent
+     * @return JSON field {@code precedence}, {@code null} (a list or map: empty) when absent
      */
     public Long precedence() {
         return get("precedence", Json::integer);
@@ -55,7 +55,7 @@ public final class ScimOrganizationRoleMapping extends JsonValue {
     /**
      * Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -64,7 +64,7 @@ public final class ScimOrganizationRoleMapping extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code scim_group_display_name}, or {@code null} when absent
+     * @return JSON field {@code scim_group_display_name}, {@code null} (a list or map: empty) when absent
      */
     public String scimGroupDisplayName() {
         return get("scim_group_display_name", Json::string);
@@ -73,7 +73,7 @@ public final class ScimOrganizationRoleMapping extends JsonValue {
     /**
      * ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
      *
-     * @return JSON field {@code scim_group_id}, or {@code null} when absent
+     * @return JSON field {@code scim_group_id}, {@code null} (a list or map: empty) when absent
      */
     public String scimGroupId() {
         return get("scim_group_id", Json::string);
@@ -82,7 +82,7 @@ public final class ScimOrganizationRoleMapping extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -176,7 +176,7 @@ public final class ScimOrganizationRoleMapping extends JsonValue {
 
             Json.require(json, "updated_at");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

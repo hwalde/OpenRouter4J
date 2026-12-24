@@ -1,12 +1,12 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.activity.OpenRouterActivityResponse;
-import de.entwicklertraining.openrouter4j.activity.OpenRouterAnalyticsQueryResponse;
-import de.entwicklertraining.openrouter4j.activity.OpenRouterActivityItem;
-import org.json.JSONObject;
-
-import java.util.List;
+import de.entwicklertraining.openrouter4j.api.GetUserActivityResponse;
+import de.entwicklertraining.openrouter4j.api.model.ActivityItem;
+import de.entwicklertraining.openrouter4j.api.model.ClassifierFiltersFilter;
+import de.entwicklertraining.openrouter4j.api.model.ClassifierScalarFilter;
+import de.entwicklertraining.openrouter4j.api.model.ClassifierSetFilter;
+import de.entwicklertraining.openrouter4j.api.model.QueryAnalyticsResultData;
 
 /**
  * Demonstrates the usage endpoints:
@@ -23,12 +23,12 @@ public class OpenRouterActivityAnalyticsExample {
         OpenRouterClient client = new OpenRouterClient();
 
         // 1. Activity rows for one day.
-        OpenRouterActivityResponse activity = client.activity()
+        GetUserActivityResponse activity = client.activity()
                 .date("2026-09-14")
                 .execute();
 
-        System.out.println("Activity rows: " + activity.items().size());
-        for (OpenRouterActivityItem item : activity.items()) {
+        System.out.println("Activity rows: " + activity.data().size());
+        for (ActivityItem item : activity.data()) {
             System.out.printf("  %s %s via %s - %d request(s), %d/%d tokens, %.4f USD%n",
                     item.date(),
                     item.model(),
@@ -40,37 +40,48 @@ public class OpenRouterActivityAnalyticsExample {
         }
 
         // 2. Analytics query: daily request counts per model over a window.
-        OpenRouterAnalyticsQueryResponse analytics = client.analyticsQuery()
+        QueryAnalyticsResultData analytics = client.analyticsQuery()
                 .metrics("request_count", "cost")
                 .dimensions("model")
                 .granularity("day")
-                .timeRange("2026-09-01T00:00:00Z", "2026-09-14T23:59:59Z")
-                .orderBy("request_count", "desc")
+                .timeRange(t -> t.start("2026-09-01T00:00:00Z").end("2026-09-14T23:59:59Z"))
+                .orderBy(o -> o.field_("request_count").direction("desc"))
                 .limit(100)
-                .execute();
+                .execute()
+                .data();
 
-        System.out.println("Analytics rows: " + analytics.rowCount()
-                + " (query time " + analytics.queryTimeMs() + " ms, truncated: " + analytics.truncated() + ")");
-        for (JSONObject row : analytics.rows()) {
+        System.out.println("Analytics rows: " + analytics.metadata().rowCount()
+                + " (query time " + analytics.metadata().queryTimeMs()
+                + " ms, truncated: " + analytics.metadata().truncated() + ")");
+        for (Object row : analytics.data()) {
             System.out.println("  " + row);
         }
         // Filter-resolution warnings do not fail the query:
-        if (!analytics.warnings().isEmpty()) {
+        if (analytics.warnings() != null && !analytics.warnings().isEmpty()) {
             System.out.println("Warnings: " + analytics.warnings());
         }
 
         // 3. Classifier dimensions and filters (custom tags; requires an active
         //    classifier on the workspace). Both objects must share one classifier_id.
-        OpenRouterAnalyticsQueryResponse byClassifierTag = client.analyticsQuery()
+        String classifierId = "550e8400-e29b-41d4-a716-446655440000";
+        QueryAnalyticsResultData byClassifierTag = client.analyticsQuery()
                 .metrics("request_count")
-                .classifierDimensions("550e8400-e29b-41d4-a716-446655440000", "department")
-                .classifierIncludeNulls(true)
-                .classifierFilters("550e8400-e29b-41d4-a716-446655440000")
-                .classifierFilter("department", "eq", "Engineering")
-                .classifierFilter("seats", "eq", 25)
-                .classifierFilterIn("work_type", "in", List.of("consulting", "support"))
-                .execute();
+                .classifierDimensions(d -> d
+                        .classifierId(classifierId)
+                        .dimensionNames("department")
+                        .includeNulls(true))
+                .classifierFilters(f -> f
+                        .classifierId(classifierId)
+                        .filters(
+                                ClassifierFiltersFilter.of(ClassifierScalarFilter.builder()
+                                        .field_("department").operator("eq").value("Engineering").build()),
+                                ClassifierFiltersFilter.of(ClassifierScalarFilter.builder()
+                                        .field_("seats").operator("eq").value(25).build()),
+                                ClassifierFiltersFilter.of(ClassifierSetFilter.builder()
+                                        .field_("work_type").operator("in").value("consulting", "support").build())))
+                .execute()
+                .data();
 
-        System.out.println("Rows by department tag: " + byClassifierTag.rowCount());
+        System.out.println("Rows by department tag: " + byClassifierTag.metadata().rowCount());
     }
 }

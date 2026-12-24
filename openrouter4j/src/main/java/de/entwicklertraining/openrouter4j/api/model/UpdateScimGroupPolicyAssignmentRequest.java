@@ -28,7 +28,7 @@ public final class UpdateScimGroupPolicyAssignmentRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code budget}, or {@code null} when absent
+     * @return JSON field {@code budget}, {@code null} (a list or map: empty) when absent
      */
     public String budget() {
         return get("budget", Json::string);
@@ -37,7 +37,7 @@ public final class UpdateScimGroupPolicyAssignmentRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model_availability}, or {@code null} when absent
+     * @return JSON field {@code model_availability}, {@code null} (a list or map: empty) when absent
      */
     public String modelAvailability() {
         return get("model_availability", Json::string);
@@ -46,7 +46,7 @@ public final class UpdateScimGroupPolicyAssignmentRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code moderation}, or {@code null} when absent
+     * @return JSON field {@code moderation}, {@code null} (a list or map: empty) when absent
      */
     public String moderation() {
         return get("moderation", Json::string);
@@ -55,7 +55,7 @@ public final class UpdateScimGroupPolicyAssignmentRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code rate_limit}, or {@code null} when absent
+     * @return JSON field {@code rate_limit}, {@code null} (a list or map: empty) when absent
      */
     public String rateLimit() {
         return get("rate_limit", Json::string);
@@ -129,7 +129,7 @@ public final class UpdateScimGroupPolicyAssignmentRequest extends JsonValue {
 
         public UpdateScimGroupPolicyAssignmentRequest build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

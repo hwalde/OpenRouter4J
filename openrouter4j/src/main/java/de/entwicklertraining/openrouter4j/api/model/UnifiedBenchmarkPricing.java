@@ -22,13 +22,13 @@ public final class UnifiedBenchmarkPricing extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "completion") && Json.has(raw, "prompt") && raw != null;
     }
 
     /**
      * Cost per output token (USD, decimal string).
      *
-     * @return JSON field {@code completion}, or {@code null} when absent
+     * @return JSON field {@code completion}, {@code null} (a list or map: empty) when absent
      */
     public String completion() {
         return get("completion", Json::string);
@@ -37,7 +37,7 @@ public final class UnifiedBenchmarkPricing extends JsonValue {
     /**
      * Cost per input token (USD, decimal string).
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public String prompt() {
         return get("prompt", Json::string);
@@ -79,7 +79,7 @@ public final class UnifiedBenchmarkPricing extends JsonValue {
 
             Json.require(json, "prompt");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

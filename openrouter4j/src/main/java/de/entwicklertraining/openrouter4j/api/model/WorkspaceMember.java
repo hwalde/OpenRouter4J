@@ -22,13 +22,13 @@ public final class WorkspaceMember extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created_at") && Json.has(raw, "id") && Json.has(raw, "role") && Json.has(raw, "user_id") && Json.has(raw, "workspace_id") && raw != null;
     }
 
     /**
      * ISO 8601 timestamp of when the membership was created
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -37,7 +37,7 @@ public final class WorkspaceMember extends JsonValue {
     /**
      * Unique identifier for the workspace membership
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class WorkspaceMember extends JsonValue {
     /**
      * Role of the member in the workspace. `viewer` and `restricted_viewer` are read-only: `viewer` can view the whole workspace, and `restricted_viewer` can view only their own activity.
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -55,7 +55,7 @@ public final class WorkspaceMember extends JsonValue {
     /**
      * Clerk user ID of the member
      *
-     * @return JSON field {@code user_id}, or {@code null} when absent
+     * @return JSON field {@code user_id}, {@code null} (a list or map: empty) when absent
      */
     public String userId() {
         return get("user_id", Json::string);
@@ -64,7 +64,7 @@ public final class WorkspaceMember extends JsonValue {
     /**
      * ID of the workspace
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -130,7 +130,7 @@ public final class WorkspaceMember extends JsonValue {
 
             Json.require(json, "workspace_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class PrivateEndpointSummary extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created_at") && Json.has(raw, "id") && Json.has(raw, "model_name") && Json.has(raw, "model_permaslug") && Json.has(raw, "model_slug") && Json.has(raw, "provider_name") && Json.has(raw, "status") && raw != null;
     }
 
     /**
      * ISO timestamp of when the endpoint was created.
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -37,7 +37,7 @@ public final class PrivateEndpointSummary extends JsonValue {
     /**
      * Stable identifier of the private endpoint.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class PrivateEndpointSummary extends JsonValue {
     /**
      * Display name of the model, or `null` when the model is no longer listed.
      *
-     * @return JSON field {@code model_name}, or {@code null} when absent
+     * @return JSON field {@code model_name}, {@code null} (a list or map: empty) when absent
      */
     public String modelName() {
         return get("model_name", Json::string);
@@ -55,7 +55,7 @@ public final class PrivateEndpointSummary extends JsonValue {
     /**
      * Permanent slug of the model this endpoint serves.
      *
-     * @return JSON field {@code model_permaslug}, or {@code null} when absent
+     * @return JSON field {@code model_permaslug}, {@code null} (a list or map: empty) when absent
      */
     public String modelPermaslug() {
         return get("model_permaslug", Json::string);
@@ -64,7 +64,7 @@ public final class PrivateEndpointSummary extends JsonValue {
     /**
      * Public model slug, or `null` when the model is no longer listed.
      *
-     * @return JSON field {@code model_slug}, or {@code null} when absent
+     * @return JSON field {@code model_slug}, {@code null} (a list or map: empty) when absent
      */
     public String modelSlug() {
         return get("model_slug", Json::string);
@@ -73,7 +73,7 @@ public final class PrivateEndpointSummary extends JsonValue {
     /**
      * Display name of the upstream provider.
      *
-     * @return JSON field {@code provider_name}, or {@code null} when absent
+     * @return JSON field {@code provider_name}, {@code null} (a list or map: empty) when absent
      */
     public String providerName() {
         return get("provider_name", Json::string);
@@ -82,7 +82,7 @@ public final class PrivateEndpointSummary extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public PrivateEndpointStatus status() {
         return get("status", PrivateEndpointStatus::of);
@@ -182,7 +182,7 @@ public final class PrivateEndpointSummary extends JsonValue {
 
             Json.require(json, "status");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

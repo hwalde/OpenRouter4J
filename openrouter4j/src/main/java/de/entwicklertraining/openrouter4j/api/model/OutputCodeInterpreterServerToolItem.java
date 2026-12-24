@@ -28,7 +28,7 @@ public final class OutputCodeInterpreterServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code code}, or {@code null} when absent
+     * @return JSON field {@code code}, {@code null} (a list or map: empty) when absent
      */
     public String code() {
         return get("code", Json::string);
@@ -37,7 +37,7 @@ public final class OutputCodeInterpreterServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code exitCode}, or {@code null} when absent
+     * @return JSON field {@code exitCode}, {@code null} (a list or map: empty) when absent
      */
     public Long exitCode() {
         return get("exitCode", Json::integer);
@@ -46,7 +46,7 @@ public final class OutputCodeInterpreterServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class OutputCodeInterpreterServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code language}, or {@code null} when absent
+     * @return JSON field {@code language}, {@code null} (a list or map: empty) when absent
      */
     public String language() {
         return get("language", Json::string);
@@ -64,7 +64,7 @@ public final class OutputCodeInterpreterServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public ToolCallStatus status() {
         return get("status", ToolCallStatus::of);
@@ -73,7 +73,7 @@ public final class OutputCodeInterpreterServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stderr}, or {@code null} when absent
+     * @return JSON field {@code stderr}, {@code null} (a list or map: empty) when absent
      */
     public String stderr() {
         return get("stderr", Json::string);
@@ -82,7 +82,7 @@ public final class OutputCodeInterpreterServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stdout}, or {@code null} when absent
+     * @return JSON field {@code stdout}, {@code null} (a list or map: empty) when absent
      */
     public String stdout() {
         return get("stdout", Json::string);
@@ -91,7 +91,7 @@ public final class OutputCodeInterpreterServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -182,7 +182,7 @@ public final class OutputCodeInterpreterServerToolItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

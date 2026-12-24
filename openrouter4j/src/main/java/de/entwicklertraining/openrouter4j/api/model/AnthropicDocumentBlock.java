@@ -28,7 +28,7 @@ public final class AnthropicDocumentBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code citations}, or {@code null} when absent
+     * @return JSON field {@code citations}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCitationsConfig citations() {
         return get("citations", AnthropicCitationsConfig::of);
@@ -37,7 +37,7 @@ public final class AnthropicDocumentBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicDocumentBlockSource source() {
         return get("source", AnthropicDocumentBlockSource::of);
@@ -46,7 +46,7 @@ public final class AnthropicDocumentBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code title}, or {@code null} when absent
+     * @return JSON field {@code title}, {@code null} (a list or map: empty) when absent
      */
     public String title() {
         return get("title", Json::string);
@@ -55,7 +55,7 @@ public final class AnthropicDocumentBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -142,7 +142,7 @@ public final class AnthropicDocumentBlock extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

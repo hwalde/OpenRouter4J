@@ -28,7 +28,7 @@ public final class AlignmentPlugin extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -37,7 +37,7 @@ public final class AlignmentPlugin extends JsonValue {
     /**
      * Whether the rules are stated to the model in a system message on every provider call. Default true.
      *
-     * @return JSON field {@code instruct}, or {@code null} when absent
+     * @return JSON field {@code instruct}, {@code null} (a list or map: empty) when absent
      */
     public Boolean instruct() {
         return get("instruct", Json::bool);
@@ -46,7 +46,7 @@ public final class AlignmentPlugin extends JsonValue {
     /**
      * Provider calls made again after a blocked turn, in enforce mode. Default 1.
      *
-     * @return JSON field {@code max_retries}, or {@code null} when absent
+     * @return JSON field {@code max_retries}, {@code null} (a list or map: empty) when absent
      */
     public Long maxRetries() {
         return get("max_retries", Json::integer);
@@ -55,7 +55,7 @@ public final class AlignmentPlugin extends JsonValue {
     /**
      * `enforce`: a turn that breaks a rule is withheld, retried, and finally returned as an error. `audit`: every turn is evaluated and returned. Default `audit`.
      *
-     * @return JSON field {@code mode}, or {@code null} when absent
+     * @return JSON field {@code mode}, {@code null} (a list or map: empty) when absent
      */
     public String mode() {
         return get("mode", Json::string);
@@ -64,16 +64,16 @@ public final class AlignmentPlugin extends JsonValue {
     /**
      * Rules the reply must follow. Each rule is evaluated on its own.
      *
-     * @return JSON field {@code rules}, or {@code null} when absent
+     * @return JSON field {@code rules}, {@code null} (a list or map: empty) when absent
      */
     public List<AlignmentRule> rules() {
-        return get("rules", Json.list(AlignmentRule::of));
+        return getList("rules", Json.list(AlignmentRule::of));
     }
 
     /**
      * Probability at or above which a rule is broken, from 0.01 to 1. Default 0.7.
      *
-     * @return JSON field {@code threshold}, or {@code null} when absent
+     * @return JSON field {@code threshold}, {@code null} (a list or map: empty) when absent
      */
     public Double threshold() {
         return get("threshold", Json::number);
@@ -140,6 +140,18 @@ public final class AlignmentPlugin extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code rules}. Rules the reply must follow. Each rule is evaluated on its own. */
+        public Builder addRule(AlignmentRule value) {
+            Json.add(json, "rules", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code rules}. Rules the reply must follow. Each rule is evaluated on its own. */
+        public Builder addRule(UnaryOperator<AlignmentRule.Builder> spec) {
+            Json.add(json, "rules", spec.apply(AlignmentRule.builder()).build());
+            return this;
+        }
+
         /** Sets {@code threshold}. Probability at or above which a rule is broken, from 0.01 to 1. Default 0.7. */
         public Builder threshold(Double value) {
             Json.put(json, "threshold", value);
@@ -164,7 +176,7 @@ public final class AlignmentPlugin extends JsonValue {
 
             Json.require(json, "rules");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

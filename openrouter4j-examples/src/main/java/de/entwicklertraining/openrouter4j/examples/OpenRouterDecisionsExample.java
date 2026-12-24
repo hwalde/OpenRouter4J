@@ -1,71 +1,91 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionImageAsset;
-import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionQuestion;
-import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionsRequest;
-import de.entwicklertraining.openrouter4j.decisions.OpenRouterDecisionsResponse;
-import org.json.JSONObject;
+import de.entwicklertraining.openrouter4j.api.CreateDecisionsRequest;
+import de.entwicklertraining.openrouter4j.api.CreateDecisionsResponse;
+import de.entwicklertraining.openrouter4j.api.model.DecisionsChoiceAnswer;
+import de.entwicklertraining.openrouter4j.api.model.DecisionsChoiceQuestion;
+import de.entwicklertraining.openrouter4j.api.model.DecisionsChoiceQuestionCriteriaValue;
+import de.entwicklertraining.openrouter4j.api.model.DecisionsNoulQuestion;
+import de.entwicklertraining.openrouter4j.api.model.DecisionsScoreAnswer;
+import de.entwicklertraining.openrouter4j.api.model.DecisionsScoreQuestion;
+import de.entwicklertraining.openrouter4j.api.model.DecisionsV1RequestQuestionsValue;
+import de.entwicklertraining.openrouter4j.api.model.ExtractionAsset;
 
-import java.util.List;
+import java.util.Map;
 
 /**
- * Demonstrates the Decisions API (alpha): POST /api/alpha/decisions evaluates
+ * Demonstrates the Decisions API: POST /decisions evaluates
  * content against typed questions - boolean {@code noul}, multi-class
  * {@code choice} and ordered {@code score}.
  *
- * <p>Alpha trap: the endpoint lives outside the /api/v1 namespace; the
- * library routes it through an internal /api/alpha client automatically.
- * Alpha surfaces may change or disappear without a major version of the API.
+ * <p>The older alpha route POST /api/alpha/decisions stays available as
+ * {@code client.alphaDecisions()}; every alpha body works on
+ * {@code client.decisions()} unchanged. Alpha surfaces may change or disappear
+ * without a major version of the API, so prefer this one.
  */
 public class OpenRouterDecisionsExample {
 
     public static void main(String[] args) {
         OpenRouterClient client = new OpenRouterClient();
 
-        OpenRouterDecisionsResponse response = client.decisions()
+        CreateDecisionsResponse response = client.decisions()
                 // The Decisions router serves its own judging models.
                 .model("typesafe/jev-1.13")
                 // The state accepts a plain string, a JSON object or an
                 // array of related context - the last form set wins.
-                .state(new JSONObject()
-                        .put("customer_tier", "enterprise")
-                        .put("ticket", "My checkout page shows a blank screen after I click Pay."))
-                .question("is_bug", OpenRouterDecisionQuestion.noul(
-                        "Is the customer reporting a software defect?",
-                        new JSONObject()
-                                .put("true", "The customer describes broken or unexpected product behavior.")
-                                .put("false", "The customer is asking a question or requesting a feature.")))
-                .question("team", OpenRouterDecisionQuestion.choice(
-                        "Which team should own this ticket?",
-                        new JSONObject()
-                                .put("account", "Login, permissions, or profile issues.")
-                                .put("frontend", "Rendering, layout, or browser compatibility issues.")
-                                .put("payments", "Checkout, billing, or payment processing issues.")))
-                .question("urgency", OpenRouterDecisionQuestion.score(
-                        "How urgent is this ticket?",
-                        List.of("Can wait for the next release",
-                                "Should be fixed this week",
-                                "Blocking revenue right now")))
+                .state(Map.of(
+                        "customer_tier", "enterprise",
+                        "ticket", "My checkout page shows a blank screen after I click Pay."))
+                // One typed question per key - the answers come back under the same keys.
+                .questions(Map.of(
+                        "is_bug", DecisionsV1RequestQuestionsValue.of(DecisionsNoulQuestion.builder()
+                                .instructions("Is the customer reporting a software defect?")
+                                .criteria(c -> c
+                                        .true_("The customer describes broken or unexpected product behavior.")
+                                        .false_("The customer is asking a question or requesting a feature."))
+                                .build()),
+                        "team", DecisionsV1RequestQuestionsValue.of(DecisionsChoiceQuestion.builder()
+                                .instructions("Which team should own this ticket?")
+                                .criteria(Map.of(
+                                        "account", DecisionsChoiceQuestionCriteriaValue.of(
+                                                "Login, permissions, or profile issues."),
+                                        "frontend", DecisionsChoiceQuestionCriteriaValue.of(
+                                                "Rendering, layout, or browser compatibility issues."),
+                                        "payments", DecisionsChoiceQuestionCriteriaValue.of(
+                                                "Checkout, billing, or payment processing issues.")))
+                                .build()),
+                        "urgency", DecisionsV1RequestQuestionsValue.of(DecisionsScoreQuestion.builder()
+                                .instructions("How urgent is this ticket?")
+                                .criteria("Can wait for the next release",
+                                        "Should be fixed this week",
+                                        "Blocking revenue right now")
+                                .build())))
                 .execute();
 
         System.out.println("id:       " + response.id());
         System.out.println("model:    " + response.model());
         System.out.println("provider: " + response.provider());
-        System.out.println("usage:    in=" + response.inputTokens()
-                + " out=" + response.outputTokens() + " cost=" + response.cost());
+        System.out.println("usage:    in=" + response.usage().inputTokens()
+                + " out=" + response.usage().outputTokens() + " cost=" + response.usage().cost());
 
-        for (String key : response.answers().keySet()) {
-            OpenRouterDecisionsResponse.OpenRouterDecisionAnswer answer = response.answer(key);
-            switch (answer.type()) {
-                case "noul" -> System.out.println(key + ": noul=" + answer.noulProbability());
-                case "choice" -> System.out.println(key + ": choice=" + answer.choice()
-                        + " probabilities=" + answer.probabilities());
-                case "score" -> System.out.println(key + ": score=" + answer.score()
-                        + " confidence=" + answer.confidence());
-                default -> System.out.println(key + ": " + answer.json());
+        // An answer is a union: field("type") tells which as...() form it has.
+        response.answers().forEach((key, answer) -> {
+            switch (String.valueOf(answer.field("type"))) {
+                case "noul" -> System.out.println(key + ": noul=" + answer.asDecisionsNoulAnswer().noul());
+                case "choice" -> {
+                    DecisionsChoiceAnswer choice = answer.asDecisionsChoiceAnswer();
+                    System.out.println(key + ": choice=" + choice.choice()
+                            + " probabilities=" + choice.probabilities());
+                }
+                case "score" -> {
+                    DecisionsScoreAnswer score = answer.asDecisionsScoreAnswer();
+                    System.out.println(key + ": score=" + score.score()
+                            + " confidence=" + score.confidence());
+                }
+                default -> System.out.println(key + ": " + answer);
             }
-        }
+        });
 
         // Multimodal Decisions request with image assets (built without
         // executing to show the wire shape). Every key in assets must be
@@ -73,13 +93,16 @@ public class OpenRouterDecisionsExample {
         // Note: referencing checkout_screenshot inside longer text works on
         // TypeSafe Jev endpoints; other providers only accept whole-string
         // references on top-level state items.
-        OpenRouterDecisionsRequest multimodal = client.decisions()
+        CreateDecisionsRequest multimodal = client.decisions()
                 .model("typesafe/jev-1.13")
                 .state("Inspect checkout_screenshot for a blank screen error.")
-                .question("is_blank", OpenRouterDecisionQuestion.noul(
-                        "Does checkout_screenshot show a blank checkout page?"))
-                .asset("checkout_screenshot",
-                        OpenRouterDecisionImageAsset.of("png", "iVBORw0K", "image"))
+                .questions(Map.of(
+                        "is_blank", DecisionsV1RequestQuestionsValue.of(DecisionsNoulQuestion.builder()
+                                .instructions("Does checkout_screenshot show a blank checkout page?")
+                                .build())))
+                .assets(Map.of(
+                        "checkout_screenshot", ExtractionAsset.builder()
+                                .type("image").format("png").dataBase64("iVBORw0K").build()))
                 .build();
         System.out.println("Multimodal decisions body: " + multimodal.getBody());
     }

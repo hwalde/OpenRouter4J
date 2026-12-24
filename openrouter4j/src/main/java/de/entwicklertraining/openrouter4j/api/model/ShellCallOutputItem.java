@@ -28,7 +28,7 @@ public final class ShellCallOutputItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -37,7 +37,7 @@ public final class ShellCallOutputItem extends JsonValue {
     /**
      * The canonical container id the command ran under — the `{container_id}` for the Container Files API, reusable as a `container_reference` in later requests. Present on every sandbox-executed call, even when no files changed.
      *
-     * @return JSON field {@code container_id}, or {@code null} when absent
+     * @return JSON field {@code container_id}, {@code null} (a list or map: empty) when absent
      */
     public String containerId() {
         return get("container_id", Json::string);
@@ -46,7 +46,7 @@ public final class ShellCallOutputItem extends JsonValue {
     /**
      * The error message when the sandbox call failed before producing a result, as echoed from a failed `shell_call_output` emission.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -55,16 +55,16 @@ public final class ShellCallOutputItem extends JsonValue {
     /**
      * Citations for the files the sandbox command created or modified, most-recently-touched first (at most 10). Retrieve them via the Container Files API.
      *
-     * @return JSON field {@code files}, or {@code null} when absent
+     * @return JSON field {@code files}, {@code null} (a list or map: empty) when absent
      */
     public List<ShellCallOutputItemFilesItem> files() {
-        return get("files", Json.list(ShellCallOutputItemFilesItem::of));
+        return getList("files", Json.list(ShellCallOutputItemFilesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -73,7 +73,7 @@ public final class ShellCallOutputItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_output_length}, or {@code null} when absent
+     * @return JSON field {@code max_output_length}, {@code null} (a list or map: empty) when absent
      */
     public Long maxOutputLength() {
         return get("max_output_length", Json::integer);
@@ -82,16 +82,16 @@ public final class ShellCallOutputItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output}, or {@code null} when absent
+     * @return JSON field {@code output}, {@code null} (a list or map: empty) when absent
      */
     public List<ShellCallOutputContent> output() {
-        return get("output", Json.list(ShellCallOutputContent::of));
+        return getList("output", Json.list(ShellCallOutputContent::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public ToolCallStatus status() {
         return get("status", ToolCallStatus::of);
@@ -100,7 +100,7 @@ public final class ShellCallOutputItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -149,6 +149,18 @@ public final class ShellCallOutputItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code files}. Citations for the files the sandbox command created or modified, most-recently-touched first (at most 10). Retrieve them via the Container Files API. */
+        public Builder addFile(ShellCallOutputItemFilesItem value) {
+            Json.add(json, "files", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code files}. Citations for the files the sandbox command created or modified, most-recently-touched first (at most 10). Retrieve them via the Container Files API. */
+        public Builder addFile(UnaryOperator<ShellCallOutputItemFilesItem.Builder> spec) {
+            Json.add(json, "files", spec.apply(ShellCallOutputItemFilesItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code id}.  */
         public Builder id(String value) {
             Json.put(json, "id", value);
@@ -191,6 +203,18 @@ public final class ShellCallOutputItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(ShellCallOutputContent value) {
+            Json.add(json, "output", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(UnaryOperator<ShellCallOutputContent.Builder> spec) {
+            Json.add(json, "output", spec.apply(ShellCallOutputContent.builder()).build());
+            return this;
+        }
+
         /** Sets {@code status}.  */
         public Builder status(ToolCallStatus value) {
             Json.put(json, "status", value);
@@ -229,7 +253,7 @@ public final class ShellCallOutputItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

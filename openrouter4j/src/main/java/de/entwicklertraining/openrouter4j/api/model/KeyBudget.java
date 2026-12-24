@@ -22,13 +22,13 @@ public final class KeyBudget extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "budget_id") && Json.has(raw, "guardrail_id") && Json.has(raw, "include_byok") && Json.has(raw, "limit_usd") && Json.has(raw, "remaining_usd") && Json.has(raw, "reset_interval") && Json.has(raw, "resets_at") && Json.has(raw, "scope") && Json.has(raw, "spend_usd") && raw != null;
     }
 
     /**
      * ID of the workspace budget for the `workspace` scope; null for other scopes.
      *
-     * @return JSON field {@code budget_id}, or {@code null} when absent
+     * @return JSON field {@code budget_id}, {@code null} (a list or map: empty) when absent
      */
     public String budgetId() {
         return get("budget_id", Json::string);
@@ -37,7 +37,7 @@ public final class KeyBudget extends JsonValue {
     /**
      * ID of the guardrail policy whose budget applies at this layer. A budget still managed through v1 guardrails reports its synced policy ID, not its guardrail ID. Null for the `workspace` and `key_limit` scopes. Look up a policy ID with a management key that has guardrail read access (for a Custom key, select the `guardrails:read` grant): `GET /api/v1/guardrails/policies/budget/{id}` (an organization-wide key must add `?workspace_id=`, for example the `workspace_id` this endpoint returns), or find an account-level policy in `GET /api/v1/guardrails/policies/account` (organization-wide key only). A workspace-scoped key can read only policies its workspace owns, so it gets 404 for an account-level policy, such as an inherited account default or a policy synced from a v1 guardrail assigned only to members or API keys; look those up with an organization-wide key and `?workspace_id=`. Policies synced from v1 guardrails assigned only to members or API keys can be missing from the account-level list.
      *
-     * @return JSON field {@code guardrail_id}, or {@code null} when absent
+     * @return JSON field {@code guardrail_id}, {@code null} (a list or map: empty) when absent
      */
     public String guardrailId() {
         return get("guardrail_id", Json::string);
@@ -46,7 +46,7 @@ public final class KeyBudget extends JsonValue {
     /**
      * Whether external BYOK inference spend counts toward this budget.
      *
-     * @return JSON field {@code include_byok}, or {@code null} when absent
+     * @return JSON field {@code include_byok}, {@code null} (a list or map: empty) when absent
      */
     public Boolean includeByok() {
         return get("include_byok", Json::bool);
@@ -55,7 +55,7 @@ public final class KeyBudget extends JsonValue {
     /**
      * Budget limit in USD for the current window.
      *
-     * @return JSON field {@code limit_usd}, or {@code null} when absent
+     * @return JSON field {@code limit_usd}, {@code null} (a list or map: empty) when absent
      */
     public Double limitUsd() {
         return get("limit_usd", Json::number);
@@ -64,7 +64,7 @@ public final class KeyBudget extends JsonValue {
     /**
      * `limit_usd - spend_usd`. Zero or negative means this layer rejects requests with a 403 until it resets.
      *
-     * @return JSON field {@code remaining_usd}, or {@code null} when absent
+     * @return JSON field {@code remaining_usd}, {@code null} (a list or map: empty) when absent
      */
     public Double remainingUsd() {
         return get("remaining_usd", Json::number);
@@ -73,7 +73,7 @@ public final class KeyBudget extends JsonValue {
     /**
      * UTC window the spend is counted over (weeks start Monday); null for a lifetime budget that never resets.
      *
-     * @return JSON field {@code reset_interval}, or {@code null} when absent
+     * @return JSON field {@code reset_interval}, {@code null} (a list or map: empty) when absent
      */
     public String resetInterval() {
         return get("reset_interval", Json::string);
@@ -82,7 +82,7 @@ public final class KeyBudget extends JsonValue {
     /**
      * ISO 8601 UTC instant at which the window rolls over and spend returns to zero; null for a lifetime budget.
      *
-     * @return JSON field {@code resets_at}, or {@code null} when absent
+     * @return JSON field {@code resets_at}, {@code null} (a list or map: empty) when absent
      */
     public String resetsAt() {
         return get("resets_at", Json::string);
@@ -91,7 +91,7 @@ public final class KeyBudget extends JsonValue {
     /**
      * Which budget layer this is, in the order enforcement checks them: the workspace default guardrail against the member aggregate (`workspace_default_member`) and against this key (`workspace_default_key`), the member guardrail (`member`), the API key guardrail (`api_key`), a workspace budget (`workspace`), or the key's own limit (`key_limit`).
      *
-     * @return JSON field {@code scope}, or {@code null} when absent
+     * @return JSON field {@code scope}, {@code null} (a list or map: empty) when absent
      */
     public String scope() {
         return get("scope", Json::string);
@@ -100,7 +100,7 @@ public final class KeyBudget extends JsonValue {
     /**
      * Spend in USD that enforcement counts against this limit in the current window: the member aggregate for member-scoped layers, otherwise this key or workspace.
      *
-     * @return JSON field {@code spend_usd}, or {@code null} when absent
+     * @return JSON field {@code spend_usd}, {@code null} (a list or map: empty) when absent
      */
     public Double spendUsd() {
         return get("spend_usd", Json::number);
@@ -246,7 +246,7 @@ public final class KeyBudget extends JsonValue {
 
             Json.require(json, "spend_usd");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

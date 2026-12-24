@@ -28,7 +28,7 @@ public final class GuardrailBudgetPolicyConfig extends JsonValue {
     /**
      * Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend. Defaults to false.
      *
-     * @return JSON field {@code include_byok_in_budgets}, or {@code null} when absent
+     * @return JSON field {@code include_byok_in_budgets}, {@code null} (a list or map: empty) when absent
      */
     public Boolean includeByokInBudgets() {
         return get("include_byok_in_budgets", Json::bool);
@@ -37,7 +37,7 @@ public final class GuardrailBudgetPolicyConfig extends JsonValue {
     /**
      * Spending limit in USD
      *
-     * @return JSON field {@code limit_usd}, or {@code null} when absent
+     * @return JSON field {@code limit_usd}, {@code null} (a list or map: empty) when absent
      */
     public Double limitUsd() {
         return get("limit_usd", Json::number);
@@ -46,7 +46,7 @@ public final class GuardrailBudgetPolicyConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reset_interval}, or {@code null} when absent
+     * @return JSON field {@code reset_interval}, {@code null} (a list or map: empty) when absent
      */
     public GuardrailInterval resetInterval() {
         return get("reset_interval", GuardrailInterval::of);
@@ -120,7 +120,7 @@ public final class GuardrailBudgetPolicyConfig extends JsonValue {
 
         public GuardrailBudgetPolicyConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

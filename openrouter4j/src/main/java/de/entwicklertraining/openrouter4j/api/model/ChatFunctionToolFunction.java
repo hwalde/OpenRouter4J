@@ -28,7 +28,7 @@ public final class ChatFunctionToolFunction extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public ChatContentCacheControl cacheControl() {
         return get("cache_control", ChatContentCacheControl::of);
@@ -37,7 +37,7 @@ public final class ChatFunctionToolFunction extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code defer_loading}, or {@code null} when absent
+     * @return JSON field {@code defer_loading}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deferLoading() {
         return get("defer_loading", Json::bool);
@@ -46,7 +46,7 @@ public final class ChatFunctionToolFunction extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code function}, or {@code null} when absent
+     * @return JSON field {@code function}, {@code null} (a list or map: empty) when absent
      */
     public ChatFunctionToolFunctionFunction function() {
         return get("function", ChatFunctionToolFunctionFunction::of);
@@ -55,7 +55,7 @@ public final class ChatFunctionToolFunction extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -128,7 +128,7 @@ public final class ChatFunctionToolFunction extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

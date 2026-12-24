@@ -28,7 +28,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample exte
     /**
      *
      *
-     * @return JSON field {@code bits_per_sample}, or {@code null} when absent
+     * @return JSON field {@code bits_per_sample}, {@code null} (a list or map: empty) when absent
      */
     public Double bitsPerSample() {
         return get("bits_per_sample", Json::number);
@@ -37,7 +37,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample exte
     /**
      *
      *
-     * @return JSON field {@code channels}, or {@code null} when absent
+     * @return JSON field {@code channels}, {@code null} (a list or map: empty) when absent
      */
     public Long channels() {
         return get("channels", Json::integer);
@@ -46,7 +46,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample exte
     /**
      * Base64-encoded PCM16 audio in the format the sibling fields give.
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public String data() {
         return get("data", Json::string);
@@ -55,7 +55,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample exte
     /**
      *
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public String format() {
         return get("format", Json::string);
@@ -64,7 +64,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample exte
     /**
      *
      *
-     * @return JSON field {@code sample_rate}, or {@code null} when absent
+     * @return JSON field {@code sample_rate}, {@code null} (a list or map: empty) when absent
      */
     public Long sampleRate() {
         return get("sample_rate", Json::integer);
@@ -149,7 +149,7 @@ public final class BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample exte
 
             Json.require(json, "sample_rate");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

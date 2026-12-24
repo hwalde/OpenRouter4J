@@ -28,7 +28,7 @@ public final class InputAudio extends JsonValue {
     /**
      * Base64 audio data URL for WAV, MP3, MP4/M4A, WebM, Ogg, or raw PCM.
      *
-     * @return JSON field {@code audio_url}, or {@code null} when absent
+     * @return JSON field {@code audio_url}, {@code null} (a list or map: empty) when absent
      */
     public String audioUrl() {
         return get("audio_url", Json::string);
@@ -37,7 +37,7 @@ public final class InputAudio extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public ResponsesInputAudioFormat format() {
         return get("format", ResponsesInputAudioFormat::of);
@@ -46,7 +46,7 @@ public final class InputAudio extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_audio}, or {@code null} when absent
+     * @return JSON field {@code input_audio}, {@code null} (a list or map: empty) when absent
      */
     public InputAudioInputAudio inputAudio() {
         return get("input_audio", InputAudioInputAudio::of);
@@ -55,7 +55,7 @@ public final class InputAudio extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -120,7 +120,7 @@ public final class InputAudio extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

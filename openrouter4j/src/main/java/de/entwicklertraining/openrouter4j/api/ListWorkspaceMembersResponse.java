@@ -25,16 +25,16 @@ public final class ListWorkspaceMembersResponse extends OpenRouterResponse<ListW
     /**
      * List of workspace members
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<WorkspaceMember> data() {
-        return Json.get(json, "data", Json.list(WorkspaceMember::of));
+        return Json.getList(json, "data", Json.list(WorkspaceMember::of));
     }
 
     /**
      * Total number of members in the workspace
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return Json.get(json, "total_count", Json::integer);

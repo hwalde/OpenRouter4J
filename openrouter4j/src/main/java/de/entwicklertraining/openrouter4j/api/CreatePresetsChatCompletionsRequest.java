@@ -135,9 +135,39 @@ public final class CreatePresetsChatCompletionsRequest extends OpenRouterRequest
             return this;
         }
 
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, ImageConfigValue value) {
+            Json.entry(json, "image_config", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, String value) {
+            Json.entry(json, "image_config", key, ImageConfigValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, Double value) {
+            Json.entry(json, "image_config", key, ImageConfigValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, Boolean value) {
+            Json.entry(json, "image_config", key, ImageConfigValue.of(value));
+            return this;
+        }
+
         /** Sets {@code logit_bias}. Token logit bias adjustments */
         public Builder logitBias(Map<String, Double> value) {
             Json.put(json, "logit_bias", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code logit_bias}. Token logit bias adjustments */
+        public Builder addLogitBia(String key, Double value) {
+            Json.entry(json, "logit_bias", key, value);
             return this;
         }
 
@@ -213,9 +243,51 @@ public final class CreatePresetsChatCompletionsRequest extends OpenRouterRequest
             return this;
         }
 
+        /** Adds one entry to {@code messages}. List of messages for the conversation */
+        public Builder addMessage(ChatMessages value) {
+            Json.add(json, "messages", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code messages}. List of messages for the conversation */
+        public Builder addMessage(ChatSystemMessage value) {
+            Json.add(json, "messages", ChatMessages.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code messages}. List of messages for the conversation */
+        public Builder addMessage(ChatUserMessage value) {
+            Json.add(json, "messages", ChatMessages.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code messages}. List of messages for the conversation */
+        public Builder addMessage(ChatDeveloperMessage value) {
+            Json.add(json, "messages", ChatMessages.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code messages}. List of messages for the conversation */
+        public Builder addMessage(ChatAssistantMessage value) {
+            Json.add(json, "messages", ChatMessages.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code messages}. List of messages for the conversation */
+        public Builder addMessage(ChatToolMessage value) {
+            Json.add(json, "messages", ChatMessages.of(value));
+            return this;
+        }
+
         /** Sets {@code metadata}. Key-value pairs for additional object information (max 16 pairs, 64 char keys, 512 char values) */
         public Builder metadata(Map<String, String> value) {
             Json.put(json, "metadata", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code metadata}. Key-value pairs for additional object information (max 16 pairs, 64 char keys, 512 char values) */
+        public Builder addMetadata(String key, String value) {
+            Json.entry(json, "metadata", key, value);
             return this;
         }
 
@@ -249,6 +321,12 @@ public final class CreatePresetsChatCompletionsRequest extends OpenRouterRequest
             return this;
         }
 
+        /** Adds one entry to {@code modalities}. Output modalities for the response. Supported values are "text", "image", and "audio". */
+        public Builder addModality(String value) {
+            Json.add(json, "modalities", value);
+            return this;
+        }
+
         /** Sets {@code model}. Model to use for completion */
         public Builder model(String value) {
             Json.put(json, "model", value);
@@ -264,6 +342,12 @@ public final class CreatePresetsChatCompletionsRequest extends OpenRouterRequest
         /** Sets {@code models}. Models to use for completion */
         public Builder models(String... values) {
             Json.put(json, "models", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code models}. Models to use for completion */
+        public Builder addModel(String value) {
+            Json.add(json, "models", value);
             return this;
         }
 
@@ -294,6 +378,96 @@ public final class CreatePresetsChatCompletionsRequest extends OpenRouterRequest
         /** Sets {@code plugins}. Plugins you want to enable for this request, including their settings. */
         public Builder plugins(ChatRequestPluginsItem... values) {
             Json.put(json, "plugins", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ChatRequestPluginsItem value) {
+            Json.add(json, "plugins", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(AutoRouterPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(AutoBetaRouterPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ModerationPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(WebSearchPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(WebFetchPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(FileParserPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ResponseHealingPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ContextCompressionPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ParetoRouterPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(FusionPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(SwitchyardRouterPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(JevRouterPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(AlignmentPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ArmorPlugin value) {
+            Json.add(json, "plugins", ChatRequestPluginsItem.of(value));
             return this;
         }
 
@@ -460,12 +634,14 @@ public final class CreatePresetsChatCompletionsRequest extends OpenRouterRequest
         }
 
         /** Sets {@code route}.  */
+        @Deprecated
         public Builder route(DeprecatedRoute value) {
             Json.put(json, "route", value);
             return this;
         }
 
         /** Sets {@code route}.  */
+        @Deprecated
         public Builder route(String value) {
             Json.put(json, "route", DeprecatedRoute.of(value));
             return this;
@@ -555,6 +731,42 @@ public final class CreatePresetsChatCompletionsRequest extends OpenRouterRequest
             return this;
         }
 
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenCondition value) {
+            Json.add(json, "stop_server_tools_when", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenStepCountIs value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenHasToolCall value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenMaxTokensUsed value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenMaxCost value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenFinishReasonIs value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
         /** Sets {@code stream}. Enable streaming response */
         public Builder stream(Boolean value) {
             Json.put(json, "stream", value);
@@ -636,6 +848,90 @@ public final class CreatePresetsChatCompletionsRequest extends OpenRouterRequest
         /** Sets {@code tools}. Available tools for function calling */
         public Builder tools(ChatFunctionTool... values) {
             Json.put(json, "tools", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(ChatFunctionTool value) {
+            Json.add(json, "tools", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(ChatFunctionToolFunction value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(AdvisorServerToolOpenRouter value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(BashServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(DatetimeServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(FilesServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(FusionServerToolOpenRouter value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(ImageGenerationServerToolOpenRouter value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(ChatSearchModelsServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(SubagentServerToolOpenRouter value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(WebFetchServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(OpenRouterWebSearchServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(ChatWebSearchShorthand value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}. Available tools for function calling */
+        public Builder addTool(ChatDynamicServerTool value) {
+            Json.add(json, "tools", ChatFunctionTool.of(value));
             return this;
         }
 

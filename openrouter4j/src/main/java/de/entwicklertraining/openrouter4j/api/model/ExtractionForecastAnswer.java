@@ -28,7 +28,7 @@ public final class ExtractionForecastAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code confidence}, or {@code null} when absent
+     * @return JSON field {@code confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double confidence() {
         return get("confidence", Json::number);
@@ -37,34 +37,34 @@ public final class ExtractionForecastAnswer extends JsonValue {
     /**
      * The most likely value even when `value` is null because `p_null` crossed the threshold.
      *
-     * @return JSON field {@code guess}, or {@code null} when absent
+     * @return JSON field {@code guess}, {@code null} (a list or map: empty) when absent
      */
     public List<ExtractionForecastAnswerGuessItem> guess() {
-        return get("guess", Json.list(ExtractionForecastAnswerGuessItem::of));
+        return getList("guess", Json.list(ExtractionForecastAnswerGuessItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code mean}, or {@code null} when absent
+     * @return JSON field {@code mean}, {@code null} (a list or map: empty) when absent
      */
     public List<ExtractionForecastAnswerMeanItem> mean() {
-        return get("mean", Json.list(ExtractionForecastAnswerMeanItem::of));
+        return getList("mean", Json.list(ExtractionForecastAnswerMeanItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code median}, or {@code null} when absent
+     * @return JSON field {@code median}, {@code null} (a list or map: empty) when absent
      */
     public List<ExtractionForecastAnswerMedianItem> median() {
-        return get("median", Json.list(ExtractionForecastAnswerMedianItem::of));
+        return getList("median", Json.list(ExtractionForecastAnswerMedianItem::of));
     }
 
     /**
      * Probability that the state contains nothing for this field.
      *
-     * @return JSON field {@code p_null}, or {@code null} when absent
+     * @return JSON field {@code p_null}, {@code null} (a list or map: empty) when absent
      */
     public Double pNull() {
         return get("p_null", Json::number);
@@ -73,25 +73,25 @@ public final class ExtractionForecastAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code p10}, or {@code null} when absent
+     * @return JSON field {@code p10}, {@code null} (a list or map: empty) when absent
      */
     public List<ExtractionForecastAnswerP10Item> p10() {
-        return get("p10", Json.list(ExtractionForecastAnswerP10Item::of));
+        return getList("p10", Json.list(ExtractionForecastAnswerP10Item::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code p90}, or {@code null} when absent
+     * @return JSON field {@code p90}, {@code null} (a list or map: empty) when absent
      */
     public List<ExtractionForecastAnswerP90Item> p90() {
-        return get("p90", Json.list(ExtractionForecastAnswerP90Item::of));
+        return getList("p90", Json.list(ExtractionForecastAnswerP90Item::of));
     }
 
     /**
      * Set to `image` or `document` when the answer was read from an image or a PDF rather than the state text.
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public String source() {
         return get("source", Json::string);
@@ -100,7 +100,7 @@ public final class ExtractionForecastAnswer extends JsonValue {
     /**
      * Confidence in the spelling of text read from an image.
      *
-     * @return JSON field {@code spell_confidence}, or {@code null} when absent
+     * @return JSON field {@code spell_confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double spellConfidence() {
         return get("spell_confidence", Json::number);
@@ -109,16 +109,16 @@ public final class ExtractionForecastAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code steps}, or {@code null} when absent
+     * @return JSON field {@code steps}, {@code null} (a list or map: empty) when absent
      */
     public List<ExtractionForecastStep> steps() {
-        return get("steps", Json.list(ExtractionForecastStep::of));
+        return getList("steps", Json.list(ExtractionForecastStep::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -127,10 +127,10 @@ public final class ExtractionForecastAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code value}, or {@code null} when absent
+     * @return JSON field {@code value}, {@code null} (a list or map: empty) when absent
      */
     public List<ExtractionForecastAnswerValueItem> value() {
-        return get("value", Json.list(ExtractionForecastAnswerValueItem::of));
+        return getList("value", Json.list(ExtractionForecastAnswerValueItem::of));
     }
 
     public static Builder builder() {
@@ -176,6 +176,24 @@ public final class ExtractionForecastAnswer extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code guess}. The most likely value even when `value` is null because `p_null` crossed the threshold. */
+        public Builder addGuess(ExtractionForecastAnswerGuessItem value) {
+            Json.add(json, "guess", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code guess}. The most likely value even when `value` is null because `p_null` crossed the threshold. */
+        public Builder addGuess(Double value) {
+            Json.add(json, "guess", ExtractionForecastAnswerGuessItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code guess}. The most likely value even when `value` is null because `p_null` crossed the threshold. */
+        public Builder addGuess(String value) {
+            Json.add(json, "guess", ExtractionForecastAnswerGuessItem.of(value));
+            return this;
+        }
+
         /** Sets {@code mean}.  */
         public Builder mean(List<ExtractionForecastAnswerMeanItem> value) {
             Json.put(json, "mean", value);
@@ -194,6 +212,24 @@ public final class ExtractionForecastAnswer extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code mean}.  */
+        public Builder addMean(ExtractionForecastAnswerMeanItem value) {
+            Json.add(json, "mean", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code mean}.  */
+        public Builder addMean(Double value) {
+            Json.add(json, "mean", ExtractionForecastAnswerMeanItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code mean}.  */
+        public Builder addMean(String value) {
+            Json.add(json, "mean", ExtractionForecastAnswerMeanItem.of(value));
+            return this;
+        }
+
         /** Sets {@code median}.  */
         public Builder median(List<ExtractionForecastAnswerMedianItem> value) {
             Json.put(json, "median", value);
@@ -209,6 +245,24 @@ public final class ExtractionForecastAnswer extends JsonValue {
         /** Sets {@code median}.  */
         public Builder median(String... values) {
             Json.put(json, "median", java.util.Arrays.stream(values).map(ExtractionForecastAnswerMedianItem::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code median}.  */
+        public Builder addMedian(ExtractionForecastAnswerMedianItem value) {
+            Json.add(json, "median", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code median}.  */
+        public Builder addMedian(Double value) {
+            Json.add(json, "median", ExtractionForecastAnswerMedianItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code median}.  */
+        public Builder addMedian(String value) {
+            Json.add(json, "median", ExtractionForecastAnswerMedianItem.of(value));
             return this;
         }
 
@@ -242,6 +296,24 @@ public final class ExtractionForecastAnswer extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code p10}.  */
+        public Builder addP10(ExtractionForecastAnswerP10Item value) {
+            Json.add(json, "p10", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code p10}.  */
+        public Builder addP10(Double value) {
+            Json.add(json, "p10", ExtractionForecastAnswerP10Item.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code p10}.  */
+        public Builder addP10(String value) {
+            Json.add(json, "p10", ExtractionForecastAnswerP10Item.of(value));
+            return this;
+        }
+
         /** Sets {@code p90}.  */
         public Builder p90(List<ExtractionForecastAnswerP90Item> value) {
             Json.put(json, "p90", value);
@@ -257,6 +329,24 @@ public final class ExtractionForecastAnswer extends JsonValue {
         /** Sets {@code p90}.  */
         public Builder p90(String... values) {
             Json.put(json, "p90", java.util.Arrays.stream(values).map(ExtractionForecastAnswerP90Item::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code p90}.  */
+        public Builder addP90(ExtractionForecastAnswerP90Item value) {
+            Json.add(json, "p90", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code p90}.  */
+        public Builder addP90(Double value) {
+            Json.add(json, "p90", ExtractionForecastAnswerP90Item.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code p90}.  */
+        public Builder addP90(String value) {
+            Json.add(json, "p90", ExtractionForecastAnswerP90Item.of(value));
             return this;
         }
 
@@ -290,6 +380,18 @@ public final class ExtractionForecastAnswer extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code steps}.  */
+        public Builder addStep(ExtractionForecastStep value) {
+            Json.add(json, "steps", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code steps}.  */
+        public Builder addStep(UnaryOperator<ExtractionForecastStep.Builder> spec) {
+            Json.add(json, "steps", spec.apply(ExtractionForecastStep.builder()).build());
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -314,6 +416,24 @@ public final class ExtractionForecastAnswer extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code value}.  */
+        public Builder addValue(ExtractionForecastAnswerValueItem value) {
+            Json.add(json, "value", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code value}.  */
+        public Builder addValue(Double value) {
+            Json.add(json, "value", ExtractionForecastAnswerValueItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code value}.  */
+        public Builder addValue(String value) {
+            Json.add(json, "value", ExtractionForecastAnswerValueItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code value}. */
         public Builder valueNull() {
             json.put("value", JSONObject.NULL);
@@ -332,7 +452,7 @@ public final class ExtractionForecastAnswer extends JsonValue {
 
             Json.require(json, "value");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

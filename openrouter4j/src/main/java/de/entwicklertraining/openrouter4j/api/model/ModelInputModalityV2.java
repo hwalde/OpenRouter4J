@@ -84,4 +84,14 @@ public final class ModelInputModalityV2 extends JsonValue {
     public ModelInputModalityV2Decisions asModelInputModalityV2Decisions() {
         return Json.<ModelInputModalityV2Decisions>as(raw(), ModelInputModalityV2Decisions::matches, ModelInputModalityV2Decisions::of);
     }
+
+    /** @return JSON field {@code passthrough_parameters}, which every form has, or {@code null} when absent */
+    public Map<String, ParameterDescriptor> passthroughParameters() {
+        return getMap("passthrough_parameters", Json.map(ParameterDescriptor::of));
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

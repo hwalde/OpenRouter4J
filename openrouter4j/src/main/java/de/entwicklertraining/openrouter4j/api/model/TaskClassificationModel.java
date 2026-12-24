@@ -22,13 +22,13 @@ public final class TaskClassificationModel extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "id") && Json.has(raw, "tag_token_share") && Json.has(raw, "tag_usage_share") && raw != null;
     }
 
     /**
      * Model identifier (permaslug).
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -37,7 +37,7 @@ public final class TaskClassificationModel extends JsonValue {
     /**
      * Fraction of this classification's sampled token volume attributed to this model (0–1). Sums to ≤1 across the returned models (only top-N are included and unattributed requests are excluded).
      *
-     * @return JSON field {@code tag_token_share}, or {@code null} when absent
+     * @return JSON field {@code tag_token_share}, {@code null} (a list or map: empty) when absent
      */
     public Double tagTokenShare() {
         return get("tag_token_share", Json::number);
@@ -46,7 +46,7 @@ public final class TaskClassificationModel extends JsonValue {
     /**
      * Fraction of this classification's sampled requests attributed to this model (0–1). Sums to ≤1 across the returned models (only top-N are included and unattributed requests are excluded).
      *
-     * @return JSON field {@code tag_usage_share}, or {@code null} when absent
+     * @return JSON field {@code tag_usage_share}, {@code null} (a list or map: empty) when absent
      */
     public Double tagUsageShare() {
         return get("tag_usage_share", Json::number);
@@ -108,7 +108,7 @@ public final class TaskClassificationModel extends JsonValue {
 
             Json.require(json, "tag_usage_share");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

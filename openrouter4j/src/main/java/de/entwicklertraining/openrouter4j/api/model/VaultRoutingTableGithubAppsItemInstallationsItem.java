@@ -22,13 +22,13 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItem extends Json
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "account") && Json.has(raw, "account_type") && Json.has(raw, "coverage") && Json.has(raw, "credential_id") && Json.has(raw, "holds_token") && Json.has(raw, "is_enabled") && Json.has(raw, "is_off_for_intern") && Json.has(raw, "shadowed_by") && raw != null;
     }
 
     /**
      * The account the App is installed on, as GitHub spells it.
      *
-     * @return JSON field {@code account}, or {@code null} when absent
+     * @return JSON field {@code account}, {@code null} (a list or map: empty) when absent
      */
     public String account() {
         return get("account", Json::string);
@@ -37,7 +37,7 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItem extends Json
     /**
      *
      *
-     * @return JSON field {@code account_type}, or {@code null} when absent
+     * @return JSON field {@code account_type}, {@code null} (a list or map: empty) when absent
      */
     public String accountType() {
         return get("account_type", Json::string);
@@ -46,7 +46,7 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItem extends Json
     /**
      *
      *
-     * @return JSON field {@code coverage}, or {@code null} when absent
+     * @return JSON field {@code coverage}, {@code null} (a list or map: empty) when absent
      */
     public VaultRoutingTableGithubAppsItemInstallationsItemCoverage coverage() {
         return get("coverage", VaultRoutingTableGithubAppsItemInstallationsItemCoverage::of);
@@ -55,7 +55,7 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItem extends Json
     /**
      *
      *
-     * @return JSON field {@code credential_id}, or {@code null} when absent
+     * @return JSON field {@code credential_id}, {@code null} (a list or map: empty) when absent
      */
     public String credentialId() {
         return get("credential_id", Json::string);
@@ -64,7 +64,7 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItem extends Json
     /**
      * Whether the vault holds a current installation token to inject.
      *
-     * @return JSON field {@code holds_token}, or {@code null} when absent
+     * @return JSON field {@code holds_token}, {@code null} (a list or map: empty) when absent
      */
     public Boolean holdsToken() {
         return get("holds_token", Json::bool);
@@ -73,7 +73,7 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItem extends Json
     /**
      *
      *
-     * @return JSON field {@code is_enabled}, or {@code null} when absent
+     * @return JSON field {@code is_enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isEnabled() {
         return get("is_enabled", Json::bool);
@@ -82,7 +82,7 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItem extends Json
     /**
      * The workspace turned this shared installation off or hid it for this intern.
      *
-     * @return JSON field {@code is_off_for_intern}, or {@code null} when absent
+     * @return JSON field {@code is_off_for_intern}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isOffForIntern() {
         return get("is_off_for_intern", Json::bool);
@@ -91,7 +91,7 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItem extends Json
     /**
      * What egress uses instead of this installation for a request to its account: an earlier installation on the same account, or a token pinned to the account. Null when this installation answers.
      *
-     * @return JSON field {@code shadowed_by}, or {@code null} when absent
+     * @return JSON field {@code shadowed_by}, {@code null} (a list or map: empty) when absent
      */
     public String shadowedBy() {
         return get("shadowed_by", Json::string);
@@ -223,7 +223,7 @@ public final class VaultRoutingTableGithubAppsItemInstallationsItem extends Json
 
             Json.require(json, "shadowed_by");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

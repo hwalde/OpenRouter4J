@@ -28,7 +28,7 @@ public final class DecisionsV1PredicateQuestionCriteria extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code false}, or {@code null} when absent
+     * @return JSON field {@code false}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsV1PredicateQuestionCriteriaFalse false_() {
         return get("false", DecisionsV1PredicateQuestionCriteriaFalse::of);
@@ -37,7 +37,7 @@ public final class DecisionsV1PredicateQuestionCriteria extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code true}, or {@code null} when absent
+     * @return JSON field {@code true}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsV1PredicateQuestionCriteriaTrue true_() {
         return get("true", DecisionsV1PredicateQuestionCriteriaTrue::of);
@@ -123,7 +123,7 @@ public final class DecisionsV1PredicateQuestionCriteria extends JsonValue {
 
         public DecisionsV1PredicateQuestionCriteria build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

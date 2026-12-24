@@ -74,4 +74,14 @@ public final class AnthropicTextCitation extends JsonValue {
     public AnthropicCitationSearchResultLocation asAnthropicCitationSearchResultLocation() {
         return Json.<AnthropicCitationSearchResultLocation>as(raw(), AnthropicCitationSearchResultLocation::matches, AnthropicCitationSearchResultLocation::of);
     }
+
+    /** @return JSON field {@code cited_text}, which every form has, or {@code null} when absent */
+    public String citedText() {
+        return get("cited_text", Json::string);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

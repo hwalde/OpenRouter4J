@@ -44,4 +44,29 @@ public final class NamespaceToolToolsItem extends JsonValue {
     public CustomTool asCustomTool() {
         return Json.<CustomTool>as(raw(), CustomTool::matches, CustomTool::of);
     }
+
+    /** @return JSON field {@code async}, which every form has, or {@code null} when absent */
+    public Boolean async() {
+        return get("async", Json::bool);
+    }
+
+    /** @return JSON field {@code defer_loading}, which every form has, or {@code null} when absent */
+    public Boolean deferLoading() {
+        return get("defer_loading", Json::bool);
+    }
+
+    /** @return JSON field {@code description}, which every form has, or {@code null} when absent */
+    public String description() {
+        return get("description", Json::string);
+    }
+
+    /** @return JSON field {@code name}, which every form has, or {@code null} when absent */
+    public String name() {
+        return get("name", Json::string);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

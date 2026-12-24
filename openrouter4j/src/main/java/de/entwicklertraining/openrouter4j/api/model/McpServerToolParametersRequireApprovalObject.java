@@ -28,7 +28,7 @@ public final class McpServerToolParametersRequireApprovalObject extends JsonValu
     /**
      *
      *
-     * @return JSON field {@code always}, or {@code null} when absent
+     * @return JSON field {@code always}, {@code null} (a list or map: empty) when absent
      */
     public McpServerToolParametersRequireApprovalObjectAlways always() {
         return get("always", McpServerToolParametersRequireApprovalObjectAlways::of);
@@ -37,7 +37,7 @@ public final class McpServerToolParametersRequireApprovalObject extends JsonValu
     /**
      *
      *
-     * @return JSON field {@code never}, or {@code null} when absent
+     * @return JSON field {@code never}, {@code null} (a list or map: empty) when absent
      */
     public McpServerToolParametersRequireApprovalObjectNever never() {
         return get("never", McpServerToolParametersRequireApprovalObjectNever::of);
@@ -87,7 +87,7 @@ public final class McpServerToolParametersRequireApprovalObject extends JsonValu
 
         public McpServerToolParametersRequireApprovalObject build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

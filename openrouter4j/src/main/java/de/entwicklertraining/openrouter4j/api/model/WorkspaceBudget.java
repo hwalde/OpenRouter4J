@@ -22,13 +22,13 @@ public final class WorkspaceBudget extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created_at") && Json.has(raw, "id") && Json.has(raw, "limit_usd") && Json.has(raw, "reset_interval") && Json.has(raw, "updated_at") && Json.has(raw, "workspace_id") && raw != null;
     }
 
     /**
      * ISO 8601 timestamp of when the budget was created
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -37,7 +37,7 @@ public final class WorkspaceBudget extends JsonValue {
     /**
      * Unique identifier for the budget
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class WorkspaceBudget extends JsonValue {
     /**
      * Spending limit in USD for this interval
      *
-     * @return JSON field {@code limit_usd}, or {@code null} when absent
+     * @return JSON field {@code limit_usd}, {@code null} (a list or map: empty) when absent
      */
     public Double limitUsd() {
         return get("limit_usd", Json::number);
@@ -55,7 +55,7 @@ public final class WorkspaceBudget extends JsonValue {
     /**
      * Interval at which spend resets. Null means a lifetime (one-time) budget.
      *
-     * @return JSON field {@code reset_interval}, or {@code null} when absent
+     * @return JSON field {@code reset_interval}, {@code null} (a list or map: empty) when absent
      */
     public String resetInterval() {
         return get("reset_interval", Json::string);
@@ -64,7 +64,7 @@ public final class WorkspaceBudget extends JsonValue {
     /**
      * ISO 8601 timestamp of when the budget was last updated
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -73,7 +73,7 @@ public final class WorkspaceBudget extends JsonValue {
     /**
      * ID of the workspace the budget belongs to
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -159,7 +159,7 @@ public final class WorkspaceBudget extends JsonValue {
 
             Json.require(json, "workspace_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

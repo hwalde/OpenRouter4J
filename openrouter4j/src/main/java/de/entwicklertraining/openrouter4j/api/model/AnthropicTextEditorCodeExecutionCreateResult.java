@@ -28,7 +28,7 @@ public final class AnthropicTextEditorCodeExecutionCreateResult extends JsonValu
     /**
      *
      *
-     * @return JSON field {@code is_file_update}, or {@code null} when absent
+     * @return JSON field {@code is_file_update}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isFileUpdate() {
         return get("is_file_update", Json::bool);
@@ -37,7 +37,7 @@ public final class AnthropicTextEditorCodeExecutionCreateResult extends JsonValu
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -86,7 +86,7 @@ public final class AnthropicTextEditorCodeExecutionCreateResult extends JsonValu
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

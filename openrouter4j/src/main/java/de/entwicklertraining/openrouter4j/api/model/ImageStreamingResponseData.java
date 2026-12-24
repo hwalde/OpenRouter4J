@@ -64,4 +64,9 @@ public final class ImageStreamingResponseData extends JsonValue {
     public ImageGenStreamErrorEvent asImageGenStreamErrorEvent() {
         return Json.<ImageGenStreamErrorEvent>as(raw(), ImageGenStreamErrorEvent::matches, ImageGenStreamErrorEvent::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

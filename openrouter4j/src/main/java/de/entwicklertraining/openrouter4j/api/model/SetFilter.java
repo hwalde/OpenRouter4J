@@ -22,13 +22,13 @@ public final class SetFilter extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "field") && Json.has(raw, "operator") && Json.has(raw, "value") && raw != null;
     }
 
     /**
      * Dimension to filter on. Use the /meta endpoint for available dimensions.
      *
-     * @return JSON field {@code field}, or {@code null} when absent
+     * @return JSON field {@code field}, {@code null} (a list or map: empty) when absent
      */
     public String field_() {
         return get("field", Json::string);
@@ -37,7 +37,7 @@ public final class SetFilter extends JsonValue {
     /**
      * Include rows where the dimension has no value. Applies only to dimensions that have an unset bucket.
      *
-     * @return JSON field {@code include_unset}, or {@code null} when absent
+     * @return JSON field {@code include_unset}, {@code null} (a list or map: empty) when absent
      */
     public Boolean includeUnset() {
         return get("include_unset", Json::bool);
@@ -46,7 +46,7 @@ public final class SetFilter extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code operator}, or {@code null} when absent
+     * @return JSON field {@code operator}, {@code null} (a list or map: empty) when absent
      */
     public SetFilterOperator operator() {
         return get("operator", SetFilterOperator::of);
@@ -55,10 +55,10 @@ public final class SetFilter extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code value}, or {@code null} when absent
+     * @return JSON field {@code value}, {@code null} (a list or map: empty) when absent
      */
     public List<SetFilterValueItem> value() {
-        return get("value", Json.list(SetFilterValueItem::of));
+        return getList("value", Json.list(SetFilterValueItem::of));
     }
 
     public static Builder builder() {
@@ -121,6 +121,24 @@ public final class SetFilter extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code value}.  */
+        public Builder addValue(SetFilterValueItem value) {
+            Json.add(json, "value", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code value}.  */
+        public Builder addValue(String value) {
+            Json.add(json, "value", SetFilterValueItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code value}.  */
+        public Builder addValue(Double value) {
+            Json.add(json, "value", SetFilterValueItem.of(value));
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -135,7 +153,7 @@ public final class SetFilter extends JsonValue {
 
             Json.require(json, "value");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

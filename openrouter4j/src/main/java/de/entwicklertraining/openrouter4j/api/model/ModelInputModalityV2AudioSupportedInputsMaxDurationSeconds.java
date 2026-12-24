@@ -22,13 +22,13 @@ public final class ModelInputModalityV2AudioSupportedInputsMaxDurationSeconds ex
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "value") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code unit}, or {@code null} when absent
+     * @return JSON field {@code unit}, {@code null} (a list or map: empty) when absent
      */
     public String unit() {
         return get("unit", Json::string);
@@ -37,7 +37,7 @@ public final class ModelInputModalityV2AudioSupportedInputsMaxDurationSeconds ex
     /**
      *
      *
-     * @return JSON field {@code value}, or {@code null} when absent
+     * @return JSON field {@code value}, {@code null} (a list or map: empty) when absent
      */
     public Double value() {
         return get("value", Json::number);
@@ -83,7 +83,7 @@ public final class ModelInputModalityV2AudioSupportedInputsMaxDurationSeconds ex
 
             Json.require(json, "value");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

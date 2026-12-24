@@ -25,7 +25,7 @@ public final class CreateBYOKKeyResponse extends OpenRouterResponse<CreateBYOKKe
     /**
      * The created BYOK credential.
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public BYOKKey data() {
         return Json.get(json, "data", BYOKKey::of);

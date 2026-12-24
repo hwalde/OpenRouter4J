@@ -28,7 +28,7 @@ public final class TraceConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code generation_name}, or {@code null} when absent
+     * @return JSON field {@code generation_name}, {@code null} (a list or map: empty) when absent
      */
     public String generationName() {
         return get("generation_name", Json::string);
@@ -37,7 +37,7 @@ public final class TraceConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code parent_span_id}, or {@code null} when absent
+     * @return JSON field {@code parent_span_id}, {@code null} (a list or map: empty) when absent
      */
     public String parentSpanId() {
         return get("parent_span_id", Json::string);
@@ -46,7 +46,7 @@ public final class TraceConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code span_name}, or {@code null} when absent
+     * @return JSON field {@code span_name}, {@code null} (a list or map: empty) when absent
      */
     public String spanName() {
         return get("span_name", Json::string);
@@ -55,7 +55,7 @@ public final class TraceConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code trace_id}, or {@code null} when absent
+     * @return JSON field {@code trace_id}, {@code null} (a list or map: empty) when absent
      */
     public String traceId() {
         return get("trace_id", Json::string);
@@ -64,7 +64,7 @@ public final class TraceConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code trace_name}, or {@code null} when absent
+     * @return JSON field {@code trace_name}, {@code null} (a list or map: empty) when absent
      */
     public String traceName() {
         return get("trace_name", Json::string);
@@ -120,7 +120,7 @@ public final class TraceConfig extends JsonValue {
 
         public TraceConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

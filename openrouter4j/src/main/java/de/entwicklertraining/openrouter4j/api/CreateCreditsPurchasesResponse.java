@@ -25,7 +25,7 @@ public final class CreateCreditsPurchasesResponse extends OpenRouterResponse<Cre
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public CreditPurchase data() {
         return Json.get(json, "data", CreditPurchase::of);

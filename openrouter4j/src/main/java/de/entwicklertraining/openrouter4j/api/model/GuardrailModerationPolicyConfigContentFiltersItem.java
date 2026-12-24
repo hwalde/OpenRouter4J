@@ -22,13 +22,13 @@ public final class GuardrailModerationPolicyConfigContentFiltersItem extends Jso
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "action") && Json.has(raw, "pattern") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code action}, or {@code null} when absent
+     * @return JSON field {@code action}, {@code null} (a list or map: empty) when absent
      */
     public String action() {
         return get("action", Json::string);
@@ -37,7 +37,7 @@ public final class GuardrailModerationPolicyConfigContentFiltersItem extends Jso
     /**
      *
      *
-     * @return JSON field {@code label}, or {@code null} when absent
+     * @return JSON field {@code label}, {@code null} (a list or map: empty) when absent
      */
     public String label() {
         return get("label", Json::string);
@@ -46,7 +46,7 @@ public final class GuardrailModerationPolicyConfigContentFiltersItem extends Jso
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -55,7 +55,7 @@ public final class GuardrailModerationPolicyConfigContentFiltersItem extends Jso
     /**
      *
      *
-     * @return JSON field {@code pattern}, or {@code null} when absent
+     * @return JSON field {@code pattern}, {@code null} (a list or map: empty) when absent
      */
     public String pattern() {
         return get("pattern", Json::string);
@@ -121,7 +121,7 @@ public final class GuardrailModerationPolicyConfigContentFiltersItem extends Jso
 
             Json.require(json, "pattern");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

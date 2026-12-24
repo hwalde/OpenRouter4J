@@ -22,13 +22,13 @@ public final class ChatContentImageImageUrl extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "url") && raw != null;
     }
 
     /**
      * Image detail level for vision models. `original` is an OpenRouter extension (not in the OpenAI Chat Completions spec) requesting true original-resolution media; it is downgraded to `high` for providers that lack an original-resolution tier.
      *
-     * @return JSON field {@code detail}, or {@code null} when absent
+     * @return JSON field {@code detail}, {@code null} (a list or map: empty) when absent
      */
     public String detail() {
         return get("detail", Json::string);
@@ -37,7 +37,7 @@ public final class ChatContentImageImageUrl extends JsonValue {
     /**
      * URL of the image (data: URLs supported)
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -77,7 +77,7 @@ public final class ChatContentImageImageUrl extends JsonValue {
 
             Json.require(json, "url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

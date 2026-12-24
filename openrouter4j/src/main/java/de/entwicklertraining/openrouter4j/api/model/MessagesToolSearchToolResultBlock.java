@@ -28,7 +28,7 @@ public final class MessagesToolSearchToolResultBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheControlDirective cacheControl() {
         return get("cache_control", AnthropicCacheControlDirective::of);
@@ -37,7 +37,7 @@ public final class MessagesToolSearchToolResultBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public MessagesToolSearchToolResultContent content() {
         return get("content", MessagesToolSearchToolResultContent::of);
@@ -46,7 +46,7 @@ public final class MessagesToolSearchToolResultBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tool_use_id}, or {@code null} when absent
+     * @return JSON field {@code tool_use_id}, {@code null} (a list or map: empty) when absent
      */
     public String toolUseId() {
         return get("tool_use_id", Json::string);
@@ -55,7 +55,7 @@ public final class MessagesToolSearchToolResultBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -130,7 +130,7 @@ public final class MessagesToolSearchToolResultBlock extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

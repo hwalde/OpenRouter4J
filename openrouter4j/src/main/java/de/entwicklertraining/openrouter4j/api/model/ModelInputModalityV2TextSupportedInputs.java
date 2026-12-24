@@ -28,7 +28,7 @@ public final class ModelInputModalityV2TextSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_context_length}, or {@code null} when absent
+     * @return JSON field {@code max_context_length}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2TextSupportedInputsMaxContextLength maxContextLength() {
         return get("max_context_length", ModelInputModalityV2TextSupportedInputsMaxContextLength::of);
@@ -37,7 +37,7 @@ public final class ModelInputModalityV2TextSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_prompt_length}, or {@code null} when absent
+     * @return JSON field {@code max_prompt_length}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2TextSupportedInputsMaxPromptLength maxPromptLength() {
         return get("max_prompt_length", ModelInputModalityV2TextSupportedInputsMaxPromptLength::of);
@@ -87,7 +87,7 @@ public final class ModelInputModalityV2TextSupportedInputs extends JsonValue {
 
         public ModelInputModalityV2TextSupportedInputs build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

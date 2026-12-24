@@ -22,13 +22,13 @@ public final class CreateEmbeddingsBody extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "input") && Json.has(raw, "model") && raw != null;
     }
 
     /**
      * The number of dimensions for the output embeddings
      *
-     * @return JSON field {@code dimensions}, or {@code null} when absent
+     * @return JSON field {@code dimensions}, {@code null} (a list or map: empty) when absent
      */
     public Long dimensions() {
         return get("dimensions", Json::integer);
@@ -37,7 +37,7 @@ public final class CreateEmbeddingsBody extends JsonValue {
     /**
      * The format of the output embeddings
      *
-     * @return JSON field {@code encoding_format}, or {@code null} when absent
+     * @return JSON field {@code encoding_format}, {@code null} (a list or map: empty) when absent
      */
     public String encodingFormat() {
         return get("encoding_format", Json::string);
@@ -46,16 +46,16 @@ public final class CreateEmbeddingsBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input}, or {@code null} when absent
+     * @return JSON field {@code input}, {@code null} (a list or map: empty) when absent
      */
-    public CreateEmbeddingsBodyInput input() {
-        return get("input", CreateEmbeddingsBodyInput::of);
+    public EmbeddingsInput input() {
+        return get("input", EmbeddingsInput::of);
     }
 
     /**
      * The type of input (e.g. search_query, search_document). Document-chunk input (`string[][]`) is only valid with a document input type.
      *
-     * @return JSON field {@code input_type}, or {@code null} when absent
+     * @return JSON field {@code input_type}, {@code null} (a list or map: empty) when absent
      */
     public String inputType() {
         return get("input_type", Json::string);
@@ -64,7 +64,7 @@ public final class CreateEmbeddingsBody extends JsonValue {
     /**
      * The model to use for embeddings
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -73,7 +73,7 @@ public final class CreateEmbeddingsBody extends JsonValue {
     /**
      * Provider routing preferences for the request.
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public ProviderPreferences provider() {
         return get("provider", ProviderPreferences::of);
@@ -82,7 +82,7 @@ public final class CreateEmbeddingsBody extends JsonValue {
     /**
      * A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
      *
-     * @return JSON field {@code session_id}, or {@code null} when absent
+     * @return JSON field {@code session_id}, {@code null} (a list or map: empty) when absent
      */
     public String sessionId() {
         return get("session_id", Json::string);
@@ -91,7 +91,7 @@ public final class CreateEmbeddingsBody extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code trace}, or {@code null} when absent
+     * @return JSON field {@code trace}, {@code null} (a list or map: empty) when absent
      */
     public TraceConfig trace() {
         return get("trace", TraceConfig::of);
@@ -100,7 +100,7 @@ public final class CreateEmbeddingsBody extends JsonValue {
     /**
      * A unique identifier for the end-user
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -137,26 +137,26 @@ public final class CreateEmbeddingsBody extends JsonValue {
         }
 
         /** Sets {@code input}.  */
-        public Builder input(CreateEmbeddingsBodyInput value) {
+        public Builder input(EmbeddingsInput value) {
             Json.put(json, "input", value);
             return this;
         }
 
         /** Sets {@code input}.  */
         public Builder input(String value) {
-            Json.put(json, "input", CreateEmbeddingsBodyInput.of(value));
+            Json.put(json, "input", EmbeddingsInput.of(value));
             return this;
         }
 
         /** Sets {@code input}.  */
         public Builder input(List<String> value) {
-            Json.put(json, "input", CreateEmbeddingsBodyInput.ofListString(value));
+            Json.put(json, "input", EmbeddingsInput.ofListString(value));
             return this;
         }
 
         /** Sets {@code input}.  */
         public Builder input(String... values) {
-            Json.put(json, "input", CreateEmbeddingsBodyInput.ofListString(java.util.Arrays.asList(values)));
+            Json.put(json, "input", EmbeddingsInput.ofListString(java.util.Arrays.asList(values)));
             return this;
         }
 
@@ -226,7 +226,7 @@ public final class CreateEmbeddingsBody extends JsonValue {
 
             Json.require(json, "model");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

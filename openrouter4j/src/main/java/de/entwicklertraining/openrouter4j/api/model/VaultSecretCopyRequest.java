@@ -22,16 +22,16 @@ public final class VaultSecretCopyRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "names") && raw != null;
     }
 
     /**
      * Names of workspace secrets to copy, 1 to 100 unique entries. Every name must exist in the workspace scope.
      *
-     * @return JSON field {@code names}, or {@code null} when absent
+     * @return JSON field {@code names}, {@code null} (a list or map: empty) when absent
      */
     public List<String> names() {
-        return get("names", Json.list(Json::string));
+        return getList("names", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -58,6 +58,12 @@ public final class VaultSecretCopyRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code names}. Names of workspace secrets to copy, 1 to 100 unique entries. Every name must exist in the workspace scope. */
+        public Builder addName(String value) {
+            Json.add(json, "names", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +74,7 @@ public final class VaultSecretCopyRequest extends JsonValue {
 
             Json.require(json, "names");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

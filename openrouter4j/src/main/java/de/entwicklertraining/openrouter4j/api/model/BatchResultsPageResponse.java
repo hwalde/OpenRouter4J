@@ -28,16 +28,16 @@ public final class BatchResultsPageResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchResult> data() {
-        return get("data", Json.list(BatchResult::of));
+        return getList("data", Json.list(BatchResult::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code has_more}, or {@code null} when absent
+     * @return JSON field {@code has_more}, {@code null} (a list or map: empty) when absent
      */
     public Boolean hasMore() {
         return get("has_more", Json::bool);
@@ -46,7 +46,7 @@ public final class BatchResultsPageResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code next_cursor}, or {@code null} when absent
+     * @return JSON field {@code next_cursor}, {@code null} (a list or map: empty) when absent
      */
     public String nextCursor() {
         return get("next_cursor", Json::string);
@@ -55,7 +55,7 @@ public final class BatchResultsPageResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -83,6 +83,18 @@ public final class BatchResultsPageResponse extends JsonValue {
         /** Sets {@code data}.  */
         public Builder data(BatchResult... values) {
             Json.put(json, "data", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(BatchResult value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnaryOperator<BatchResult.Builder> spec) {
+            Json.add(json, "data", spec.apply(BatchResult.builder()).build());
             return this;
         }
 
@@ -132,7 +144,7 @@ public final class BatchResultsPageResponse extends JsonValue {
 
             Json.require(json, "object");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

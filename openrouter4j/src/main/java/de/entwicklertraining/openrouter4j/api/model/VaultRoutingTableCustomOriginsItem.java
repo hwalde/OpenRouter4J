@@ -22,13 +22,13 @@ public final class VaultRoutingTableCustomOriginsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "host") && Json.has(raw, "path_prefix") && Json.has(raw, "status") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code host}, or {@code null} when absent
+     * @return JSON field {@code host}, {@code null} (a list or map: empty) when absent
      */
     public String host() {
         return get("host", Json::string);
@@ -37,7 +37,7 @@ public final class VaultRoutingTableCustomOriginsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code path_prefix}, or {@code null} when absent
+     * @return JSON field {@code path_prefix}, {@code null} (a list or map: empty) when absent
      */
     public String pathPrefix() {
         return get("path_prefix", Json::string);
@@ -46,7 +46,7 @@ public final class VaultRoutingTableCustomOriginsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public VaultRoutingTableCustomOriginsItemStatus status() {
         return get("status", VaultRoutingTableCustomOriginsItemStatus::of);
@@ -108,7 +108,7 @@ public final class VaultRoutingTableCustomOriginsItem extends JsonValue {
 
             Json.require(json, "status");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

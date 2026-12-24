@@ -22,22 +22,22 @@ public final class ListObservabilityDestinationsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "total_count") && raw != null;
     }
 
     /**
      * List of observability destinations.
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ObservabilityDestination> data() {
-        return get("data", Json.list(ObservabilityDestination::of));
+        return getList("data", Json.list(ObservabilityDestination::of));
     }
 
     /**
      * Total number of destinations matching the filters.
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return get("total_count", Json::integer);
@@ -67,6 +67,114 @@ public final class ListObservabilityDestinationsResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityDestination value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityArizeDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityBraintrustDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityClickhouseDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityDatadogDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityGrafanaDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityLangfuseDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityLangsmithDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityNewrelicDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityOpikDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityOtelCollectorDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityPosthogDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityRampDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityS3Destination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilitySentryDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilitySnowflakeDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityWeaveDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of observability destinations. */
+        public Builder addData(ObservabilityWebhookDestination value) {
+            Json.add(json, "data", ObservabilityDestination.of(value));
+            return this;
+        }
+
         /** Sets {@code total_count}. Total number of destinations matching the filters. */
         public Builder totalCount(Long value) {
             Json.put(json, "total_count", value);
@@ -91,7 +199,7 @@ public final class ListObservabilityDestinationsResponse extends JsonValue {
 
             Json.require(json, "total_count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

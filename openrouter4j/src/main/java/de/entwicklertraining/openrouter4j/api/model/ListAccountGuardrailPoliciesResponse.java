@@ -22,22 +22,22 @@ public final class ListAccountGuardrailPoliciesResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "total_count") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<AccountGuardrailPolicy> data() {
-        return get("data", Json.list(AccountGuardrailPolicy::of));
+        return getList("data", Json.list(AccountGuardrailPolicy::of));
     }
 
     /**
      * Total number of policies
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return get("total_count", Json::integer);
@@ -67,6 +67,30 @@ public final class ListAccountGuardrailPoliciesResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(AccountGuardrailPolicy value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(BudgetAccountGuardrailPolicy value) {
+            Json.add(json, "data", AccountGuardrailPolicy.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(ModerationAccountGuardrailPolicy value) {
+            Json.add(json, "data", AccountGuardrailPolicy.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(ModelAvailabilityAccountGuardrailPolicy value) {
+            Json.add(json, "data", AccountGuardrailPolicy.of(value));
+            return this;
+        }
+
         /** Sets {@code total_count}. Total number of policies */
         public Builder totalCount(Long value) {
             Json.put(json, "total_count", value);
@@ -91,7 +115,7 @@ public final class ListAccountGuardrailPoliciesResponse extends JsonValue {
 
             Json.require(json, "total_count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

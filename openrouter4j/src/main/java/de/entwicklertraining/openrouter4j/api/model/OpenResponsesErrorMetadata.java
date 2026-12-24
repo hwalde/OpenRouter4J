@@ -28,7 +28,7 @@ public final class OpenResponsesErrorMetadata extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code alignment}, or {@code null} when absent
+     * @return JSON field {@code alignment}, {@code null} (a list or map: empty) when absent
      */
     public OpenResponsesErrorMetadataAlignment alignment() {
         return get("alignment", OpenResponsesErrorMetadataAlignment::of);
@@ -66,7 +66,7 @@ public final class OpenResponsesErrorMetadata extends JsonValue {
 
         public OpenResponsesErrorMetadata build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

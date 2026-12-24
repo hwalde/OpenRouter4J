@@ -22,13 +22,13 @@ public final class GenerationResponseData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "api_type") && Json.has(raw, "app_id") && Json.has(raw, "cache_discount") && Json.has(raw, "cancelled") && Json.has(raw, "created_at") && Json.has(raw, "data_region") && Json.has(raw, "external_user") && Json.has(raw, "finish_reason") && Json.has(raw, "generation_time") && Json.has(raw, "http_referer") && Json.has(raw, "id") && Json.has(raw, "is_byok") && Json.has(raw, "latency") && Json.has(raw, "model") && Json.has(raw, "moderation_latency") && Json.has(raw, "native_finish_reason") && Json.has(raw, "native_tokens_cached") && Json.has(raw, "native_tokens_completion") && Json.has(raw, "native_tokens_completion_images") && Json.has(raw, "native_tokens_prompt") && Json.has(raw, "native_tokens_reasoning") && Json.has(raw, "num_fetches") && Json.has(raw, "num_input_audio_prompt") && Json.has(raw, "num_media_completion") && Json.has(raw, "num_media_prompt") && Json.has(raw, "num_search_results") && Json.has(raw, "origin") && Json.has(raw, "preset_id") && Json.has(raw, "provider_name") && Json.has(raw, "provider_responses") && Json.has(raw, "router") && Json.has(raw, "service_tier") && Json.has(raw, "streamed") && Json.has(raw, "tokens_completion") && Json.has(raw, "tokens_prompt") && Json.has(raw, "total_cost") && Json.has(raw, "upstream_id") && Json.has(raw, "upstream_inference_cost") && Json.has(raw, "usage") && Json.has(raw, "user_agent") && Json.has(raw, "web_search_engine") && Json.has(raw, "workspace_id") && raw != null;
     }
 
     /**
      * Type of API used for the generation
      *
-     * @return JSON field {@code api_type}, or {@code null} when absent
+     * @return JSON field {@code api_type}, {@code null} (a list or map: empty) when absent
      */
     public String apiType() {
         return get("api_type", Json::string);
@@ -37,7 +37,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * ID of the app that made the request
      *
-     * @return JSON field {@code app_id}, or {@code null} when absent
+     * @return JSON field {@code app_id}, {@code null} (a list or map: empty) when absent
      */
     public Long appId() {
         return get("app_id", Json::integer);
@@ -46,7 +46,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Billed duration in milliseconds for duration-metered generations, or null if not applicable
      *
-     * @return JSON field {@code billed_duration_ms}, or {@code null} when absent
+     * @return JSON field {@code billed_duration_ms}, {@code null} (a list or map: empty) when absent
      */
     public Long billedDurationMs() {
         return get("billed_duration_ms", Json::integer);
@@ -55,7 +55,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Discount applied due to caching
      *
-     * @return JSON field {@code cache_discount}, or {@code null} when absent
+     * @return JSON field {@code cache_discount}, {@code null} (a list or map: empty) when absent
      */
     public Double cacheDiscount() {
         return get("cache_discount", Json::number);
@@ -64,7 +64,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Whether the generation was cancelled
      *
-     * @return JSON field {@code cancelled}, or {@code null} when absent
+     * @return JSON field {@code cancelled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean cancelled() {
         return get("cancelled", Json::bool);
@@ -73,7 +73,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * ISO 8601 timestamp of when the generation was created
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -82,7 +82,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * The data region this generation was routed through: 'global', 'europe', or 'us'.
      *
-     * @return JSON field {@code data_region}, or {@code null} when absent
+     * @return JSON field {@code data_region}, {@code null} (a list or map: empty) when absent
      */
     public String dataRegion() {
         return get("data_region", Json::string);
@@ -91,7 +91,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * External user identifier
      *
-     * @return JSON field {@code external_user}, or {@code null} when absent
+     * @return JSON field {@code external_user}, {@code null} (a list or map: empty) when absent
      */
     public String externalUser() {
         return get("external_user", Json::string);
@@ -100,7 +100,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Reason the generation finished
      *
-     * @return JSON field {@code finish_reason}, or {@code null} when absent
+     * @return JSON field {@code finish_reason}, {@code null} (a list or map: empty) when absent
      */
     public String finishReason() {
         return get("finish_reason", Json::string);
@@ -109,7 +109,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Time taken for generation in milliseconds
      *
-     * @return JSON field {@code generation_time}, or {@code null} when absent
+     * @return JSON field {@code generation_time}, {@code null} (a list or map: empty) when absent
      */
     public Double generationTime() {
         return get("generation_time", Json::number);
@@ -118,7 +118,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Referer header from the request
      *
-     * @return JSON field {@code http_referer}, or {@code null} when absent
+     * @return JSON field {@code http_referer}, {@code null} (a list or map: empty) when absent
      */
     public String httpReferer() {
         return get("http_referer", Json::string);
@@ -127,7 +127,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Unique identifier for the generation
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -136,7 +136,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Whether this used bring-your-own-key
      *
-     * @return JSON field {@code is_byok}, or {@code null} when absent
+     * @return JSON field {@code is_byok}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isByok() {
         return get("is_byok", Json::bool);
@@ -145,7 +145,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Total latency in milliseconds
      *
-     * @return JSON field {@code latency}, or {@code null} when absent
+     * @return JSON field {@code latency}, {@code null} (a list or map: empty) when absent
      */
     public Double latency() {
         return get("latency", Json::number);
@@ -154,16 +154,16 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Metadata stored on this generation: the request body `metadata` plus custom `trace` keys. Present only when the workspace has request metadata storage enabled and the generation has metadata.
      *
-     * @return JSON field {@code metadata}, or {@code null} when absent
+     * @return JSON field {@code metadata}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> metadata() {
-        return get("metadata", Json.map(Json::string));
+        return getMap("metadata", Json.map(Json::string));
     }
 
     /**
      * Model used for the generation
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -172,7 +172,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Moderation latency in milliseconds
      *
-     * @return JSON field {@code moderation_latency}, or {@code null} when absent
+     * @return JSON field {@code moderation_latency}, {@code null} (a list or map: empty) when absent
      */
     public Double moderationLatency() {
         return get("moderation_latency", Json::number);
@@ -181,7 +181,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Native finish reason as reported by provider
      *
-     * @return JSON field {@code native_finish_reason}, or {@code null} when absent
+     * @return JSON field {@code native_finish_reason}, {@code null} (a list or map: empty) when absent
      */
     public String nativeFinishReason() {
         return get("native_finish_reason", Json::string);
@@ -190,7 +190,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Native cached tokens as reported by provider
      *
-     * @return JSON field {@code native_tokens_cached}, or {@code null} when absent
+     * @return JSON field {@code native_tokens_cached}, {@code null} (a list or map: empty) when absent
      */
     public Long nativeTokensCached() {
         return get("native_tokens_cached", Json::integer);
@@ -199,7 +199,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Native completion tokens as reported by provider
      *
-     * @return JSON field {@code native_tokens_completion}, or {@code null} when absent
+     * @return JSON field {@code native_tokens_completion}, {@code null} (a list or map: empty) when absent
      */
     public Long nativeTokensCompletion() {
         return get("native_tokens_completion", Json::integer);
@@ -208,7 +208,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Native completion image tokens as reported by provider
      *
-     * @return JSON field {@code native_tokens_completion_images}, or {@code null} when absent
+     * @return JSON field {@code native_tokens_completion_images}, {@code null} (a list or map: empty) when absent
      */
     public Long nativeTokensCompletionImages() {
         return get("native_tokens_completion_images", Json::integer);
@@ -217,7 +217,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Native prompt tokens as reported by provider
      *
-     * @return JSON field {@code native_tokens_prompt}, or {@code null} when absent
+     * @return JSON field {@code native_tokens_prompt}, {@code null} (a list or map: empty) when absent
      */
     public Long nativeTokensPrompt() {
         return get("native_tokens_prompt", Json::integer);
@@ -226,7 +226,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Native reasoning tokens as reported by provider
      *
-     * @return JSON field {@code native_tokens_reasoning}, or {@code null} when absent
+     * @return JSON field {@code native_tokens_reasoning}, {@code null} (a list or map: empty) when absent
      */
     public Long nativeTokensReasoning() {
         return get("native_tokens_reasoning", Json::integer);
@@ -235,7 +235,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Number of web fetches performed
      *
-     * @return JSON field {@code num_fetches}, or {@code null} when absent
+     * @return JSON field {@code num_fetches}, {@code null} (a list or map: empty) when absent
      */
     public Long numFetches() {
         return get("num_fetches", Json::integer);
@@ -244,7 +244,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Number of audio inputs in the prompt
      *
-     * @return JSON field {@code num_input_audio_prompt}, or {@code null} when absent
+     * @return JSON field {@code num_input_audio_prompt}, {@code null} (a list or map: empty) when absent
      */
     public Long numInputAudioPrompt() {
         return get("num_input_audio_prompt", Json::integer);
@@ -253,7 +253,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Number of media items in the completion
      *
-     * @return JSON field {@code num_media_completion}, or {@code null} when absent
+     * @return JSON field {@code num_media_completion}, {@code null} (a list or map: empty) when absent
      */
     public Long numMediaCompletion() {
         return get("num_media_completion", Json::integer);
@@ -262,7 +262,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Number of media items in the prompt
      *
-     * @return JSON field {@code num_media_prompt}, or {@code null} when absent
+     * @return JSON field {@code num_media_prompt}, {@code null} (a list or map: empty) when absent
      */
     public Long numMediaPrompt() {
         return get("num_media_prompt", Json::integer);
@@ -271,7 +271,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Number of search results included
      *
-     * @return JSON field {@code num_search_results}, or {@code null} when absent
+     * @return JSON field {@code num_search_results}, {@code null} (a list or map: empty) when absent
      */
     public Long numSearchResults() {
         return get("num_search_results", Json::integer);
@@ -280,7 +280,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Origin URL of the request
      *
-     * @return JSON field {@code origin}, or {@code null} when absent
+     * @return JSON field {@code origin}, {@code null} (a list or map: empty) when absent
      */
     public String origin() {
         return get("origin", Json::string);
@@ -289,7 +289,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * ID of the preset used for this generation, null if no preset was used
      *
-     * @return JSON field {@code preset_id}, or {@code null} when absent
+     * @return JSON field {@code preset_id}, {@code null} (a list or map: empty) when absent
      */
     public String presetId() {
         return get("preset_id", Json::string);
@@ -298,7 +298,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Name of the provider that served the request
      *
-     * @return JSON field {@code provider_name}, or {@code null} when absent
+     * @return JSON field {@code provider_name}, {@code null} (a list or map: empty) when absent
      */
     public String providerName() {
         return get("provider_name", Json::string);
@@ -307,16 +307,16 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * List of provider responses for this generation, including fallback attempts
      *
-     * @return JSON field {@code provider_responses}, or {@code null} when absent
+     * @return JSON field {@code provider_responses}, {@code null} (a list or map: empty) when absent
      */
     public List<ProviderResponse> providerResponses() {
-        return get("provider_responses", Json.list(ProviderResponse::of));
+        return getList("provider_responses", Json.list(ProviderResponse::of));
     }
 
     /**
      * Unique identifier grouping all generations from a single API request
      *
-     * @return JSON field {@code request_id}, or {@code null} when absent
+     * @return JSON field {@code request_id}, {@code null} (a list or map: empty) when absent
      */
     public String requestId() {
         return get("request_id", Json::string);
@@ -325,7 +325,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * If this generation was served from response cache, contains the original generation ID. Null otherwise.
      *
-     * @return JSON field {@code response_cache_source_id}, or {@code null} when absent
+     * @return JSON field {@code response_cache_source_id}, {@code null} (a list or map: empty) when absent
      */
     public String responseCacheSourceId() {
         return get("response_cache_source_id", Json::string);
@@ -334,7 +334,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Router used for the request (e.g., openrouter/auto)
      *
-     * @return JSON field {@code router}, or {@code null} when absent
+     * @return JSON field {@code router}, {@code null} (a list or map: empty) when absent
      */
     public String router() {
         return get("router", Json::string);
@@ -343,7 +343,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Service tier the upstream provider reported running this request on, or null if it did not report one.
      *
-     * @return JSON field {@code service_tier}, or {@code null} when absent
+     * @return JSON field {@code service_tier}, {@code null} (a list or map: empty) when absent
      */
     public String serviceTier() {
         return get("service_tier", Json::string);
@@ -352,7 +352,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Session identifier grouping multiple generations in the same session
      *
-     * @return JSON field {@code session_id}, or {@code null} when absent
+     * @return JSON field {@code session_id}, {@code null} (a list or map: empty) when absent
      */
     public String sessionId() {
         return get("session_id", Json::string);
@@ -361,7 +361,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Whether the response was streamed
      *
-     * @return JSON field {@code streamed}, or {@code null} when absent
+     * @return JSON field {@code streamed}, {@code null} (a list or map: empty) when absent
      */
     public Boolean streamed() {
         return get("streamed", Json::bool);
@@ -370,7 +370,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Number of tokens in the completion
      *
-     * @return JSON field {@code tokens_completion}, or {@code null} when absent
+     * @return JSON field {@code tokens_completion}, {@code null} (a list or map: empty) when absent
      */
     public Long tokensCompletion() {
         return get("tokens_completion", Json::integer);
@@ -379,7 +379,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Number of tokens in the prompt
      *
-     * @return JSON field {@code tokens_prompt}, or {@code null} when absent
+     * @return JSON field {@code tokens_prompt}, {@code null} (a list or map: empty) when absent
      */
     public Long tokensPrompt() {
         return get("tokens_prompt", Json::integer);
@@ -388,7 +388,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Total cost of the generation in USD
      *
-     * @return JSON field {@code total_cost}, or {@code null} when absent
+     * @return JSON field {@code total_cost}, {@code null} (a list or map: empty) when absent
      */
     public Double totalCost() {
         return get("total_cost", Json::number);
@@ -397,7 +397,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Upstream provider's identifier for this generation
      *
-     * @return JSON field {@code upstream_id}, or {@code null} when absent
+     * @return JSON field {@code upstream_id}, {@code null} (a list or map: empty) when absent
      */
     public String upstreamId() {
         return get("upstream_id", Json::string);
@@ -406,7 +406,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Billed cost of the completion tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost
      *
-     * @return JSON field {@code upstream_inference_completions_cost}, or {@code null} when absent
+     * @return JSON field {@code upstream_inference_completions_cost}, {@code null} (a list or map: empty) when absent
      */
     public Double upstreamInferenceCompletionsCost() {
         return get("upstream_inference_completions_cost", Json::number);
@@ -415,7 +415,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Cost the upstream provider charged on your own provider key (BYOK only; null or 0 otherwise). Not the sum of the upstream_inference_*_cost lines
      *
-     * @return JSON field {@code upstream_inference_cost}, or {@code null} when absent
+     * @return JSON field {@code upstream_inference_cost}, {@code null} (a list or map: empty) when absent
      */
     public Double upstreamInferenceCost() {
         return get("upstream_inference_cost", Json::number);
@@ -424,7 +424,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Billed cost of the prompt tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost
      *
-     * @return JSON field {@code upstream_inference_prompt_cost}, or {@code null} when absent
+     * @return JSON field {@code upstream_inference_prompt_cost}, {@code null} (a list or map: empty) when absent
      */
     public Double upstreamInferencePromptCost() {
         return get("upstream_inference_prompt_cost", Json::number);
@@ -433,7 +433,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost
      *
-     * @return JSON field {@code upstream_inference_request_cost}, or {@code null} when absent
+     * @return JSON field {@code upstream_inference_request_cost}, {@code null} (a list or map: empty) when absent
      */
     public Double upstreamInferenceRequestCost() {
         return get("upstream_inference_request_cost", Json::number);
@@ -442,7 +442,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * Usage amount in USD
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public Double usage() {
         return get("usage", Json::number);
@@ -451,7 +451,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * User-Agent header from the request
      *
-     * @return JSON field {@code user_agent}, or {@code null} when absent
+     * @return JSON field {@code user_agent}, {@code null} (a list or map: empty) when absent
      */
     public String userAgent() {
         return get("user_agent", Json::string);
@@ -460,7 +460,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * The resolved web search engine used for this generation (e.g. exa, firecrawl, parallel)
      *
-     * @return JSON field {@code web_search_engine}, or {@code null} when absent
+     * @return JSON field {@code web_search_engine}, {@code null} (a list or map: empty) when absent
      */
     public String webSearchEngine() {
         return get("web_search_engine", Json::string);
@@ -469,7 +469,7 @@ public final class GenerationResponseData extends JsonValue {
     /**
      * ID of the workspace this generation is attributed to. Null for accounts without workspaces. Generations created before workspace resolution existed are attributed to the account default workspace.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -676,6 +676,12 @@ public final class GenerationResponseData extends JsonValue {
         /** Sets {@code metadata}. Metadata stored on this generation: the request body `metadata` plus custom `trace` keys. Present only when the workspace has request metadata storage enabled and the generation has metadata. */
         public Builder metadata(Map<String, String> value) {
             Json.put(json, "metadata", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code metadata}. Metadata stored on this generation: the request body `metadata` plus custom `trace` keys. Present only when the workspace has request metadata storage enabled and the generation has metadata. */
+        public Builder addMetadata(String key, String value) {
+            Json.entry(json, "metadata", key, value);
             return this;
         }
 
@@ -934,6 +940,18 @@ public final class GenerationResponseData extends JsonValue {
         /** Sets {@code provider_responses}. List of provider responses for this generation, including fallback attempts */
         public Builder providerResponses(ProviderResponse... values) {
             Json.put(json, "provider_responses", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code provider_responses}. List of provider responses for this generation, including fallback attempts */
+        public Builder addProviderResponse(ProviderResponse value) {
+            Json.add(json, "provider_responses", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code provider_responses}. List of provider responses for this generation, including fallback attempts */
+        public Builder addProviderResponse(UnaryOperator<ProviderResponse.Builder> spec) {
+            Json.add(json, "provider_responses", spec.apply(ProviderResponse.builder()).build());
             return this;
         }
 
@@ -1293,7 +1311,7 @@ public final class GenerationResponseData extends JsonValue {
 
             Json.require(json, "workspace_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

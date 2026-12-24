@@ -44,4 +44,9 @@ public final class CustomToolFormat extends JsonValue {
     public CustomToolFormatGrammar asCustomToolFormatGrammar() {
         return Json.<CustomToolFormatGrammar>as(raw(), CustomToolFormatGrammar::matches, CustomToolFormatGrammar::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

@@ -25,16 +25,16 @@ public final class ListCapacityPoliciesResponse extends OpenRouterResponse<ListC
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<CapacityGuardrailPolicySummary> data() {
-        return Json.get(json, "data", Json.list(CapacityGuardrailPolicySummary::of));
+        return Json.getList(json, "data", Json.list(CapacityGuardrailPolicySummary::of));
     }
 
     /**
      * Total number of policies
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return Json.get(json, "total_count", Json::integer);

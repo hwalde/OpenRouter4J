@@ -22,22 +22,22 @@ public final class VaultRoutingTableGoogleAccountsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "delegated_capabilities") && Json.has(raw, "email") && Json.has(raw, "holds_grant") && Json.has(raw, "is_delegated_to_intern") && Json.has(raw, "scope") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code delegated_capabilities}, or {@code null} when absent
+     * @return JSON field {@code delegated_capabilities}, {@code null} (a list or map: empty) when absent
      */
     public List<String> delegatedCapabilities() {
-        return get("delegated_capabilities", Json.list(Json::string));
+        return getList("delegated_capabilities", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code email}, or {@code null} when absent
+     * @return JSON field {@code email}, {@code null} (a list or map: empty) when absent
      */
     public String email() {
         return get("email", Json::string);
@@ -46,7 +46,7 @@ public final class VaultRoutingTableGoogleAccountsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code holds_grant}, or {@code null} when absent
+     * @return JSON field {@code holds_grant}, {@code null} (a list or map: empty) when absent
      */
     public Boolean holdsGrant() {
         return get("holds_grant", Json::bool);
@@ -55,7 +55,7 @@ public final class VaultRoutingTableGoogleAccountsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code is_delegated_to_intern}, or {@code null} when absent
+     * @return JSON field {@code is_delegated_to_intern}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isDelegatedToIntern() {
         return get("is_delegated_to_intern", Json::bool);
@@ -64,7 +64,7 @@ public final class VaultRoutingTableGoogleAccountsItem extends JsonValue {
     /**
      * `workspace` applies to every intern of the workspace; `intern` to this intern alone.
      *
-     * @return JSON field {@code scope}, or {@code null} when absent
+     * @return JSON field {@code scope}, {@code null} (a list or map: empty) when absent
      */
     public String scope() {
         return get("scope", Json::string);
@@ -91,6 +91,12 @@ public final class VaultRoutingTableGoogleAccountsItem extends JsonValue {
         /** Sets {@code delegated_capabilities}.  */
         public Builder delegatedCapabilities(String... values) {
             Json.put(json, "delegated_capabilities", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code delegated_capabilities}.  */
+        public Builder addDelegatedCapability(String value) {
+            Json.add(json, "delegated_capabilities", value);
             return this;
         }
 
@@ -148,7 +154,7 @@ public final class VaultRoutingTableGoogleAccountsItem extends JsonValue {
 
             Json.require(json, "scope");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

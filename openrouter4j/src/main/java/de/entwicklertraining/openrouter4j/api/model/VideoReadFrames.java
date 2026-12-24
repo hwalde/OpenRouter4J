@@ -22,13 +22,13 @@ public final class VideoReadFrames extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "fps") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code crop}, or {@code null} when absent
+     * @return JSON field {@code crop}, {@code null} (a list or map: empty) when absent
      */
     public VideoReadFramesCrop crop() {
         return get("crop", VideoReadFramesCrop::of);
@@ -37,7 +37,7 @@ public final class VideoReadFrames extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code fps}, or {@code null} when absent
+     * @return JSON field {@code fps}, {@code null} (a list or map: empty) when absent
      */
     public Double fps() {
         return get("fps", Json::number);
@@ -46,7 +46,7 @@ public final class VideoReadFrames extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code size}, or {@code null} when absent
+     * @return JSON field {@code size}, {@code null} (a list or map: empty) when absent
      */
     public VideoReadFramesSize size() {
         return get("size", VideoReadFramesSize::of);
@@ -122,7 +122,7 @@ public final class VideoReadFrames extends JsonValue {
 
             Json.require(json, "fps");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

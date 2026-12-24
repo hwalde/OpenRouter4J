@@ -22,13 +22,13 @@ public final class SpeechVoiceParameter extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.is(raw, "type", "enum", "unknown") && raw != null;
     }
 
     /**
      * `excluded`: `voice` is rejected when the request also sends a nonempty `input_references`. Absent: they can be combined.
      *
-     * @return JSON field {@code references}, or {@code null} when absent
+     * @return JSON field {@code references}, {@code null} (a list or map: empty) when absent
      */
     public String references() {
         return get("references", Json::string);
@@ -37,7 +37,7 @@ public final class SpeechVoiceParameter extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -46,10 +46,10 @@ public final class SpeechVoiceParameter extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code values}, or {@code null} when absent
+     * @return JSON field {@code values}, {@code null} (a list or map: empty) when absent
      */
     public List<String> values() {
-        return get("values", Json.list(Json::string));
+        return getList("values", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -88,6 +88,12 @@ public final class SpeechVoiceParameter extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code values}.  */
+        public Builder addValue(String value) {
+            Json.add(json, "values", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -98,7 +104,7 @@ public final class SpeechVoiceParameter extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

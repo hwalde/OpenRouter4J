@@ -44,4 +44,19 @@ public final class SpeechSeparatedTracksResponseTracksItem extends JsonValue {
     public SpeechAudioTrackUrl asSpeechAudioTrackUrl() {
         return Json.<SpeechAudioTrackUrl>as(raw(), SpeechAudioTrackUrl::matches, SpeechAudioTrackUrl::of);
     }
+
+    /** @return JSON field {@code description}, which every form has, or {@code null} when absent */
+    public String description() {
+        return get("description", Json::string);
+    }
+
+    /** @return JSON field {@code media_type}, which every form has, or {@code null} when absent */
+    public String mediaType() {
+        return get("media_type", Json::string);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

@@ -22,13 +22,13 @@ public final class ServerToolOutputName extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "api_format") && Json.has(raw, "type") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code api_format}, or {@code null} when absent
+     * @return JSON field {@code api_format}, {@code null} (a list or map: empty) when absent
      */
     public String apiFormat() {
         return get("api_format", Json::string);
@@ -37,7 +37,7 @@ public final class ServerToolOutputName extends JsonValue {
     /**
      * Anthropic Messages `server_tool_use` block `name`, when the call surfaces as one
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -46,7 +46,7 @@ public final class ServerToolOutputName extends JsonValue {
     /**
      * Output item `type` on Responses, content block `type` on Anthropic Messages, `reasoning_details[].type` on Chat Completions
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -94,7 +94,7 @@ public final class ServerToolOutputName extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

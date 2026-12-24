@@ -22,13 +22,13 @@ public final class PrivateEndpointPromptCaching extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "cache_control") && Json.has(raw, "prompt_cache_key") && raw != null;
     }
 
     /**
      * Forward top-level, message, and tool cache_control markers. Defaults on after endpoint validation accepts these fields; otherwise off. Set false to opt out, or true to declare support explicitly.
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public Boolean cacheControl() {
         return get("cache_control", Json::bool);
@@ -37,7 +37,7 @@ public final class PrivateEndpointPromptCaching extends JsonValue {
     /**
      * Send an OpenRouter-derived, customer-isolated prompt_cache_key, not the caller-supplied key. Defaults on after endpoint validation accepts the field; otherwise off. Set false to opt out, or true to declare support explicitly. HIPAA and unknown workspace posture withhold OpenRouter caching directives and the derived key unless OpenRouter has allowed HIPAA prompt caching on the endpoint; this does not control upstream retention.
      *
-     * @return JSON field {@code prompt_cache_key}, or {@code null} when absent
+     * @return JSON field {@code prompt_cache_key}, {@code null} (a list or map: empty) when absent
      */
     public Boolean promptCacheKey() {
         return get("prompt_cache_key", Json::bool);
@@ -91,7 +91,7 @@ public final class PrivateEndpointPromptCaching extends JsonValue {
 
             Json.require(json, "prompt_cache_key");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

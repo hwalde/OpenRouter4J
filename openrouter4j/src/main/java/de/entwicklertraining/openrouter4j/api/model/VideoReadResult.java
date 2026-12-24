@@ -28,7 +28,7 @@ public final class VideoReadResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code audio}, or {@code null} when absent
+     * @return JSON field {@code audio}, {@code null} (a list or map: empty) when absent
      */
     public VideoReadResultAudio audio() {
         return get("audio", VideoReadResultAudio::of);
@@ -37,16 +37,16 @@ public final class VideoReadResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code frames}, or {@code null} when absent
+     * @return JSON field {@code frames}, {@code null} (a list or map: empty) when absent
      */
     public List<VideoReadResultFramesItem> frames() {
-        return get("frames", Json.list(VideoReadResultFramesItem::of));
+        return getList("frames", Json.list(VideoReadResultFramesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code prompt_cache_breakpoint}, or {@code null} when absent
+     * @return JSON field {@code prompt_cache_breakpoint}, {@code null} (a list or map: empty) when absent
      */
     public PromptCacheBreakpoint promptCacheBreakpoint() {
         return get("prompt_cache_breakpoint", PromptCacheBreakpoint::of);
@@ -94,6 +94,18 @@ public final class VideoReadResult extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code frames}.  */
+        public Builder addFrame(VideoReadResultFramesItem value) {
+            Json.add(json, "frames", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code frames}.  */
+        public Builder addFrame(UnaryOperator<VideoReadResultFramesItem.Builder> spec) {
+            Json.add(json, "frames", spec.apply(VideoReadResultFramesItem.builder()).build());
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code frames}. */
         public Builder framesNull() {
             json.put("frames", JSONObject.NULL);
@@ -126,7 +138,7 @@ public final class VideoReadResult extends JsonValue {
 
         public VideoReadResult build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

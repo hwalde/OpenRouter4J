@@ -22,13 +22,13 @@ public final class ModelReasoning extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "mandatory") && raw != null;
     }
 
     /**
      * Default reasoning effort when the client enables reasoning without specifying effort. Maps to `reasoning.effort` in chat requests. When `"none"`, prefer omitting effort unless the user explicitly disables reasoning.
      *
-     * @return JSON field {@code default_effort}, or {@code null} when absent
+     * @return JSON field {@code default_effort}, {@code null} (a list or map: empty) when absent
      */
     public ReasoningEffort defaultEffort() {
         return get("default_effort", ReasoningEffort::of);
@@ -37,7 +37,7 @@ public final class ModelReasoning extends JsonValue {
     /**
      * Default reasoning enabled state when the client does not set `reasoning.enabled`.
      *
-     * @return JSON field {@code default_enabled}, or {@code null} when absent
+     * @return JSON field {@code default_enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean defaultEnabled() {
         return get("default_enabled", Json::bool);
@@ -46,7 +46,7 @@ public final class ModelReasoning extends JsonValue {
     /**
      * When true, reasoning cannot be disabled and effort "none" is rejected.
      *
-     * @return JSON field {@code mandatory}, or {@code null} when absent
+     * @return JSON field {@code mandatory}, {@code null} (a list or map: empty) when absent
      */
     public Boolean mandatory() {
         return get("mandatory", Json::bool);
@@ -55,7 +55,7 @@ public final class ModelReasoning extends JsonValue {
     /**
      * Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
      *
-     * @return JSON field {@code persistent}, or {@code null} when absent
+     * @return JSON field {@code persistent}, {@code null} (a list or map: empty) when absent
      */
     public Boolean persistent() {
         return get("persistent", Json::bool);
@@ -64,16 +64,16 @@ public final class ModelReasoning extends JsonValue {
     /**
      * Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
      *
-     * @return JSON field {@code supported_efforts}, or {@code null} when absent
+     * @return JSON field {@code supported_efforts}, {@code null} (a list or map: empty) when absent
      */
     public List<ReasoningEffort> supportedEfforts() {
-        return get("supported_efforts", Json.list(ReasoningEffort::of));
+        return getList("supported_efforts", Json.list(ReasoningEffort::of));
     }
 
     /**
      * Present and `true` when the model accepts `reasoning.max_tokens` in requests (Anthropic-style) instead of or in addition to `reasoning.effort`. Omitted otherwise.
      *
-     * @return JSON field {@code supports_max_tokens}, or {@code null} when absent
+     * @return JSON field {@code supports_max_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Boolean supportsMaxTokens() {
         return get("supports_max_tokens", Json::bool);
@@ -163,6 +163,18 @@ public final class ModelReasoning extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code supported_efforts}. Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted. */
+        public Builder addSupportedEffort(ReasoningEffort value) {
+            Json.add(json, "supported_efforts", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_efforts}. Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted. */
+        public Builder addSupportedEffort(String value) {
+            Json.add(json, "supported_efforts", ReasoningEffort.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code supported_efforts}. */
         public Builder supportedEffortsNull() {
             json.put("supported_efforts", JSONObject.NULL);
@@ -191,7 +203,7 @@ public final class ModelReasoning extends JsonValue {
 
             Json.require(json, "mandatory");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -44,4 +44,24 @@ public final class BatchResultResponseBodyAudioSpeechAudio extends JsonValue {
     public BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample2 asBatchResultResponseBodyAudioSpeechAudioWithBitsPerSample2() {
         return Json.<BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample2>as(raw(), BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample2::matches, BatchResultResponseBodyAudioSpeechAudioWithBitsPerSample2::of);
     }
+
+    /** @return JSON field {@code bits_per_sample}, which every form has, or {@code null} when absent */
+    public Double bitsPerSample() {
+        return get("bits_per_sample", Json::number);
+    }
+
+    /** @return JSON field {@code channels}, which every form has, or {@code null} when absent */
+    public Long channels() {
+        return get("channels", Json::integer);
+    }
+
+    /** @return JSON field {@code format}, which every form has, or {@code null} when absent */
+    public String format() {
+        return get("format", Json::string);
+    }
+
+    /** @return JSON field {@code sample_rate}, which every form has, or {@code null} when absent */
+    public Long sampleRate() {
+        return get("sample_rate", Json::integer);
+    }
 }

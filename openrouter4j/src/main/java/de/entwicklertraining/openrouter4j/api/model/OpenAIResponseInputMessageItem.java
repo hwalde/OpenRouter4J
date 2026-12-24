@@ -22,22 +22,22 @@ public final class OpenAIResponseInputMessageItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "content") && Json.has(raw, "id") && Json.has(raw, "role") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public List<OpenAIResponseInputMessageItemContentItem> content() {
-        return get("content", Json.list(OpenAIResponseInputMessageItemContentItem::of));
+        return getList("content", Json.list(OpenAIResponseInputMessageItemContentItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class OpenAIResponseInputMessageItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -55,7 +55,7 @@ public final class OpenAIResponseInputMessageItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -82,6 +82,36 @@ public final class OpenAIResponseInputMessageItem extends JsonValue {
         /** Sets {@code content}.  */
         public Builder content(OpenAIResponseInputMessageItemContentItem... values) {
             Json.put(json, "content", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(OpenAIResponseInputMessageItemContentItem value) {
+            Json.add(json, "content", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(InputText value) {
+            Json.add(json, "content", OpenAIResponseInputMessageItemContentItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(InputImage value) {
+            Json.add(json, "content", OpenAIResponseInputMessageItemContentItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(InputFile value) {
+            Json.add(json, "content", OpenAIResponseInputMessageItemContentItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(InputAudio value) {
+            Json.add(json, "content", OpenAIResponseInputMessageItemContentItem.of(value));
             return this;
         }
 
@@ -117,7 +147,7 @@ public final class OpenAIResponseInputMessageItem extends JsonValue {
 
             Json.require(json, "role");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

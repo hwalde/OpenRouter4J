@@ -28,7 +28,7 @@ public final class OutputComputerCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code action}, or {@code null} when absent
+     * @return JSON field {@code action}, {@code null} (a list or map: empty) when absent
      */
     public Object action() {
         return get("action", Json::any);
@@ -37,7 +37,7 @@ public final class OutputComputerCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -46,7 +46,7 @@ public final class OutputComputerCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,16 +55,16 @@ public final class OutputComputerCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code pending_safety_checks}, or {@code null} when absent
+     * @return JSON field {@code pending_safety_checks}, {@code null} (a list or map: empty) when absent
      */
     public List<OutputComputerCallItemPendingSafetyChecksItem> pendingSafetyChecks() {
-        return get("pending_safety_checks", Json.list(OutputComputerCallItemPendingSafetyChecksItem::of));
+        return getList("pending_safety_checks", Json.list(OutputComputerCallItemPendingSafetyChecksItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -73,7 +73,7 @@ public final class OutputComputerCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -128,6 +128,18 @@ public final class OutputComputerCallItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code pending_safety_checks}.  */
+        public Builder addPendingSafetyCheck(OutputComputerCallItemPendingSafetyChecksItem value) {
+            Json.add(json, "pending_safety_checks", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code pending_safety_checks}.  */
+        public Builder addPendingSafetyCheck(UnaryOperator<OutputComputerCallItemPendingSafetyChecksItem.Builder> spec) {
+            Json.add(json, "pending_safety_checks", spec.apply(OutputComputerCallItemPendingSafetyChecksItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code status}.  */
         public Builder status(String value) {
             Json.put(json, "status", value);
@@ -156,7 +168,7 @@ public final class OutputComputerCallItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

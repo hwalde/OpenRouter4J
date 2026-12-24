@@ -22,13 +22,13 @@ public final class BulkAssignMembersResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "assigned_count") && raw != null;
     }
 
     /**
      * Number of members successfully assigned
      *
-     * @return JSON field {@code assigned_count}, or {@code null} when absent
+     * @return JSON field {@code assigned_count}, {@code null} (a list or map: empty) when absent
      */
     public Long assignedCount() {
         return get("assigned_count", Json::integer);
@@ -68,7 +68,7 @@ public final class BulkAssignMembersResponse extends JsonValue {
 
             Json.require(json, "assigned_count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

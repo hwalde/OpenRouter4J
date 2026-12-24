@@ -28,16 +28,21 @@ public final class ImageGenCompletedEvent extends JsonValue {
     /**
      * Base64-encoded final image data
      *
-     * @return JSON field {@code b64_json}, or {@code null} when absent
+     * @return JSON field {@code b64_json}, {@code null} (a list or map: empty) when absent
      */
     public String b64Json() {
         return get("b64_json", Json::string);
     }
 
+    /** @return the decoded {@code b64_json}, or {@code null} when absent */
+    public byte[] b64JsonBytes() {
+        return Json.base64(b64Json());
+    }
+
     /**
      * Unix timestamp (seconds) when the image was generated
      *
-     * @return JSON field {@code created}, or {@code null} when absent
+     * @return JSON field {@code created}, {@code null} (a list or map: empty) when absent
      */
     public Long created() {
         return get("created", Json::integer);
@@ -46,7 +51,7 @@ public final class ImageGenCompletedEvent extends JsonValue {
     /**
      * Media type (MIME type) of the image, e.g. `image/png`, `image/jpeg`, `image/webp`, `image/svg+xml`. May be omitted if the format could not be determined.
      *
-     * @return JSON field {@code media_type}, or {@code null} when absent
+     * @return JSON field {@code media_type}, {@code null} (a list or map: empty) when absent
      */
     public String mediaType() {
         return get("media_type", Json::string);
@@ -55,7 +60,7 @@ public final class ImageGenCompletedEvent extends JsonValue {
     /**
      * The event type
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -64,7 +69,7 @@ public final class ImageGenCompletedEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationUsage usage() {
         return get("usage", ImageGenerationUsage::of);
@@ -139,7 +144,7 @@ public final class ImageGenCompletedEvent extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

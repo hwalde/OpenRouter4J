@@ -64,4 +64,9 @@ public final class MessagesRequestToolChoice extends JsonValue {
     public MessagesRequestToolChoiceTool asMessagesRequestToolChoiceTool() {
         return Json.<MessagesRequestToolChoiceTool>as(raw(), MessagesRequestToolChoiceTool::matches, MessagesRequestToolChoiceTool::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

@@ -22,13 +22,13 @@ public final class KeyAssignment extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "assigned_by") && Json.has(raw, "created_at") && Json.has(raw, "guardrail_id") && Json.has(raw, "id") && Json.has(raw, "key_hash") && Json.has(raw, "key_label") && Json.has(raw, "key_name") && raw != null;
     }
 
     /**
      * User ID of who made the assignment
      *
-     * @return JSON field {@code assigned_by}, or {@code null} when absent
+     * @return JSON field {@code assigned_by}, {@code null} (a list or map: empty) when absent
      */
     public String assignedBy() {
         return get("assigned_by", Json::string);
@@ -37,7 +37,7 @@ public final class KeyAssignment extends JsonValue {
     /**
      * ISO 8601 timestamp of when the assignment was created
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -46,7 +46,7 @@ public final class KeyAssignment extends JsonValue {
     /**
      * ID of the guardrail
      *
-     * @return JSON field {@code guardrail_id}, or {@code null} when absent
+     * @return JSON field {@code guardrail_id}, {@code null} (a list or map: empty) when absent
      */
     public String guardrailId() {
         return get("guardrail_id", Json::string);
@@ -55,7 +55,7 @@ public final class KeyAssignment extends JsonValue {
     /**
      * Unique identifier for the assignment
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class KeyAssignment extends JsonValue {
     /**
      * Hash of the assigned API key
      *
-     * @return JSON field {@code key_hash}, or {@code null} when absent
+     * @return JSON field {@code key_hash}, {@code null} (a list or map: empty) when absent
      */
     public String keyHash() {
         return get("key_hash", Json::string);
@@ -73,7 +73,7 @@ public final class KeyAssignment extends JsonValue {
     /**
      * Label of the API key
      *
-     * @return JSON field {@code key_label}, or {@code null} when absent
+     * @return JSON field {@code key_label}, {@code null} (a list or map: empty) when absent
      */
     public String keyLabel() {
         return get("key_label", Json::string);
@@ -82,7 +82,7 @@ public final class KeyAssignment extends JsonValue {
     /**
      * Name of the API key
      *
-     * @return JSON field {@code key_name}, or {@code null} when absent
+     * @return JSON field {@code key_name}, {@code null} (a list or map: empty) when absent
      */
     public String keyName() {
         return get("key_name", Json::string);
@@ -170,7 +170,7 @@ public final class KeyAssignment extends JsonValue {
 
             Json.require(json, "key_name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

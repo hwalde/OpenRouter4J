@@ -54,4 +54,9 @@ public final class CapabilityDescriptor extends JsonValue {
     public BooleanCapability asBooleanCapability() {
         return Json.<BooleanCapability>as(raw(), BooleanCapability::matches, BooleanCapability::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

@@ -28,7 +28,7 @@ public final class CodeInterpreterLogsOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code logs}, or {@code null} when absent
+     * @return JSON field {@code logs}, {@code null} (a list or map: empty) when absent
      */
     public String logs() {
         return get("logs", Json::string);
@@ -37,7 +37,7 @@ public final class CodeInterpreterLogsOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -80,7 +80,7 @@ public final class CodeInterpreterLogsOutput extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

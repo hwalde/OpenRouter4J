@@ -28,16 +28,16 @@ public final class StreamLogprobTopLogprob extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code bytes}, or {@code null} when absent
+     * @return JSON field {@code bytes}, {@code null} (a list or map: empty) when absent
      */
     public List<Long> bytes() {
-        return get("bytes", Json.list(Json::integer));
+        return getList("bytes", Json.list(Json::integer));
     }
 
     /**
      *
      *
-     * @return JSON field {@code logprob}, or {@code null} when absent
+     * @return JSON field {@code logprob}, {@code null} (a list or map: empty) when absent
      */
     public Double logprob() {
         return get("logprob", Json::number);
@@ -46,7 +46,7 @@ public final class StreamLogprobTopLogprob extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code token}, or {@code null} when absent
+     * @return JSON field {@code token}, {@code null} (a list or map: empty) when absent
      */
     public String token() {
         return get("token", Json::string);
@@ -76,6 +76,12 @@ public final class StreamLogprobTopLogprob extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code bytes}.  */
+        public Builder addByte(Long value) {
+            Json.add(json, "bytes", value);
+            return this;
+        }
+
         /** Sets {@code logprob}.  */
         public Builder logprob(Double value) {
             Json.put(json, "logprob", value);
@@ -102,7 +108,7 @@ public final class StreamLogprobTopLogprob extends JsonValue {
 
         public StreamLogprobTopLogprob build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

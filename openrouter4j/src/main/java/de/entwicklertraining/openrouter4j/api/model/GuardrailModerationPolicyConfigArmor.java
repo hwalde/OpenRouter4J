@@ -28,7 +28,7 @@ public final class GuardrailModerationPolicyConfigArmor extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code classifier_context}, or {@code null} when absent
+     * @return JSON field {@code classifier_context}, {@code null} (a list or map: empty) when absent
      */
     public ArmorContext classifierContext() {
         return get("classifier_context", ArmorContext::of);
@@ -37,7 +37,7 @@ public final class GuardrailModerationPolicyConfigArmor extends JsonValue {
     /**
      * `enforce` withholds blocked calls; `audit` evaluates and reports the same verdicts without withholding any calls, regardless of `on_error`. Default `enforce`.
      *
-     * @return JSON field {@code mode}, or {@code null} when absent
+     * @return JSON field {@code mode}, {@code null} (a list or map: empty) when absent
      */
     public String mode() {
         return get("mode", Json::string);
@@ -46,7 +46,7 @@ public final class GuardrailModerationPolicyConfigArmor extends JsonValue {
     /**
      * When the classifier cannot answer (timeout, upstream error, context too long) the call is reported `unavailable`; `block` rejects it and `log` releases it. Default `block`.
      *
-     * @return JSON field {@code on_error}, or {@code null} when absent
+     * @return JSON field {@code on_error}, {@code null} (a list or map: empty) when absent
      */
     public String onError() {
         return get("on_error", Json::string);
@@ -55,7 +55,7 @@ public final class GuardrailModerationPolicyConfigArmor extends JsonValue {
     /**
      * Prepend Claude Code's built-in auto-mode rule set (1 hard-deny, 72 soft-deny, 17 allow, 21 environment slots) ahead of every configured rule. Defaults to true on the Anthropic Messages API and false elsewhere.
      *
-     * @return JSON field {@code use_cc_style_default_rules}, or {@code null} when absent
+     * @return JSON field {@code use_cc_style_default_rules}, {@code null} (a list or map: empty) when absent
      */
     public Boolean useCcStyleDefaultRules() {
         return get("use_cc_style_default_rules", Json::bool);
@@ -117,7 +117,7 @@ public final class GuardrailModerationPolicyConfigArmor extends JsonValue {
 
         public GuardrailModerationPolicyConfigArmor build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

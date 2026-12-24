@@ -28,7 +28,7 @@ public final class AnthropicBase64ImageSource extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public String data() {
         return get("data", Json::string);
@@ -37,7 +37,7 @@ public final class AnthropicBase64ImageSource extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code media_type}, or {@code null} when absent
+     * @return JSON field {@code media_type}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicImageMimeType mediaType() {
         return get("media_type", AnthropicImageMimeType::of);
@@ -46,7 +46,7 @@ public final class AnthropicBase64ImageSource extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -103,7 +103,7 @@ public final class AnthropicBase64ImageSource extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

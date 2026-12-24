@@ -28,7 +28,7 @@ public final class BatchResultResponseBodyListUsagePromptTokensDetails extends J
     /**
      * Number of audio tokens in the input
      *
-     * @return JSON field {@code audio_tokens}, or {@code null} when absent
+     * @return JSON field {@code audio_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long audioTokens() {
         return get("audio_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class BatchResultResponseBodyListUsagePromptTokensDetails extends J
     /**
      * Number of file/document tokens in the input
      *
-     * @return JSON field {@code file_tokens}, or {@code null} when absent
+     * @return JSON field {@code file_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long fileTokens() {
         return get("file_tokens", Json::integer);
@@ -46,7 +46,7 @@ public final class BatchResultResponseBodyListUsagePromptTokensDetails extends J
     /**
      * Number of image tokens in the input
      *
-     * @return JSON field {@code image_tokens}, or {@code null} when absent
+     * @return JSON field {@code image_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long imageTokens() {
         return get("image_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class BatchResultResponseBodyListUsagePromptTokensDetails extends J
     /**
      * Number of text tokens in the input
      *
-     * @return JSON field {@code text_tokens}, or {@code null} when absent
+     * @return JSON field {@code text_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long textTokens() {
         return get("text_tokens", Json::integer);
@@ -64,7 +64,7 @@ public final class BatchResultResponseBodyListUsagePromptTokensDetails extends J
     /**
      * Number of video tokens in the input
      *
-     * @return JSON field {@code video_tokens}, or {@code null} when absent
+     * @return JSON field {@code video_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long videoTokens() {
         return get("video_tokens", Json::integer);
@@ -150,7 +150,7 @@ public final class BatchResultResponseBodyListUsagePromptTokensDetails extends J
 
         public BatchResultResponseBodyListUsagePromptTokensDetails build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

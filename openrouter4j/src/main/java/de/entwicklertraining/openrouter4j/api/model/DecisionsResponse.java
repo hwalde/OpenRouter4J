@@ -22,31 +22,31 @@ public final class DecisionsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "answers") && Json.has(raw, "model") && Json.has(raw, "usage") && raw != null;
     }
 
     /**
      * Sources for the request as a whole, when the provider returns them. Not attributed to individual answers.
      *
-     * @return JSON field {@code annotations}, or {@code null} when absent
+     * @return JSON field {@code annotations}, {@code null} (a list or map: empty) when absent
      */
     public List<DecisionsUrlCitationAnnotation> annotations() {
-        return get("annotations", Json.list(DecisionsUrlCitationAnnotation::of));
+        return getList("annotations", Json.list(DecisionsUrlCitationAnnotation::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code answers}, or {@code null} when absent
+     * @return JSON field {@code answers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, DecisionsResponseAnswersValue> answers() {
-        return get("answers", Json.map(DecisionsResponseAnswersValue::of));
+        return getMap("answers", Json.map(DecisionsResponseAnswersValue::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class DecisionsResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -64,7 +64,7 @@ public final class DecisionsResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public String provider() {
         return get("provider", Json::string);
@@ -73,7 +73,7 @@ public final class DecisionsResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsResponseUsage usage() {
         return get("usage", DecisionsResponseUsage::of);
@@ -103,9 +103,63 @@ public final class DecisionsResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code annotations}. Sources for the request as a whole, when the provider returns them. Not attributed to individual answers. */
+        public Builder addAnnotation(DecisionsUrlCitationAnnotation value) {
+            Json.add(json, "annotations", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code annotations}. Sources for the request as a whole, when the provider returns them. Not attributed to individual answers. */
+        public Builder addAnnotation(UnaryOperator<DecisionsUrlCitationAnnotation.Builder> spec) {
+            Json.add(json, "annotations", spec.apply(DecisionsUrlCitationAnnotation.builder()).build());
+            return this;
+        }
+
         /** Sets {@code answers}.  */
         public Builder answers(Map<String, DecisionsResponseAnswersValue> value) {
             Json.put(json, "answers", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, DecisionsResponseAnswersValue value) {
+            Json.entry(json, "answers", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, DecisionsNoulAnswer value) {
+            Json.entry(json, "answers", key, DecisionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, DecisionsChoiceAnswer value) {
+            Json.entry(json, "answers", key, DecisionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, DecisionsScoreAnswer value) {
+            Json.entry(json, "answers", key, DecisionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, DecisionsBoxAnswer value) {
+            Json.entry(json, "answers", key, DecisionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, DecisionsMultiChoiceAnswer value) {
+            Json.entry(json, "answers", key, DecisionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, DecisionsRefusalAnswer value) {
+            Json.entry(json, "answers", key, DecisionsResponseAnswersValue.of(value));
             return this;
         }
 
@@ -153,7 +207,7 @@ public final class DecisionsResponse extends JsonValue {
 
             Json.require(json, "usage");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

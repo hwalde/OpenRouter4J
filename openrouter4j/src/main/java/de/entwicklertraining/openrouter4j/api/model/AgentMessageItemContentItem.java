@@ -54,4 +54,9 @@ public final class AgentMessageItemContentItem extends JsonValue {
     public AgentMessageItemContentItemEncryptedContent asAgentMessageItemContentItemEncryptedContent() {
         return Json.<AgentMessageItemContentItemEncryptedContent>as(raw(), AgentMessageItemContentItemEncryptedContent::matches, AgentMessageItemContentItemEncryptedContent::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

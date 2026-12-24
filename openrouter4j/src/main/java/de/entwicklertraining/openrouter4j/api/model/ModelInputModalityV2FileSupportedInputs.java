@@ -28,7 +28,7 @@ public final class ModelInputModalityV2FileSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code formats}, or {@code null} when absent
+     * @return JSON field {@code formats}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2FileSupportedInputsFormats formats() {
         return get("formats", ModelInputModalityV2FileSupportedInputsFormats::of);
@@ -37,7 +37,7 @@ public final class ModelInputModalityV2FileSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_content_size_bytes}, or {@code null} when absent
+     * @return JSON field {@code max_content_size_bytes}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2FileSupportedInputsMaxContentSizeBytes maxContentSizeBytes() {
         return get("max_content_size_bytes", ModelInputModalityV2FileSupportedInputsMaxContentSizeBytes::of);
@@ -46,7 +46,7 @@ public final class ModelInputModalityV2FileSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code references}, or {@code null} when absent
+     * @return JSON field {@code references}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2FileSupportedInputsReferences references() {
         return get("references", ModelInputModalityV2FileSupportedInputsReferences::of);
@@ -55,7 +55,7 @@ public final class ModelInputModalityV2FileSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sources}, or {@code null} when absent
+     * @return JSON field {@code sources}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2FileSupportedInputsSources sources() {
         return get("sources", ModelInputModalityV2FileSupportedInputsSources::of);
@@ -129,7 +129,7 @@ public final class ModelInputModalityV2FileSupportedInputs extends JsonValue {
 
         public ModelInputModalityV2FileSupportedInputs build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

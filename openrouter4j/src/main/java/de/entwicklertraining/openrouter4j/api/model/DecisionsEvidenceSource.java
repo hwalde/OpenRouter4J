@@ -22,13 +22,13 @@ public final class DecisionsEvidenceSource extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "end") && Json.has(raw, "start") && raw != null;
     }
 
     /**
      * Zero-based content block index within the specified message.
      *
-     * @return JSON field {@code block}, or {@code null} when absent
+     * @return JSON field {@code block}, {@code null} (a list or map: empty) when absent
      */
     public Long block() {
         return get("block", Json::integer);
@@ -37,7 +37,7 @@ public final class DecisionsEvidenceSource extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code end}, or {@code null} when absent
+     * @return JSON field {@code end}, {@code null} (a list or map: empty) when absent
      */
     public Long end() {
         return get("end", Json::integer);
@@ -46,7 +46,7 @@ public final class DecisionsEvidenceSource extends JsonValue {
     /**
      * Zero-based message index in the input.
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public Long message() {
         return get("message", Json::integer);
@@ -55,16 +55,16 @@ public final class DecisionsEvidenceSource extends JsonValue {
     /**
      * Field names and array indices from state, or from the specified message, to the source text.
      *
-     * @return JSON field {@code path}, or {@code null} when absent
+     * @return JSON field {@code path}, {@code null} (a list or map: empty) when absent
      */
     public List<DecisionsEvidenceSourcePathItem> path() {
-        return get("path", Json.list(DecisionsEvidenceSourcePathItem::of));
+        return getList("path", Json.list(DecisionsEvidenceSourcePathItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code start}, or {@code null} when absent
+     * @return JSON field {@code start}, {@code null} (a list or map: empty) when absent
      */
     public Long start() {
         return get("start", Json::integer);
@@ -136,6 +136,24 @@ public final class DecisionsEvidenceSource extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code path}. Field names and array indices from state, or from the specified message, to the source text. */
+        public Builder addPath(DecisionsEvidenceSourcePathItem value) {
+            Json.add(json, "path", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code path}. Field names and array indices from state, or from the specified message, to the source text. */
+        public Builder addPath(String value) {
+            Json.add(json, "path", DecisionsEvidenceSourcePathItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code path}. Field names and array indices from state, or from the specified message, to the source text. */
+        public Builder addPath(Long value) {
+            Json.add(json, "path", DecisionsEvidenceSourcePathItem.of(value));
+            return this;
+        }
+
         /** Sets {@code start}.  */
         public Builder start(Long value) {
             Json.put(json, "start", value);
@@ -160,7 +178,7 @@ public final class DecisionsEvidenceSource extends JsonValue {
 
             Json.require(json, "start");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

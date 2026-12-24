@@ -1,10 +1,10 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.keys.OpenRouterApiKey;
-import de.entwicklertraining.openrouter4j.keys.OpenRouterCurrentKeyResponse;
-import de.entwicklertraining.openrouter4j.keys.OpenRouterKeyCreateResponse;
-import de.entwicklertraining.openrouter4j.keys.OpenRouterKeysListResponse;
+import de.entwicklertraining.openrouter4j.api.CreateKeysResponse;
+import de.entwicklertraining.openrouter4j.api.model.GetCurrentKeyResultData;
+import de.entwicklertraining.openrouter4j.api.model.GetKeyResultData;
+import de.entwicklertraining.openrouter4j.api.model.ListKeysResultDataItem;
 
 import java.util.List;
 
@@ -25,7 +25,7 @@ public class OpenRouterKeysManagementExample {
 
         // 1. The key making the call (works with a normal inference key):
         //    limits, usage and whether it is a management key.
-        OpenRouterCurrentKeyResponse current = client.currentKey().execute();
+        GetCurrentKeyResultData current = client.currentKey().execute().data();
         System.out.println("Current key " + current.label()
                 + " (management key: " + current.isManagementKey() + ")");
         System.out.println("  limit: " + current.limit()
@@ -51,23 +51,23 @@ public class OpenRouterKeysManagementExample {
         // Expired keys are excluded by default and only returned with
         // includeExpired(true); includeDisabled and includeExpired are
         // independent filters and compose.
-        OpenRouterKeysListResponse list = client.keys().list()
+        List<ListKeysResultDataItem> keys = client.keys().list()
                 .includeExpired(true)
-                .execute();
-        List<OpenRouterApiKey> keys = list.items();
+                .execute()
+                .data();
         System.out.println("Keys: " + keys.size());
-        for (OpenRouterApiKey key : keys) {
+        for (ListKeysResultDataItem key : keys) {
             System.out.printf("  %s (%s), disabled: %s, usage: %s USD%n",
                     key.name(), key.label(), key.disabled(), key.usage());
         }
 
         // 3. Create a key - the plaintext key() is returned exactly once.
-        OpenRouterKeyCreateResponse created = client.keys().create()
+        CreateKeysResponse created = client.keys().create()
                 .name("Example Rotation Key")
                 .limit(5.0)
                 .limitReset("monthly")
                 .execute();
-        String hash = created.data() != null ? created.data().hash() : null;
+        String hash = created.data().hash();
         System.out.println("Created key " + created.data().label()
                 + " (hash " + hash + ") - plaintext key intentionally not printed");
 
@@ -79,7 +79,7 @@ public class OpenRouterKeysManagementExample {
         System.out.println("Updated key " + hash);
 
         // 5. Read one key by hash.
-        OpenRouterApiKey fetched = client.keys().get(hash).execute().data();
+        GetKeyResultData fetched = client.keys().get(hash).execute().data();
         System.out.println("Fetched key " + fetched.name() + ", limit now " + fetched.limit());
 
         // 6. Delete it (permanent).

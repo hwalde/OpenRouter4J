@@ -28,7 +28,7 @@ public final class MessagesOutputConfigTaskBudget extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code remaining}, or {@code null} when absent
+     * @return JSON field {@code remaining}, {@code null} (a list or map: empty) when absent
      */
     public Long remaining() {
         return get("remaining", Json::integer);
@@ -37,7 +37,7 @@ public final class MessagesOutputConfigTaskBudget extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code total}, or {@code null} when absent
+     * @return JSON field {@code total}, {@code null} (a list or map: empty) when absent
      */
     public Long total() {
         return get("total", Json::integer);
@@ -46,7 +46,7 @@ public final class MessagesOutputConfigTaskBudget extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -113,7 +113,7 @@ public final class MessagesOutputConfigTaskBudget extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

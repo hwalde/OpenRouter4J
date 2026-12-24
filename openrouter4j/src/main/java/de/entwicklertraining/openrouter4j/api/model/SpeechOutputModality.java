@@ -28,16 +28,16 @@ public final class SpeechOutputModality extends JsonValue {
     /**
      * BCP 47 tags of the languages the provider documents for this output, for example `en`, `hi` or `pt-BR`. How the language is chosen (from the text, the voice, or a provider option) varies by provider. Absent: not described.
      *
-     * @return JSON field {@code languages}, or {@code null} when absent
+     * @return JSON field {@code languages}, {@code null} (a list or map: empty) when absent
      */
     public List<String> languages() {
-        return get("languages", Json.list(Json::string));
+        return getList("languages", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code supported_parameters}, or {@code null} when absent
+     * @return JSON field {@code supported_parameters}, {@code null} (a list or map: empty) when absent
      */
     public SpeechSupportedParameters supportedParameters() {
         return get("supported_parameters", SpeechSupportedParameters::of);
@@ -46,7 +46,7 @@ public final class SpeechOutputModality extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -74,6 +74,12 @@ public final class SpeechOutputModality extends JsonValue {
         /** Sets {@code languages}. BCP 47 tags of the languages the provider documents for this output, for example `en`, `hi` or `pt-BR`. How the language is chosen (from the text, the voice, or a provider option) varies by provider. Absent: not described. */
         public Builder languages(String... values) {
             Json.put(json, "languages", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code languages}. BCP 47 tags of the languages the provider documents for this output, for example `en`, `hi` or `pt-BR`. How the language is chosen (from the text, the voice, or a provider option) varies by provider. Absent: not described. */
+        public Builder addLanguage(String value) {
+            Json.add(json, "languages", value);
             return this;
         }
 
@@ -107,7 +113,7 @@ public final class SpeechOutputModality extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

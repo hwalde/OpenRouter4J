@@ -22,13 +22,13 @@ public final class ObservabilityArizeDestinationConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "apiKey") && Json.has(raw, "modelId") && Json.has(raw, "spaceKey") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code apiKey}, or {@code null} when absent
+     * @return JSON field {@code apiKey}, {@code null} (a list or map: empty) when absent
      */
     public String apiKey() {
         return get("apiKey", Json::string);
@@ -37,7 +37,7 @@ public final class ObservabilityArizeDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code baseUrl}, or {@code null} when absent
+     * @return JSON field {@code baseUrl}, {@code null} (a list or map: empty) when absent
      */
     public String baseUrl() {
         return get("baseUrl", Json::string);
@@ -46,16 +46,16 @@ public final class ObservabilityArizeDestinationConfig extends JsonValue {
     /**
      * Custom HTTP headers to include in requests to this destination.
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     /**
      * The name of the tracing project in Arize AX
      *
-     * @return JSON field {@code modelId}, or {@code null} when absent
+     * @return JSON field {@code modelId}, {@code null} (a list or map: empty) when absent
      */
     public String modelId() {
         return get("modelId", Json::string);
@@ -64,7 +64,7 @@ public final class ObservabilityArizeDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code spaceKey}, or {@code null} when absent
+     * @return JSON field {@code spaceKey}, {@code null} (a list or map: empty) when absent
      */
     public String spaceKey() {
         return get("spaceKey", Json::string);
@@ -100,6 +100,12 @@ public final class ObservabilityArizeDestinationConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code headers}. Custom HTTP headers to include in requests to this destination. */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
+            return this;
+        }
+
         /** Sets {@code modelId}. The name of the tracing project in Arize AX */
         public Builder modelId(String value) {
             Json.put(json, "modelId", value);
@@ -126,7 +132,7 @@ public final class ObservabilityArizeDestinationConfig extends JsonValue {
 
             Json.require(json, "spaceKey");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

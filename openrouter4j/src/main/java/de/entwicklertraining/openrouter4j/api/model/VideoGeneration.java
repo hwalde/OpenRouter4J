@@ -22,13 +22,13 @@ public final class VideoGeneration extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "latency") && Json.has(raw, "request_count") && Json.has(raw, "throughput") && raw != null;
     }
 
     /**
      * Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.
      *
-     * @return JSON field {@code latency}, or {@code null} when absent
+     * @return JSON field {@code latency}, {@code null} (a list or map: empty) when absent
      */
     public PercentileStats latency() {
         return get("latency", PercentileStats::of);
@@ -37,7 +37,7 @@ public final class VideoGeneration extends JsonValue {
     /**
      * Total requests admitted for this workload in the window.
      *
-     * @return JSON field {@code request_count}, or {@code null} when absent
+     * @return JSON field {@code request_count}, {@code null} (a list or map: empty) when absent
      */
     public Long requestCount() {
         return get("request_count", Json::integer);
@@ -46,7 +46,7 @@ public final class VideoGeneration extends JsonValue {
     /**
      * Throughput percentiles in tokens per second; pN is the speed that N% of requests reached or exceeded, so p90 is lower than p50. Only meaningful for text generation; null for workloads without token throughput.
      *
-     * @return JSON field {@code throughput}, or {@code null} when absent
+     * @return JSON field {@code throughput}, {@code null} (a list or map: empty) when absent
      */
     public PercentileStats throughput() {
         return get("throughput", PercentileStats::of);
@@ -132,7 +132,7 @@ public final class VideoGeneration extends JsonValue {
 
             Json.require(json, "throughput");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

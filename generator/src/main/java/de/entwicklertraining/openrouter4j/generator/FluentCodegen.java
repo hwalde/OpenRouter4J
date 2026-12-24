@@ -215,12 +215,22 @@ public final class FluentCodegen extends JavaClientCodegen {
         x.put("x-type", type.name);
         x.put("x-reader", type.reader);
         x.put("x-doc", doc(p.unescapedDescription));
+        x.put("x-get", p.isArray ? "getList" : p.isMap ? "getMap" : "get");
         List<Map<String, Object>> setters = setters(p, type);
         x.put("x-setters", setters);
+        x.put("x-adders", adders(p, name));
         x.put("x-api-type", qualified(type.name));
         x.put("x-api-reader", qualified(type.reader));
         x.put("x-api-setters", setters.stream().map(s -> Map.<String, Object>of("param", qualified((String) s.get("param")),
                 "value", qualified((String) s.get("value")))).toList());
+        x.put("x-api-adders", adders(p, name).stream().map(a -> {
+            Map<String, Object> copy = new HashMap<>(a);
+            copy.replaceAll((k, v) -> k.equals("name") ? v : qualified((String) v));
+            return copy;
+        }).toList());
+        if (p.baseName.equals("b64_json")) {
+            x.put("x-base64", true);
+        }
         if (p.isNullable) {
             x.put("x-nullable", true);
         }
@@ -276,6 +286,87 @@ public final class FluentCodegen extends JavaClientCodegen {
         }
         List<Map<String, Object>> result = new ArrayList<>();
         found.forEach((param, value) -> result.add(Map.of("param", param, "value", value)));
+        return result;
+    }
+
+    /** The overloads that take one element of a list or map; {@code owner} is where the builder keeps its fields. */
+    private List<Map<String, Object>> adders(CodegenProperty p, String name) {
+        CodegenProperty element = p.isArray ? p.items : p.isMap
+                ? p.additionalProperties != null ? p.additionalProperties : p.items : null;
+        if (element == null) {
+            return List.of();
+        }
+        Type type = type(element);
+        Map<String, String> found = new LinkedHashMap<>();
+        found.put(type.name + " value", "value");
+        if (models.get(type.name) instanceof CodegenModel m) {
+            if (isEnum(m)) {
+                found.put("String value", m.classname + ".of(value)");
+            }
+            if (hasBuilder(m)) {
+                found.put("UnaryOperator<" + m.classname + ".Builder> spec",
+                        "spec.apply(" + m.classname + ".builder()).build()");
+            }
+            for (Variant v : variants(m)) {
+                if (!v.type.name.contains("<") && !v.type.name.equals("Object")) {
+                    found.put(v.type.name + " value", m.classname + "." + v.factory + "(value)");
+                }
+            }
+        }
+        List<Map<String, Object>> result = new ArrayList<>();
+        String method = "add" + Character.toUpperCase(name.charAt(0)) + singular(name.substring(1));
+        String key = p.isMap ? "String key, " : "";
+        found.forEach((param, value) -> result.add(Map.of("name", method, "param", key + param,
+                "call", p.isMap ? "Json.entry" : "Json.add", "value", (p.isMap ? "key, " : "") + value)));
+        return result;
+    }
+
+    static String singular(String name) {
+        if (name.endsWith("ies")) {
+            return name.substring(0, name.length() - 3) + "y";
+        }
+        if (name.matches(".*(sh|ch|x|ss)es")) {
+            return name.substring(0, name.length() - 2);
+        }
+        return name.endsWith("s") && !name.endsWith("ss") ? name.substring(0, name.length() - 1) : name;
+    }
+
+    /** Fields every variant of a union has with the same type: readable without knowing the variant. */
+    private List<Map<String, Object>> shared(CodegenModel m) {
+        List<CodegenModel> all = new ArrayList<>();
+        for (Variant v : variants(m)) {
+            if (!(models.get(v.type.name) instanceof CodegenModel variant) || !variants(variant).isEmpty()) {
+                return List.of();
+            }
+            all.add(variant);
+        }
+        if (all.size() < 2) {
+            return List.of();
+        }
+        List<Map<String, Object>> result = new ArrayList<>();
+        Set<String> own = new HashSet<>();
+        members(m).forEach(p -> own.add(p.baseName));
+        for (CodegenProperty p : members(all.get(0))) {
+            Type t = type(p);
+            boolean everywhere = all.stream().allMatch(v -> members(v).stream()
+                    .anyMatch(q -> q.baseName.equals(p.baseName) && type(q).equals(t)));
+            if (everywhere && !own.contains(p.baseName)) {
+                result.add(Map.of("get", p.isArray ? "getList" : p.isMap ? "getMap" : "get", "name", member(p.baseName), "key", p.baseName, "type", t.name, "reader", t.reader));
+            }
+        }
+        return result;
+    }
+
+    /** Required fields named like a discriminator tell variants apart even when they allow several values. */
+    private static List<Map<String, Object>> choices(List<CodegenProperty> members) {
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (CodegenProperty p : members) {
+            if (p.required && !p.isNullable && p.baseName.endsWith("type") && p.isString && p.allowableValues != null
+                    && p.allowableValues.get("values") instanceof Collection<?> values && values.size() > 1) {
+                result.add(Map.of("key", p.baseName, "values", String.join(", ",
+                        values.stream().map(v -> "\"" + v + "\"").toList())));
+            }
+        }
         return result;
     }
 
@@ -336,6 +427,7 @@ public final class FluentCodegen extends JavaClientCodegen {
     // ---- models ----------------------------------------------------------------------------------------------------
 
     @Override
+    @SuppressWarnings("unchecked")
     public Map<String, ModelsMap> postProcessAllModels(Map<String, ModelsMap> objs) {
         Map<String, ModelsMap> result = super.postProcessAllModels(objs);
         for (ModelsMap map : result.values()) {
@@ -348,6 +440,9 @@ public final class FluentCodegen extends JavaClientCodegen {
             Set<String> used = new HashSet<>();
             List<CodegenProperty> members = members(m);
             members.forEach(p -> describe(p, m.classname, used));
+            // a real field "add_x" wins over the adder of a field "xs"
+            members.forEach(p -> p.vendorExtensions.computeIfPresent("x-adders", (k, v) -> distinct((List<Map<String, Object>>) v, used)));
+            members.forEach(p -> p.vendorExtensions.computeIfPresent("x-api-adders", (k, v) -> distinct((List<Map<String, Object>>) v, used)));
             x.put("x-members", members);
             x.put("x-doc", doc(m.unescapedDescription));
             x.put("x-builder", hasBuilder(m));
@@ -360,8 +455,18 @@ public final class FluentCodegen extends JavaClientCodegen {
             x.put("x-variants", variants);
             x.put("x-constants", members.stream().filter(p -> p.vendorExtensions.containsKey("x-constant")).toList());
             x.put("x-enum", constants(m));
+            x.put("x-shared", shared(m));
+            x.put("x-choices", choices(members));
+            if (((List<?>) x.get("x-constants")).isEmpty() && ((List<?>) x.get("x-choices")).isEmpty()) {
+                // nothing names this form: its required fields tell it apart
+                x.put("x-needs", members.stream().filter(p -> p.required).toList());
+            }
         }
         return result;
+    }
+
+    private static List<Map<String, Object>> distinct(List<Map<String, Object>> adders, Set<String> fields) {
+        return adders.stream().filter(a -> !fields.contains((String) a.get("name"))).toList();
     }
 
     private static List<Map<String, Object>> constants(CodegenModel m) {
@@ -401,7 +506,7 @@ public final class FluentCodegen extends JavaClientCodegen {
         x.put("x-doc", doc(o.unescapedNotes));
         x.put("x-summary", doc(o.summary));
 
-        Set<String> used = new HashSet<>(Set.of("client"));
+        Set<String> used = new HashSet<>();
         List<Map<String, Object>> path = o.pathParams.stream().map(p -> parameter(p, used)).toList();
         List<CodegenProperty> body = List.of();
         if (!o.formParams.isEmpty()) {
@@ -526,6 +631,11 @@ public final class FluentCodegen extends JavaClientCodegen {
         }).toList();
     }
 
+    private static boolean textualBoolean(CodegenParameter p) {
+        return p.allowableValues != null && p.allowableValues.get("values") instanceof Collection<?> values
+                && !values.isEmpty() && Set.of("true", "false").containsAll(values.stream().map(String::valueOf).toList());
+    }
+
     private static Map<String, Object> parameter(CodegenParameter p, Set<String> used) {
         String name = member(p.baseName);
         while (!used.add(name)) {
@@ -542,6 +652,12 @@ public final class FluentCodegen extends JavaClientCodegen {
         if (type.equals("List<String>")) {
             result.put("overload", "String... values");
             result.put("overloadValue", "java.util.Arrays.asList(values)");
+        } else if (type.equals("String") && textualBoolean(p)) {
+            result.put("overload", "boolean value");
+            result.put("overloadValue", "value");
+        } else if (type.equals("String") && String.valueOf(p.example).matches("\\d+(\\.\\d+)?")) {
+            result.put("overload", "double value");
+            result.put("overloadValue", "java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString()");
         } else if (!type.equals("String") && !type.equals("Upload")) {
             result.put("overload", type.toLowerCase() + " value");
             result.put("overloadValue", "value");

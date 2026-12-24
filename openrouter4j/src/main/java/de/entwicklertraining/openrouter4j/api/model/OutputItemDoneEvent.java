@@ -28,7 +28,7 @@ public final class OutputItemDoneEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code item}, or {@code null} when absent
+     * @return JSON field {@code item}, {@code null} (a list or map: empty) when absent
      */
     public OutputItemDoneEventItem item() {
         return get("item", OutputItemDoneEventItem::of);
@@ -37,7 +37,7 @@ public final class OutputItemDoneEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_index}, or {@code null} when absent
+     * @return JSON field {@code output_index}, {@code null} (a list or map: empty) when absent
      */
     public Long outputIndex() {
         return get("output_index", Json::integer);
@@ -46,7 +46,7 @@ public final class OutputItemDoneEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sequence_number}, or {@code null} when absent
+     * @return JSON field {@code sequence_number}, {@code null} (a list or map: empty) when absent
      */
     public Long sequenceNumber() {
         return get("sequence_number", Json::integer);
@@ -55,7 +55,7 @@ public final class OutputItemDoneEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -246,7 +246,7 @@ public final class OutputItemDoneEvent extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

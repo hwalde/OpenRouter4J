@@ -28,7 +28,7 @@ public final class ChatUrlCitationAnnotation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -37,7 +37,7 @@ public final class ChatUrlCitationAnnotation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code url_citation}, or {@code null} when absent
+     * @return JSON field {@code url_citation}, {@code null} (a list or map: empty) when absent
      */
     public ChatUrlCitationAnnotationUrlCitation urlCitation() {
         return get("url_citation", ChatUrlCitationAnnotationUrlCitation::of);
@@ -86,7 +86,7 @@ public final class ChatUrlCitationAnnotation extends JsonValue {
 
             Json.require(json, "url_citation");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

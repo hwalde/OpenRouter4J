@@ -22,13 +22,13 @@ public final class ChatAssistantImagesItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "image_url") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code image_url}, or {@code null} when absent
+     * @return JSON field {@code image_url}, {@code null} (a list or map: empty) when absent
      */
     public ChatAssistantImagesItemImageUrl imageUrl() {
         return get("image_url", ChatAssistantImagesItemImageUrl::of);
@@ -68,7 +68,7 @@ public final class ChatAssistantImagesItem extends JsonValue {
 
             Json.require(json, "image_url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

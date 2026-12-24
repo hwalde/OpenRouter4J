@@ -22,22 +22,22 @@ public final class DecisionsRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "model") && Json.has(raw, "questions") && Json.has(raw, "state") && raw != null;
     }
 
     /**
      * Images keyed by reference string, as in TypeSafe's API. Write a reference wherever the image belongs in `state`, `instructions`, or `criteria`; every asset must be referenced at least once, or the request fails with `400` naming the unused key. TypeSafe Jev endpoints receive `assets` as written and read a reference as a whole string value or inside longer text. Every other provider has each whole-string reference resolved to an `image_url` part before the request is sent, so it is accepted only where that provider reads `image_url` parts (top-level `state` items), and a reference inside longer text fails with `400`. `image_url` parts and `assets` can be mixed in one request.
      *
-     * @return JSON field {@code assets}, or {@code null} when absent
+     * @return JSON field {@code assets}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, DecisionsImageAsset> assets() {
-        return get("assets", Json.map(DecisionsImageAsset::of));
+        return getMap("assets", Json.map(DecisionsImageAsset::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -46,7 +46,7 @@ public final class DecisionsRequest extends JsonValue {
     /**
      * Provider routing preferences for the request.
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public ProviderPreferences provider() {
         return get("provider", ProviderPreferences::of);
@@ -55,16 +55,16 @@ public final class DecisionsRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code questions}, or {@code null} when absent
+     * @return JSON field {@code questions}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, DecisionsRequestQuestionsValue> questions() {
-        return get("questions", Json.map(DecisionsRequestQuestionsValue::of));
+        return getMap("questions", Json.map(DecisionsRequestQuestionsValue::of));
     }
 
     /**
      * A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
      *
-     * @return JSON field {@code session_id}, or {@code null} when absent
+     * @return JSON field {@code session_id}, {@code null} (a list or map: empty) when absent
      */
     public String sessionId() {
         return get("session_id", Json::string);
@@ -73,7 +73,7 @@ public final class DecisionsRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code state}, or {@code null} when absent
+     * @return JSON field {@code state}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsRequestState state() {
         return get("state", DecisionsRequestState::of);
@@ -82,7 +82,7 @@ public final class DecisionsRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code trace}, or {@code null} when absent
+     * @return JSON field {@code trace}, {@code null} (a list or map: empty) when absent
      */
     public TraceConfig trace() {
         return get("trace", TraceConfig::of);
@@ -91,7 +91,7 @@ public final class DecisionsRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -112,6 +112,18 @@ public final class DecisionsRequest extends JsonValue {
         /** Sets {@code assets}. Images keyed by reference string, as in TypeSafe's API. Write a reference wherever the image belongs in `state`, `instructions`, or `criteria`; every asset must be referenced at least once, or the request fails with `400` naming the unused key. TypeSafe Jev endpoints receive `assets` as written and read a reference as a whole string value or inside longer text. Every other provider has each whole-string reference resolved to an `image_url` part before the request is sent, so it is accepted only where that provider reads `image_url` parts (top-level `state` items), and a reference inside longer text fails with `400`. `image_url` parts and `assets` can be mixed in one request. */
         public Builder assets(Map<String, DecisionsImageAsset> value) {
             Json.put(json, "assets", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code assets}. Images keyed by reference string, as in TypeSafe's API. Write a reference wherever the image belongs in `state`, `instructions`, or `criteria`; every asset must be referenced at least once, or the request fails with `400` naming the unused key. TypeSafe Jev endpoints receive `assets` as written and read a reference as a whole string value or inside longer text. Every other provider has each whole-string reference resolved to an `image_url` part before the request is sent, so it is accepted only where that provider reads `image_url` parts (top-level `state` items), and a reference inside longer text fails with `400`. `image_url` parts and `assets` can be mixed in one request. */
+        public Builder addAsset(String key, DecisionsImageAsset value) {
+            Json.entry(json, "assets", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code assets}. Images keyed by reference string, as in TypeSafe's API. Write a reference wherever the image belongs in `state`, `instructions`, or `criteria`; every asset must be referenced at least once, or the request fails with `400` naming the unused key. TypeSafe Jev endpoints receive `assets` as written and read a reference as a whole string value or inside longer text. Every other provider has each whole-string reference resolved to an `image_url` part before the request is sent, so it is accepted only where that provider reads `image_url` parts (top-level `state` items), and a reference inside longer text fails with `400`. `image_url` parts and `assets` can be mixed in one request. */
+        public Builder addAsset(String key, UnaryOperator<DecisionsImageAsset.Builder> spec) {
+            Json.entry(json, "assets", key, spec.apply(DecisionsImageAsset.builder()).build());
             return this;
         }
 
@@ -142,6 +154,42 @@ public final class DecisionsRequest extends JsonValue {
         /** Sets {@code questions}.  */
         public Builder questions(Map<String, DecisionsRequestQuestionsValue> value) {
             Json.put(json, "questions", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}.  */
+        public Builder addQuestion(String key, DecisionsRequestQuestionsValue value) {
+            Json.entry(json, "questions", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}.  */
+        public Builder addQuestion(String key, DecisionsNoulQuestion value) {
+            Json.entry(json, "questions", key, DecisionsRequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}.  */
+        public Builder addQuestion(String key, DecisionsChoiceQuestion value) {
+            Json.entry(json, "questions", key, DecisionsRequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}.  */
+        public Builder addQuestion(String key, DecisionsScoreQuestion value) {
+            Json.entry(json, "questions", key, DecisionsRequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}.  */
+        public Builder addQuestion(String key, DecisionsBoxQuestion value) {
+            Json.entry(json, "questions", key, DecisionsRequestQuestionsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code questions}.  */
+        public Builder addQuestion(String key, DecisionsMultiChoiceQuestion value) {
+            Json.entry(json, "questions", key, DecisionsRequestQuestionsValue.of(value));
             return this;
         }
 
@@ -207,7 +255,7 @@ public final class DecisionsRequest extends JsonValue {
 
             Json.require(json, "state");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -7,6 +7,7 @@ import org.openapitools.codegen.config.CodegenConfigurator;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -27,7 +28,8 @@ public final class Main {
         try {
             Path spec = work.resolve("spec.json");
             SpecPrep.main(new String[]{home.resolve("spec/openapi.json").toString(),
-                    home.resolve("overlay.json").toString(), spec.toString()});
+                    home.resolve("overlay.json").toString(), home.resolve("spec/released.json").toString(),
+                    spec.toString()});
             ClientOptInput input = new CodegenConfigurator()
                     .setInputSpec(spec.toString())
                     .setOutputDir(work.resolve("out").toString())
@@ -49,6 +51,9 @@ public final class Main {
             delete(sources.resolve(root));
             copy(generated.resolve(root), sources.resolve(root));
             copy(home.resolve("src/main/runtime"), sources.resolve(root));
+            // the input of this generation; becomes spec/released.json when it is released
+            Files.createDirectories(home.resolve("target"));
+            Files.copy(spec, home.resolve("target/generated-from.json"), StandardCopyOption.REPLACE_EXISTING);
         } finally {
             delete(work);
         }

@@ -344,4 +344,9 @@ public final class ToolSearchOutputItemToolsItem extends JsonValue {
     public VideoReadTool asVideoReadTool() {
         return Json.<VideoReadTool>as(raw(), VideoReadTool::matches, VideoReadTool::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

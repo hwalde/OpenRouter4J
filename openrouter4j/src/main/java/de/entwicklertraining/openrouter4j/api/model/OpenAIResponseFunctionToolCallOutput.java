@@ -28,7 +28,7 @@ public final class OpenAIResponseFunctionToolCallOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -37,7 +37,7 @@ public final class OpenAIResponseFunctionToolCallOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class OpenAIResponseFunctionToolCallOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output}, or {@code null} when absent
+     * @return JSON field {@code output}, {@code null} (a list or map: empty) when absent
      */
     public OpenAIResponseFunctionToolCallOutputOutput output() {
         return get("output", OpenAIResponseFunctionToolCallOutputOutput::of);
@@ -55,7 +55,7 @@ public final class OpenAIResponseFunctionToolCallOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public ToolCallStatus status() {
         return get("status", ToolCallStatus::of);
@@ -64,7 +64,7 @@ public final class OpenAIResponseFunctionToolCallOutput extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -114,14 +114,14 @@ public final class OpenAIResponseFunctionToolCallOutput extends JsonValue {
         }
 
         /** Sets {@code output}.  */
-        public Builder output(List<OpenAIResponseFunctionToolCallOutputOutputListItem> value) {
-            Json.put(json, "output", OpenAIResponseFunctionToolCallOutputOutput.ofListOpenAIResponseFunctionToolCallOutputOutputListItem(value));
+        public Builder output(List<OpenAIResponseFunctionToolCallOutputOutputObjectListItem> value) {
+            Json.put(json, "output", OpenAIResponseFunctionToolCallOutputOutput.ofListOpenAIResponseFunctionToolCallOutputOutputObjectListItem(value));
             return this;
         }
 
         /** Sets {@code output}.  */
-        public Builder output(OpenAIResponseFunctionToolCallOutputOutputListItem... values) {
-            Json.put(json, "output", OpenAIResponseFunctionToolCallOutputOutput.ofListOpenAIResponseFunctionToolCallOutputOutputListItem(java.util.Arrays.asList(values)));
+        public Builder output(OpenAIResponseFunctionToolCallOutputOutputObjectListItem... values) {
+            Json.put(json, "output", OpenAIResponseFunctionToolCallOutputOutput.ofListOpenAIResponseFunctionToolCallOutputOutputObjectListItem(java.util.Arrays.asList(values)));
             return this;
         }
 
@@ -163,7 +163,7 @@ public final class OpenAIResponseFunctionToolCallOutput extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

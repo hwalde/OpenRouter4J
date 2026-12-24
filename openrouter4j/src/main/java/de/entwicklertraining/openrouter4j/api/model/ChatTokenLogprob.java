@@ -22,22 +22,22 @@ public final class ChatTokenLogprob extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "bytes") && Json.has(raw, "logprob") && Json.has(raw, "token") && Json.has(raw, "top_logprobs") && raw != null;
     }
 
     /**
      * UTF-8 bytes of the token
      *
-     * @return JSON field {@code bytes}, or {@code null} when absent
+     * @return JSON field {@code bytes}, {@code null} (a list or map: empty) when absent
      */
     public List<Long> bytes() {
-        return get("bytes", Json.list(Json::integer));
+        return getList("bytes", Json.list(Json::integer));
     }
 
     /**
      * Log probability of the token
      *
-     * @return JSON field {@code logprob}, or {@code null} when absent
+     * @return JSON field {@code logprob}, {@code null} (a list or map: empty) when absent
      */
     public Double logprob() {
         return get("logprob", Json::number);
@@ -46,7 +46,7 @@ public final class ChatTokenLogprob extends JsonValue {
     /**
      * The token
      *
-     * @return JSON field {@code token}, or {@code null} when absent
+     * @return JSON field {@code token}, {@code null} (a list or map: empty) when absent
      */
     public String token() {
         return get("token", Json::string);
@@ -55,10 +55,10 @@ public final class ChatTokenLogprob extends JsonValue {
     /**
      * Top alternative tokens with probabilities
      *
-     * @return JSON field {@code top_logprobs}, or {@code null} when absent
+     * @return JSON field {@code top_logprobs}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatTokenLogprobTopLogprobsItem> topLogprobs() {
-        return get("top_logprobs", Json.list(ChatTokenLogprobTopLogprobsItem::of));
+        return getList("top_logprobs", Json.list(ChatTokenLogprobTopLogprobsItem::of));
     }
 
     public static Builder builder() {
@@ -82,6 +82,12 @@ public final class ChatTokenLogprob extends JsonValue {
         /** Sets {@code bytes}. UTF-8 bytes of the token */
         public Builder bytes(Long... values) {
             Json.put(json, "bytes", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code bytes}. UTF-8 bytes of the token */
+        public Builder addByte(Long value) {
+            Json.add(json, "bytes", value);
             return this;
         }
 
@@ -121,6 +127,18 @@ public final class ChatTokenLogprob extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code top_logprobs}. Top alternative tokens with probabilities */
+        public Builder addTopLogprob(ChatTokenLogprobTopLogprobsItem value) {
+            Json.add(json, "top_logprobs", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code top_logprobs}. Top alternative tokens with probabilities */
+        public Builder addTopLogprob(UnaryOperator<ChatTokenLogprobTopLogprobsItem.Builder> spec) {
+            Json.add(json, "top_logprobs", spec.apply(ChatTokenLogprobTopLogprobsItem.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -137,7 +155,7 @@ public final class ChatTokenLogprob extends JsonValue {
 
             Json.require(json, "top_logprobs");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

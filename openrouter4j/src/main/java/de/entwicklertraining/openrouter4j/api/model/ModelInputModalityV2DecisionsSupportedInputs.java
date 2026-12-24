@@ -28,7 +28,7 @@ public final class ModelInputModalityV2DecisionsSupportedInputs extends JsonValu
     /**
      *
      *
-     * @return JSON field {@code assets}, or {@code null} when absent
+     * @return JSON field {@code assets}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2DecisionsSupportedInputsAssets assets() {
         return get("assets", ModelInputModalityV2DecisionsSupportedInputsAssets::of);
@@ -37,7 +37,7 @@ public final class ModelInputModalityV2DecisionsSupportedInputs extends JsonValu
     /**
      *
      *
-     * @return JSON field {@code media_parts}, or {@code null} when absent
+     * @return JSON field {@code media_parts}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2DecisionsSupportedInputsMediaParts mediaParts() {
         return get("media_parts", ModelInputModalityV2DecisionsSupportedInputsMediaParts::of);
@@ -46,7 +46,7 @@ public final class ModelInputModalityV2DecisionsSupportedInputs extends JsonValu
     /**
      *
      *
-     * @return JSON field {@code state}, or {@code null} when absent
+     * @return JSON field {@code state}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2DecisionsSupportedInputsState state() {
         return get("state", ModelInputModalityV2DecisionsSupportedInputsState::of);
@@ -108,7 +108,7 @@ public final class ModelInputModalityV2DecisionsSupportedInputs extends JsonValu
 
         public ModelInputModalityV2DecisionsSupportedInputs build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class McpApprovalResponseItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code approval_request_id}, or {@code null} when absent
+     * @return JSON field {@code approval_request_id}, {@code null} (a list or map: empty) when absent
      */
     public String approvalRequestId() {
         return get("approval_request_id", Json::string);
@@ -37,7 +37,7 @@ public final class McpApprovalResponseItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code approve}, or {@code null} when absent
+     * @return JSON field {@code approve}, {@code null} (a list or map: empty) when absent
      */
     public Boolean approve() {
         return get("approve", Json::bool);
@@ -46,7 +46,7 @@ public final class McpApprovalResponseItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class McpApprovalResponseItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reason}, or {@code null} when absent
+     * @return JSON field {@code reason}, {@code null} (a list or map: empty) when absent
      */
     public String reason() {
         return get("reason", Json::string);
@@ -64,7 +64,7 @@ public final class McpApprovalResponseItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -145,7 +145,7 @@ public final class McpApprovalResponseItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

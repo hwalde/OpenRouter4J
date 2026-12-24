@@ -54,4 +54,9 @@ public final class MessagesToolRemovalBlockTool extends JsonValue {
     public MessagesToolRemovalBlockToolMcpToolsetReference asMessagesToolRemovalBlockToolMcpToolsetReference() {
         return Json.<MessagesToolRemovalBlockToolMcpToolsetReference>as(raw(), MessagesToolRemovalBlockToolMcpToolsetReference::matches, MessagesToolRemovalBlockToolMcpToolsetReference::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

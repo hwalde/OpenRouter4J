@@ -28,7 +28,7 @@ public final class SpeechInputReferenceAudioInput extends JsonValue {
     /**
      * Base64-encoded reference audio (optionally a data URI). Supported audio formats are provider-specific. Limited to 20 MiB of base64 (15 MiB of decoded audio). Exactly one of `data` or `url` is required.
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public String data() {
         return get("data", Json::string);
@@ -37,7 +37,7 @@ public final class SpeechInputReferenceAudioInput extends JsonValue {
     /**
      * Audio format of the reference audio (e.g., wav, mp3). Optional; most providers detect the format from the audio bytes.
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public String format() {
         return get("format", Json::string);
@@ -46,7 +46,7 @@ public final class SpeechInputReferenceAudioInput extends JsonValue {
     /**
      * Public http(s) URL of the reference audio. OpenRouter downloads it (15 MiB max) and forwards the bytes, never the URL. Exactly one of `data` or `url` is required.
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -90,7 +90,7 @@ public final class SpeechInputReferenceAudioInput extends JsonValue {
 
         public SpeechInputReferenceAudioInput build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

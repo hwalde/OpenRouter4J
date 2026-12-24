@@ -111,6 +111,12 @@ public final class QueryAnalyticsRequest extends OpenRouterRequest<QueryAnalytic
             return this;
         }
 
+        /** Adds one entry to {@code dimensions}.  */
+        public Builder addDimension(String value) {
+            Json.add(json, "dimensions", value);
+            return this;
+        }
+
         /** Sets {@code filters}.  */
         public Builder filters(List<Filter> value) {
             Json.put(json, "filters", value);
@@ -120,6 +126,24 @@ public final class QueryAnalyticsRequest extends OpenRouterRequest<QueryAnalytic
         /** Sets {@code filters}.  */
         public Builder filters(Filter... values) {
             Json.put(json, "filters", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code filters}.  */
+        public Builder addFilter(Filter value) {
+            Json.add(json, "filters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code filters}.  */
+        public Builder addFilter(ScalarFilter value) {
+            Json.add(json, "filters", Filter.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code filters}.  */
+        public Builder addFilter(SetFilter value) {
+            Json.add(json, "filters", Filter.of(value));
             return this;
         }
 
@@ -162,6 +186,12 @@ public final class QueryAnalyticsRequest extends OpenRouterRequest<QueryAnalytic
         /** Sets {@code metrics}.  */
         public Builder metrics(String... values) {
             Json.put(json, "metrics", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code metrics}.  */
+        public Builder addMetric(String value) {
+            Json.add(json, "metrics", value);
             return this;
         }
 

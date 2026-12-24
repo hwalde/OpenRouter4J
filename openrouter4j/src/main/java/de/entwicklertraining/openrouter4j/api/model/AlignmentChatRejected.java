@@ -28,7 +28,7 @@ public final class AlignmentChatRejected extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code audio}, or {@code null} when absent
+     * @return JSON field {@code audio}, {@code null} (a list or map: empty) when absent
      */
     public AlignmentChatAudio audio() {
         return get("audio", AlignmentChatAudio::of);
@@ -37,7 +37,7 @@ public final class AlignmentChatRejected extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public String content() {
         return get("content", Json::string);
@@ -46,16 +46,16 @@ public final class AlignmentChatRejected extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code images}, or {@code null} when absent
+     * @return JSON field {@code images}, {@code null} (a list or map: empty) when absent
      */
     public List<AlignmentChatImage> images() {
-        return get("images", Json.list(AlignmentChatImage::of));
+        return getList("images", Json.list(AlignmentChatImage::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code refusal}, or {@code null} when absent
+     * @return JSON field {@code refusal}, {@code null} (a list or map: empty) when absent
      */
     public String refusal() {
         return get("refusal", Json::string);
@@ -64,7 +64,7 @@ public final class AlignmentChatRejected extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -73,10 +73,10 @@ public final class AlignmentChatRejected extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tool_calls}, or {@code null} when absent
+     * @return JSON field {@code tool_calls}, {@code null} (a list or map: empty) when absent
      */
     public List<AlignmentChatToolCall> toolCalls() {
-        return get("tool_calls", Json.list(AlignmentChatToolCall::of));
+        return getList("tool_calls", Json.list(AlignmentChatToolCall::of));
     }
 
     public static Builder builder() {
@@ -128,6 +128,18 @@ public final class AlignmentChatRejected extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code images}.  */
+        public Builder addImage(AlignmentChatImage value) {
+            Json.add(json, "images", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code images}.  */
+        public Builder addImage(UnaryOperator<AlignmentChatImage.Builder> spec) {
+            Json.add(json, "images", spec.apply(AlignmentChatImage.builder()).build());
+            return this;
+        }
+
         /** Sets {@code refusal}.  */
         public Builder refusal(String value) {
             Json.put(json, "refusal", value);
@@ -158,6 +170,18 @@ public final class AlignmentChatRejected extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tool_calls}.  */
+        public Builder addToolCall(AlignmentChatToolCall value) {
+            Json.add(json, "tool_calls", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tool_calls}.  */
+        public Builder addToolCall(UnaryOperator<AlignmentChatToolCall.Builder> spec) {
+            Json.add(json, "tool_calls", spec.apply(AlignmentChatToolCall.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -172,7 +196,7 @@ public final class AlignmentChatRejected extends JsonValue {
 
             Json.require(json, "role");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

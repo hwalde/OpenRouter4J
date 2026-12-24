@@ -28,7 +28,7 @@ public final class FunctionCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code arguments}, or {@code null} when absent
+     * @return JSON field {@code arguments}, {@code null} (a list or map: empty) when absent
      */
     public String arguments() {
         return get("arguments", Json::string);
@@ -37,7 +37,7 @@ public final class FunctionCallItem extends JsonValue {
     /**
      * True when the model called a tool declared with `async: true` and may continue its turn before the output is returned. Return the result in a later request as a `function_call_output` with this `call_id`.
      *
-     * @return JSON field {@code async}, or {@code null} when absent
+     * @return JSON field {@code async}, {@code null} (a list or map: empty) when absent
      */
     public Boolean async() {
         return get("async", Json::bool);
@@ -46,7 +46,7 @@ public final class FunctionCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -55,7 +55,7 @@ public final class FunctionCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class FunctionCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -73,7 +73,7 @@ public final class FunctionCallItem extends JsonValue {
     /**
      * Namespace qualifier for tools registered as part of a namespace tool group (e.g. an MCP server)
      *
-     * @return JSON field {@code namespace}, or {@code null} when absent
+     * @return JSON field {@code namespace}, {@code null} (a list or map: empty) when absent
      */
     public String namespace() {
         return get("namespace", Json::string);
@@ -82,7 +82,7 @@ public final class FunctionCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public ToolCallStatus status() {
         return get("status", ToolCallStatus::of);
@@ -91,7 +91,7 @@ public final class FunctionCallItem extends JsonValue {
     /**
      * EXPERIMENTAL — subject to change without notice. String id that matches the `call_id` of the `openrouter:subagent` server tool call that spawned the subagent. Present on every `function_call` item the subagent projects; absent on ordinary function calls.
      *
-     * @return JSON field {@code subagent_id}, or {@code null} when absent
+     * @return JSON field {@code subagent_id}, {@code null} (a list or map: empty) when absent
      */
     public String subagentId() {
         return get("subagent_id", Json::string);
@@ -100,16 +100,16 @@ public final class FunctionCallItem extends JsonValue {
     /**
      * EXPERIMENTAL — subject to change without notice. The subagent's output items produced on this turn. Treat this as an opaque object; you must replay it in the request so that the subagent can continue execution of the tool with the same context. If a subagent created multiple parallel tool calls, only the first tool call will have this field. The other tool calls will only have `subagent_id`. Present only if the tool call originates from a subagent spawned by the `openrouter:subagent` server tool.
      *
-     * @return JSON field {@code subagent_items}, or {@code null} when absent
+     * @return JSON field {@code subagent_items}, {@code null} (a list or map: empty) when absent
      */
     public List<FunctionCallItemSubagentItemsItem> subagentItems() {
-        return get("subagent_items", Json.list(FunctionCallItemSubagentItemsItem::of));
+        return getList("subagent_items", Json.list(FunctionCallItemSubagentItemsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -230,6 +230,18 @@ public final class FunctionCallItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code subagent_items}. EXPERIMENTAL — subject to change without notice. The subagent's output items produced on this turn. Treat this as an opaque object; you must replay it in the request so that the subagent can continue execution of the tool with the same context. If a subagent created multiple parallel tool calls, only the first tool call will have this field. The other tool calls will only have `subagent_id`. Present only if the tool call originates from a subagent spawned by the `openrouter:subagent` server tool. */
+        public Builder addSubagentItem(FunctionCallItemSubagentItemsItem value) {
+            Json.add(json, "subagent_items", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code subagent_items}. EXPERIMENTAL — subject to change without notice. The subagent's output items produced on this turn. Treat this as an opaque object; you must replay it in the request so that the subagent can continue execution of the tool with the same context. If a subagent created multiple parallel tool calls, only the first tool call will have this field. The other tool calls will only have `subagent_id`. Present only if the tool call originates from a subagent spawned by the `openrouter:subagent` server tool. */
+        public Builder addSubagentItem(UnaryOperator<FunctionCallItemSubagentItemsItem.Builder> spec) {
+            Json.add(json, "subagent_items", spec.apply(FunctionCallItemSubagentItemsItem.builder()).build());
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code subagent_items}. */
         public Builder subagentItemsNull() {
             json.put("subagent_items", JSONObject.NULL);
@@ -258,7 +270,7 @@ public final class FunctionCallItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

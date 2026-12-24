@@ -28,7 +28,7 @@ public final class ExtractionEstimateField extends JsonValue {
     /**
      * What the field should contain.
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public String instructions() {
         return get("instructions", Json::string);
@@ -37,7 +37,7 @@ public final class ExtractionEstimateField extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max}, or {@code null} when absent
+     * @return JSON field {@code max}, {@code null} (a list or map: empty) when absent
      */
     public ExtractionEstimateFieldMax max() {
         return get("max", ExtractionEstimateFieldMax::of);
@@ -46,7 +46,7 @@ public final class ExtractionEstimateField extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code min}, or {@code null} when absent
+     * @return JSON field {@code min}, {@code null} (a list or map: empty) when absent
      */
     public ExtractionEstimateFieldMin min() {
         return get("min", ExtractionEstimateFieldMin::of);
@@ -55,7 +55,7 @@ public final class ExtractionEstimateField extends JsonValue {
     /**
      * Not read on this field type: no model takes a null threshold here, and a request that sets it fails with a 400.
      *
-     * @return JSON field {@code null_threshold}, or {@code null} when absent
+     * @return JSON field {@code null_threshold}, {@code null} (a list or map: empty) when absent
      */
     public Double nullThreshold() {
         return get("null_threshold", Json::number);
@@ -64,7 +64,7 @@ public final class ExtractionEstimateField extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code scale}, or {@code null} when absent
+     * @return JSON field {@code scale}, {@code null} (a list or map: empty) when absent
      */
     public String scale() {
         return get("scale", Json::string);
@@ -73,7 +73,7 @@ public final class ExtractionEstimateField extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code step}, or {@code null} when absent
+     * @return JSON field {@code step}, {@code null} (a list or map: empty) when absent
      */
     public ExtractionEstimateFieldStep step() {
         return get("step", ExtractionEstimateFieldStep::of);
@@ -82,7 +82,7 @@ public final class ExtractionEstimateField extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -91,7 +91,7 @@ public final class ExtractionEstimateField extends JsonValue {
     /**
      * Unit label for the value.
      *
-     * @return JSON field {@code unit}, or {@code null} when absent
+     * @return JSON field {@code unit}, {@code null} (a list or map: empty) when absent
      */
     public String unit() {
         return get("unit", Json::string);
@@ -232,7 +232,7 @@ public final class ExtractionEstimateField extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

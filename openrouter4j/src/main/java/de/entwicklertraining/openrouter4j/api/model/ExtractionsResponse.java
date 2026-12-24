@@ -22,22 +22,22 @@ public final class ExtractionsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "answers") && Json.has(raw, "model") && Json.has(raw, "usage") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code answers}, or {@code null} when absent
+     * @return JSON field {@code answers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, ExtractionsResponseAnswersValue> answers() {
-        return get("answers", Json.map(ExtractionsResponseAnswersValue::of));
+        return getMap("answers", Json.map(ExtractionsResponseAnswersValue::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class ExtractionsResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -55,7 +55,7 @@ public final class ExtractionsResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public String provider() {
         return get("provider", Json::string);
@@ -64,7 +64,7 @@ public final class ExtractionsResponse extends JsonValue {
     /**
      * The text that spans index into, when requested through provider options.
      *
-     * @return JSON field {@code state_text}, or {@code null} when absent
+     * @return JSON field {@code state_text}, {@code null} (a list or map: empty) when absent
      */
     public String stateText() {
         return get("state_text", Json::string);
@@ -73,7 +73,7 @@ public final class ExtractionsResponse extends JsonValue {
     /**
      * True when the provider read only a prefix of the state.
      *
-     * @return JSON field {@code truncated}, or {@code null} when absent
+     * @return JSON field {@code truncated}, {@code null} (a list or map: empty) when absent
      */
     public Boolean truncated() {
         return get("truncated", Json::bool);
@@ -82,7 +82,7 @@ public final class ExtractionsResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public ExtractionsUsage usage() {
         return get("usage", ExtractionsUsage::of);
@@ -103,6 +103,66 @@ public final class ExtractionsResponse extends JsonValue {
         /** Sets {@code answers}.  */
         public Builder answers(Map<String, ExtractionsResponseAnswersValue> value) {
             Json.put(json, "answers", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, ExtractionsResponseAnswersValue value) {
+            Json.entry(json, "answers", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, ExtractionTextAnswer value) {
+            Json.entry(json, "answers", key, ExtractionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, ExtractionNumberAnswer value) {
+            Json.entry(json, "answers", key, ExtractionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, ExtractionDateAnswer value) {
+            Json.entry(json, "answers", key, ExtractionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, ExtractionTimeAnswer value) {
+            Json.entry(json, "answers", key, ExtractionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, ExtractionDatetimeAnswer value) {
+            Json.entry(json, "answers", key, ExtractionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, ExtractionDurationAnswer value) {
+            Json.entry(json, "answers", key, ExtractionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, ExtractionListAnswer value) {
+            Json.entry(json, "answers", key, ExtractionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, ExtractionEstimateAnswer value) {
+            Json.entry(json, "answers", key, ExtractionsResponseAnswersValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code answers}.  */
+        public Builder addAnswer(String key, ExtractionForecastAnswer value) {
+            Json.entry(json, "answers", key, ExtractionsResponseAnswersValue.of(value));
             return this;
         }
 
@@ -174,7 +234,7 @@ public final class ExtractionsResponse extends JsonValue {
 
             Json.require(json, "usage");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

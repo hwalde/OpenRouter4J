@@ -22,31 +22,31 @@ public final class ExtractionsRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "fields") && Json.has(raw, "model") && raw != null;
     }
 
     /**
      * Assets keyed by reference string. Write a reference wherever the asset belongs in `state` or a field `instructions`; every asset must be referenced at least once, unless `state` is empty or omitted, in which case the assets are read without a reference. A `state` that is exactly the sole asset's key carries no text of its own and is read as file-only. A model that reads either text or a document per request, not both (ScaleDown Extract with a PDF), takes that form or an empty or omitted `state`: any other text around the key is state text and is rejected with 400.
      *
-     * @return JSON field {@code assets}, or {@code null} when absent
+     * @return JSON field {@code assets}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, ExtractionAsset> assets() {
-        return get("assets", Json.map(ExtractionAsset::of));
+        return getMap("assets", Json.map(ExtractionAsset::of));
     }
 
     /**
      * Map of field name to typed field spec.
      *
-     * @return JSON field {@code fields}, or {@code null} when absent
+     * @return JSON field {@code fields}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, ExtractionsRequestFieldsValue> fields() {
-        return get("fields", Json.map(ExtractionsRequestFieldsValue::of));
+        return getMap("fields", Json.map(ExtractionsRequestFieldsValue::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -55,7 +55,7 @@ public final class ExtractionsRequest extends JsonValue {
     /**
      * Provider routing preferences for the request.
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public ProviderPreferences provider() {
         return get("provider", ProviderPreferences::of);
@@ -64,7 +64,7 @@ public final class ExtractionsRequest extends JsonValue {
     /**
      * ISO date that anchors dates written without a year.
      *
-     * @return JSON field {@code reference_date}, or {@code null} when absent
+     * @return JSON field {@code reference_date}, {@code null} (a list or map: empty) when absent
      */
     public String referenceDate() {
         return get("reference_date", Json::string);
@@ -73,7 +73,7 @@ public final class ExtractionsRequest extends JsonValue {
     /**
      * A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
      *
-     * @return JSON field {@code session_id}, or {@code null} when absent
+     * @return JSON field {@code session_id}, {@code null} (a list or map: empty) when absent
      */
     public String sessionId() {
         return get("session_id", Json::string);
@@ -82,7 +82,7 @@ public final class ExtractionsRequest extends JsonValue {
     /**
      * The text to read from. May be empty or omitted only when the request carries assets, which are then read without being referenced by key.
      *
-     * @return JSON field {@code state}, or {@code null} when absent
+     * @return JSON field {@code state}, {@code null} (a list or map: empty) when absent
      */
     public String state() {
         return get("state", Json::string);
@@ -91,7 +91,7 @@ public final class ExtractionsRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code trace}, or {@code null} when absent
+     * @return JSON field {@code trace}, {@code null} (a list or map: empty) when absent
      */
     public TraceConfig trace() {
         return get("trace", TraceConfig::of);
@@ -100,7 +100,7 @@ public final class ExtractionsRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -124,9 +124,81 @@ public final class ExtractionsRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code assets}. Assets keyed by reference string. Write a reference wherever the asset belongs in `state` or a field `instructions`; every asset must be referenced at least once, unless `state` is empty or omitted, in which case the assets are read without a reference. A `state` that is exactly the sole asset's key carries no text of its own and is read as file-only. A model that reads either text or a document per request, not both (ScaleDown Extract with a PDF), takes that form or an empty or omitted `state`: any other text around the key is state text and is rejected with 400. */
+        public Builder addAsset(String key, ExtractionAsset value) {
+            Json.entry(json, "assets", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code assets}. Assets keyed by reference string. Write a reference wherever the asset belongs in `state` or a field `instructions`; every asset must be referenced at least once, unless `state` is empty or omitted, in which case the assets are read without a reference. A `state` that is exactly the sole asset's key carries no text of its own and is read as file-only. A model that reads either text or a document per request, not both (ScaleDown Extract with a PDF), takes that form or an empty or omitted `state`: any other text around the key is state text and is rejected with 400. */
+        public Builder addAsset(String key, UnaryOperator<ExtractionAsset.Builder> spec) {
+            Json.entry(json, "assets", key, spec.apply(ExtractionAsset.builder()).build());
+            return this;
+        }
+
         /** Sets {@code fields}. Map of field name to typed field spec. */
         public Builder fields(Map<String, ExtractionsRequestFieldsValue> value) {
             Json.put(json, "fields", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionsRequestFieldsValue value) {
+            Json.entry(json, "fields", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionTextField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionNumberField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionDateField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionTimeField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionDatetimeField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionDurationField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionListField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionEstimateField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code fields}. Map of field name to typed field spec. */
+        public Builder addField(String key, ExtractionForecastField value) {
+            Json.entry(json, "fields", key, ExtractionsRequestFieldsValue.of(value));
             return this;
         }
 
@@ -202,7 +274,7 @@ public final class ExtractionsRequest extends JsonValue {
 
             Json.require(json, "model");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

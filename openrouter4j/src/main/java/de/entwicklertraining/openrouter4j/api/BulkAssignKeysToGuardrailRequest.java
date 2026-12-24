@@ -83,6 +83,12 @@ public final class BulkAssignKeysToGuardrailRequest extends OpenRouterRequest<Bu
             return this;
         }
 
+        /** Adds one entry to {@code key_hashes}. Array of API key hashes to assign to the guardrail */
+        public Builder addKeyHash(String value) {
+            Json.add(json, "key_hashes", value);
+            return this;
+        }
+
         /** Sets any request header; {@code null} removes it. */
         public Builder header(String name, String value) {
             if (value == null) {

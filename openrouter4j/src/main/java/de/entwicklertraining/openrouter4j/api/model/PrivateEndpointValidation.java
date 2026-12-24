@@ -22,31 +22,31 @@ public final class PrivateEndpointValidation extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "checks") && Json.has(raw, "passed") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code checks}, or {@code null} when absent
+     * @return JSON field {@code checks}, {@code null} (a list or map: empty) when absent
      */
     public List<PrivateEndpointCheck> checks() {
-        return get("checks", Json.list(PrivateEndpointCheck::of));
+        return getList("checks", Json.list(PrivateEndpointCheck::of));
     }
 
     /**
      * Request parameters probed after the checks passed, each with whether the upstream honored it. Supported ones are recorded in `tested_parameters`. Absent on a failed run and for providers that run no parameter probes; empty when every probe group was already proven.
      *
-     * @return JSON field {@code parameters}, or {@code null} when absent
+     * @return JSON field {@code parameters}, {@code null} (a list or map: empty) when absent
      */
     public List<PrivateEndpointParameterCheck> parameters() {
-        return get("parameters", Json.list(PrivateEndpointParameterCheck::of));
+        return getList("parameters", Json.list(PrivateEndpointParameterCheck::of));
     }
 
     /**
      * Whether every check passed.
      *
-     * @return JSON field {@code passed}, or {@code null} when absent
+     * @return JSON field {@code passed}, {@code null} (a list or map: empty) when absent
      */
     public Boolean passed() {
         return get("passed", Json::bool);
@@ -76,6 +76,18 @@ public final class PrivateEndpointValidation extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code checks}.  */
+        public Builder addCheck(PrivateEndpointCheck value) {
+            Json.add(json, "checks", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code checks}.  */
+        public Builder addCheck(UnaryOperator<PrivateEndpointCheck.Builder> spec) {
+            Json.add(json, "checks", spec.apply(PrivateEndpointCheck.builder()).build());
+            return this;
+        }
+
         /** Sets {@code parameters}. Request parameters probed after the checks passed, each with whether the upstream honored it. Supported ones are recorded in `tested_parameters`. Absent on a failed run and for providers that run no parameter probes; empty when every probe group was already proven. */
         public Builder parameters(List<PrivateEndpointParameterCheck> value) {
             Json.put(json, "parameters", value);
@@ -85,6 +97,18 @@ public final class PrivateEndpointValidation extends JsonValue {
         /** Sets {@code parameters}. Request parameters probed after the checks passed, each with whether the upstream honored it. Supported ones are recorded in `tested_parameters`. Absent on a failed run and for providers that run no parameter probes; empty when every probe group was already proven. */
         public Builder parameters(PrivateEndpointParameterCheck... values) {
             Json.put(json, "parameters", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code parameters}. Request parameters probed after the checks passed, each with whether the upstream honored it. Supported ones are recorded in `tested_parameters`. Absent on a failed run and for providers that run no parameter probes; empty when every probe group was already proven. */
+        public Builder addParameter(PrivateEndpointParameterCheck value) {
+            Json.add(json, "parameters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code parameters}. Request parameters probed after the checks passed, each with whether the upstream honored it. Supported ones are recorded in `tested_parameters`. Absent on a failed run and for providers that run no parameter probes; empty when every probe group was already proven. */
+        public Builder addParameter(UnaryOperator<PrivateEndpointParameterCheck.Builder> spec) {
+            Json.add(json, "parameters", spec.apply(PrivateEndpointParameterCheck.builder()).build());
             return this;
         }
 
@@ -112,7 +136,7 @@ public final class PrivateEndpointValidation extends JsonValue {
 
             Json.require(json, "passed");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

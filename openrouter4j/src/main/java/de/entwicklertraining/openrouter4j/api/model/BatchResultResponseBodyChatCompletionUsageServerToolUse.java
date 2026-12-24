@@ -28,7 +28,7 @@ public final class BatchResultResponseBodyChatCompletionUsageServerToolUse exten
     /**
      * Number of OpenRouter server tool calls that executed and produced a result.
      *
-     * @return JSON field {@code tool_calls_executed}, or {@code null} when absent
+     * @return JSON field {@code tool_calls_executed}, {@code null} (a list or map: empty) when absent
      */
     public Long toolCallsExecuted() {
         return get("tool_calls_executed", Json::integer);
@@ -37,7 +37,7 @@ public final class BatchResultResponseBodyChatCompletionUsageServerToolUse exten
     /**
      * Total number of OpenRouter server-orchestrated tool calls the model requested, across all tool types. Provider-native tools (e.g. native web search) are not counted here.
      *
-     * @return JSON field {@code tool_calls_requested}, or {@code null} when absent
+     * @return JSON field {@code tool_calls_requested}, {@code null} (a list or map: empty) when absent
      */
     public Long toolCallsRequested() {
         return get("tool_calls_requested", Json::integer);
@@ -46,7 +46,7 @@ public final class BatchResultResponseBodyChatCompletionUsageServerToolUse exten
     /**
      * Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.
      *
-     * @return JSON field {@code web_search_requests}, or {@code null} when absent
+     * @return JSON field {@code web_search_requests}, {@code null} (a list or map: empty) when absent
      */
     public Long webSearchRequests() {
         return get("web_search_requests", Json::integer);
@@ -126,7 +126,7 @@ public final class BatchResultResponseBodyChatCompletionUsageServerToolUse exten
 
         public BatchResultResponseBodyChatCompletionUsageServerToolUse build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

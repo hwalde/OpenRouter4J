@@ -28,7 +28,7 @@ public final class UpdatePrivateProviderRequest extends JsonValue {
     /**
      * HTTPS base URL of an OpenAI-compatible API, used by private endpoints under this provider that set no URL of their own. Without it, each endpoint must set its own. Private, internal, metadata and OpenRouter hosts are rejected.
      *
-     * @return JSON field {@code base_url}, or {@code null} when absent
+     * @return JSON field {@code base_url}, {@code null} (a list or map: empty) when absent
      */
     public String baseUrl() {
         return get("base_url", Json::string);
@@ -37,7 +37,7 @@ public final class UpdatePrivateProviderRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code display_name}, or {@code null} when absent
+     * @return JSON field {@code display_name}, {@code null} (a list or map: empty) when absent
      */
     public String displayName() {
         return get("display_name", Json::string);
@@ -75,7 +75,7 @@ public final class UpdatePrivateProviderRequest extends JsonValue {
 
         public UpdatePrivateProviderRequest build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class Pricing extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "completion") && Json.has(raw, "prompt") && raw != null;
     }
 
     /**
      * Price in USD per audio input token
      *
-     * @return JSON field {@code audio}, or {@code null} when absent
+     * @return JSON field {@code audio}, {@code null} (a list or map: empty) when absent
      */
     public String audio() {
         return get("audio", Json::string);
@@ -37,7 +37,7 @@ public final class Pricing extends JsonValue {
     /**
      * Price in USD per audio output token
      *
-     * @return JSON field {@code audio_output}, or {@code null} when absent
+     * @return JSON field {@code audio_output}, {@code null} (a list or map: empty) when absent
      */
     public String audioOutput() {
         return get("audio_output", Json::string);
@@ -46,7 +46,7 @@ public final class Pricing extends JsonValue {
     /**
      * Price in USD per token for completion (output) generation
      *
-     * @return JSON field {@code completion}, or {@code null} when absent
+     * @return JSON field {@code completion}, {@code null} (a list or map: empty) when absent
      */
     public String completion() {
         return get("completion", Json::string);
@@ -55,7 +55,7 @@ public final class Pricing extends JsonValue {
     /**
      * Fractional discount applied to this endpoint's pricing; the price is multiplied by (1 - discount) (0 = no discount, 1 = free)
      *
-     * @return JSON field {@code discount}, or {@code null} when absent
+     * @return JSON field {@code discount}, {@code null} (a list or map: empty) when absent
      */
     public Double discount() {
         return get("discount", Json::number);
@@ -64,7 +64,7 @@ public final class Pricing extends JsonValue {
     /**
      * Price in USD per input image
      *
-     * @return JSON field {@code image}, or {@code null} when absent
+     * @return JSON field {@code image}, {@code null} (a list or map: empty) when absent
      */
     public String image() {
         return get("image", Json::string);
@@ -73,7 +73,7 @@ public final class Pricing extends JsonValue {
     /**
      * Price in USD per output image
      *
-     * @return JSON field {@code image_output}, or {@code null} when absent
+     * @return JSON field {@code image_output}, {@code null} (a list or map: empty) when absent
      */
     public String imageOutput() {
         return get("image_output", Json::string);
@@ -82,7 +82,7 @@ public final class Pricing extends JsonValue {
     /**
      * Price in USD per image token
      *
-     * @return JSON field {@code image_token}, or {@code null} when absent
+     * @return JSON field {@code image_token}, {@code null} (a list or map: empty) when absent
      */
     public String imageToken() {
         return get("image_token", Json::string);
@@ -91,7 +91,7 @@ public final class Pricing extends JsonValue {
     /**
      * Price in USD per cached audio input token
      *
-     * @return JSON field {@code input_audio_cache}, or {@code null} when absent
+     * @return JSON field {@code input_audio_cache}, {@code null} (a list or map: empty) when absent
      */
     public String inputAudioCache() {
         return get("input_audio_cache", Json::string);
@@ -100,7 +100,7 @@ public final class Pricing extends JsonValue {
     /**
      * Price in USD per cached input token (read)
      *
-     * @return JSON field {@code input_cache_read}, or {@code null} when absent
+     * @return JSON field {@code input_cache_read}, {@code null} (a list or map: empty) when absent
      */
     public String inputCacheRead() {
         return get("input_cache_read", Json::string);
@@ -109,7 +109,7 @@ public final class Pricing extends JsonValue {
     /**
      * Price per cache-write token, in USD per token. For providers with multiple cache TTLs (e.g. Anthropic), this is the default (5-minute) cache-write rate.
      *
-     * @return JSON field {@code input_cache_write}, or {@code null} when absent
+     * @return JSON field {@code input_cache_write}, {@code null} (a list or map: empty) when absent
      */
     public String inputCacheWrite() {
         return get("input_cache_write", Json::string);
@@ -118,7 +118,7 @@ public final class Pricing extends JsonValue {
     /**
      * Price per 1-hour cache-write token, in USD per token. Only present for providers that price an extended (1-hour) cache TTL separately, such as Anthropic.
      *
-     * @return JSON field {@code input_cache_write_1h}, or {@code null} when absent
+     * @return JSON field {@code input_cache_write_1h}, {@code null} (a list or map: empty) when absent
      */
     public String inputCacheWrite1h() {
         return get("input_cache_write_1h", Json::string);
@@ -127,7 +127,7 @@ public final class Pricing extends JsonValue {
     /**
      * Price in USD per internal reasoning token
      *
-     * @return JSON field {@code internal_reasoning}, or {@code null} when absent
+     * @return JSON field {@code internal_reasoning}, {@code null} (a list or map: empty) when absent
      */
     public String internalReasoning() {
         return get("internal_reasoning", Json::string);
@@ -136,16 +136,16 @@ public final class Pricing extends JsonValue {
     /**
      * Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.
      *
-     * @return JSON field {@code overrides}, or {@code null} when absent
+     * @return JSON field {@code overrides}, {@code null} (a list or map: empty) when absent
      */
     public List<PricingOverride> overrides() {
-        return get("overrides", Json.list(PricingOverride::of));
+        return getList("overrides", Json.list(PricingOverride::of));
     }
 
     /**
      * Price in USD per token for prompt (input) processing
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public String prompt() {
         return get("prompt", Json::string);
@@ -154,7 +154,7 @@ public final class Pricing extends JsonValue {
     /**
      * Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
      *
-     * @return JSON field {@code request}, or {@code null} when absent
+     * @return JSON field {@code request}, {@code null} (a list or map: empty) when absent
      */
     public String request() {
         return get("request", Json::string);
@@ -163,7 +163,7 @@ public final class Pricing extends JsonValue {
     /**
      * Price in USD per web search
      *
-     * @return JSON field {@code web_search}, or {@code null} when absent
+     * @return JSON field {@code web_search}, {@code null} (a list or map: empty) when absent
      */
     public String webSearch() {
         return get("web_search", Json::string);
@@ -271,6 +271,18 @@ public final class Pricing extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code overrides}. Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions. */
+        public Builder addOverride(PricingOverride value) {
+            Json.add(json, "overrides", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code overrides}. Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions. */
+        public Builder addOverride(UnaryOperator<PricingOverride.Builder> spec) {
+            Json.add(json, "overrides", spec.apply(PricingOverride.builder()).build());
+            return this;
+        }
+
         /** Sets {@code prompt}. Price in USD per token for prompt (input) processing */
         public Builder prompt(String value) {
             Json.put(json, "prompt", value);
@@ -301,7 +313,7 @@ public final class Pricing extends JsonValue {
 
             Json.require(json, "prompt");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

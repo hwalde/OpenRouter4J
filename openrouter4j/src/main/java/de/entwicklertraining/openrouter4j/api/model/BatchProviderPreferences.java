@@ -30,7 +30,7 @@ public final class BatchProviderPreferences extends JsonValue {
      * - true: (default) when the primary provider (or your custom providers in "order") is unavailable, use the next best provider.
      * - false: use only the primary/custom provider, and return the upstream error if it's unavailable.
      *
-     * @return JSON field {@code allow_fallbacks}, or {@code null} when absent
+     * @return JSON field {@code allow_fallbacks}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowFallbacks() {
         return get("allow_fallbacks", Json::bool);
@@ -39,10 +39,10 @@ public final class BatchProviderPreferences extends JsonValue {
     /**
      * List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.
      *
-     * @return JSON field {@code only}, or {@code null} when absent
+     * @return JSON field {@code only}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchProviderPreferencesOnlyItem> only() {
-        return get("only", Json.list(BatchProviderPreferencesOnlyItem::of));
+        return getList("only", Json.list(BatchProviderPreferencesOnlyItem::of));
     }
 
     public static Builder builder() {
@@ -97,6 +97,24 @@ public final class BatchProviderPreferences extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(BatchProviderPreferencesOnlyItem value) {
+            Json.add(json, "only", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(ProviderName value) {
+            Json.add(json, "only", BatchProviderPreferencesOnlyItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(String value) {
+            Json.add(json, "only", BatchProviderPreferencesOnlyItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code only}. */
         public Builder onlyNull() {
             json.put("only", JSONObject.NULL);
@@ -111,7 +129,7 @@ public final class BatchProviderPreferences extends JsonValue {
 
         public BatchProviderPreferences build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

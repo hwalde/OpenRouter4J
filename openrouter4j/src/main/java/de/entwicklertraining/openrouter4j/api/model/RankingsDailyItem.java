@@ -22,13 +22,13 @@ public final class RankingsDailyItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "date") && Json.has(raw, "model_permaslug") && Json.has(raw, "total_tokens") && raw != null;
     }
 
     /**
      * UTC calendar date the row is aggregated over (YYYY-MM-DD).
      *
-     * @return JSON field {@code date}, or {@code null} when absent
+     * @return JSON field {@code date}, {@code null} (a list or map: empty) when absent
      */
     public String date() {
         return get("date", Json::string);
@@ -37,7 +37,7 @@ public final class RankingsDailyItem extends JsonValue {
     /**
      * Model variant permaslug (e.g. `openai/gpt-4o-2024-05-13`, `openai/gpt-4o-2024-05-13:free`). Non-default variants include a `:variant` suffix and are ranked as their own entry. The reserved value `other` denotes the aggregated row covering every model outside the daily top 50 for that date — always sorted last within its date.
      *
-     * @return JSON field {@code model_permaslug}, or {@code null} when absent
+     * @return JSON field {@code model_permaslug}, {@code null} (a list or map: empty) when absent
      */
     public String modelPermaslug() {
         return get("model_permaslug", Json::string);
@@ -46,7 +46,7 @@ public final class RankingsDailyItem extends JsonValue {
     /**
      * Sum of `prompt_tokens + completion_tokens` for the day, returned as a decimal string so 64-bit values are not truncated.
      *
-     * @return JSON field {@code total_tokens}, or {@code null} when absent
+     * @return JSON field {@code total_tokens}, {@code null} (a list or map: empty) when absent
      */
     public String totalTokens() {
         return get("total_tokens", Json::string);
@@ -96,7 +96,7 @@ public final class RankingsDailyItem extends JsonValue {
 
             Json.require(json, "total_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

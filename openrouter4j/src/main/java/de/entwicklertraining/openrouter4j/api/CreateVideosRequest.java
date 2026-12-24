@@ -117,6 +117,18 @@ public final class CreateVideosRequest extends OpenRouterRequest<CreateVideosRes
             return this;
         }
 
+        /** Adds one entry to {@code frame_images}. Images to use as the first and/or last frame of the generated video. Each image must specify a frame_type of first_frame or last_frame, and each frame_type may appear at most once. Combining frame_images with input_references is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
+        public Builder addFrameImage(FrameImage value) {
+            Json.add(json, "frame_images", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code frame_images}. Images to use as the first and/or last frame of the generated video. Each image must specify a frame_type of first_frame or last_frame, and each frame_type may appear at most once. Combining frame_images with input_references is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
+        public Builder addFrameImage(UnaryOperator<FrameImage.Builder> spec) {
+            Json.add(json, "frame_images", spec.apply(FrameImage.builder()).build());
+            return this;
+        }
+
         /** Sets {@code generate_audio}. Whether to generate audio alongside the video. For endpoints where audio is optional, omitting this field uses the endpoint's declared default. If none is declared, audio defaults to off unless the provider applies its own default, as xAI does. Set false to request a silent video; this excludes endpoints that always generate audio. Set true to request audio; this excludes endpoints that explicitly disable audio generation. POST /videos returns 400 if no otherwise eligible endpoint accepts the requested value. */
         public Builder generateAudio(Boolean value) {
             Json.put(json, "generate_audio", value);
@@ -138,6 +150,30 @@ public final class CreateVideosRequest extends OpenRouterRequest<CreateVideosRes
         /** Sets {@code input_references}. Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
         public Builder inputReferences(InputReference... values) {
             Json.put(json, "input_references", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_references}. Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
+        public Builder addInputReference(InputReference value) {
+            Json.add(json, "input_references", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_references}. Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
+        public Builder addInputReference(ContentPartImage value) {
+            Json.add(json, "input_references", InputReference.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_references}. Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
+        public Builder addInputReference(ContentPartAudio value) {
+            Json.add(json, "input_references", InputReference.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_references}. Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors). */
+        public Builder addInputReference(ContentPartVideo value) {
+            Json.add(json, "input_references", InputReference.of(value));
             return this;
         }
 

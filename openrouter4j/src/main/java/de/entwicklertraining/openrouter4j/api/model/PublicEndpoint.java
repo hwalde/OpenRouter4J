@@ -22,13 +22,13 @@ public final class PublicEndpoint extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "context_length") && Json.has(raw, "latency_last_30m") && Json.has(raw, "max_completion_tokens") && Json.has(raw, "max_prompt_tokens") && Json.has(raw, "model_id") && Json.has(raw, "model_name") && Json.has(raw, "name") && Json.has(raw, "native_tools") && Json.has(raw, "pricing") && Json.has(raw, "provider_name") && Json.has(raw, "quantization") && Json.has(raw, "service_tier") && Json.has(raw, "supported_parameters") && Json.has(raw, "supports_diarization") && Json.has(raw, "supports_implicit_caching") && Json.has(raw, "supports_tool_choice") && Json.has(raw, "tag") && Json.has(raw, "throughput_last_30m") && Json.has(raw, "uptime_last_1d") && Json.has(raw, "uptime_last_30m") && Json.has(raw, "uptime_last_5m") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code context_length}, or {@code null} when absent
+     * @return JSON field {@code context_length}, {@code null} (a list or map: empty) when absent
      */
     public Long contextLength() {
         return get("context_length", Json::integer);
@@ -37,7 +37,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code latency_last_30m}, or {@code null} when absent
+     * @return JSON field {@code latency_last_30m}, {@code null} (a list or map: empty) when absent
      */
     public PercentileStats latencyLast30m() {
         return get("latency_last_30m", PercentileStats::of);
@@ -46,7 +46,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      * Maximum completion tokens for this endpoint. Input and output tokens share the context window, so the effective maximum output for a request is further limited by the context remaining after input tokens.
      *
-     * @return JSON field {@code max_completion_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_completion_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxCompletionTokens() {
         return get("max_completion_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_prompt_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_prompt_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxPromptTokens() {
         return get("max_prompt_tokens", Json::integer);
@@ -64,7 +64,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      * The unique identifier for the model (permaslug)
      *
-     * @return JSON field {@code model_id}, or {@code null} when absent
+     * @return JSON field {@code model_id}, {@code null} (a list or map: empty) when absent
      */
     public String modelId() {
         return get("model_id", Json::string);
@@ -73,7 +73,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model_name}, or {@code null} when absent
+     * @return JSON field {@code model_name}, {@code null} (a list or map: empty) when absent
      */
     public String modelName() {
         return get("model_name", Json::string);
@@ -82,7 +82,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -91,16 +91,16 @@ public final class PublicEndpoint extends JsonValue {
     /**
      * The server tools this endpoint accepts as the provider's own built-in tool (`engine: "native"`) instead of an OpenRouter engine, keyed by canonical `openrouter:*` name. Each value names the provider tool type the request is translated to. Where that tool runs (provider-side, or returned to the client as with Anthropic bash) is documented per tool. Empty when the provider has none.
      *
-     * @return JSON field {@code native_tools}, or {@code null} when absent
+     * @return JSON field {@code native_tools}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, NativeTools> nativeTools() {
-        return get("native_tools", Json.map(NativeTools::of));
+        return getMap("native_tools", Json.map(NativeTools::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code perf_last_30m_by_workload}, or {@code null} when absent
+     * @return JSON field {@code perf_last_30m_by_workload}, {@code null} (a list or map: empty) when absent
      */
     public PerfLast30mByWorkload perfLast30mByWorkload() {
         return get("perf_last_30m_by_workload", PerfLast30mByWorkload::of);
@@ -109,7 +109,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code pricing}, or {@code null} when absent
+     * @return JSON field {@code pricing}, {@code null} (a list or map: empty) when absent
      */
     public Pricing pricing() {
         return get("pricing", Pricing::of);
@@ -118,7 +118,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider_name}, or {@code null} when absent
+     * @return JSON field {@code provider_name}, {@code null} (a list or map: empty) when absent
      */
     public ProviderName providerName() {
         return get("provider_name", ProviderName::of);
@@ -127,7 +127,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code quantization}, or {@code null} when absent
+     * @return JSON field {@code quantization}, {@code null} (a list or map: empty) when absent
      */
     public Quantization quantization() {
         return get("quantization", Quantization::of);
@@ -136,7 +136,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code service_tier}, or {@code null} when absent
+     * @return JSON field {@code service_tier}, {@code null} (a list or map: empty) when absent
      */
     public PublicServiceTier serviceTier() {
         return get("service_tier", PublicServiceTier::of);
@@ -145,7 +145,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public EndpointStatus status() {
         return get("status", EndpointStatus::of);
@@ -154,16 +154,16 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code supported_parameters}, or {@code null} when absent
+     * @return JSON field {@code supported_parameters}, {@code null} (a list or map: empty) when absent
      */
     public List<Parameter> supportedParameters() {
-        return get("supported_parameters", Json.list(Parameter::of));
+        return getList("supported_parameters", Json.list(Parameter::of));
     }
 
     /**
      * Whether this STT endpoint can label each transcript segment with a speaker (speaker diarization). For transcription endpoints, derived from the serving STT adapter: true when that adapter supports `diarize: true` for this model. Diarized requests also need `response_format: verbose_json`.
      *
-     * @return JSON field {@code supports_diarization}, or {@code null} when absent
+     * @return JSON field {@code supports_diarization}, {@code null} (a list or map: empty) when absent
      */
     public Boolean supportsDiarization() {
         return get("supports_diarization", Json::bool);
@@ -172,7 +172,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      * Whether this TTS endpoint accepts an `image_url` reference describing the desired voice. Requests carrying an image reference are only routed to endpoints where this is true.
      *
-     * @return JSON field {@code supports_image_reference}, or {@code null} when absent
+     * @return JSON field {@code supports_image_reference}, {@code null} (a list or map: empty) when absent
      */
     public Boolean supportsImageReference() {
         return get("supports_image_reference", Json::bool);
@@ -181,7 +181,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code supports_implicit_caching}, or {@code null} when absent
+     * @return JSON field {@code supports_implicit_caching}, {@code null} (a list or map: empty) when absent
      */
     public Boolean supportsImplicitCaching() {
         return get("supports_implicit_caching", Json::bool);
@@ -190,7 +190,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      * Whether this TTS endpoint accepts more than one `input_audio` reference clip per request. Requests carrying several clips are only routed to endpoints where this is true.
      *
-     * @return JSON field {@code supports_multiple_audio_references}, or {@code null} when absent
+     * @return JSON field {@code supports_multiple_audio_references}, {@code null} (a list or map: empty) when absent
      */
     public Boolean supportsMultipleAudioReferences() {
         return get("supports_multiple_audio_references", Json::bool);
@@ -199,7 +199,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code supports_tool_choice}, or {@code null} when absent
+     * @return JSON field {@code supports_tool_choice}, {@code null} (a list or map: empty) when absent
      */
     public ToolChoiceSupport supportsToolChoice() {
         return get("supports_tool_choice", ToolChoiceSupport::of);
@@ -208,7 +208,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      * Whether this TTS endpoint accepts inline reference audio (`input_references`) for stateless voice cloning. Requests carrying reference audio are only routed to endpoints where this is true.
      *
-     * @return JSON field {@code supports_voice_cloning}, or {@code null} when absent
+     * @return JSON field {@code supports_voice_cloning}, {@code null} (a list or map: empty) when absent
      */
     public Boolean supportsVoiceCloning() {
         return get("supports_voice_cloning", Json::bool);
@@ -217,7 +217,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tag}, or {@code null} when absent
+     * @return JSON field {@code tag}, {@code null} (a list or map: empty) when absent
      */
     public String tag() {
         return get("tag", Json::string);
@@ -226,7 +226,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      * Throughput percentiles in tokens per second over the last 30 minutes. Throughput measures output token generation speed; pN is the speed that N% of requests reached or exceeded, so p90 is lower than p50. Only visible when authenticated with an API key or cookie; returns null for unauthenticated requests.
      *
-     * @return JSON field {@code throughput_last_30m}, or {@code null} when absent
+     * @return JSON field {@code throughput_last_30m}, {@code null} (a list or map: empty) when absent
      */
     public PercentileStats throughputLast30m() {
         return get("throughput_last_30m", PercentileStats::of);
@@ -235,7 +235,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      * Uptime percentage over the last day: the share of minutes in which at least 80% of provider attempts succeeded, counting only minutes with 10 or more attempts. Rate-limited and caller-caused failures are excluded. Null when no minute had enough traffic.
      *
-     * @return JSON field {@code uptime_last_1d}, or {@code null} when absent
+     * @return JSON field {@code uptime_last_1d}, {@code null} (a list or map: empty) when absent
      */
     public Double uptimeLast1d() {
         return get("uptime_last_1d", Json::number);
@@ -244,7 +244,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code uptime_last_30m}, or {@code null} when absent
+     * @return JSON field {@code uptime_last_30m}, {@code null} (a list or map: empty) when absent
      */
     public Double uptimeLast30m() {
         return get("uptime_last_30m", Json::number);
@@ -253,7 +253,7 @@ public final class PublicEndpoint extends JsonValue {
     /**
      * Uptime percentage over the last 5 minutes: the share of minutes in which at least 80% of provider attempts succeeded, counting only minutes with 10 or more attempts. Rate-limited and caller-caused failures are excluded. Null when no minute had enough traffic.
      *
-     * @return JSON field {@code uptime_last_5m}, or {@code null} when absent
+     * @return JSON field {@code uptime_last_5m}, {@code null} (a list or map: empty) when absent
      */
     public Double uptimeLast5m() {
         return get("uptime_last_5m", Json::number);
@@ -361,6 +361,18 @@ public final class PublicEndpoint extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code native_tools}. The server tools this endpoint accepts as the provider's own built-in tool (`engine: "native"`) instead of an OpenRouter engine, keyed by canonical `openrouter:*` name. Each value names the provider tool type the request is translated to. Where that tool runs (provider-side, or returned to the client as with Anthropic bash) is documented per tool. Empty when the provider has none. */
+        public Builder addNativeTool(String key, NativeTools value) {
+            Json.entry(json, "native_tools", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code native_tools}. The server tools this endpoint accepts as the provider's own built-in tool (`engine: "native"`) instead of an OpenRouter engine, keyed by canonical `openrouter:*` name. Each value names the provider tool type the request is translated to. Where that tool runs (provider-side, or returned to the client as with Anthropic bash) is documented per tool. Empty when the provider has none. */
+        public Builder addNativeTool(String key, UnaryOperator<NativeTools.Builder> spec) {
+            Json.entry(json, "native_tools", key, spec.apply(NativeTools.builder()).build());
+            return this;
+        }
+
         /** Sets {@code perf_last_30m_by_workload}.  */
         public Builder perfLast30mByWorkload(PerfLast30mByWorkload value) {
             Json.put(json, "perf_last_30m_by_workload", value);
@@ -460,6 +472,18 @@ public final class PublicEndpoint extends JsonValue {
         /** Sets {@code supported_parameters}.  */
         public Builder supportedParameters(String... values) {
             Json.put(json, "supported_parameters", java.util.Arrays.stream(values).map(Parameter::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_parameters}.  */
+        public Builder addSupportedParameter(Parameter value) {
+            Json.add(json, "supported_parameters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_parameters}.  */
+        public Builder addSupportedParameter(String value) {
+            Json.add(json, "supported_parameters", Parameter.of(value));
             return this;
         }
 
@@ -663,7 +687,7 @@ public final class PublicEndpoint extends JsonValue {
 
             Json.require(json, "uptime_last_5m");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

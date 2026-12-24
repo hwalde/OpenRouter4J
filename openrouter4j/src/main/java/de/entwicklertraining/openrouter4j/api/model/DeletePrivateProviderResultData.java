@@ -22,13 +22,13 @@ public final class DeletePrivateProviderResultData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "slug") && raw != null;
     }
 
     /**
      * The slug you chose, unique within your account. Use it as `provider_slug` when creating private endpoints and BYOK keys, and in `provider.order`, `only` and `ignore`.
      *
-     * @return JSON field {@code slug}, or {@code null} when absent
+     * @return JSON field {@code slug}, {@code null} (a list or map: empty) when absent
      */
     public String slug() {
         return get("slug", Json::string);
@@ -62,7 +62,7 @@ public final class DeletePrivateProviderResultData extends JsonValue {
 
             Json.require(json, "slug");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ModelBenchmarks extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "design_arena") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code artificial_analysis}, or {@code null} when absent
+     * @return JSON field {@code artificial_analysis}, {@code null} (a list or map: empty) when absent
      */
     public AABenchmarkEntry artificialAnalysis() {
         return get("artificial_analysis", AABenchmarkEntry::of);
@@ -37,10 +37,10 @@ public final class ModelBenchmarks extends JsonValue {
     /**
      * Design Arena ELO rankings across arena+category pairs.
      *
-     * @return JSON field {@code design_arena}, or {@code null} when absent
+     * @return JSON field {@code design_arena}, {@code null} (a list or map: empty) when absent
      */
     public List<DABenchmarkEntry> designArena() {
-        return get("design_arena", Json.list(DABenchmarkEntry::of));
+        return getList("design_arena", Json.list(DABenchmarkEntry::of));
     }
 
     public static Builder builder() {
@@ -79,6 +79,18 @@ public final class ModelBenchmarks extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code design_arena}. Design Arena ELO rankings across arena+category pairs. */
+        public Builder addDesignArena(DABenchmarkEntry value) {
+            Json.add(json, "design_arena", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code design_arena}. Design Arena ELO rankings across arena+category pairs. */
+        public Builder addDesignArena(UnaryOperator<DABenchmarkEntry.Builder> spec) {
+            Json.add(json, "design_arena", spec.apply(DABenchmarkEntry.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -89,7 +101,7 @@ public final class ModelBenchmarks extends JsonValue {
 
             Json.require(json, "design_arena");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

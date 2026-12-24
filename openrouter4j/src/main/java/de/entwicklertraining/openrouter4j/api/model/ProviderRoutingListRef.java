@@ -44,4 +44,9 @@ public final class ProviderRoutingListRef extends JsonValue {
     public ProviderRoutingListRefWithKey asProviderRoutingListRefWithKey() {
         return Json.<ProviderRoutingListRefWithKey>as(raw(), ProviderRoutingListRefWithKey::matches, ProviderRoutingListRefWithKey::of);
     }
+
+    /** @return JSON field {@code level}, which every form has, or {@code null} when absent */
+    public String level() {
+        return get("level", Json::string);
+    }
 }

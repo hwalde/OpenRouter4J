@@ -22,13 +22,13 @@ public final class VaultRoutingTableHostRulesItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "holds_secret") && Json.has(raw, "host") && Json.has(raw, "secret_name") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code holds_secret}, or {@code null} when absent
+     * @return JSON field {@code holds_secret}, {@code null} (a list or map: empty) when absent
      */
     public Boolean holdsSecret() {
         return get("holds_secret", Json::bool);
@@ -37,7 +37,7 @@ public final class VaultRoutingTableHostRulesItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code host}, or {@code null} when absent
+     * @return JSON field {@code host}, {@code null} (a list or map: empty) when absent
      */
     public String host() {
         return get("host", Json::string);
@@ -46,7 +46,7 @@ public final class VaultRoutingTableHostRulesItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code secret_name}, or {@code null} when absent
+     * @return JSON field {@code secret_name}, {@code null} (a list or map: empty) when absent
      */
     public String secretName() {
         return get("secret_name", Json::string);
@@ -102,7 +102,7 @@ public final class VaultRoutingTableHostRulesItem extends JsonValue {
 
             Json.require(json, "secret_name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

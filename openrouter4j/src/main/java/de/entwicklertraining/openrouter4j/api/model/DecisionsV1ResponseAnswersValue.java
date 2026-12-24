@@ -194,4 +194,9 @@ public final class DecisionsV1ResponseAnswersValue extends JsonValue {
     public DecisionsV1MultiExtractDateAnswer asDecisionsV1MultiExtractDateAnswer() {
         return Json.<DecisionsV1MultiExtractDateAnswer>as(raw(), DecisionsV1MultiExtractDateAnswer::matches, DecisionsV1MultiExtractDateAnswer::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

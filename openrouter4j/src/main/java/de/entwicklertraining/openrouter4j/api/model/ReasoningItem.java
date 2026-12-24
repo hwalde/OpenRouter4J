@@ -28,16 +28,16 @@ public final class ReasoningItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public List<ReasoningTextContent> content() {
-        return get("content", Json.list(ReasoningTextContent::of));
+        return getList("content", Json.list(ReasoningTextContent::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code encrypted_content}, or {@code null} when absent
+     * @return JSON field {@code encrypted_content}, {@code null} (a list or map: empty) when absent
      */
     public String encryptedContent() {
         return get("encrypted_content", Json::string);
@@ -46,7 +46,7 @@ public final class ReasoningItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class ReasoningItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -64,16 +64,16 @@ public final class ReasoningItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code summary}, or {@code null} when absent
+     * @return JSON field {@code summary}, {@code null} (a list or map: empty) when absent
      */
     public List<ReasoningSummaryText> summary() {
-        return get("summary", Json.list(ReasoningSummaryText::of));
+        return getList("summary", Json.list(ReasoningSummaryText::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -82,8 +82,9 @@ public final class ReasoningItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public String format() {
         return get("format", Json::string);
     }
@@ -91,7 +92,7 @@ public final class ReasoningItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code signature}, or {@code null} when absent
+     * @return JSON field {@code signature}, {@code null} (a list or map: empty) when absent
      */
     public String signature() {
         return get("signature", Json::string);
@@ -119,6 +120,18 @@ public final class ReasoningItem extends JsonValue {
         /** Sets {@code content}.  */
         public Builder content(ReasoningTextContent... values) {
             Json.put(json, "content", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(ReasoningTextContent value) {
+            Json.add(json, "content", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(UnaryOperator<ReasoningTextContent.Builder> spec) {
+            Json.add(json, "content", spec.apply(ReasoningTextContent.builder()).build());
             return this;
         }
 
@@ -164,6 +177,18 @@ public final class ReasoningItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code summary}.  */
+        public Builder addSummary(ReasoningSummaryText value) {
+            Json.add(json, "summary", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code summary}.  */
+        public Builder addSummary(UnaryOperator<ReasoningSummaryText.Builder> spec) {
+            Json.add(json, "summary", spec.apply(ReasoningSummaryText.builder()).build());
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -171,6 +196,7 @@ public final class ReasoningItem extends JsonValue {
         }
 
         /** Sets {@code format}.  */
+        @Deprecated
         public Builder format(String value) {
             Json.put(json, "format", value);
             return this;
@@ -208,7 +234,7 @@ public final class ReasoningItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

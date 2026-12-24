@@ -22,13 +22,13 @@ public final class GuardrailModerationPolicyConfigPiiFiltersItem extends JsonVal
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "action") && Json.has(raw, "entity_type") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code action}, or {@code null} when absent
+     * @return JSON field {@code action}, {@code null} (a list or map: empty) when absent
      */
     public String action() {
         return get("action", Json::string);
@@ -37,7 +37,7 @@ public final class GuardrailModerationPolicyConfigPiiFiltersItem extends JsonVal
     /**
      *
      *
-     * @return JSON field {@code entity_type}, or {@code null} when absent
+     * @return JSON field {@code entity_type}, {@code null} (a list or map: empty) when absent
      */
     public String entityType() {
         return get("entity_type", Json::string);
@@ -46,7 +46,7 @@ public final class GuardrailModerationPolicyConfigPiiFiltersItem extends JsonVal
     /**
      *
      *
-     * @return JSON field {@code score_threshold}, or {@code null} when absent
+     * @return JSON field {@code score_threshold}, {@code null} (a list or map: empty) when absent
      */
     public Double scoreThreshold() {
         return get("score_threshold", Json::number);
@@ -100,7 +100,7 @@ public final class GuardrailModerationPolicyConfigPiiFiltersItem extends JsonVal
 
             Json.require(json, "entity_type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

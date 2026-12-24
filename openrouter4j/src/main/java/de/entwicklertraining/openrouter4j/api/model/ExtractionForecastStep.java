@@ -22,13 +22,13 @@ public final class ExtractionForecastStep extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "value") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code mean}, or {@code null} when absent
+     * @return JSON field {@code mean}, {@code null} (a list or map: empty) when absent
      */
     public ExtractionForecastStepMean mean() {
         return get("mean", ExtractionForecastStepMean::of);
@@ -37,7 +37,7 @@ public final class ExtractionForecastStep extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code median}, or {@code null} when absent
+     * @return JSON field {@code median}, {@code null} (a list or map: empty) when absent
      */
     public ExtractionForecastStepMedian median() {
         return get("median", ExtractionForecastStepMedian::of);
@@ -46,7 +46,7 @@ public final class ExtractionForecastStep extends JsonValue {
     /**
      * Probability mass above `max`.
      *
-     * @return JSON field {@code p_above}, or {@code null} when absent
+     * @return JSON field {@code p_above}, {@code null} (a list or map: empty) when absent
      */
     public Double pAbove() {
         return get("p_above", Json::number);
@@ -55,7 +55,7 @@ public final class ExtractionForecastStep extends JsonValue {
     /**
      * Probability mass below `min`.
      *
-     * @return JSON field {@code p_below}, or {@code null} when absent
+     * @return JSON field {@code p_below}, {@code null} (a list or map: empty) when absent
      */
     public Double pBelow() {
         return get("p_below", Json::number);
@@ -64,7 +64,7 @@ public final class ExtractionForecastStep extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code p10}, or {@code null} when absent
+     * @return JSON field {@code p10}, {@code null} (a list or map: empty) when absent
      */
     public ExtractionForecastStepP10 p10() {
         return get("p10", ExtractionForecastStepP10::of);
@@ -73,7 +73,7 @@ public final class ExtractionForecastStep extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code p90}, or {@code null} when absent
+     * @return JSON field {@code p90}, {@code null} (a list or map: empty) when absent
      */
     public ExtractionForecastStepP90 p90() {
         return get("p90", ExtractionForecastStepP90::of);
@@ -82,16 +82,16 @@ public final class ExtractionForecastStep extends JsonValue {
     /**
      * 99 percentiles, present when the provider is asked for quantiles.
      *
-     * @return JSON field {@code quantiles}, or {@code null} when absent
+     * @return JSON field {@code quantiles}, {@code null} (a list or map: empty) when absent
      */
     public List<ExtractionForecastStepQuantilesItem> quantiles() {
-        return get("quantiles", Json.list(ExtractionForecastStepQuantilesItem::of));
+        return getList("quantiles", Json.list(ExtractionForecastStepQuantilesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code value}, or {@code null} when absent
+     * @return JSON field {@code value}, {@code null} (a list or map: empty) when absent
      */
     public ExtractionForecastStepValue value() {
         return get("value", ExtractionForecastStepValue::of);
@@ -247,6 +247,24 @@ public final class ExtractionForecastStep extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code quantiles}. 99 percentiles, present when the provider is asked for quantiles. */
+        public Builder addQuantile(ExtractionForecastStepQuantilesItem value) {
+            Json.add(json, "quantiles", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code quantiles}. 99 percentiles, present when the provider is asked for quantiles. */
+        public Builder addQuantile(Double value) {
+            Json.add(json, "quantiles", ExtractionForecastStepQuantilesItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code quantiles}. 99 percentiles, present when the provider is asked for quantiles. */
+        public Builder addQuantile(String value) {
+            Json.add(json, "quantiles", ExtractionForecastStepQuantilesItem.of(value));
+            return this;
+        }
+
         /** Sets {@code value}.  */
         public Builder value(ExtractionForecastStepValue value) {
             Json.put(json, "value", value);
@@ -287,7 +305,7 @@ public final class ExtractionForecastStep extends JsonValue {
 
             Json.require(json, "value");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

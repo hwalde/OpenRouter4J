@@ -22,13 +22,13 @@ public final class ExchangeAuthCodeForAPIKeyBody extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "code") && raw != null;
     }
 
     /**
      * The authorization code received from the OAuth redirect
      *
-     * @return JSON field {@code code}, or {@code null} when absent
+     * @return JSON field {@code code}, {@code null} (a list or map: empty) when absent
      */
     public String code() {
         return get("code", Json::string);
@@ -37,7 +37,7 @@ public final class ExchangeAuthCodeForAPIKeyBody extends JsonValue {
     /**
      * The method used to generate the code challenge
      *
-     * @return JSON field {@code code_challenge_method}, or {@code null} when absent
+     * @return JSON field {@code code_challenge_method}, {@code null} (a list or map: empty) when absent
      */
     public String codeChallengeMethod() {
         return get("code_challenge_method", Json::string);
@@ -46,7 +46,7 @@ public final class ExchangeAuthCodeForAPIKeyBody extends JsonValue {
     /**
      * The `code_verifier` whose SHA-256 hash was sent as `code_challenge` in the authorization request.
      *
-     * @return JSON field {@code code_verifier}, or {@code null} when absent
+     * @return JSON field {@code code_verifier}, {@code null} (a list or map: empty) when absent
      */
     public String codeVerifier() {
         return get("code_verifier", Json::string);
@@ -98,7 +98,7 @@ public final class ExchangeAuthCodeForAPIKeyBody extends JsonValue {
 
             Json.require(json, "code");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

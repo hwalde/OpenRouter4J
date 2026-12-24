@@ -54,4 +54,14 @@ public final class FileDeleteResponse extends JsonValue {
     public AnthropicFileDeleted asAnthropicFileDeleted() {
         return Json.<AnthropicFileDeleted>as(raw(), AnthropicFileDeleted::matches, AnthropicFileDeleted::of);
     }
+
+    /** @return JSON field {@code _shape}, which every form has, or {@code null} when absent */
+    public String shape() {
+        return get("_shape", Json::string);
+    }
+
+    /** @return JSON field {@code id}, which every form has, or {@code null} when absent */
+    public String id() {
+        return get("id", Json::string);
+    }
 }

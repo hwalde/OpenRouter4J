@@ -22,13 +22,13 @@ public final class UpsertWorkspaceBudgetRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "limit_usd") && raw != null;
     }
 
     /**
      * Whether to include BYOK (bring-your-own-key) spend when enforcing the workspace's budgets. This is a workspace-wide setting: it applies to every budget interval (daily, weekly, monthly, and lifetime), not just the interval being upserted in this request. Omit to leave the current setting unchanged.
      *
-     * @return JSON field {@code include_byok_in_budgets}, or {@code null} when absent
+     * @return JSON field {@code include_byok_in_budgets}, {@code null} (a list or map: empty) when absent
      */
     public Boolean includeByokInBudgets() {
         return get("include_byok_in_budgets", Json::bool);
@@ -37,7 +37,7 @@ public final class UpsertWorkspaceBudgetRequest extends JsonValue {
     /**
      * Spending limit in USD. Must be at least 0.000001 and less than 100000000.
      *
-     * @return JSON field {@code limit_usd}, or {@code null} when absent
+     * @return JSON field {@code limit_usd}, {@code null} (a list or map: empty) when absent
      */
     public Double limitUsd() {
         return get("limit_usd", Json::number);
@@ -89,7 +89,7 @@ public final class UpsertWorkspaceBudgetRequest extends JsonValue {
 
             Json.require(json, "limit_usd");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

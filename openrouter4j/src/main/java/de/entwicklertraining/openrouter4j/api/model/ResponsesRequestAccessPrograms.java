@@ -28,7 +28,7 @@ public final class ResponsesRequestAccessPrograms extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cyber}, or {@code null} when absent
+     * @return JSON field {@code cyber}, {@code null} (a list or map: empty) when absent
      */
     public String cyber() {
         return get("cyber", Json::string);
@@ -60,7 +60,7 @@ public final class ResponsesRequestAccessPrograms extends JsonValue {
 
         public ResponsesRequestAccessPrograms build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

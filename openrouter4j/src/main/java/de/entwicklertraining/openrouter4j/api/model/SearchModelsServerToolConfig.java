@@ -28,7 +28,7 @@ public final class SearchModelsServerToolConfig extends JsonValue {
     /**
      * Maximum number of models to return. Defaults to 5, max 20.
      *
-     * @return JSON field {@code max_results}, or {@code null} when absent
+     * @return JSON field {@code max_results}, {@code null} (a list or map: empty) when absent
      */
     public Long maxResults() {
         return get("max_results", Json::integer);
@@ -66,7 +66,7 @@ public final class SearchModelsServerToolConfig extends JsonValue {
 
         public SearchModelsServerToolConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

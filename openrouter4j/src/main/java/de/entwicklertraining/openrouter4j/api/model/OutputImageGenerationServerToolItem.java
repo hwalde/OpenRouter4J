@@ -28,7 +28,7 @@ public final class OutputImageGenerationServerToolItem extends JsonValue {
     /**
      * The error message when the tool call failed before producing a result. Set together with `status: 'failed'`; absent on a successful call.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -37,7 +37,7 @@ public final class OutputImageGenerationServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class OutputImageGenerationServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code imageB64}, or {@code null} when absent
+     * @return JSON field {@code imageB64}, {@code null} (a list or map: empty) when absent
      */
     public String imageB64() {
         return get("imageB64", Json::string);
@@ -55,7 +55,7 @@ public final class OutputImageGenerationServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code imageUrl}, or {@code null} when absent
+     * @return JSON field {@code imageUrl}, {@code null} (a list or map: empty) when absent
      */
     public String imageUrl() {
         return get("imageUrl", Json::string);
@@ -64,7 +64,7 @@ public final class OutputImageGenerationServerToolItem extends JsonValue {
     /**
      * The prompt (possibly rewritten) that the image was generated from.
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public String prompt() {
         return get("prompt", Json::string);
@@ -73,7 +73,7 @@ public final class OutputImageGenerationServerToolItem extends JsonValue {
     /**
      * The generated image as a base64-encoded string or URL, matching OpenAI image_generation_call format
      *
-     * @return JSON field {@code result}, or {@code null} when absent
+     * @return JSON field {@code result}, {@code null} (a list or map: empty) when absent
      */
     public String result() {
         return get("result", Json::string);
@@ -82,7 +82,7 @@ public final class OutputImageGenerationServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code revisedPrompt}, or {@code null} when absent
+     * @return JSON field {@code revisedPrompt}, {@code null} (a list or map: empty) when absent
      */
     public String revisedPrompt() {
         return get("revisedPrompt", Json::string);
@@ -91,7 +91,7 @@ public final class OutputImageGenerationServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public FailableToolCallStatus status() {
         return get("status", FailableToolCallStatus::of);
@@ -100,7 +100,7 @@ public final class OutputImageGenerationServerToolItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -197,7 +197,7 @@ public final class OutputImageGenerationServerToolItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

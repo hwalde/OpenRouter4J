@@ -28,7 +28,7 @@ public final class DecisionsV1MultiExtractTextAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code confidence}, or {@code null} when absent
+     * @return JSON field {@code confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double confidence() {
         return get("confidence", Json::number);
@@ -37,25 +37,25 @@ public final class DecisionsV1MultiExtractTextAnswer extends JsonValue {
     /**
      * One confidence per item of `value`, in the same order.
      *
-     * @return JSON field {@code confidences}, or {@code null} when absent
+     * @return JSON field {@code confidences}, {@code null} (a list or map: empty) when absent
      */
     public List<Double> confidences() {
-        return get("confidences", Json.list(Json::number));
+        return getList("confidences", Json.list(Json::number));
     }
 
     /**
      *
      *
-     * @return JSON field {@code guess}, or {@code null} when absent
+     * @return JSON field {@code guess}, {@code null} (a list or map: empty) when absent
      */
     public List<String> guess() {
-        return get("guess", Json.list(Json::string));
+        return getList("guess", Json.list(Json::string));
     }
 
     /**
      * Probability that the state contains nothing for this field.
      *
-     * @return JSON field {@code p_null}, or {@code null} when absent
+     * @return JSON field {@code p_null}, {@code null} (a list or map: empty) when absent
      */
     public Double pNull() {
         return get("p_null", Json::number);
@@ -64,7 +64,7 @@ public final class DecisionsV1MultiExtractTextAnswer extends JsonValue {
     /**
      * Set to `image` or `document` when the answer was read from an image or a PDF rather than the state text.
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public String source() {
         return get("source", Json::string);
@@ -73,16 +73,16 @@ public final class DecisionsV1MultiExtractTextAnswer extends JsonValue {
     /**
      * One span per item of `value`, in the same order; null for an item that has no offsets in the state text: one read from an image or a document, or one the provider returned without offsets that delimit it.
      *
-     * @return JSON field {@code spans}, or {@code null} when absent
+     * @return JSON field {@code spans}, {@code null} (a list or map: empty) when absent
      */
     public List<List<Long>> spans() {
-        return get("spans", Json.list(Json.list(Json::integer)));
+        return getList("spans", Json.list(Json.list(Json::integer)));
     }
 
     /**
      * Confidence in the spelling of text read from an image.
      *
-     * @return JSON field {@code spell_confidence}, or {@code null} when absent
+     * @return JSON field {@code spell_confidence}, {@code null} (a list or map: empty) when absent
      */
     public Double spellConfidence() {
         return get("spell_confidence", Json::number);
@@ -91,7 +91,7 @@ public final class DecisionsV1MultiExtractTextAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -100,10 +100,10 @@ public final class DecisionsV1MultiExtractTextAnswer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code value}, or {@code null} when absent
+     * @return JSON field {@code value}, {@code null} (a list or map: empty) when absent
      */
     public List<String> value() {
-        return get("value", Json.list(Json::string));
+        return getList("value", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -143,6 +143,12 @@ public final class DecisionsV1MultiExtractTextAnswer extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code confidences}. One confidence per item of `value`, in the same order. */
+        public Builder addConfidence(Double value) {
+            Json.add(json, "confidences", value);
+            return this;
+        }
+
         /** Sets {@code guess}.  */
         public Builder guess(List<String> value) {
             Json.put(json, "guess", value);
@@ -152,6 +158,12 @@ public final class DecisionsV1MultiExtractTextAnswer extends JsonValue {
         /** Sets {@code guess}.  */
         public Builder guess(String... values) {
             Json.put(json, "guess", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code guess}.  */
+        public Builder addGuess(String value) {
+            Json.add(json, "guess", value);
             return this;
         }
 
@@ -176,6 +188,12 @@ public final class DecisionsV1MultiExtractTextAnswer extends JsonValue {
         /** Sets {@code spans}. One span per item of `value`, in the same order; null for an item that has no offsets in the state text: one read from an image or a document, or one the provider returned without offsets that delimit it. */
         public Builder spans(List<List<Long>> value) {
             Json.put(json, "spans", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code spans}. One span per item of `value`, in the same order; null for an item that has no offsets in the state text: one read from an image or a document, or one the provider returned without offsets that delimit it. */
+        public Builder addSpan(List<Long> value) {
+            Json.add(json, "spans", value);
             return this;
         }
 
@@ -209,6 +227,12 @@ public final class DecisionsV1MultiExtractTextAnswer extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code value}.  */
+        public Builder addValue(String value) {
+            Json.add(json, "value", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code value}. */
         public Builder valueNull() {
             json.put("value", JSONObject.NULL);
@@ -227,7 +251,7 @@ public final class DecisionsV1MultiExtractTextAnswer extends JsonValue {
 
             Json.require(json, "value");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

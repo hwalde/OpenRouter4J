@@ -22,13 +22,13 @@ public final class UsageObjectCostDetails extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "upstream_inference_input_cost") && Json.has(raw, "upstream_inference_output_cost") && raw != null;
     }
 
     /**
      * Metered server-tool execution cost (for example, shell sandbox time) billed for this request, in USD. Matches the billed checkpoint and settlement amounts exactly. 0 when a metered server tool ran but settled at zero dollars; absent when no metered server tool ran.
      *
-     * @return JSON field {@code server_tool_cost}, or {@code null} when absent
+     * @return JSON field {@code server_tool_cost}, {@code null} (a list or map: empty) when absent
      */
     public Double serverToolCost() {
         return get("server_tool_cost", Json::number);
@@ -37,7 +37,7 @@ public final class UsageObjectCostDetails extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code upstream_inference_cost}, or {@code null} when absent
+     * @return JSON field {@code upstream_inference_cost}, {@code null} (a list or map: empty) when absent
      */
     public Double upstreamInferenceCost() {
         return get("upstream_inference_cost", Json::number);
@@ -46,7 +46,7 @@ public final class UsageObjectCostDetails extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code upstream_inference_input_cost}, or {@code null} when absent
+     * @return JSON field {@code upstream_inference_input_cost}, {@code null} (a list or map: empty) when absent
      */
     public Double upstreamInferenceInputCost() {
         return get("upstream_inference_input_cost", Json::number);
@@ -55,7 +55,7 @@ public final class UsageObjectCostDetails extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code upstream_inference_output_cost}, or {@code null} when absent
+     * @return JSON field {@code upstream_inference_output_cost}, {@code null} (a list or map: empty) when absent
      */
     public Double upstreamInferenceOutputCost() {
         return get("upstream_inference_output_cost", Json::number);
@@ -64,7 +64,7 @@ public final class UsageObjectCostDetails extends JsonValue {
     /**
      * Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.
      *
-     * @return JSON field {@code upstream_inference_request_cost}, or {@code null} when absent
+     * @return JSON field {@code upstream_inference_request_cost}, {@code null} (a list or map: empty) when absent
      */
     public Double upstreamInferenceRequestCost() {
         return get("upstream_inference_request_cost", Json::number);
@@ -166,7 +166,7 @@ public final class UsageObjectCostDetails extends JsonValue {
 
             Json.require(json, "upstream_inference_output_cost");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -25,7 +25,7 @@ public final class GetTranscriptionModelResponse extends OpenRouterResponse<GetT
     /**
      * Unix seconds when the model was added
      *
-     * @return JSON field {@code created}, or {@code null} when absent
+     * @return JSON field {@code created}, {@code null} (a list or map: empty) when absent
      */
     public Long created() {
         return Json.get(json, "created", Json::integer);
@@ -34,7 +34,7 @@ public final class GetTranscriptionModelResponse extends OpenRouterResponse<GetT
     /**
      *
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return Json.get(json, "description", Json::string);
@@ -43,16 +43,16 @@ public final class GetTranscriptionModelResponse extends OpenRouterResponse<GetT
     /**
      *
      *
-     * @return JSON field {@code endpoints}, or {@code null} when absent
+     * @return JSON field {@code endpoints}, {@code null} (a list or map: empty) when absent
      */
     public List<TranscriptionModelEndpoint> endpoints() {
-        return Json.get(json, "endpoints", Json.list(TranscriptionModelEndpoint::of));
+        return Json.getList(json, "endpoints", Json.list(TranscriptionModelEndpoint::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return Json.get(json, "id", Json::string);
@@ -61,16 +61,16 @@ public final class GetTranscriptionModelResponse extends OpenRouterResponse<GetT
     /**
      * Typed inputs the model accepts, following the Models API V2 document.
      *
-     * @return JSON field {@code input_modalities}, or {@code null} when absent
+     * @return JSON field {@code input_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<ModelInputModalityV2> inputModalities() {
-        return Json.get(json, "input_modalities", Json.list(ModelInputModalityV2::of));
+        return Json.getList(json, "input_modalities", Json.list(ModelInputModalityV2::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return Json.get(json, "name", Json::string);
@@ -79,9 +79,9 @@ public final class GetTranscriptionModelResponse extends OpenRouterResponse<GetT
     /**
      * Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document.
      *
-     * @return JSON field {@code output_modalities}, or {@code null} when absent
+     * @return JSON field {@code output_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<ModelOutputModalityV2> outputModalities() {
-        return Json.get(json, "output_modalities", Json.list(ModelOutputModalityV2::of));
+        return Json.getList(json, "output_modalities", Json.list(ModelOutputModalityV2::of));
     }
 }

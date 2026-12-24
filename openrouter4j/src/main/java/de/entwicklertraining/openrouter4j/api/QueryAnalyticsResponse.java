@@ -25,7 +25,7 @@ public final class QueryAnalyticsResponse extends OpenRouterResponse<QueryAnalyt
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public QueryAnalyticsResultData data() {
         return Json.get(json, "data", QueryAnalyticsResultData::of);

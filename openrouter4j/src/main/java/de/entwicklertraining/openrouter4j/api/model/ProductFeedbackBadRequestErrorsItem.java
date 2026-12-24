@@ -22,22 +22,22 @@ public final class ProductFeedbackBadRequestErrorsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "code") && Json.has(raw, "expected") && Json.has(raw, "location") && Json.has(raw, "path") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code allowed_values}, or {@code null} when absent
+     * @return JSON field {@code allowed_values}, {@code null} (a list or map: empty) when absent
      */
     public List<ProductFeedbackBadRequestErrorsItemAllowedValuesItem> allowedValues() {
-        return get("allowed_values", Json.list(ProductFeedbackBadRequestErrorsItemAllowedValuesItem::of));
+        return getList("allowed_values", Json.list(ProductFeedbackBadRequestErrorsItemAllowedValuesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code code}, or {@code null} when absent
+     * @return JSON field {@code code}, {@code null} (a list or map: empty) when absent
      */
     public String code() {
         return get("code", Json::string);
@@ -46,7 +46,7 @@ public final class ProductFeedbackBadRequestErrorsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code expected}, or {@code null} when absent
+     * @return JSON field {@code expected}, {@code null} (a list or map: empty) when absent
      */
     public String expected() {
         return get("expected", Json::string);
@@ -55,7 +55,7 @@ public final class ProductFeedbackBadRequestErrorsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code location}, or {@code null} when absent
+     * @return JSON field {@code location}, {@code null} (a list or map: empty) when absent
      */
     public String location() {
         return get("location", Json::string);
@@ -64,7 +64,7 @@ public final class ProductFeedbackBadRequestErrorsItem extends JsonValue {
     /**
      * JSON Pointer to the invalid field.
      *
-     * @return JSON field {@code path}, or {@code null} when absent
+     * @return JSON field {@code path}, {@code null} (a list or map: empty) when absent
      */
     public String path() {
         return get("path", Json::string);
@@ -97,6 +97,30 @@ public final class ProductFeedbackBadRequestErrorsItem extends JsonValue {
         /** Sets {@code allowed_values}.  */
         public Builder allowedValues(String... values) {
             Json.put(json, "allowed_values", java.util.Arrays.stream(values).map(ProductFeedbackBadRequestErrorsItemAllowedValuesItem::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_values}.  */
+        public Builder addAllowedValue(ProductFeedbackBadRequestErrorsItemAllowedValuesItem value) {
+            Json.add(json, "allowed_values", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_values}.  */
+        public Builder addAllowedValue(String value) {
+            Json.add(json, "allowed_values", ProductFeedbackBadRequestErrorsItemAllowedValuesItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_values}.  */
+        public Builder addAllowedValue(Double value) {
+            Json.add(json, "allowed_values", ProductFeedbackBadRequestErrorsItemAllowedValuesItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_values}.  */
+        public Builder addAllowedValue(Boolean value) {
+            Json.add(json, "allowed_values", ProductFeedbackBadRequestErrorsItemAllowedValuesItem.of(value));
             return this;
         }
 
@@ -140,7 +164,7 @@ public final class ProductFeedbackBadRequestErrorsItem extends JsonValue {
 
             Json.require(json, "path");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

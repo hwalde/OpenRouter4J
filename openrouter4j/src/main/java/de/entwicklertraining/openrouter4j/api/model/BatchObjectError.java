@@ -22,13 +22,13 @@ public final class BatchObjectError extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "message") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public String message() {
         return get("message", Json::string);
@@ -62,7 +62,7 @@ public final class BatchObjectError extends JsonValue {
 
             Json.require(json, "message");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

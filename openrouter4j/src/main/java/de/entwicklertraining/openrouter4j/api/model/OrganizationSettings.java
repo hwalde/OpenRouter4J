@@ -22,13 +22,13 @@ public final class OrganizationSettings extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "id") && Json.has(raw, "is_filtered_model_catalog_enabled") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code api_key_tag_policy}, or {@code null} when absent
+     * @return JSON field {@code api_key_tag_policy}, {@code null} (a list or map: empty) when absent
      */
     public ApiKeyTagPolicy apiKeyTagPolicy() {
         return get("api_key_tag_policy", ApiKeyTagPolicy::of);
@@ -37,7 +37,7 @@ public final class OrganizationSettings extends JsonValue {
     /**
      * ID of the organization the settings belong to
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class OrganizationSettings extends JsonValue {
     /**
      * When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
      *
-     * @return JSON field {@code is_filtered_model_catalog_enabled}, or {@code null} when absent
+     * @return JSON field {@code is_filtered_model_catalog_enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isFilteredModelCatalogEnabled() {
         return get("is_filtered_model_catalog_enabled", Json::bool);
@@ -106,7 +106,7 @@ public final class OrganizationSettings extends JsonValue {
 
             Json.require(json, "is_filtered_model_catalog_enabled");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

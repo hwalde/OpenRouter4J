@@ -54,4 +54,9 @@ public final class InputReference extends JsonValue {
     public ContentPartVideo asContentPartVideo() {
         return Json.<ContentPartVideo>as(raw(), ContentPartVideo::matches, ContentPartVideo::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

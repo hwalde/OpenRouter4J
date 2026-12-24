@@ -22,13 +22,13 @@ public final class GetCreditsResultData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "total_credits") && Json.has(raw, "total_usage") && raw != null;
     }
 
     /**
      * Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
      *
-     * @return JSON field {@code grant_credits}, or {@code null} when absent
+     * @return JSON field {@code grant_credits}, {@code null} (a list or map: empty) when absent
      */
     public Double grantCredits() {
         return get("grant_credits", Json::number);
@@ -37,7 +37,7 @@ public final class GetCreditsResultData extends JsonValue {
     /**
      * Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
      *
-     * @return JSON field {@code grant_usage}, or {@code null} when absent
+     * @return JSON field {@code grant_usage}, {@code null} (a list or map: empty) when absent
      */
     public Double grantUsage() {
         return get("grant_usage", Json::number);
@@ -46,7 +46,7 @@ public final class GetCreditsResultData extends JsonValue {
     /**
      * Total credits purchased
      *
-     * @return JSON field {@code total_credits}, or {@code null} when absent
+     * @return JSON field {@code total_credits}, {@code null} (a list or map: empty) when absent
      */
     public Double totalCredits() {
         return get("total_credits", Json::number);
@@ -55,7 +55,7 @@ public final class GetCreditsResultData extends JsonValue {
     /**
      * Total credits used
      *
-     * @return JSON field {@code total_usage}, or {@code null} when absent
+     * @return JSON field {@code total_usage}, {@code null} (a list or map: empty) when absent
      */
     public Double totalUsage() {
         return get("total_usage", Json::number);
@@ -133,7 +133,7 @@ public final class GetCreditsResultData extends JsonValue {
 
             Json.require(json, "total_usage");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

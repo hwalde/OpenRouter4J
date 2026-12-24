@@ -28,7 +28,7 @@ public final class TextDeltaEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content_index}, or {@code null} when absent
+     * @return JSON field {@code content_index}, {@code null} (a list or map: empty) when absent
      */
     public Long contentIndex() {
         return get("content_index", Json::integer);
@@ -37,7 +37,7 @@ public final class TextDeltaEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code delta}, or {@code null} when absent
+     * @return JSON field {@code delta}, {@code null} (a list or map: empty) when absent
      */
     public String delta() {
         return get("delta", Json::string);
@@ -46,7 +46,7 @@ public final class TextDeltaEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code item_id}, or {@code null} when absent
+     * @return JSON field {@code item_id}, {@code null} (a list or map: empty) when absent
      */
     public String itemId() {
         return get("item_id", Json::string);
@@ -55,16 +55,16 @@ public final class TextDeltaEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code logprobs}, or {@code null} when absent
+     * @return JSON field {@code logprobs}, {@code null} (a list or map: empty) when absent
      */
     public List<StreamLogprob> logprobs() {
-        return get("logprobs", Json.list(StreamLogprob::of));
+        return getList("logprobs", Json.list(StreamLogprob::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code output_index}, or {@code null} when absent
+     * @return JSON field {@code output_index}, {@code null} (a list or map: empty) when absent
      */
     public Long outputIndex() {
         return get("output_index", Json::integer);
@@ -73,7 +73,7 @@ public final class TextDeltaEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sequence_number}, or {@code null} when absent
+     * @return JSON field {@code sequence_number}, {@code null} (a list or map: empty) when absent
      */
     public Long sequenceNumber() {
         return get("sequence_number", Json::integer);
@@ -82,7 +82,7 @@ public final class TextDeltaEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -134,6 +134,18 @@ public final class TextDeltaEvent extends JsonValue {
         /** Sets {@code logprobs}.  */
         public Builder logprobs(StreamLogprob... values) {
             Json.put(json, "logprobs", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code logprobs}.  */
+        public Builder addLogprob(StreamLogprob value) {
+            Json.add(json, "logprobs", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code logprobs}.  */
+        public Builder addLogprob(UnaryOperator<StreamLogprob.Builder> spec) {
+            Json.add(json, "logprobs", spec.apply(StreamLogprob.builder()).build());
             return this;
         }
 
@@ -189,7 +201,7 @@ public final class TextDeltaEvent extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

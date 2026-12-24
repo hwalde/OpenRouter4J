@@ -62,10 +62,13 @@ public final class {{vendorExtensions.x-class}}Response extends OpenRouterRespon
     /**
      * {{{vendorExtensions.x-doc}}}
      *
-     * @return JSON field {@code {{{baseName}}}}, or {@code null} when absent
+     * @return JSON field {@code {{{baseName}}}}, {@code null} (a list or map: empty) when absent
      */
+{{#deprecated}}
+    @Deprecated
+{{/deprecated}}
     public {{{vendorExtensions.x-api-type}}} {{vendorExtensions.x-name}}() {
-        return Json.get(json, "{{{baseName}}}", {{{vendorExtensions.x-api-reader}}});
+        return Json.{{vendorExtensions.x-get}}(json, "{{{baseName}}}", {{{vendorExtensions.x-api-reader}}});
     }
 {{/vendorExtensions.x-members}}
 {{/vendorExtensions.x-object}}

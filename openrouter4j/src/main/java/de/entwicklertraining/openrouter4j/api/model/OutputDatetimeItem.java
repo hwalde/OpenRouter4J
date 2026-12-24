@@ -28,7 +28,7 @@ public final class OutputDatetimeItem extends JsonValue {
     /**
      * ISO 8601 datetime string
      *
-     * @return JSON field {@code datetime}, or {@code null} when absent
+     * @return JSON field {@code datetime}, {@code null} (a list or map: empty) when absent
      */
     public String datetime() {
         return get("datetime", Json::string);
@@ -37,7 +37,7 @@ public final class OutputDatetimeItem extends JsonValue {
     /**
      * The error message when the tool call failed before producing a result. Set together with `status: 'failed'`; absent on a successful call.
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public String error() {
         return get("error", Json::string);
@@ -46,7 +46,7 @@ public final class OutputDatetimeItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class OutputDatetimeItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public FailableToolCallStatus status() {
         return get("status", FailableToolCallStatus::of);
@@ -64,7 +64,7 @@ public final class OutputDatetimeItem extends JsonValue {
     /**
      * IANA timezone name
      *
-     * @return JSON field {@code timezone}, or {@code null} when absent
+     * @return JSON field {@code timezone}, {@code null} (a list or map: empty) when absent
      */
     public String timezone() {
         return get("timezone", Json::string);
@@ -73,7 +73,7 @@ public final class OutputDatetimeItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -150,7 +150,7 @@ public final class OutputDatetimeItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

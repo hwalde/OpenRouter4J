@@ -28,16 +28,21 @@ public final class ImageGenPartialImageEvent extends JsonValue {
     /**
      * Base64-encoded partial image data
      *
-     * @return JSON field {@code b64_json}, or {@code null} when absent
+     * @return JSON field {@code b64_json}, {@code null} (a list or map: empty) when absent
      */
     public String b64Json() {
         return get("b64_json", Json::string);
     }
 
+    /** @return the decoded {@code b64_json}, or {@code null} when absent */
+    public byte[] b64JsonBytes() {
+        return Json.base64(b64Json());
+    }
+
     /**
      * 0-based index indicating which partial image this is in the sequence
      *
-     * @return JSON field {@code partial_image_index}, or {@code null} when absent
+     * @return JSON field {@code partial_image_index}, {@code null} (a list or map: empty) when absent
      */
     public Long partialImageIndex() {
         return get("partial_image_index", Json::integer);
@@ -46,7 +51,7 @@ public final class ImageGenPartialImageEvent extends JsonValue {
     /**
      * The event type
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -103,7 +108,7 @@ public final class ImageGenPartialImageEvent extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

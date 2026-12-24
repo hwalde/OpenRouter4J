@@ -22,25 +22,25 @@ public final class ListShadowRuleTargetsResponseData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "byok_keys") && Json.has(raw, "endpoints") && raw != null;
     }
 
     /**
      * BYOK credentials usable in the workspace whose allowed lists admit the workspace shadow key.
      *
-     * @return JSON field {@code byok_keys}, or {@code null} when absent
+     * @return JSON field {@code byok_keys}, {@code null} (a list or map: empty) when absent
      */
     public List<ShadowRuleByokKeyTarget> byokKeys() {
-        return get("byok_keys", Json.list(ShadowRuleByokKeyTarget::of));
+        return getList("byok_keys", Json.list(ShadowRuleByokKeyTarget::of));
     }
 
     /**
      * Private endpoints granted to your organization, public endpoints serving `model` when given, and public endpoints the workspace rules already pin.
      *
-     * @return JSON field {@code endpoints}, or {@code null} when absent
+     * @return JSON field {@code endpoints}, {@code null} (a list or map: empty) when absent
      */
     public List<ShadowRuleEndpointTarget> endpoints() {
-        return get("endpoints", Json.list(ShadowRuleEndpointTarget::of));
+        return getList("endpoints", Json.list(ShadowRuleEndpointTarget::of));
     }
 
     public static Builder builder() {
@@ -67,6 +67,18 @@ public final class ListShadowRuleTargetsResponseData extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code byok_keys}. BYOK credentials usable in the workspace whose allowed lists admit the workspace shadow key. */
+        public Builder addByokKey(ShadowRuleByokKeyTarget value) {
+            Json.add(json, "byok_keys", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code byok_keys}. BYOK credentials usable in the workspace whose allowed lists admit the workspace shadow key. */
+        public Builder addByokKey(UnaryOperator<ShadowRuleByokKeyTarget.Builder> spec) {
+            Json.add(json, "byok_keys", spec.apply(ShadowRuleByokKeyTarget.builder()).build());
+            return this;
+        }
+
         /** Sets {@code endpoints}. Private endpoints granted to your organization, public endpoints serving `model` when given, and public endpoints the workspace rules already pin. */
         public Builder endpoints(List<ShadowRuleEndpointTarget> value) {
             Json.put(json, "endpoints", value);
@@ -76,6 +88,18 @@ public final class ListShadowRuleTargetsResponseData extends JsonValue {
         /** Sets {@code endpoints}. Private endpoints granted to your organization, public endpoints serving `model` when given, and public endpoints the workspace rules already pin. */
         public Builder endpoints(ShadowRuleEndpointTarget... values) {
             Json.put(json, "endpoints", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code endpoints}. Private endpoints granted to your organization, public endpoints serving `model` when given, and public endpoints the workspace rules already pin. */
+        public Builder addEndpoint(ShadowRuleEndpointTarget value) {
+            Json.add(json, "endpoints", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code endpoints}. Private endpoints granted to your organization, public endpoints serving `model` when given, and public endpoints the workspace rules already pin. */
+        public Builder addEndpoint(UnaryOperator<ShadowRuleEndpointTarget.Builder> spec) {
+            Json.add(json, "endpoints", spec.apply(ShadowRuleEndpointTarget.builder()).build());
             return this;
         }
 
@@ -91,7 +115,7 @@ public final class ListShadowRuleTargetsResponseData extends JsonValue {
 
             Json.require(json, "endpoints");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

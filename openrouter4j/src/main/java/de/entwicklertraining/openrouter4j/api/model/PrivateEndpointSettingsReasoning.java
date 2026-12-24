@@ -22,13 +22,13 @@ public final class PrivateEndpointSettingsReasoning extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "return_mechanism") && Json.has(raw, "supported") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code return_mechanism}, or {@code null} when absent
+     * @return JSON field {@code return_mechanism}, {@code null} (a list or map: empty) when absent
      */
     public PrivateEndpointReasoningReturnMechanism returnMechanism() {
         return get("return_mechanism", PrivateEndpointReasoningReturnMechanism::of);
@@ -37,7 +37,7 @@ public final class PrivateEndpointSettingsReasoning extends JsonValue {
     /**
      * Whether requests with `reasoning` route to this endpoint.
      *
-     * @return JSON field {@code supported}, or {@code null} when absent
+     * @return JSON field {@code supported}, {@code null} (a list or map: empty) when absent
      */
     public Boolean supported() {
         return get("supported", Json::bool);
@@ -97,7 +97,7 @@ public final class PrivateEndpointSettingsReasoning extends JsonValue {
 
             Json.require(json, "supported");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

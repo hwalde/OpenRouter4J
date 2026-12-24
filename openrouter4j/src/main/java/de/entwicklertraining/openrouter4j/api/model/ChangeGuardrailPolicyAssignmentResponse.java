@@ -22,13 +22,13 @@ public final class ChangeGuardrailPolicyAssignmentResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && raw != null;
     }
 
     /**
      * Whether the assignment changed
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public Boolean data() {
         return get("data", Json::bool);
@@ -68,7 +68,7 @@ public final class ChangeGuardrailPolicyAssignmentResponse extends JsonValue {
 
             Json.require(json, "data");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class VideoModelUpscaleFactor extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max}, or {@code null} when absent
+     * @return JSON field {@code max}, {@code null} (a list or map: empty) when absent
      */
     public Double max() {
         return get("max", Json::number);
@@ -37,7 +37,7 @@ public final class VideoModelUpscaleFactor extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code min}, or {@code null} when absent
+     * @return JSON field {@code min}, {@code null} (a list or map: empty) when absent
      */
     public Double min() {
         return get("min", Json::number);
@@ -99,7 +99,7 @@ public final class VideoModelUpscaleFactor extends JsonValue {
 
         public VideoModelUpscaleFactor build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

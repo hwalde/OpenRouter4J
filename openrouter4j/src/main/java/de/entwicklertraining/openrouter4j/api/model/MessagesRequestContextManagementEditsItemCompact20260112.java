@@ -28,7 +28,7 @@ public final class MessagesRequestContextManagementEditsItemCompact20260112 exte
     /**
      *
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public String instructions() {
         return get("instructions", Json::string);
@@ -37,7 +37,7 @@ public final class MessagesRequestContextManagementEditsItemCompact20260112 exte
     /**
      *
      *
-     * @return JSON field {@code pause_after_compaction}, or {@code null} when absent
+     * @return JSON field {@code pause_after_compaction}, {@code null} (a list or map: empty) when absent
      */
     public Boolean pauseAfterCompaction() {
         return get("pause_after_compaction", Json::bool);
@@ -46,7 +46,7 @@ public final class MessagesRequestContextManagementEditsItemCompact20260112 exte
     /**
      *
      *
-     * @return JSON field {@code trigger}, or {@code null} when absent
+     * @return JSON field {@code trigger}, {@code null} (a list or map: empty) when absent
      */
     public MessagesRequestContextManagementEditsItemCompact20260112TriggerObject trigger() {
         return get("trigger", MessagesRequestContextManagementEditsItemCompact20260112TriggerObject::of);
@@ -55,7 +55,7 @@ public final class MessagesRequestContextManagementEditsItemCompact20260112 exte
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -132,7 +132,7 @@ public final class MessagesRequestContextManagementEditsItemCompact20260112 exte
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

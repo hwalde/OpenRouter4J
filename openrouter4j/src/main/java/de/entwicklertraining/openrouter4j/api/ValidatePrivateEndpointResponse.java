@@ -25,7 +25,7 @@ public final class ValidatePrivateEndpointResponse extends OpenRouterResponse<Va
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public PrivateEndpointValidation data() {
         return Json.get(json, "data", PrivateEndpointValidation::of);

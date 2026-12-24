@@ -22,13 +22,13 @@ public final class AnthropicSafeguardResult extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "status") && Json.has(raw, "type") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicSafeguardResultStatus status() {
         return get("status", AnthropicSafeguardResultStatus::of);
@@ -37,7 +37,7 @@ public final class AnthropicSafeguardResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -85,7 +85,7 @@ public final class AnthropicSafeguardResult extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

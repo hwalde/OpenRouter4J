@@ -22,13 +22,13 @@ public final class OpenAIResponsesUsageOutputTokensDetails extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "reasoning_tokens") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code reasoning_tokens}, or {@code null} when absent
+     * @return JSON field {@code reasoning_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long reasoningTokens() {
         return get("reasoning_tokens", Json::integer);
@@ -68,7 +68,7 @@ public final class OpenAIResponsesUsageOutputTokensDetails extends JsonValue {
 
             Json.require(json, "reasoning_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

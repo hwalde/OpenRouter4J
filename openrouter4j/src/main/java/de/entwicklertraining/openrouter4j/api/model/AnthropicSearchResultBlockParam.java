@@ -28,7 +28,7 @@ public final class AnthropicSearchResultBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheControlDirective cacheControl() {
         return get("cache_control", AnthropicCacheControlDirective::of);
@@ -37,7 +37,7 @@ public final class AnthropicSearchResultBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code citations}, or {@code null} when absent
+     * @return JSON field {@code citations}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicSearchResultBlockParamCitations citations() {
         return get("citations", AnthropicSearchResultBlockParamCitations::of);
@@ -46,16 +46,16 @@ public final class AnthropicSearchResultBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public List<AnthropicTextBlockParam> content() {
-        return get("content", Json.list(AnthropicTextBlockParam::of));
+        return getList("content", Json.list(AnthropicTextBlockParam::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public String source() {
         return get("source", Json::string);
@@ -64,7 +64,7 @@ public final class AnthropicSearchResultBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code title}, or {@code null} when absent
+     * @return JSON field {@code title}, {@code null} (a list or map: empty) when absent
      */
     public String title() {
         return get("title", Json::string);
@@ -73,7 +73,7 @@ public final class AnthropicSearchResultBlockParam extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -128,6 +128,18 @@ public final class AnthropicSearchResultBlockParam extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(AnthropicTextBlockParam value) {
+            Json.add(json, "content", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(UnaryOperator<AnthropicTextBlockParam.Builder> spec) {
+            Json.add(json, "content", spec.apply(AnthropicTextBlockParam.builder()).build());
+            return this;
+        }
+
         /** Sets {@code source}.  */
         public Builder source(String value) {
             Json.put(json, "source", value);
@@ -162,7 +174,7 @@ public final class AnthropicSearchResultBlockParam extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

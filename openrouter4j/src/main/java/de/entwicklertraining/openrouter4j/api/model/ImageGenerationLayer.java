@@ -22,13 +22,13 @@ public final class ImageGenerationLayer extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "z_index") && raw != null;
     }
 
     /**
      * Whether the layer image has a transparent background
      *
-     * @return JSON field {@code background}, or {@code null} when absent
+     * @return JSON field {@code background}, {@code null} (a list or map: empty) when absent
      */
     public String background() {
         return get("background", Json::string);
@@ -37,7 +37,7 @@ public final class ImageGenerationLayer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code bounding_box}, or {@code null} when absent
+     * @return JSON field {@code bounding_box}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationLayerBoundingBox boundingBox() {
         return get("bounding_box", ImageGenerationLayerBoundingBox::of);
@@ -46,7 +46,7 @@ public final class ImageGenerationLayer extends JsonValue {
     /**
      * Provider description of the layer
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -55,7 +55,7 @@ public final class ImageGenerationLayer extends JsonValue {
     /**
      * Short provider-assigned layer name
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -64,7 +64,7 @@ public final class ImageGenerationLayer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code text_recognition}, or {@code null} when absent
+     * @return JSON field {@code text_recognition}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationLayerTextRecognition textRecognition() {
         return get("text_recognition", ImageGenerationLayerTextRecognition::of);
@@ -73,7 +73,7 @@ public final class ImageGenerationLayer extends JsonValue {
     /**
      * Stacking order; 0 is the opaque base image and higher values sit on top
      *
-     * @return JSON field {@code z_index}, or {@code null} when absent
+     * @return JSON field {@code z_index}, {@code null} (a list or map: empty) when absent
      */
     public Long zIndex() {
         return get("z_index", Json::integer);
@@ -155,7 +155,7 @@ public final class ImageGenerationLayer extends JsonValue {
 
             Json.require(json, "z_index");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

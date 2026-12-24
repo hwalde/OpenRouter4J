@@ -22,22 +22,22 @@ public final class EndpointsMetadata extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "available") && Json.has(raw, "total") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code available}, or {@code null} when absent
+     * @return JSON field {@code available}, {@code null} (a list or map: empty) when absent
      */
     public List<EndpointInfo> available() {
-        return get("available", Json.list(EndpointInfo::of));
+        return getList("available", Json.list(EndpointInfo::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code total}, or {@code null} when absent
+     * @return JSON field {@code total}, {@code null} (a list or map: empty) when absent
      */
     public Long total() {
         return get("total", Json::integer);
@@ -67,6 +67,18 @@ public final class EndpointsMetadata extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code available}.  */
+        public Builder addAvailable(EndpointInfo value) {
+            Json.add(json, "available", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code available}.  */
+        public Builder addAvailable(UnaryOperator<EndpointInfo.Builder> spec) {
+            Json.add(json, "available", spec.apply(EndpointInfo.builder()).build());
+            return this;
+        }
+
         /** Sets {@code total}.  */
         public Builder total(Long value) {
             Json.put(json, "total", value);
@@ -91,7 +103,7 @@ public final class EndpointsMetadata extends JsonValue {
 
             Json.require(json, "total");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

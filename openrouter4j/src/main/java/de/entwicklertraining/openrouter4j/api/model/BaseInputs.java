@@ -35,13 +35,13 @@ public final class BaseInputs extends JsonValue {
         return Json.<String>as(raw(), raw -> true, Json::string);
     }
 
-    /** Creates this value from its {@code List<BaseInputsListItem>} form. */
-    public static BaseInputs ofListBaseInputsListItem(List<BaseInputsListItem> value) {
+    /** Creates this value from its {@code List<BaseInputsObjectListItem>} form. */
+    public static BaseInputs ofListBaseInputsObjectListItem(List<BaseInputsObjectListItem> value) {
         return of((Object) value);
     }
 
-    /** @return this value as {@code List<BaseInputsListItem>}, or {@code null} when it has another form */
-    public List<BaseInputsListItem> asListBaseInputsListItem() {
-        return Json.<List<BaseInputsListItem>>as(raw(), raw -> true, Json.list(BaseInputsListItem::of));
+    /** @return this value as {@code List<BaseInputsObjectListItem>}, or {@code null} when it has another form */
+    public List<BaseInputsObjectListItem> asListBaseInputsObjectListItem() {
+        return Json.<List<BaseInputsObjectListItem>>as(raw(), raw -> true, Json.list(BaseInputsObjectListItem::of));
     }
 }

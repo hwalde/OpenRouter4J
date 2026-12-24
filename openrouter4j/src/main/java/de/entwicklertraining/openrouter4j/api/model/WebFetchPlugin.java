@@ -28,25 +28,25 @@ public final class WebFetchPlugin extends JsonValue {
     /**
      * Only fetch from these domains.
      *
-     * @return JSON field {@code allowed_domains}, or {@code null} when absent
+     * @return JSON field {@code allowed_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedDomains() {
-        return get("allowed_domains", Json.list(Json::string));
+        return getList("allowed_domains", Json.list(Json::string));
     }
 
     /**
      * Never fetch from these domains.
      *
-     * @return JSON field {@code blocked_domains}, or {@code null} when absent
+     * @return JSON field {@code blocked_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> blockedDomains() {
-        return get("blocked_domains", Json.list(Json::string));
+        return getList("blocked_domains", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class WebFetchPlugin extends JsonValue {
     /**
      * Maximum content length in approximate tokens. Content exceeding this limit is truncated.
      *
-     * @return JSON field {@code max_content_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_content_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxContentTokens() {
         return get("max_content_tokens", Json::integer);
@@ -64,7 +64,7 @@ public final class WebFetchPlugin extends JsonValue {
     /**
      * Maximum number of web fetches per request. Once exceeded, the tool returns an error.
      *
-     * @return JSON field {@code max_uses}, or {@code null} when absent
+     * @return JSON field {@code max_uses}, {@code null} (a list or map: empty) when absent
      */
     public Long maxUses() {
         return get("max_uses", Json::integer);
@@ -95,6 +95,12 @@ public final class WebFetchPlugin extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_domains}. Only fetch from these domains. */
+        public Builder addAllowedDomain(String value) {
+            Json.add(json, "allowed_domains", value);
+            return this;
+        }
+
         /** Sets {@code blocked_domains}. Never fetch from these domains. */
         public Builder blockedDomains(List<String> value) {
             Json.put(json, "blocked_domains", value);
@@ -104,6 +110,12 @@ public final class WebFetchPlugin extends JsonValue {
         /** Sets {@code blocked_domains}. Never fetch from these domains. */
         public Builder blockedDomains(String... values) {
             Json.put(json, "blocked_domains", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code blocked_domains}. Never fetch from these domains. */
+        public Builder addBlockedDomain(String value) {
+            Json.add(json, "blocked_domains", value);
             return this;
         }
 
@@ -147,7 +159,7 @@ public final class WebFetchPlugin extends JsonValue {
 
             Json.require(json, "id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

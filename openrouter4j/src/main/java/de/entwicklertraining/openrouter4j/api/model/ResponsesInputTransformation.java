@@ -22,13 +22,13 @@ public final class ResponsesInputTransformation extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "action") && Json.has(raw, "id") && Json.has(raw, "reason") && Json.has(raw, "type") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code action}, or {@code null} when absent
+     * @return JSON field {@code action}, {@code null} (a list or map: empty) when absent
      */
     public String action() {
         return get("action", Json::string);
@@ -37,7 +37,7 @@ public final class ResponsesInputTransformation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class ResponsesInputTransformation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reason}, or {@code null} when absent
+     * @return JSON field {@code reason}, {@code null} (a list or map: empty) when absent
      */
     public String reason() {
         return get("reason", Json::string);
@@ -55,7 +55,7 @@ public final class ResponsesInputTransformation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -113,7 +113,7 @@ public final class ResponsesInputTransformation extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class MessagesDeltaEventUsage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "cache_creation_input_tokens") && Json.has(raw, "cache_read_input_tokens") && Json.has(raw, "input_tokens") && Json.has(raw, "output_tokens") && Json.has(raw, "output_tokens_details") && Json.has(raw, "server_tool_use") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cache_creation}, or {@code null} when absent
+     * @return JSON field {@code cache_creation}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheCreation cacheCreation() {
         return get("cache_creation", AnthropicCacheCreation::of);
@@ -37,7 +37,7 @@ public final class MessagesDeltaEventUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_creation_input_tokens}, or {@code null} when absent
+     * @return JSON field {@code cache_creation_input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long cacheCreationInputTokens() {
         return get("cache_creation_input_tokens", Json::integer);
@@ -46,7 +46,7 @@ public final class MessagesDeltaEventUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_read_input_tokens}, or {@code null} when absent
+     * @return JSON field {@code cache_read_input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long cacheReadInputTokens() {
         return get("cache_read_input_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class MessagesDeltaEventUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_tokens}, or {@code null} when absent
+     * @return JSON field {@code input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long inputTokens() {
         return get("input_tokens", Json::integer);
@@ -64,16 +64,16 @@ public final class MessagesDeltaEventUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code iterations}, or {@code null} when absent
+     * @return JSON field {@code iterations}, {@code null} (a list or map: empty) when absent
      */
     public List<AnthropicUsageIteration> iterations() {
-        return get("iterations", Json.list(AnthropicUsageIteration::of));
+        return getList("iterations", Json.list(AnthropicUsageIteration::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code output_tokens}, or {@code null} when absent
+     * @return JSON field {@code output_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long outputTokens() {
         return get("output_tokens", Json::integer);
@@ -82,7 +82,7 @@ public final class MessagesDeltaEventUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code output_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicOutputTokensDetails outputTokensDetails() {
         return get("output_tokens_details", AnthropicOutputTokensDetails::of);
@@ -91,7 +91,7 @@ public final class MessagesDeltaEventUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code server_tool_use}, or {@code null} when absent
+     * @return JSON field {@code server_tool_use}, {@code null} (a list or map: empty) when absent
      */
     public ORAnthropicServerToolUsage serverToolUse() {
         return get("server_tool_use", ORAnthropicServerToolUsage::of);
@@ -193,6 +193,36 @@ public final class MessagesDeltaEventUsage extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicUsageIteration value) {
+            Json.add(json, "iterations", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicCompactionUsageIteration value) {
+            Json.add(json, "iterations", AnthropicUsageIteration.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicMessageUsageIteration value) {
+            Json.add(json, "iterations", AnthropicUsageIteration.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicAdvisorMessageUsageIteration value) {
+            Json.add(json, "iterations", AnthropicUsageIteration.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicUnknownUsageIteration value) {
+            Json.add(json, "iterations", AnthropicUsageIteration.of(value));
+            return this;
+        }
+
         /** Sets {@code output_tokens}.  */
         public Builder outputTokens(Long value) {
             Json.put(json, "output_tokens", value);
@@ -261,7 +291,7 @@ public final class MessagesDeltaEventUsage extends JsonValue {
 
             Json.require(json, "server_tool_use");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

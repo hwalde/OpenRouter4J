@@ -22,22 +22,22 @@ public final class FusionAnalysisResultContradictionsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "stances") && Json.has(raw, "topic") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code stances}, or {@code null} when absent
+     * @return JSON field {@code stances}, {@code null} (a list or map: empty) when absent
      */
     public List<FusionAnalysisResultContradictionsItemStancesItem> stances() {
-        return get("stances", Json.list(FusionAnalysisResultContradictionsItemStancesItem::of));
+        return getList("stances", Json.list(FusionAnalysisResultContradictionsItemStancesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code topic}, or {@code null} when absent
+     * @return JSON field {@code topic}, {@code null} (a list or map: empty) when absent
      */
     public String topic() {
         return get("topic", Json::string);
@@ -67,6 +67,18 @@ public final class FusionAnalysisResultContradictionsItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code stances}.  */
+        public Builder addStance(FusionAnalysisResultContradictionsItemStancesItem value) {
+            Json.add(json, "stances", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code stances}.  */
+        public Builder addStance(UnaryOperator<FusionAnalysisResultContradictionsItemStancesItem.Builder> spec) {
+            Json.add(json, "stances", spec.apply(FusionAnalysisResultContradictionsItemStancesItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code topic}.  */
         public Builder topic(String value) {
             Json.put(json, "topic", value);
@@ -85,7 +97,7 @@ public final class FusionAnalysisResultContradictionsItem extends JsonValue {
 
             Json.require(json, "topic");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

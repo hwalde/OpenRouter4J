@@ -22,13 +22,13 @@ public final class SessionCostItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "app_name") && Json.has(raw, "app_slug") && Json.has(raw, "median_session_cost_usd") && Json.has(raw, "model_permaslug") && Json.has(raw, "turn_range") && raw != null;
     }
 
     /**
      * Published harness display label.
      *
-     * @return JSON field {@code app_name}, or {@code null} when absent
+     * @return JSON field {@code app_name}, {@code null} (a list or map: empty) when absent
      */
     public String appName() {
         return get("app_name", Json::string);
@@ -37,7 +37,7 @@ public final class SessionCostItem extends JsonValue {
     /**
      * Stable public slug of the harness.
      *
-     * @return JSON field {@code app_slug}, or {@code null} when absent
+     * @return JSON field {@code app_slug}, {@code null} (a list or map: empty) when absent
      */
     public String appSlug() {
         return get("app_slug", Json::string);
@@ -46,7 +46,7 @@ public final class SessionCostItem extends JsonValue {
     /**
      * Median USD spend per sampled session.
      *
-     * @return JSON field {@code median_session_cost_usd}, or {@code null} when absent
+     * @return JSON field {@code median_session_cost_usd}, {@code null} (a list or map: empty) when absent
      */
     public Double medianSessionCostUsd() {
         return get("median_session_cost_usd", Json::number);
@@ -55,7 +55,7 @@ public final class SessionCostItem extends JsonValue {
     /**
      * Exact model permaslug.
      *
-     * @return JSON field {@code model_permaslug}, or {@code null} when absent
+     * @return JSON field {@code model_permaslug}, {@code null} (a list or map: empty) when absent
      */
     public String modelPermaslug() {
         return get("model_permaslug", Json::string);
@@ -64,7 +64,7 @@ public final class SessionCostItem extends JsonValue {
     /**
      * Inclusive session turn-count range.
      *
-     * @return JSON field {@code turn_range}, or {@code null} when absent
+     * @return JSON field {@code turn_range}, {@code null} (a list or map: empty) when absent
      */
     public String turnRange() {
         return get("turn_range", Json::string);
@@ -136,7 +136,7 @@ public final class SessionCostItem extends JsonValue {
 
             Json.require(json, "turn_range");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

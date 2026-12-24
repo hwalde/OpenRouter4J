@@ -22,13 +22,13 @@ public final class ChatStreamChunkError extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "code") && Json.has(raw, "message") && raw != null;
     }
 
     /**
      * Error code
      *
-     * @return JSON field {@code code}, or {@code null} when absent
+     * @return JSON field {@code code}, {@code null} (a list or map: empty) when absent
      */
     public Long code() {
         return get("code", Json::integer);
@@ -37,7 +37,7 @@ public final class ChatStreamChunkError extends JsonValue {
     /**
      * Error message
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public String message() {
         return get("message", Json::string);
@@ -46,7 +46,7 @@ public final class ChatStreamChunkError extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code metadata}, or {@code null} when absent
+     * @return JSON field {@code metadata}, {@code null} (a list or map: empty) when absent
      */
     public ChatStreamChunkErrorMetadata metadata() {
         return get("metadata", ChatStreamChunkErrorMetadata::of);
@@ -106,7 +106,7 @@ public final class ChatStreamChunkError extends JsonValue {
 
             Json.require(json, "message");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class STTUsage extends JsonValue {
     /**
      * Total cost of the request in USD
      *
-     * @return JSON field {@code cost}, or {@code null} when absent
+     * @return JSON field {@code cost}, {@code null} (a list or map: empty) when absent
      */
     public Double cost() {
         return get("cost", Json::number);
@@ -37,7 +37,7 @@ public final class STTUsage extends JsonValue {
     /**
      * Number of input tokens billed for this request
      *
-     * @return JSON field {@code input_tokens}, or {@code null} when absent
+     * @return JSON field {@code input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long inputTokens() {
         return get("input_tokens", Json::integer);
@@ -46,7 +46,7 @@ public final class STTUsage extends JsonValue {
     /**
      * Number of output tokens generated
      *
-     * @return JSON field {@code output_tokens}, or {@code null} when absent
+     * @return JSON field {@code output_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long outputTokens() {
         return get("output_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class STTUsage extends JsonValue {
     /**
      * Duration of the input audio in seconds
      *
-     * @return JSON field {@code seconds}, or {@code null} when absent
+     * @return JSON field {@code seconds}, {@code null} (a list or map: empty) when absent
      */
     public Double seconds() {
         return get("seconds", Json::number);
@@ -64,7 +64,7 @@ public final class STTUsage extends JsonValue {
     /**
      * Total number of tokens used (input + output)
      *
-     * @return JSON field {@code total_tokens}, or {@code null} when absent
+     * @return JSON field {@code total_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long totalTokens() {
         return get("total_tokens", Json::integer);
@@ -150,7 +150,7 @@ public final class STTUsage extends JsonValue {
 
         public STTUsage build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

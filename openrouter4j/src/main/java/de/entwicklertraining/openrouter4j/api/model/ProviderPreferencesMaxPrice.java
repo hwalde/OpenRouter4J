@@ -28,7 +28,7 @@ public final class ProviderPreferencesMaxPrice extends JsonValue {
     /**
      * Maximum price in USD per audio unit
      *
-     * @return JSON field {@code audio}, or {@code null} when absent
+     * @return JSON field {@code audio}, {@code null} (a list or map: empty) when absent
      */
     public String audio() {
         return get("audio", Json::string);
@@ -37,7 +37,7 @@ public final class ProviderPreferencesMaxPrice extends JsonValue {
     /**
      * Maximum price in USD per million completion tokens
      *
-     * @return JSON field {@code completion}, or {@code null} when absent
+     * @return JSON field {@code completion}, {@code null} (a list or map: empty) when absent
      */
     public String completion() {
         return get("completion", Json::string);
@@ -46,7 +46,7 @@ public final class ProviderPreferencesMaxPrice extends JsonValue {
     /**
      * Maximum price in USD per image
      *
-     * @return JSON field {@code image}, or {@code null} when absent
+     * @return JSON field {@code image}, {@code null} (a list or map: empty) when absent
      */
     public String image() {
         return get("image", Json::string);
@@ -55,7 +55,7 @@ public final class ProviderPreferencesMaxPrice extends JsonValue {
     /**
      * Maximum price in USD per million prompt tokens
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public String prompt() {
         return get("prompt", Json::string);
@@ -64,7 +64,7 @@ public final class ProviderPreferencesMaxPrice extends JsonValue {
     /**
      * Maximum price in USD per request
      *
-     * @return JSON field {@code request}, or {@code null} when absent
+     * @return JSON field {@code request}, {@code null} (a list or map: empty) when absent
      */
     public String request() {
         return get("request", Json::string);
@@ -120,7 +120,7 @@ public final class ProviderPreferencesMaxPrice extends JsonValue {
 
         public ProviderPreferencesMaxPrice build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

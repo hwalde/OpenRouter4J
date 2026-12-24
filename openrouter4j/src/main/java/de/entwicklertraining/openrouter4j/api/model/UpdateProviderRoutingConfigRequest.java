@@ -28,25 +28,25 @@ public final class UpdateProviderRoutingConfigRequest extends JsonValue {
     /**
      * Ordered default provider list and optional traffic splits. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Omit to keep the current value. Send null to clear.
      *
-     * @return JSON field {@code default}, or {@code null} when absent
+     * @return JSON field {@code default}, {@code null} (a list or map: empty) when absent
      */
     public List<UpdateProviderRoutingConfigRequestDefaultItem> default_() {
-        return get("default", Json.list(UpdateProviderRoutingConfigRequestDefaultItem::of));
+        return getList("default", Json.list(UpdateProviderRoutingConfigRequestDefaultItem::of));
     }
 
     /**
      * Per-model provider lists keyed by model permaslug. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Replaces the entire models map when sent. Omit to keep the current value. Send null to clear all per-model lists.
      *
-     * @return JSON field {@code models}, or {@code null} when absent
+     * @return JSON field {@code models}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, List<UpdateProviderRoutingConfigRequestModelsValueItem>> models() {
-        return get("models", Json.map(Json.list(UpdateProviderRoutingConfigRequestModelsValueItem::of)));
+        return getMap("models", Json.map(Json.list(UpdateProviderRoutingConfigRequestModelsValueItem::of)));
     }
 
     /**
      *
      *
-     * @return JSON field {@code request_overrides}, or {@code null} when absent
+     * @return JSON field {@code request_overrides}, {@code null} (a list or map: empty) when absent
      */
     public UpdateProviderRoutingConfigRequestRequestOverrides requestOverrides() {
         return get("request_overrides", UpdateProviderRoutingConfigRequestRequestOverrides::of);
@@ -55,7 +55,7 @@ public final class UpdateProviderRoutingConfigRequest extends JsonValue {
     /**
      * Optional concurrency timestamp from a prior read. When sent, the update returns 409 Conflict if the stored configuration changed.
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -85,6 +85,24 @@ public final class UpdateProviderRoutingConfigRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code default}. Ordered default provider list and optional traffic splits. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Omit to keep the current value. Send null to clear. */
+        public Builder addDefault_(UpdateProviderRoutingConfigRequestDefaultItem value) {
+            Json.add(json, "default", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code default}. Ordered default provider list and optional traffic splits. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Omit to keep the current value. Send null to clear. */
+        public Builder addDefault_(UpdateProviderRoutingConfigRequestDefaultItemWithProvider value) {
+            Json.add(json, "default", UpdateProviderRoutingConfigRequestDefaultItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code default}. Ordered default provider list and optional traffic splits. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Omit to keep the current value. Send null to clear. */
+        public Builder addDefault_(UpdateProviderRoutingConfigRequestDefaultItemWithSplit value) {
+            Json.add(json, "default", UpdateProviderRoutingConfigRequestDefaultItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code default}. */
         public Builder default_Null() {
             json.put("default", JSONObject.NULL);
@@ -94,6 +112,12 @@ public final class UpdateProviderRoutingConfigRequest extends JsonValue {
         /** Sets {@code models}. Per-model provider lists keyed by model permaslug. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Replaces the entire models map when sent. Omit to keep the current value. Send null to clear all per-model lists. */
         public Builder models(Map<String, List<UpdateProviderRoutingConfigRequestModelsValueItem>> value) {
             Json.put(json, "models", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code models}. Per-model provider lists keyed by model permaslug. Each list holds at most 8 routes (counting every split member), and split shares must total 100. Replaces the entire models map when sent. Omit to keep the current value. Send null to clear all per-model lists. */
+        public Builder addModel(String key, List<UpdateProviderRoutingConfigRequestModelsValueItem> value) {
+            Json.entry(json, "models", key, value);
             return this;
         }
 
@@ -135,7 +159,7 @@ public final class UpdateProviderRoutingConfigRequest extends JsonValue {
 
         public UpdateProviderRoutingConfigRequest build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

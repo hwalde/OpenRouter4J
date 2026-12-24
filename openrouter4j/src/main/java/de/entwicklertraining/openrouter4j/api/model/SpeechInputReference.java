@@ -64,4 +64,9 @@ public final class SpeechInputReference extends JsonValue {
     public SpeechInputReferenceVideo asSpeechInputReferenceVideo() {
         return Json.<SpeechInputReferenceVideo>as(raw(), SpeechInputReferenceVideo::matches, SpeechInputReferenceVideo::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

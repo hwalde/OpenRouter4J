@@ -22,13 +22,13 @@ public final class UnifiedBenchmarksSearchRunConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "max_agent_turns") && Json.has(raw, "reasoning_effort") && Json.has(raw, "temperature") && raw != null;
     }
 
     /**
      * Agent-turn count for the published lane, or null for plugin lanes.
      *
-     * @return JSON field {@code max_agent_turns}, or {@code null} when absent
+     * @return JSON field {@code max_agent_turns}, {@code null} (a list or map: empty) when absent
      */
     public Long maxAgentTurns() {
         return get("max_agent_turns", Json::integer);
@@ -37,7 +37,7 @@ public final class UnifiedBenchmarksSearchRunConfig extends JsonValue {
     /**
      * Reasoning effort configured for the published lane, or null when omitted.
      *
-     * @return JSON field {@code reasoning_effort}, or {@code null} when absent
+     * @return JSON field {@code reasoning_effort}, {@code null} (a list or map: empty) when absent
      */
     public String reasoningEffort() {
         return get("reasoning_effort", Json::string);
@@ -46,7 +46,7 @@ public final class UnifiedBenchmarksSearchRunConfig extends JsonValue {
     /**
      * Sampling temperature configured for the published lane, or null when omitted.
      *
-     * @return JSON field {@code temperature}, or {@code null} when absent
+     * @return JSON field {@code temperature}, {@code null} (a list or map: empty) when absent
      */
     public Double temperature() {
         return get("temperature", Json::number);
@@ -126,7 +126,7 @@ public final class UnifiedBenchmarksSearchRunConfig extends JsonValue {
 
             Json.require(json, "temperature");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

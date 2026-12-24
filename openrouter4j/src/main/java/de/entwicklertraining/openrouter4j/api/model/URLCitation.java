@@ -28,7 +28,7 @@ public final class URLCitation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public String content() {
         return get("content", Json::string);
@@ -37,7 +37,7 @@ public final class URLCitation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code end_index}, or {@code null} when absent
+     * @return JSON field {@code end_index}, {@code null} (a list or map: empty) when absent
      */
     public Long endIndex() {
         return get("end_index", Json::integer);
@@ -46,7 +46,7 @@ public final class URLCitation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code start_index}, or {@code null} when absent
+     * @return JSON field {@code start_index}, {@code null} (a list or map: empty) when absent
      */
     public Long startIndex() {
         return get("start_index", Json::integer);
@@ -55,7 +55,7 @@ public final class URLCitation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code title}, or {@code null} when absent
+     * @return JSON field {@code title}, {@code null} (a list or map: empty) when absent
      */
     public String title() {
         return get("title", Json::string);
@@ -64,7 +64,7 @@ public final class URLCitation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -73,7 +73,7 @@ public final class URLCitation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code uncited}, or {@code null} when absent
+     * @return JSON field {@code uncited}, {@code null} (a list or map: empty) when absent
      */
     public Boolean uncited() {
         return get("uncited", Json::bool);
@@ -82,7 +82,7 @@ public final class URLCitation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -179,7 +179,7 @@ public final class URLCitation extends JsonValue {
 
             Json.require(json, "url");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

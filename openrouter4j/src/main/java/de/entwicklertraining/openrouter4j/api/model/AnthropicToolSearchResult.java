@@ -28,16 +28,16 @@ public final class AnthropicToolSearchResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tool_references}, or {@code null} when absent
+     * @return JSON field {@code tool_references}, {@code null} (a list or map: empty) when absent
      */
     public List<AnthropicToolReference> toolReferences() {
-        return get("tool_references", Json.list(AnthropicToolReference::of));
+        return getList("tool_references", Json.list(AnthropicToolReference::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -68,6 +68,18 @@ public final class AnthropicToolSearchResult extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tool_references}.  */
+        public Builder addToolReference(AnthropicToolReference value) {
+            Json.add(json, "tool_references", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tool_references}.  */
+        public Builder addToolReference(UnaryOperator<AnthropicToolReference.Builder> spec) {
+            Json.add(json, "tool_references", spec.apply(AnthropicToolReference.builder()).build());
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -86,7 +98,7 @@ public final class AnthropicToolSearchResult extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

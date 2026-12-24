@@ -22,13 +22,13 @@ public final class AnthropicOutputTokensDetails extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "thinking_tokens") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code thinking_tokens}, or {@code null} when absent
+     * @return JSON field {@code thinking_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long thinkingTokens() {
         return get("thinking_tokens", Json::integer);
@@ -68,7 +68,7 @@ public final class AnthropicOutputTokensDetails extends JsonValue {
 
             Json.require(json, "thinking_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

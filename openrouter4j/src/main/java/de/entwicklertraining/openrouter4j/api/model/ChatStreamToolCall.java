@@ -22,13 +22,13 @@ public final class ChatStreamToolCall extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "index") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code function}, or {@code null} when absent
+     * @return JSON field {@code function}, {@code null} (a list or map: empty) when absent
      */
     public ChatStreamToolCallFunction function() {
         return get("function", ChatStreamToolCallFunction::of);
@@ -37,7 +37,7 @@ public final class ChatStreamToolCall extends JsonValue {
     /**
      * Tool call identifier
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class ChatStreamToolCall extends JsonValue {
     /**
      * Tool call index in the array
      *
-     * @return JSON field {@code index}, or {@code null} when absent
+     * @return JSON field {@code index}, {@code null} (a list or map: empty) when absent
      */
     public Long index() {
         return get("index", Json::integer);
@@ -55,7 +55,7 @@ public final class ChatStreamToolCall extends JsonValue {
     /**
      * Tool call type
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -119,7 +119,7 @@ public final class ChatStreamToolCall extends JsonValue {
 
             Json.require(json, "index");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

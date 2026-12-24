@@ -25,9 +25,9 @@ public final class ListScimGroupPolicyOptOutsResponse extends OpenRouterResponse
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ScimGroupOptOut> data() {
-        return Json.get(json, "data", Json.list(ScimGroupOptOut::of));
+        return Json.getList(json, "data", Json.list(ScimGroupOptOut::of));
     }
 }

@@ -224,4 +224,14 @@ public final class OutputItemDoneEventItem extends JsonValue {
     public OutputItemVideoReadCall asOutputItemVideoReadCall() {
         return Json.<OutputItemVideoReadCall>as(raw(), OutputItemVideoReadCall::matches, OutputItemVideoReadCall::of);
     }
+
+    /** @return JSON field {@code id}, which every form has, or {@code null} when absent */
+    public String id() {
+        return get("id", Json::string);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

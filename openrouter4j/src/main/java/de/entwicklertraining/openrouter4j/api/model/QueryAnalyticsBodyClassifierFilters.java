@@ -22,13 +22,13 @@ public final class QueryAnalyticsBodyClassifierFilters extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "classifier_id") && Json.has(raw, "filters") && raw != null;
     }
 
     /**
      * UUID of the classifier whose tags to filter by. Must match classifier_dimensions.classifier_id when both are specified.
      *
-     * @return JSON field {@code classifier_id}, or {@code null} when absent
+     * @return JSON field {@code classifier_id}, {@code null} (a list or map: empty) when absent
      */
     public String classifierId() {
         return get("classifier_id", Json::string);
@@ -37,10 +37,10 @@ public final class QueryAnalyticsBodyClassifierFilters extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code filters}, or {@code null} when absent
+     * @return JSON field {@code filters}, {@code null} (a list or map: empty) when absent
      */
     public List<ClassifierFiltersFilter> filters() {
-        return get("filters", Json.list(ClassifierFiltersFilter::of));
+        return getList("filters", Json.list(ClassifierFiltersFilter::of));
     }
 
     public static Builder builder() {
@@ -73,6 +73,24 @@ public final class QueryAnalyticsBodyClassifierFilters extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code filters}.  */
+        public Builder addFilter(ClassifierFiltersFilter value) {
+            Json.add(json, "filters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code filters}.  */
+        public Builder addFilter(ClassifierScalarFilter value) {
+            Json.add(json, "filters", ClassifierFiltersFilter.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code filters}.  */
+        public Builder addFilter(ClassifierSetFilter value) {
+            Json.add(json, "filters", ClassifierFiltersFilter.of(value));
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -85,7 +103,7 @@ public final class QueryAnalyticsBodyClassifierFilters extends JsonValue {
 
             Json.require(json, "filters");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

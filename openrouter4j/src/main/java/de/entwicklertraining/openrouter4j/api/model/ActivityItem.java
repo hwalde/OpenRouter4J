@@ -22,13 +22,13 @@ public final class ActivityItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "byok_usage_inference") && Json.has(raw, "cached_tokens") && Json.has(raw, "completion_tokens") && Json.has(raw, "date") && Json.has(raw, "endpoint_id") && Json.has(raw, "model") && Json.has(raw, "model_permaslug") && Json.has(raw, "prompt_tokens") && Json.has(raw, "provider_name") && Json.has(raw, "reasoning_tokens") && Json.has(raw, "requests") && Json.has(raw, "usage") && raw != null;
     }
 
     /**
      * BYOK inference cost in USD (external credits spent)
      *
-     * @return JSON field {@code byok_usage_inference}, or {@code null} when absent
+     * @return JSON field {@code byok_usage_inference}, {@code null} (a list or map: empty) when absent
      */
     public Double byokUsageInference() {
         return get("byok_usage_inference", Json::number);
@@ -37,7 +37,7 @@ public final class ActivityItem extends JsonValue {
     /**
      * Total prompt tokens read from the provider prompt cache (cache hits). Generally a subset of `prompt_tokens`; for replayed response-cache hits the provider may report the two counters over disjoint token sets, so `cached_tokens` can exceed `prompt_tokens`.
      *
-     * @return JSON field {@code cached_tokens}, or {@code null} when absent
+     * @return JSON field {@code cached_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long cachedTokens() {
         return get("cached_tokens", Json::integer);
@@ -46,7 +46,7 @@ public final class ActivityItem extends JsonValue {
     /**
      * Total completion tokens generated
      *
-     * @return JSON field {@code completion_tokens}, or {@code null} when absent
+     * @return JSON field {@code completion_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long completionTokens() {
         return get("completion_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class ActivityItem extends JsonValue {
     /**
      * Date of the activity (YYYY-MM-DD format)
      *
-     * @return JSON field {@code date}, or {@code null} when absent
+     * @return JSON field {@code date}, {@code null} (a list or map: empty) when absent
      */
     public String date() {
         return get("date", Json::string);
@@ -64,7 +64,7 @@ public final class ActivityItem extends JsonValue {
     /**
      * Unique identifier for the endpoint
      *
-     * @return JSON field {@code endpoint_id}, or {@code null} when absent
+     * @return JSON field {@code endpoint_id}, {@code null} (a list or map: empty) when absent
      */
     public String endpointId() {
         return get("endpoint_id", Json::string);
@@ -73,7 +73,7 @@ public final class ActivityItem extends JsonValue {
     /**
      * Model slug (e.g., "openai/gpt-4.1")
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -82,7 +82,7 @@ public final class ActivityItem extends JsonValue {
     /**
      * Model permaslug (e.g., "openai/gpt-4.1-2025-04-14")
      *
-     * @return JSON field {@code model_permaslug}, or {@code null} when absent
+     * @return JSON field {@code model_permaslug}, {@code null} (a list or map: empty) when absent
      */
     public String modelPermaslug() {
         return get("model_permaslug", Json::string);
@@ -91,7 +91,7 @@ public final class ActivityItem extends JsonValue {
     /**
      * Total prompt tokens used
      *
-     * @return JSON field {@code prompt_tokens}, or {@code null} when absent
+     * @return JSON field {@code prompt_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long promptTokens() {
         return get("prompt_tokens", Json::integer);
@@ -100,7 +100,7 @@ public final class ActivityItem extends JsonValue {
     /**
      * Name of the provider serving this endpoint
      *
-     * @return JSON field {@code provider_name}, or {@code null} when absent
+     * @return JSON field {@code provider_name}, {@code null} (a list or map: empty) when absent
      */
     public String providerName() {
         return get("provider_name", Json::string);
@@ -109,7 +109,7 @@ public final class ActivityItem extends JsonValue {
     /**
      * Total reasoning tokens used
      *
-     * @return JSON field {@code reasoning_tokens}, or {@code null} when absent
+     * @return JSON field {@code reasoning_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long reasoningTokens() {
         return get("reasoning_tokens", Json::integer);
@@ -118,7 +118,7 @@ public final class ActivityItem extends JsonValue {
     /**
      * Number of requests made
      *
-     * @return JSON field {@code requests}, or {@code null} when absent
+     * @return JSON field {@code requests}, {@code null} (a list or map: empty) when absent
      */
     public Long requests() {
         return get("requests", Json::integer);
@@ -127,7 +127,7 @@ public final class ActivityItem extends JsonValue {
     /**
      * Total cost in USD (OpenRouter credits spent)
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public Double usage() {
         return get("usage", Json::number);
@@ -136,7 +136,7 @@ public final class ActivityItem extends JsonValue {
     /**
      * ID of the workspace this activity is attributed to. Only present when `group_by=workspace` is passed; the response is then split per workspace. Activity recorded before workspace resolution existed is attributed to the account default workspace.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -306,7 +306,7 @@ public final class ActivityItem extends JsonValue {
 
             Json.require(json, "usage");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

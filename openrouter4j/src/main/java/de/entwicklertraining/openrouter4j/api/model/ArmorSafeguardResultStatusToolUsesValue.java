@@ -54,4 +54,9 @@ public final class ArmorSafeguardResultStatusToolUsesValue extends JsonValue {
     public ArmorSafeguardResultStatusToolUsesValueUnavailable asArmorSafeguardResultStatusToolUsesValueUnavailable() {
         return Json.<ArmorSafeguardResultStatusToolUsesValueUnavailable>as(raw(), ArmorSafeguardResultStatusToolUsesValueUnavailable::matches, ArmorSafeguardResultStatusToolUsesValueUnavailable::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

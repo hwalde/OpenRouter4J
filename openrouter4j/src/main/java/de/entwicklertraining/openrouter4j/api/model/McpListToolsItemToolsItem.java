@@ -22,13 +22,13 @@ public final class McpListToolsItemToolsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "input_schema") && Json.has(raw, "name") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code annotations}, or {@code null} when absent
+     * @return JSON field {@code annotations}, {@code null} (a list or map: empty) when absent
      */
     public Object annotations() {
         return get("annotations", Json::any);
@@ -37,7 +37,7 @@ public final class McpListToolsItemToolsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -46,16 +46,16 @@ public final class McpListToolsItemToolsItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_schema}, or {@code null} when absent
+     * @return JSON field {@code input_schema}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> inputSchema() {
-        return get("input_schema", Json.map(Json::any));
+        return getMap("input_schema", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -109,6 +109,12 @@ public final class McpListToolsItemToolsItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code input_schema}.  */
+        public Builder addInputSchema(String key, Object value) {
+            Json.entry(json, "input_schema", key, value);
+            return this;
+        }
+
         /** Sets {@code name}.  */
         public Builder name(String value) {
             Json.put(json, "name", value);
@@ -127,7 +133,7 @@ public final class McpListToolsItemToolsItem extends JsonValue {
 
             Json.require(json, "name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

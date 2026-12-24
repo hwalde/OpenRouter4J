@@ -95,14 +95,14 @@ public class OpenRouterResponsesExample {
         System.out.println("options body: " + optionsBody.getBody());
 
         // The stop tri-state in compiled code: stop("###") sets the
-        // single-string form, stop(null) replaces it with an explicit JSON
+        // single-string form, stopNull() replaces it with an explicit JSON
         // null (last form set wins) - leaving the key unset is a different
         // wire state, spelled by never calling a stop method.
         OpenRouterResponsesRequest explicitNullStop = client.responses()
                 .model("openai/gpt-4o")
                 .input("Tell me a joke about programming.")
                 .stop("###")
-                .stop(null)
+                .stopNull()
                 .build();
         System.out.println("explicit-null stop body: " + explicitNullStop.getBody());
 

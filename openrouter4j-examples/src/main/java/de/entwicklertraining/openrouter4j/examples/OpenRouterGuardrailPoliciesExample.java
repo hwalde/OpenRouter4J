@@ -1,12 +1,12 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.guardrailpolicies.OpenRouterGuardrailBudgetPolicyConfig;
-import de.entwicklertraining.openrouter4j.guardrailpolicies.OpenRouterGuardrailPolicyAssignmentState;
-import de.entwicklertraining.openrouter4j.guardrailpolicies.OpenRouterGuardrailPolicyDetail;
-import de.entwicklertraining.openrouter4j.guardrailpolicies.OpenRouterGuardrailPolicyRequest;
-
-import java.util.List;
+import de.entwicklertraining.openrouter4j.api.ListBudgetPoliciesResponse;
+import de.entwicklertraining.openrouter4j.api.model.AccountGuardrailPolicyRequest;
+import de.entwicklertraining.openrouter4j.api.model.BudgetAccountGuardrailPolicyRequest;
+import de.entwicklertraining.openrouter4j.api.model.BudgetGuardrailPolicy;
+import de.entwicklertraining.openrouter4j.api.model.BudgetGuardrailPolicyDetail;
+import de.entwicklertraining.openrouter4j.api.model.GuardrailPolicyAssignmentState;
 
 /**
  * Demonstrates the guardrail policies surface - the typed successors of the
@@ -32,93 +32,79 @@ public class OpenRouterGuardrailPoliciesExample {
 
         // 1. Create a budget policy in a workspace: a 200 USD monthly limit
         //    (BYOK spend excluded), assigned to one API key and one member.
-        var created = client.guardrailPolicies()
+        BudgetGuardrailPolicy created = client.guardrailPolicies()
                 .createBudgetPolicy()
                 .name("Engineering monthly budget")
-                .config(OpenRouterGuardrailBudgetPolicyConfig.builder()
-                        .limitUsd(200.0)
-                        .resetInterval("monthly")
-                        .includeByokInBudgets(false)
-                        .build())
+                .config(c -> c.limitUsd(200).resetInterval("monthly").includeByokInBudgets(false))
                 .workspaceId("<workspace id>")
-                .addApiKeyHash("<key hash>")
-                .addMemberId("<member user id>")
-                .execute();
-        String policyId = created.data() != null ? created.data().id() : null;
+                .apiKeyHashes("<key hash>")
+                .memberIds("<member user id>")
+                .execute()
+                .data();
+        String policyId = created.id();
         System.out.println("created policy " + policyId);
 
         // 2. Read it back - the detail view carries the assignment lists.
-        if (policyId != null) {
-            OpenRouterGuardrailPolicyDetail detail = client.guardrailPolicies()
-                    .getBudgetPolicy(policyId)
-                    .workspaceId("<workspace id>")
-                    .execute().data();
-            if (detail != null) {
-                System.out.printf("policy %s: %d members, %d keys, workspace default: %s%n",
-                        detail.name(), detail.memberIds().size(), detail.apiKeyHashes().size(),
-                        detail.isWorkspaceDefault());
-            }
-        }
+        BudgetGuardrailPolicyDetail detail = client.guardrailPolicies()
+                .getBudgetPolicy(policyId)
+                .workspaceId("<workspace id>")
+                .execute()
+                .data();
+        System.out.printf("policy %s: %d members, %d keys, workspace default: %s%n",
+                detail.name(), detail.memberIds().size(), detail.apiKeyHashes().size(),
+                detail.isWorkspaceDefault());
 
         // 3. List the budget policies of the workspace (offset/limit omitted
         //    return the full list; total_count counts before pagination).
-        var list = client.guardrailPolicies()
+        ListBudgetPoliciesResponse list = client.guardrailPolicies()
                 .listBudgetPolicies()
                 .workspaceId("<workspace id>")
                 .execute();
-        System.out.println("budget policies: " + list.items().size() + " of " + list.totalCount());
+        System.out.println("budget policies: " + list.data().size() + " of " + list.totalCount());
 
         // 4. A workspace-wide (account-level) budget policy that covers every
-        //    workspace except the opted-out one.
-        var accountPolicy = OpenRouterGuardrailPolicyRequest
-                .budget("Account monthly budget", OpenRouterGuardrailBudgetPolicyConfig.builder()
-                        .limitUsd(2000.0)
-                        .resetInterval("monthly")
-                        .includeByokInBudgets(true)
-                        .build())
-                .isDefault(true)
-                .optedOutWorkspaceIds(List.of("<workspace id>"))
-                .build();
-        client.guardrailPolicies().createAccountPolicy().policy(accountPolicy).execute();
+        //    workspace except the opted-out one. The policy type decides the
+        //    shape, so the whole body is one typed value.
+        client.guardrailPolicies()
+                .createAccountPolicy()
+                .body(AccountGuardrailPolicyRequest.of(BudgetAccountGuardrailPolicyRequest.builder()
+                        .name("Account monthly budget")
+                        .config(c -> c.limitUsd(2000).resetInterval("monthly").includeByokInBudgets(true))
+                        .isDefault(true)
+                        .optedOutWorkspaceIds("<workspace id>")
+                        .build()))
+                .execute();
 
         // 5. Change the policy assignment of one API key - with the optimistic
         //    concurrency guard: read the current state first and pass it as
         //    expected_assignment (the PUT fails with 409 when the stored state
         //    changed since the read - re-read and retry then).
-        var state = client.guardrailPolicies()
+        GuardrailPolicyAssignmentState expected = client.guardrailPolicies()
                 .apiKeyPolicyAssignment("<key hash>")
                 .workspaceId("<workspace id>")
                 .policyType("budget")
-                .execute().data();
-        OpenRouterGuardrailPolicyAssignmentState expected =
-                state != null ? state : OpenRouterGuardrailPolicyAssignmentState.of(List.of(), List.of(), false);
-        if (policyId != null) {
-            client.guardrailPolicies()
-                    .changeApiKeyPolicyAssignment("<key hash>")
-                    .workspaceId("<workspace id>")
-                    .policyType("budget")
-                    .policyId(policyId)
-                    .assigned(true)
-                    .expectedAssignment(expected)
-                    .execute();
-        }
+                .execute()
+                .data();
+        client.guardrailPolicies()
+                .changeApiKeyPolicyAssignment("<key hash>")
+                .workspaceId("<workspace id>")
+                .policyType("budget")
+                .policyId(policyId)
+                .assigned(true)
+                .expectedAssignment(expected)
+                .execute();
 
         // 6. Update (the PUT is a full replace: name, config and workspace_id
         //    are all required; api_key_hashes and member_ids are complete new
         //    lists and must be sent together) and delete the policy again
         //    (permanent).
-        if (policyId != null) {
-            client.guardrailPolicies().updateBudgetPolicy(policyId)
-                    .name("Engineering monthly budget (renamed)")
-                    .config(OpenRouterGuardrailBudgetPolicyConfig.builder()
-                            .limitUsd(250.0)
-                            .resetInterval("monthly")
-                            .includeByokInBudgets(false)
-                            .build())
-                    .workspaceId("<workspace id>")
-                    .execute();
-            // client.guardrailPolicies().deleteBudgetPolicy(policyId)
-            //         .workspaceId("<workspace id>").execute();  // permanent
-        }
+        client.guardrailPolicies()
+                .updateBudgetPolicy(policyId)
+                .name("Engineering monthly budget (renamed)")
+                .config(c -> c.limitUsd(250).resetInterval("monthly").includeByokInBudgets(false))
+                .workspaceId("<workspace id>")
+                .execute();
+        // client.guardrailPolicies().deleteBudgetPolicy(policyId)
+        //         .workspaceId("<workspace id>").execute();  // permanent
     }
 }

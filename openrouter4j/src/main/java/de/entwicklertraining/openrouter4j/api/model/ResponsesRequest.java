@@ -28,7 +28,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code access_programs}, or {@code null} when absent
+     * @return JSON field {@code access_programs}, {@code null} (a list or map: empty) when absent
      */
     public ResponsesRequestAccessPrograms accessPrograms() {
         return get("access_programs", ResponsesRequestAccessPrograms::of);
@@ -37,7 +37,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code background}, or {@code null} when absent
+     * @return JSON field {@code background}, {@code null} (a list or map: empty) when absent
      */
     public Boolean background() {
         return get("background", Json::bool);
@@ -46,7 +46,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheControlDirective cacheControl() {
         return get("cache_control", AnthropicCacheControlDirective::of);
@@ -55,16 +55,16 @@ public final class ResponsesRequest extends JsonValue {
     /**
      * Server-side context management (compaction). Supported for OpenAI models served by OpenAI or Azure, which return `compaction` output items. Providers translated to another API format drop it. Replay returned `compaction` items in `input` on later turns.
      *
-     * @return JSON field {@code context_management}, or {@code null} when absent
+     * @return JSON field {@code context_management}, {@code null} (a list or map: empty) when absent
      */
     public List<ResponsesContextManagement> contextManagement() {
-        return get("context_management", Json.list(ResponsesContextManagement::of));
+        return getList("context_management", Json.list(ResponsesContextManagement::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code debug}, or {@code null} when absent
+     * @return JSON field {@code debug}, {@code null} (a list or map: empty) when absent
      */
     public ChatDebugOptions debug() {
         return get("debug", ChatDebugOptions::of);
@@ -73,7 +73,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code deferred_tools}, or {@code null} when absent
+     * @return JSON field {@code deferred_tools}, {@code null} (a list or map: empty) when absent
      */
     public DeferredToolsControl deferredTools() {
         return get("deferred_tools", DeferredToolsControl::of);
@@ -82,7 +82,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code frequency_penalty}, or {@code null} when absent
+     * @return JSON field {@code frequency_penalty}, {@code null} (a list or map: empty) when absent
      */
     public Double frequencyPenalty() {
         return get("frequency_penalty", Json::number);
@@ -91,25 +91,25 @@ public final class ResponsesRequest extends JsonValue {
     /**
      * Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details.
      *
-     * @return JSON field {@code image_config}, or {@code null} when absent
+     * @return JSON field {@code image_config}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, ImageConfigValue> imageConfig() {
-        return get("image_config", Json.map(ImageConfigValue::of));
+        return getMap("image_config", Json.map(ImageConfigValue::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code include}, or {@code null} when absent
+     * @return JSON field {@code include}, {@code null} (a list or map: empty) when absent
      */
     public List<ResponseIncludesEnum> include() {
-        return get("include", Json.list(ResponseIncludesEnum::of));
+        return getList("include", Json.list(ResponseIncludesEnum::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code input}, or {@code null} when absent
+     * @return JSON field {@code input}, {@code null} (a list or map: empty) when absent
      */
     public Inputs input() {
         return get("input", Inputs::of);
@@ -118,7 +118,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public String instructions() {
         return get("instructions", Json::string);
@@ -127,7 +127,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_output_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_output_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxOutputTokens() {
         return get("max_output_tokens", Json::integer);
@@ -136,7 +136,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      * Maximum number of server-tool (e.g. `openrouter:web_search`) agent steps the model may take during a request. Defaults to 30, which is also the maximum. Ignored when `stop_server_tools_when` is set.
      *
-     * @return JSON field {@code max_tool_calls}, or {@code null} when absent
+     * @return JSON field {@code max_tool_calls}, {@code null} (a list or map: empty) when absent
      */
     public Long maxToolCalls() {
         return get("max_tool_calls", Json::integer);
@@ -145,25 +145,25 @@ public final class ResponsesRequest extends JsonValue {
     /**
      * Metadata key-value pairs for the request. Keys must be ≤64 characters and cannot contain brackets. Values must be ≤512 characters. Maximum 16 pairs allowed.
      *
-     * @return JSON field {@code metadata}, or {@code null} when absent
+     * @return JSON field {@code metadata}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> metadata() {
-        return get("metadata", Json.map(Json::string));
+        return getMap("metadata", Json.map(Json::string));
     }
 
     /**
      * Output modalities for the response. Supported values are "text" and "image".
      *
-     * @return JSON field {@code modalities}, or {@code null} when absent
+     * @return JSON field {@code modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<OutputModalityEnum> modalities() {
-        return get("modalities", Json.list(OutputModalityEnum::of));
+        return getList("modalities", Json.list(OutputModalityEnum::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -172,16 +172,16 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code models}, or {@code null} when absent
+     * @return JSON field {@code models}, {@code null} (a list or map: empty) when absent
      */
     public List<String> models() {
-        return get("models", Json.list(Json::string));
+        return getList("models", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code parallel_tool_calls}, or {@code null} when absent
+     * @return JSON field {@code parallel_tool_calls}, {@code null} (a list or map: empty) when absent
      */
     public Boolean parallelToolCalls() {
         return get("parallel_tool_calls", Json::bool);
@@ -190,16 +190,16 @@ public final class ResponsesRequest extends JsonValue {
     /**
      * Plugins you want to enable for this request, including their settings.
      *
-     * @return JSON field {@code plugins}, or {@code null} when absent
+     * @return JSON field {@code plugins}, {@code null} (a list or map: empty) when absent
      */
     public List<ResponsesRequestPluginsItem> plugins() {
-        return get("plugins", Json.list(ResponsesRequestPluginsItem::of));
+        return getList("plugins", Json.list(ResponsesRequestPluginsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code presence_penalty}, or {@code null} when absent
+     * @return JSON field {@code presence_penalty}, {@code null} (a list or map: empty) when absent
      */
     public Double presencePenalty() {
         return get("presence_penalty", Json::number);
@@ -208,7 +208,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      * Not supported on this proxy. Each response request is independent: no responses are stored, so a previous response cannot be referenced. Requests with a non-null value are rejected with a 400 error. Send the full conversation history in `input` instead.
      *
-     * @return JSON field {@code previous_response_id}, or {@code null} when absent
+     * @return JSON field {@code previous_response_id}, {@code null} (a list or map: empty) when absent
      */
     public Object previousResponseId() {
         return get("previous_response_id", Json::any);
@@ -217,7 +217,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public StoredPromptTemplate prompt() {
         return get("prompt", StoredPromptTemplate::of);
@@ -226,7 +226,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_cache_key}, or {@code null} when absent
+     * @return JSON field {@code prompt_cache_key}, {@code null} (a list or map: empty) when absent
      */
     public String promptCacheKey() {
         return get("prompt_cache_key", Json::string);
@@ -235,7 +235,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_cache_options}, or {@code null} when absent
+     * @return JSON field {@code prompt_cache_options}, {@code null} (a list or map: empty) when absent
      */
     public PromptCacheOptions promptCacheOptions() {
         return get("prompt_cache_options", PromptCacheOptions::of);
@@ -244,7 +244,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public ProviderPreferences provider() {
         return get("provider", ProviderPreferences::of);
@@ -253,7 +253,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reasoning}, or {@code null} when absent
+     * @return JSON field {@code reasoning}, {@code null} (a list or map: empty) when absent
      */
     public ReasoningConfig reasoning() {
         return get("reasoning", ReasoningConfig::of);
@@ -262,8 +262,9 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code route}, or {@code null} when absent
+     * @return JSON field {@code route}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public DeprecatedRoute route() {
         return get("route", DeprecatedRoute::of);
     }
@@ -271,7 +272,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      * Recommended per-end-user identifier for abuse isolation. Use a stable ID, hash, or pseudonym. When a provider requires a user identity, OpenRouter folds it into the hashed identity sent upstream and never forwards it raw. If omitted, requests use an account-level identity, so provider policy blocks can affect the whole account.
      *
-     * @return JSON field {@code safety_identifier}, or {@code null} when absent
+     * @return JSON field {@code safety_identifier}, {@code null} (a list or map: empty) when absent
      */
     public String safetyIdentifier() {
         return get("safety_identifier", Json::string);
@@ -280,7 +281,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      * The service tier to use for processing this request. `fast` is accepted as an alias for `priority`. `ultrafast` prefers ultrafast endpoints and falls back to `priority`, then default endpoints.
      *
-     * @return JSON field {@code service_tier}, or {@code null} when absent
+     * @return JSON field {@code service_tier}, {@code null} (a list or map: empty) when absent
      */
     public String serviceTier() {
         return get("service_tier", Json::string);
@@ -289,7 +290,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      * A unique identifier for grouping related requests (e.g., a conversation or agent workflow). When provided, OpenRouter uses it as the sticky routing key, routing all requests in the session to the same provider to maximize prompt cache hits. Also used for observability grouping. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
      *
-     * @return JSON field {@code session_id}, or {@code null} when absent
+     * @return JSON field {@code session_id}, {@code null} (a list or map: empty) when absent
      */
     public String sessionId() {
         return get("session_id", Json::string);
@@ -298,7 +299,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stop}, or {@code null} when absent
+     * @return JSON field {@code stop}, {@code null} (a list or map: empty) when absent
      */
     public ResponsesRequestStop stop() {
         return get("stop", ResponsesRequestStop::of);
@@ -307,16 +308,16 @@ public final class ResponsesRequest extends JsonValue {
     /**
      * Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call.
      *
-     * @return JSON field {@code stop_server_tools_when}, or {@code null} when absent
+     * @return JSON field {@code stop_server_tools_when}, {@code null} (a list or map: empty) when absent
      */
     public List<StopServerToolsWhenCondition> stopServerToolsWhen() {
-        return get("stop_server_tools_when", Json.list(StopServerToolsWhenCondition::of));
+        return getList("stop_server_tools_when", Json.list(StopServerToolsWhenCondition::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code store}, or {@code null} when absent
+     * @return JSON field {@code store}, {@code null} (a list or map: empty) when absent
      */
     public Boolean store() {
         return get("store", Json::bool);
@@ -325,7 +326,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stream}, or {@code null} when absent
+     * @return JSON field {@code stream}, {@code null} (a list or map: empty) when absent
      */
     public Boolean stream() {
         return get("stream", Json::bool);
@@ -334,7 +335,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code temperature}, or {@code null} when absent
+     * @return JSON field {@code temperature}, {@code null} (a list or map: empty) when absent
      */
     public Double temperature() {
         return get("temperature", Json::number);
@@ -343,7 +344,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public TextExtendedConfig text() {
         return get("text", TextExtendedConfig::of);
@@ -352,7 +353,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tool_choice}, or {@code null} when absent
+     * @return JSON field {@code tool_choice}, {@code null} (a list or map: empty) when absent
      */
     public OpenAIResponsesToolChoice toolChoice() {
         return get("tool_choice", OpenAIResponsesToolChoice::of);
@@ -361,16 +362,16 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tools}, or {@code null} when absent
+     * @return JSON field {@code tools}, {@code null} (a list or map: empty) when absent
      */
     public List<ResponsesRequestToolsItem> tools() {
-        return get("tools", Json.list(ResponsesRequestToolsItem::of));
+        return getList("tools", Json.list(ResponsesRequestToolsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code top_k}, or {@code null} when absent
+     * @return JSON field {@code top_k}, {@code null} (a list or map: empty) when absent
      */
     public Long topK() {
         return get("top_k", Json::integer);
@@ -379,7 +380,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code top_logprobs}, or {@code null} when absent
+     * @return JSON field {@code top_logprobs}, {@code null} (a list or map: empty) when absent
      */
     public Long topLogprobs() {
         return get("top_logprobs", Json::integer);
@@ -388,7 +389,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code top_p}, or {@code null} when absent
+     * @return JSON field {@code top_p}, {@code null} (a list or map: empty) when absent
      */
     public Double topP() {
         return get("top_p", Json::number);
@@ -397,7 +398,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code trace}, or {@code null} when absent
+     * @return JSON field {@code trace}, {@code null} (a list or map: empty) when absent
      */
     public TraceConfig trace() {
         return get("trace", TraceConfig::of);
@@ -406,7 +407,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code truncation}, or {@code null} when absent
+     * @return JSON field {@code truncation}, {@code null} (a list or map: empty) when absent
      */
     public OpenAIResponsesTruncation truncation() {
         return get("truncation", OpenAIResponsesTruncation::of);
@@ -415,7 +416,7 @@ public final class ResponsesRequest extends JsonValue {
     /**
      * A unique identifier representing your end-user, which helps distinguish between different users of your app. This allows your app to identify specific users in case of abuse reports, preventing your entire app from being affected by the actions of individual users. Maximum of 256 characters.
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -487,6 +488,18 @@ public final class ResponsesRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code context_management}. Server-side context management (compaction). Supported for OpenAI models served by OpenAI or Azure, which return `compaction` output items. Providers translated to another API format drop it. Replay returned `compaction` items in `input` on later turns. */
+        public Builder addContextManagement(ResponsesContextManagement value) {
+            Json.add(json, "context_management", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code context_management}. Server-side context management (compaction). Supported for OpenAI models served by OpenAI or Azure, which return `compaction` output items. Providers translated to another API format drop it. Replay returned `compaction` items in `input` on later turns. */
+        public Builder addContextManagement(UnaryOperator<ResponsesContextManagement.Builder> spec) {
+            Json.add(json, "context_management", spec.apply(ResponsesContextManagement.builder()).build());
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code context_management}. */
         public Builder contextManagementNull() {
             json.put("context_management", JSONObject.NULL);
@@ -541,6 +554,30 @@ public final class ResponsesRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, ImageConfigValue value) {
+            Json.entry(json, "image_config", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, String value) {
+            Json.entry(json, "image_config", key, ImageConfigValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, Double value) {
+            Json.entry(json, "image_config", key, ImageConfigValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code image_config}. Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details. */
+        public Builder addImageConfig(String key, Boolean value) {
+            Json.entry(json, "image_config", key, ImageConfigValue.of(value));
+            return this;
+        }
+
         /** Sets {@code include}.  */
         public Builder include(List<ResponseIncludesEnum> value) {
             Json.put(json, "include", value);
@@ -556,6 +593,18 @@ public final class ResponsesRequest extends JsonValue {
         /** Sets {@code include}.  */
         public Builder include(String... values) {
             Json.put(json, "include", java.util.Arrays.stream(values).map(ResponseIncludesEnum::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code include}.  */
+        public Builder addInclude(ResponseIncludesEnum value) {
+            Json.add(json, "include", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code include}.  */
+        public Builder addInclude(String value) {
+            Json.add(json, "include", ResponseIncludesEnum.of(value));
             return this;
         }
 
@@ -578,14 +627,14 @@ public final class ResponsesRequest extends JsonValue {
         }
 
         /** Sets {@code input}.  */
-        public Builder input(List<InputsListItem> value) {
-            Json.put(json, "input", Inputs.ofListInputsListItem(value));
+        public Builder input(List<InputsObjectListItem> value) {
+            Json.put(json, "input", Inputs.ofListInputsObjectListItem(value));
             return this;
         }
 
         /** Sets {@code input}.  */
-        public Builder input(InputsListItem... values) {
-            Json.put(json, "input", Inputs.ofListInputsListItem(java.util.Arrays.asList(values)));
+        public Builder input(InputsObjectListItem... values) {
+            Json.put(json, "input", Inputs.ofListInputsObjectListItem(java.util.Arrays.asList(values)));
             return this;
         }
 
@@ -643,6 +692,12 @@ public final class ResponsesRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code metadata}. Metadata key-value pairs for the request. Keys must be ≤64 characters and cannot contain brackets. Values must be ≤512 characters. Maximum 16 pairs allowed. */
+        public Builder addMetadata(String key, String value) {
+            Json.entry(json, "metadata", key, value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code metadata}. */
         public Builder metadataNull() {
             json.put("metadata", JSONObject.NULL);
@@ -667,6 +722,18 @@ public final class ResponsesRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code modalities}. Output modalities for the response. Supported values are "text" and "image". */
+        public Builder addModality(OutputModalityEnum value) {
+            Json.add(json, "modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code modalities}. Output modalities for the response. Supported values are "text" and "image". */
+        public Builder addModality(String value) {
+            Json.add(json, "modalities", OutputModalityEnum.of(value));
+            return this;
+        }
+
         /** Sets {@code model}.  */
         public Builder model(String value) {
             Json.put(json, "model", value);
@@ -682,6 +749,12 @@ public final class ResponsesRequest extends JsonValue {
         /** Sets {@code models}.  */
         public Builder models(String... values) {
             Json.put(json, "models", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code models}.  */
+        public Builder addModel(String value) {
+            Json.add(json, "models", value);
             return this;
         }
 
@@ -712,6 +785,96 @@ public final class ResponsesRequest extends JsonValue {
         /** Sets {@code plugins}. Plugins you want to enable for this request, including their settings. */
         public Builder plugins(ResponsesRequestPluginsItem... values) {
             Json.put(json, "plugins", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ResponsesRequestPluginsItem value) {
+            Json.add(json, "plugins", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(AutoRouterPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(AutoBetaRouterPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ModerationPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(WebSearchPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(WebFetchPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(FileParserPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ResponseHealingPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ContextCompressionPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ParetoRouterPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(FusionPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(SwitchyardRouterPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(JevRouterPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(AlignmentPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code plugins}. Plugins you want to enable for this request, including their settings. */
+        public Builder addPlugin(ArmorPlugin value) {
+            Json.add(json, "plugins", ResponsesRequestPluginsItem.of(value));
             return this;
         }
 
@@ -830,12 +993,14 @@ public final class ResponsesRequest extends JsonValue {
         }
 
         /** Sets {@code route}.  */
+        @Deprecated
         public Builder route(DeprecatedRoute value) {
             Json.put(json, "route", value);
             return this;
         }
 
         /** Sets {@code route}.  */
+        @Deprecated
         public Builder route(String value) {
             Json.put(json, "route", DeprecatedRoute.of(value));
             return this;
@@ -916,6 +1081,42 @@ public final class ResponsesRequest extends JsonValue {
         /** Sets {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
         public Builder stopServerToolsWhen(StopServerToolsWhenCondition... values) {
             Json.put(json, "stop_server_tools_when", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenCondition value) {
+            Json.add(json, "stop_server_tools_when", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenStepCountIs value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenHasToolCall value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenMaxTokensUsed value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenMaxCost value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code stop_server_tools_when}. Stop conditions for the server-tool agent loop. Any condition firing halts the loop (OR logic). When set, this overrides `max_tool_calls`. When a condition fires while the model is still emitting tool calls, the pending tool calls are executed and one final turn is made with tool calls disabled so the response ends with a natural-language answer instead of an unfinished tool call. */
+        public Builder addStopServerToolsWhen(StopServerToolsWhenFinishReasonIs value) {
+            Json.add(json, "stop_server_tools_when", StopServerToolsWhenCondition.of(value));
             return this;
         }
 
@@ -1039,6 +1240,198 @@ public final class ResponsesRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ResponsesRequestToolsItem value) {
+            Json.add(json, "tools", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ResponsesRequestToolsItemObject value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(PreviewWebSearchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(Preview20250311WebSearchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(LegacyWebSearchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(WebSearchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(FileSearchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ComputerUseServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(CodeInterpreterServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(McpServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ImageGenerationServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(CodexLocalShellTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ShellServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ApplyPatchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(CustomTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(NamespaceTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(AdvisorServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(SubagentServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(DatetimeServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(FilesServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(FusionServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ImageGenerationServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(SearchModelsServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(WebFetchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(WebSearchServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ApplyPatchServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(BashServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ShellServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ToolSearchServerTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(McpServerToolOpenRouter value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ClockTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(VideoReadTool value) {
+            Json.add(json, "tools", ResponsesRequestToolsItem.of(value));
+            return this;
+        }
+
         /** Sets {@code top_k}.  */
         public Builder topK(Long value) {
             Json.put(json, "top_k", value);
@@ -1131,7 +1524,7 @@ public final class ResponsesRequest extends JsonValue {
 
         public ResponsesRequest build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

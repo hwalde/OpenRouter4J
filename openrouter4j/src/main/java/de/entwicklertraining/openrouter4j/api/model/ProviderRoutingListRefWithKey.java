@@ -28,7 +28,7 @@ public final class ProviderRoutingListRefWithKey extends JsonValue {
     /**
      * Model permaslug key in the models map
      *
-     * @return JSON field {@code key}, or {@code null} when absent
+     * @return JSON field {@code key}, {@code null} (a list or map: empty) when absent
      */
     public String key() {
         return get("key", Json::string);
@@ -37,7 +37,7 @@ public final class ProviderRoutingListRefWithKey extends JsonValue {
     /**
      * Per-model provider list
      *
-     * @return JSON field {@code level}, or {@code null} when absent
+     * @return JSON field {@code level}, {@code null} (a list or map: empty) when absent
      */
     public String level() {
         return get("level", Json::string);
@@ -80,7 +80,7 @@ public final class ProviderRoutingListRefWithKey extends JsonValue {
 
             Json.require(json, "level");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

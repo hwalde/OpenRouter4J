@@ -28,7 +28,7 @@ public final class OutputArmorBlockedItem extends JsonValue {
     /**
      * The arguments exactly as the model wrote them.
      *
-     * @return JSON field {@code arguments}, or {@code null} when absent
+     * @return JSON field {@code arguments}, {@code null} (a list or map: empty) when absent
      */
     public String arguments() {
         return get("arguments", Json::string);
@@ -37,7 +37,7 @@ public final class OutputArmorBlockedItem extends JsonValue {
     /**
      * The call id the model chose. Use it to find this call in `safeguard_results`.
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -46,7 +46,7 @@ public final class OutputArmorBlockedItem extends JsonValue {
     /**
      * The rule that blocked the call, in the same `[Rule Name]` form as `safeguard_results`.
      *
-     * @return JSON field {@code explanation}, or {@code null} when absent
+     * @return JSON field {@code explanation}, {@code null} (a list or map: empty) when absent
      */
     public String explanation() {
         return get("explanation", Json::string);
@@ -55,7 +55,7 @@ public final class OutputArmorBlockedItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class OutputArmorBlockedItem extends JsonValue {
     /**
      * The name of the tool the model called.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -73,7 +73,7 @@ public final class OutputArmorBlockedItem extends JsonValue {
     /**
      * The namespace the tool belongs to, for namespaced tools such as MCP. Absent for a plain function tool.
      *
-     * @return JSON field {@code namespace}, or {@code null} when absent
+     * @return JSON field {@code namespace}, {@code null} (a list or map: empty) when absent
      */
     public String namespace() {
         return get("namespace", Json::string);
@@ -82,7 +82,7 @@ public final class OutputArmorBlockedItem extends JsonValue {
     /**
      * The error text the model received as the result of this call. Sending this item back replays that text to the model.
      *
-     * @return JSON field {@code reason}, or {@code null} when absent
+     * @return JSON field {@code reason}, {@code null} (a list or map: empty) when absent
      */
     public String reason() {
         return get("reason", Json::string);
@@ -91,7 +91,7 @@ public final class OutputArmorBlockedItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -100,7 +100,7 @@ public final class OutputArmorBlockedItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -198,7 +198,7 @@ public final class OutputArmorBlockedItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

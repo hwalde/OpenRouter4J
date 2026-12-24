@@ -22,16 +22,16 @@ public final class BulkAssignMembersRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "member_user_ids") && raw != null;
     }
 
     /**
      * Array of member user IDs to assign to the guardrail
      *
-     * @return JSON field {@code member_user_ids}, or {@code null} when absent
+     * @return JSON field {@code member_user_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> memberUserIds() {
-        return get("member_user_ids", Json.list(Json::string));
+        return getList("member_user_ids", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -58,6 +58,12 @@ public final class BulkAssignMembersRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code member_user_ids}. Array of member user IDs to assign to the guardrail */
+        public Builder addMemberUserId(String value) {
+            Json.add(json, "member_user_ids", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +74,7 @@ public final class BulkAssignMembersRequest extends JsonValue {
 
             Json.require(json, "member_user_ids");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

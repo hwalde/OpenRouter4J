@@ -22,22 +22,22 @@ public final class ListProvidersResultDataItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "name") && Json.has(raw, "privacy_policy_url") && Json.has(raw, "slug") && raw != null;
     }
 
     /**
      * ISO 3166-1 Alpha-2 country codes of the provider datacenter locations
      *
-     * @return JSON field {@code datacenters}, or {@code null} when absent
+     * @return JSON field {@code datacenters}, {@code null} (a list or map: empty) when absent
      */
     public List<String> datacenters() {
-        return get("datacenters", Json.list(Json::string));
+        return getList("datacenters", Json.list(Json::string));
     }
 
     /**
      * ISO 3166-1 Alpha-2 country code of the provider headquarters
      *
-     * @return JSON field {@code headquarters}, or {@code null} when absent
+     * @return JSON field {@code headquarters}, {@code null} (a list or map: empty) when absent
      */
     public String headquarters() {
         return get("headquarters", Json::string);
@@ -46,7 +46,7 @@ public final class ListProvidersResultDataItem extends JsonValue {
     /**
      * Display name of the provider
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -55,7 +55,7 @@ public final class ListProvidersResultDataItem extends JsonValue {
     /**
      * URL to the provider's privacy policy
      *
-     * @return JSON field {@code privacy_policy_url}, or {@code null} when absent
+     * @return JSON field {@code privacy_policy_url}, {@code null} (a list or map: empty) when absent
      */
     public String privacyPolicyUrl() {
         return get("privacy_policy_url", Json::string);
@@ -64,7 +64,7 @@ public final class ListProvidersResultDataItem extends JsonValue {
     /**
      * URL-friendly identifier for the provider
      *
-     * @return JSON field {@code slug}, or {@code null} when absent
+     * @return JSON field {@code slug}, {@code null} (a list or map: empty) when absent
      */
     public String slug() {
         return get("slug", Json::string);
@@ -73,7 +73,7 @@ public final class ListProvidersResultDataItem extends JsonValue {
     /**
      * URL to the provider's status page
      *
-     * @return JSON field {@code status_page_url}, or {@code null} when absent
+     * @return JSON field {@code status_page_url}, {@code null} (a list or map: empty) when absent
      */
     public String statusPageUrl() {
         return get("status_page_url", Json::string);
@@ -82,7 +82,7 @@ public final class ListProvidersResultDataItem extends JsonValue {
     /**
      * URL to the provider's terms of service
      *
-     * @return JSON field {@code terms_of_service_url}, or {@code null} when absent
+     * @return JSON field {@code terms_of_service_url}, {@code null} (a list or map: empty) when absent
      */
     public String termsOfServiceUrl() {
         return get("terms_of_service_url", Json::string);
@@ -109,6 +109,12 @@ public final class ListProvidersResultDataItem extends JsonValue {
         /** Sets {@code datacenters}. ISO 3166-1 Alpha-2 country codes of the provider datacenter locations */
         public Builder datacenters(String... values) {
             Json.put(json, "datacenters", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code datacenters}. ISO 3166-1 Alpha-2 country codes of the provider datacenter locations */
+        public Builder addDatacenter(String value) {
+            Json.add(json, "datacenters", value);
             return this;
         }
 
@@ -192,7 +198,7 @@ public final class ListProvidersResultDataItem extends JsonValue {
 
             Json.require(json, "slug");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

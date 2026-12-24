@@ -28,7 +28,7 @@ public final class FusionServerToolConfigReasoning extends JsonValue {
     /**
      * Reasoning effort level for panelist and analyst inner calls.
      *
-     * @return JSON field {@code effort}, or {@code null} when absent
+     * @return JSON field {@code effort}, {@code null} (a list or map: empty) when absent
      */
     public String effort() {
         return get("effort", Json::string);
@@ -37,7 +37,7 @@ public final class FusionServerToolConfigReasoning extends JsonValue {
     /**
      * Maximum number of reasoning tokens each panelist and analyst model may use. Helps bound cost when models allocate too much budget to chain-of-thought.
      *
-     * @return JSON field {@code max_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxTokens() {
         return get("max_tokens", Json::integer);
@@ -81,7 +81,7 @@ public final class FusionServerToolConfigReasoning extends JsonValue {
 
         public FusionServerToolConfigReasoning build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

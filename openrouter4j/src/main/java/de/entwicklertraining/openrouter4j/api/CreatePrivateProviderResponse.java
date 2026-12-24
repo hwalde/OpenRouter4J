@@ -25,7 +25,7 @@ public final class CreatePrivateProviderResponse extends OpenRouterResponse<Crea
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public PrivateProvider data() {
         return Json.get(json, "data", PrivateProvider::of);

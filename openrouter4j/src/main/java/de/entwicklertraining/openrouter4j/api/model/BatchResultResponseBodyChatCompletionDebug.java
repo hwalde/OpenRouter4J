@@ -28,16 +28,16 @@ public final class BatchResultResponseBodyChatCompletionDebug extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code echo_upstream_body}, or {@code null} when absent
+     * @return JSON field {@code echo_upstream_body}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> echoUpstreamBody() {
-        return get("echo_upstream_body", Json.map(Json::any));
+        return getMap("echo_upstream_body", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code timings}, or {@code null} when absent
+     * @return JSON field {@code timings}, {@code null} (a list or map: empty) when absent
      */
     public BatchResultResponseBodyChatCompletionDebugTimings timings() {
         return get("timings", BatchResultResponseBodyChatCompletionDebugTimings::of);
@@ -67,6 +67,12 @@ public final class BatchResultResponseBodyChatCompletionDebug extends JsonValue 
             return this;
         }
 
+        /** Adds one entry to {@code echo_upstream_body}.  */
+        public Builder addEchoUpstreamBody(String key, Object value) {
+            Json.entry(json, "echo_upstream_body", key, value);
+            return this;
+        }
+
         /** Sets {@code timings}.  */
         public Builder timings(BatchResultResponseBodyChatCompletionDebugTimings value) {
             Json.put(json, "timings", value);
@@ -87,7 +93,7 @@ public final class BatchResultResponseBodyChatCompletionDebug extends JsonValue 
 
         public BatchResultResponseBodyChatCompletionDebug build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class ReasoningDetailEncrypted extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public String data() {
         return get("data", Json::string);
@@ -37,8 +37,9 @@ public final class ReasoningDetailEncrypted extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public String format() {
         return get("format", Json::string);
     }
@@ -46,7 +47,7 @@ public final class ReasoningDetailEncrypted extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +56,7 @@ public final class ReasoningDetailEncrypted extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code index}, or {@code null} when absent
+     * @return JSON field {@code index}, {@code null} (a list or map: empty) when absent
      */
     public Long index() {
         return get("index", Json::integer);
@@ -64,7 +65,7 @@ public final class ReasoningDetailEncrypted extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -90,6 +91,7 @@ public final class ReasoningDetailEncrypted extends JsonValue {
         }
 
         /** Sets {@code format}.  */
+        @Deprecated
         public Builder format(String value) {
             Json.put(json, "format", value);
             return this;
@@ -143,7 +145,7 @@ public final class ReasoningDetailEncrypted extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

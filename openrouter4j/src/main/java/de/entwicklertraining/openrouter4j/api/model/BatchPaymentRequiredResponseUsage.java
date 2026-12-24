@@ -22,13 +22,13 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "completion_tokens") && Json.has(raw, "prompt_tokens") && Json.has(raw, "total_tokens") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cache_creation}, or {@code null} when absent
+     * @return JSON field {@code cache_creation}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheCreation cacheCreation() {
         return get("cache_creation", AnthropicCacheCreation::of);
@@ -37,7 +37,7 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
     /**
      * The tokens generated
      *
-     * @return JSON field {@code completion_tokens}, or {@code null} when absent
+     * @return JSON field {@code completion_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long completionTokens() {
         return get("completion_tokens", Json::integer);
@@ -46,7 +46,7 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code completion_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code completion_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public BatchPaymentRequiredResponseUsageCompletionTokensDetails completionTokensDetails() {
         return get("completion_tokens_details", BatchPaymentRequiredResponseUsageCompletionTokensDetails::of);
@@ -55,7 +55,7 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
     /**
      * Cost of the completion
      *
-     * @return JSON field {@code cost}, or {@code null} when absent
+     * @return JSON field {@code cost}, {@code null} (a list or map: empty) when absent
      */
     public Double cost() {
         return get("cost", Json::number);
@@ -64,7 +64,7 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cost_details}, or {@code null} when absent
+     * @return JSON field {@code cost_details}, {@code null} (a list or map: empty) when absent
      */
     public CostDetails costDetails() {
         return get("cost_details", CostDetails::of);
@@ -73,7 +73,7 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
     /**
      * Whether a request was made using a Bring Your Own Key configuration
      *
-     * @return JSON field {@code is_byok}, or {@code null} when absent
+     * @return JSON field {@code is_byok}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isByok() {
         return get("is_byok", Json::bool);
@@ -82,16 +82,16 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code iterations}, or {@code null} when absent
+     * @return JSON field {@code iterations}, {@code null} (a list or map: empty) when absent
      */
     public List<AnthropicUsageIteration> iterations() {
-        return get("iterations", Json.list(AnthropicUsageIteration::of));
+        return getList("iterations", Json.list(AnthropicUsageIteration::of));
     }
 
     /**
      * Including images, input audio, and tools if any
      *
-     * @return JSON field {@code prompt_tokens}, or {@code null} when absent
+     * @return JSON field {@code prompt_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long promptTokens() {
         return get("prompt_tokens", Json::integer);
@@ -100,7 +100,7 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code prompt_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public BatchPaymentRequiredResponseUsagePromptTokensDetails promptTokensDetails() {
         return get("prompt_tokens_details", BatchPaymentRequiredResponseUsagePromptTokensDetails::of);
@@ -109,7 +109,7 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code server_tool_use}, or {@code null} when absent
+     * @return JSON field {@code server_tool_use}, {@code null} (a list or map: empty) when absent
      */
     public BatchPaymentRequiredResponseUsageServerToolUse serverToolUse() {
         return get("server_tool_use", BatchPaymentRequiredResponseUsageServerToolUse::of);
@@ -118,7 +118,7 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
     /**
      * The service tier used by the upstream provider for this request
      *
-     * @return JSON field {@code service_tier}, or {@code null} when absent
+     * @return JSON field {@code service_tier}, {@code null} (a list or map: empty) when absent
      */
     public String serviceTier() {
         return get("service_tier", Json::string);
@@ -127,7 +127,7 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code speed}, or {@code null} when absent
+     * @return JSON field {@code speed}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicSpeed speed() {
         return get("speed", AnthropicSpeed::of);
@@ -136,7 +136,7 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
     /**
      * Sum of the above two fields
      *
-     * @return JSON field {@code total_tokens}, or {@code null} when absent
+     * @return JSON field {@code total_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long totalTokens() {
         return get("total_tokens", Json::integer);
@@ -262,6 +262,36 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicUsageIteration value) {
+            Json.add(json, "iterations", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicCompactionUsageIteration value) {
+            Json.add(json, "iterations", AnthropicUsageIteration.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicMessageUsageIteration value) {
+            Json.add(json, "iterations", AnthropicUsageIteration.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicAdvisorMessageUsageIteration value) {
+            Json.add(json, "iterations", AnthropicUsageIteration.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code iterations}.  */
+        public Builder addIteration(AnthropicUnknownUsageIteration value) {
+            Json.add(json, "iterations", AnthropicUsageIteration.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code iterations}. */
         public Builder iterationsNull() {
             json.put("iterations", JSONObject.NULL);
@@ -372,7 +402,7 @@ public final class BatchPaymentRequiredResponseUsage extends JsonValue {
 
             Json.require(json, "total_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

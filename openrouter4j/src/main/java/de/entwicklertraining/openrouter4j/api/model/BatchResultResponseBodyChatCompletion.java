@@ -28,7 +28,7 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code alignment}, or {@code null} when absent
+     * @return JSON field {@code alignment}, {@code null} (a list or map: empty) when absent
      */
     public Alignment alignment() {
         return get("alignment", Alignment::of);
@@ -37,16 +37,16 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code choices}, or {@code null} when absent
+     * @return JSON field {@code choices}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchResultResponseBodyChatCompletionChoicesItem> choices() {
-        return get("choices", Json.list(BatchResultResponseBodyChatCompletionChoicesItem::of));
+        return getList("choices", Json.list(BatchResultResponseBodyChatCompletionChoicesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code created}, or {@code null} when absent
+     * @return JSON field {@code created}, {@code null} (a list or map: empty) when absent
      */
     public Long created() {
         return get("created", Json::integer);
@@ -55,7 +55,7 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code debug}, or {@code null} when absent
+     * @return JSON field {@code debug}, {@code null} (a list or map: empty) when absent
      */
     public BatchResultResponseBodyChatCompletionDebug debug() {
         return get("debug", BatchResultResponseBodyChatCompletionDebug::of);
@@ -64,7 +64,7 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -73,7 +73,7 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -82,7 +82,7 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -91,7 +91,7 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code openrouter_metadata}, or {@code null} when absent
+     * @return JSON field {@code openrouter_metadata}, {@code null} (a list or map: empty) when absent
      */
     public OpenRouterMetadata openrouterMetadata() {
         return get("openrouter_metadata", OpenRouterMetadata::of);
@@ -100,7 +100,7 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public String provider() {
         return get("provider", Json::string);
@@ -109,16 +109,16 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
     /**
      * The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
      *
-     * @return JSON field {@code safeguard_results}, or {@code null} when absent
+     * @return JSON field {@code safeguard_results}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchResultResponseBodyChatCompletionSafeguardResultsItem> safeguardResults() {
-        return get("safeguard_results", Json.list(BatchResultResponseBodyChatCompletionSafeguardResultsItem::of));
+        return getList("safeguard_results", Json.list(BatchResultResponseBodyChatCompletionSafeguardResultsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code service_tier}, or {@code null} when absent
+     * @return JSON field {@code service_tier}, {@code null} (a list or map: empty) when absent
      */
     public String serviceTier() {
         return get("service_tier", Json::string);
@@ -127,7 +127,7 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code system_fingerprint}, or {@code null} when absent
+     * @return JSON field {@code system_fingerprint}, {@code null} (a list or map: empty) when absent
      */
     public String systemFingerprint() {
         return get("system_fingerprint", Json::string);
@@ -136,7 +136,7 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public BatchResultResponseBodyChatCompletionUsage usage() {
         return get("usage", BatchResultResponseBodyChatCompletionUsage::of);
@@ -176,6 +176,18 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
         /** Sets {@code choices}.  */
         public Builder choices(BatchResultResponseBodyChatCompletionChoicesItem... values) {
             Json.put(json, "choices", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code choices}.  */
+        public Builder addChoice(BatchResultResponseBodyChatCompletionChoicesItem value) {
+            Json.add(json, "choices", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code choices}.  */
+        public Builder addChoice(UnaryOperator<BatchResultResponseBodyChatCompletionChoicesItem.Builder> spec) {
+            Json.add(json, "choices", spec.apply(BatchResultResponseBodyChatCompletionChoicesItem.builder()).build());
             return this;
         }
 
@@ -257,6 +269,24 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code safeguard_results}. The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in. */
+        public Builder addSafeguardResult(BatchResultResponseBodyChatCompletionSafeguardResultsItem value) {
+            Json.add(json, "safeguard_results", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code safeguard_results}. The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in. */
+        public Builder addSafeguardResult(AnthropicSafeguardResult value) {
+            Json.add(json, "safeguard_results", BatchResultResponseBodyChatCompletionSafeguardResultsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code safeguard_results}. The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in. */
+        public Builder addSafeguardResult(ArmorSafeguardResult value) {
+            Json.add(json, "safeguard_results", BatchResultResponseBodyChatCompletionSafeguardResultsItem.of(value));
+            return this;
+        }
+
         /** Sets {@code service_tier}.  */
         public Builder serviceTier(String value) {
             Json.put(json, "service_tier", value);
@@ -311,7 +341,7 @@ public final class BatchResultResponseBodyChatCompletion extends JsonValue {
 
             Json.require(json, "object");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

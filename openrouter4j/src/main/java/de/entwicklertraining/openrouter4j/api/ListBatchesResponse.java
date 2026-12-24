@@ -25,16 +25,16 @@ public final class ListBatchesResponse extends OpenRouterResponse<ListBatchesReq
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchListItem> data() {
-        return Json.get(json, "data", Json.list(BatchListItem::of));
+        return Json.getList(json, "data", Json.list(BatchListItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code first_id}, or {@code null} when absent
+     * @return JSON field {@code first_id}, {@code null} (a list or map: empty) when absent
      */
     public String firstId() {
         return Json.get(json, "first_id", Json::string);
@@ -43,7 +43,7 @@ public final class ListBatchesResponse extends OpenRouterResponse<ListBatchesReq
     /**
      *
      *
-     * @return JSON field {@code has_more}, or {@code null} when absent
+     * @return JSON field {@code has_more}, {@code null} (a list or map: empty) when absent
      */
     public Boolean hasMore() {
         return Json.get(json, "has_more", Json::bool);
@@ -52,7 +52,7 @@ public final class ListBatchesResponse extends OpenRouterResponse<ListBatchesReq
     /**
      *
      *
-     * @return JSON field {@code last_id}, or {@code null} when absent
+     * @return JSON field {@code last_id}, {@code null} (a list or map: empty) when absent
      */
     public String lastId() {
         return Json.get(json, "last_id", Json::string);
@@ -61,7 +61,7 @@ public final class ListBatchesResponse extends OpenRouterResponse<ListBatchesReq
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return Json.get(json, "object", Json::string);

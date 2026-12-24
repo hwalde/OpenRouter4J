@@ -28,7 +28,7 @@ public final class ApplyPatchServerToolConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code engine}, or {@code null} when absent
+     * @return JSON field {@code engine}, {@code null} (a list or map: empty) when absent
      */
     public ApplyPatchEngineEnum engine() {
         return get("engine", ApplyPatchEngineEnum::of);
@@ -66,7 +66,7 @@ public final class ApplyPatchServerToolConfig extends JsonValue {
 
         public ApplyPatchServerToolConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

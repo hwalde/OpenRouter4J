@@ -22,22 +22,22 @@ public final class SessionCostResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "meta") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<SessionCostItem> data() {
-        return get("data", Json.list(SessionCostItem::of));
+        return getList("data", Json.list(SessionCostItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code meta}, or {@code null} when absent
+     * @return JSON field {@code meta}, {@code null} (a list or map: empty) when absent
      */
     public SessionCostMeta meta() {
         return get("meta", SessionCostMeta::of);
@@ -67,6 +67,18 @@ public final class SessionCostResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(SessionCostItem value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnaryOperator<SessionCostItem.Builder> spec) {
+            Json.add(json, "data", spec.apply(SessionCostItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code meta}.  */
         public Builder meta(SessionCostMeta value) {
             Json.put(json, "meta", value);
@@ -91,7 +103,7 @@ public final class SessionCostResponse extends JsonValue {
 
             Json.require(json, "meta");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

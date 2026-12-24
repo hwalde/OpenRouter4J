@@ -22,13 +22,13 @@ public final class AnthropicCitationsConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "enabled") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code enabled}, or {@code null} when absent
+     * @return JSON field {@code enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enabled() {
         return get("enabled", Json::bool);
@@ -68,7 +68,7 @@ public final class AnthropicCitationsConfig extends JsonValue {
 
             Json.require(json, "enabled");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

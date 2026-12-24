@@ -22,13 +22,13 @@ public final class ChatContentAudioInputAudio extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "format") && raw != null;
     }
 
     /**
      * Base64 encoded audio data
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public String data() {
         return get("data", Json::string);
@@ -37,7 +37,7 @@ public final class ChatContentAudioInputAudio extends JsonValue {
     /**
      * Audio format (e.g., wav, mp3, flac, m4a, ogg, aiff, aac, pcm16, pcm24). Supported formats vary by provider.
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public String format() {
         return get("format", Json::string);
@@ -79,7 +79,7 @@ public final class ChatContentAudioInputAudio extends JsonValue {
 
             Json.require(json, "format");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

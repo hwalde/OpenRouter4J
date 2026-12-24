@@ -22,13 +22,13 @@ public final class UpdateExternalUserRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "is_active") && raw != null;
     }
 
     /**
      * Registration state only; does not enforce inference access.
      *
-     * @return JSON field {@code is_active}, or {@code null} when absent
+     * @return JSON field {@code is_active}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isActive() {
         return get("is_active", Json::bool);
@@ -68,7 +68,7 @@ public final class UpdateExternalUserRequest extends JsonValue {
 
             Json.require(json, "is_active");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

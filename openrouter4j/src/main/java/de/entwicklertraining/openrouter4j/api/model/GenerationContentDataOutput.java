@@ -22,13 +22,13 @@ public final class GenerationContentDataOutput extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "completion") && Json.has(raw, "reasoning") && raw != null;
     }
 
     /**
      * The completion output
      *
-     * @return JSON field {@code completion}, or {@code null} when absent
+     * @return JSON field {@code completion}, {@code null} (a list or map: empty) when absent
      */
     public String completion() {
         return get("completion", Json::string);
@@ -37,7 +37,7 @@ public final class GenerationContentDataOutput extends JsonValue {
     /**
      * Reasoning/thinking output, if any
      *
-     * @return JSON field {@code reasoning}, or {@code null} when absent
+     * @return JSON field {@code reasoning}, {@code null} (a list or map: empty) when absent
      */
     public String reasoning() {
         return get("reasoning", Json::string);
@@ -91,7 +91,7 @@ public final class GenerationContentDataOutput extends JsonValue {
 
             Json.require(json, "reasoning");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class AppRankingsItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "app_id") && Json.has(raw, "app_name") && Json.has(raw, "rank") && Json.has(raw, "total_requests") && Json.has(raw, "total_tokens") && raw != null;
     }
 
     /**
      * Stable numeric identifier of the app on OpenRouter.
      *
-     * @return JSON field {@code app_id}, or {@code null} when absent
+     * @return JSON field {@code app_id}, {@code null} (a list or map: empty) when absent
      */
     public Long appId() {
         return get("app_id", Json::integer);
@@ -37,7 +37,7 @@ public final class AppRankingsItem extends JsonValue {
     /**
      * Public display name of the app.
      *
-     * @return JSON field {@code app_name}, or {@code null} when absent
+     * @return JSON field {@code app_name}, {@code null} (a list or map: empty) when absent
      */
     public String appName() {
         return get("app_name", Json::string);
@@ -46,7 +46,7 @@ public final class AppRankingsItem extends JsonValue {
     /**
      * 1-based position of the app within this response, per the requested `sort`.
      *
-     * @return JSON field {@code rank}, or {@code null} when absent
+     * @return JSON field {@code rank}, {@code null} (a list or map: empty) when absent
      */
     public Long rank() {
         return get("rank", Json::integer);
@@ -55,7 +55,7 @@ public final class AppRankingsItem extends JsonValue {
     /**
      * Number of requests attributed to the app inside the date window.
      *
-     * @return JSON field {@code total_requests}, or {@code null} when absent
+     * @return JSON field {@code total_requests}, {@code null} (a list or map: empty) when absent
      */
     public Long totalRequests() {
         return get("total_requests", Json::integer);
@@ -64,7 +64,7 @@ public final class AppRankingsItem extends JsonValue {
     /**
      * Sum of `prompt_tokens + completion_tokens` attributed to the app inside the date window, returned as a decimal string so 64-bit values are not truncated.
      *
-     * @return JSON field {@code total_tokens}, or {@code null} when absent
+     * @return JSON field {@code total_tokens}, {@code null} (a list or map: empty) when absent
      */
     public String totalTokens() {
         return get("total_tokens", Json::string);
@@ -148,7 +148,7 @@ public final class AppRankingsItem extends JsonValue {
 
             Json.require(json, "total_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class ComputerUseServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code display_height}, or {@code null} when absent
+     * @return JSON field {@code display_height}, {@code null} (a list or map: empty) when absent
      */
     public Long displayHeight() {
         return get("display_height", Json::integer);
@@ -37,7 +37,7 @@ public final class ComputerUseServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code display_width}, or {@code null} when absent
+     * @return JSON field {@code display_width}, {@code null} (a list or map: empty) when absent
      */
     public Long displayWidth() {
         return get("display_width", Json::integer);
@@ -46,7 +46,7 @@ public final class ComputerUseServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code environment}, or {@code null} when absent
+     * @return JSON field {@code environment}, {@code null} (a list or map: empty) when absent
      */
     public String environment() {
         return get("environment", Json::string);
@@ -55,7 +55,7 @@ public final class ComputerUseServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -126,7 +126,7 @@ public final class ComputerUseServerTool extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

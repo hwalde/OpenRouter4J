@@ -22,13 +22,13 @@ public final class ListInternConnectionsResultDataItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "key") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code key}, or {@code null} when absent
+     * @return JSON field {@code key}, {@code null} (a list or map: empty) when absent
      */
     public String key() {
         return get("key", Json::string);
@@ -62,7 +62,7 @@ public final class ListInternConnectionsResultDataItem extends JsonValue {
 
             Json.require(json, "key");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

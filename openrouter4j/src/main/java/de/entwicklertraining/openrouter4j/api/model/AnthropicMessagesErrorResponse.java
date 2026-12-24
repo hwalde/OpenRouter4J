@@ -28,7 +28,7 @@ public final class AnthropicMessagesErrorResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicMessagesErrorResponseError error() {
         return get("error", AnthropicMessagesErrorResponseError::of);
@@ -37,25 +37,25 @@ public final class AnthropicMessagesErrorResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code metadata}, or {@code null} when absent
+     * @return JSON field {@code metadata}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> metadata() {
-        return get("metadata", Json.map(Json::any));
+        return getMap("metadata", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code openrouter_metadata}, or {@code null} when absent
+     * @return JSON field {@code openrouter_metadata}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> openrouterMetadata() {
-        return get("openrouter_metadata", Json.map(Json::any));
+        return getMap("openrouter_metadata", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code request_id}, or {@code null} when absent
+     * @return JSON field {@code request_id}, {@code null} (a list or map: empty) when absent
      */
     public String requestId() {
         return get("request_id", Json::string);
@@ -64,7 +64,7 @@ public final class AnthropicMessagesErrorResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -107,6 +107,12 @@ public final class AnthropicMessagesErrorResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code metadata}.  */
+        public Builder addMetadata(String key, Object value) {
+            Json.entry(json, "metadata", key, value);
+            return this;
+        }
+
         /** Sets {@code openrouter_metadata}.  */
         public Builder openrouterMetadata(Map<String, Object> value) {
             Json.put(json, "openrouter_metadata", value);
@@ -116,6 +122,12 @@ public final class AnthropicMessagesErrorResponse extends JsonValue {
         /** Sets {@code openrouter_metadata}.  */
         public Builder openrouterMetadata(org.json.JSONObject value) {
             Json.put(json, "openrouter_metadata", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code openrouter_metadata}.  */
+        public Builder addOpenrouterMetadata(String key, Object value) {
+            Json.entry(json, "openrouter_metadata", key, value);
             return this;
         }
 
@@ -157,7 +169,7 @@ public final class AnthropicMessagesErrorResponse extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

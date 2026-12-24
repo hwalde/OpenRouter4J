@@ -22,22 +22,22 @@ public final class ChatFileAnnotationFile extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "content") && Json.has(raw, "hash") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatFileAnnotationFileContentItem> content() {
-        return get("content", Json.list(ChatFileAnnotationFileContentItem::of));
+        return getList("content", Json.list(ChatFileAnnotationFileContentItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code hash}, or {@code null} when absent
+     * @return JSON field {@code hash}, {@code null} (a list or map: empty) when absent
      */
     public String hash() {
         return get("hash", Json::string);
@@ -46,7 +46,7 @@ public final class ChatFileAnnotationFile extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -76,6 +76,24 @@ public final class ChatFileAnnotationFile extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(ChatFileAnnotationFileContentItem value) {
+            Json.add(json, "content", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(ChatFileAnnotationFileContentItemText value) {
+            Json.add(json, "content", ChatFileAnnotationFileContentItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(ChatFileAnnotationFileContentItemImageUrl value) {
+            Json.add(json, "content", ChatFileAnnotationFileContentItem.of(value));
+            return this;
+        }
+
         /** Sets {@code hash}.  */
         public Builder hash(String value) {
             Json.put(json, "hash", value);
@@ -100,7 +118,7 @@ public final class ChatFileAnnotationFile extends JsonValue {
 
             Json.require(json, "hash");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

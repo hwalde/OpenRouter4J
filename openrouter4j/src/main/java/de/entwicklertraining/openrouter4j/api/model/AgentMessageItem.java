@@ -28,7 +28,7 @@ public final class AgentMessageItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code agent}, or {@code null} when absent
+     * @return JSON field {@code agent}, {@code null} (a list or map: empty) when absent
      */
     public AgentMessageItemAgent agent() {
         return get("agent", AgentMessageItemAgent::of);
@@ -37,7 +37,7 @@ public final class AgentMessageItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code author}, or {@code null} when absent
+     * @return JSON field {@code author}, {@code null} (a list or map: empty) when absent
      */
     public String author() {
         return get("author", Json::string);
@@ -46,16 +46,16 @@ public final class AgentMessageItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public List<AgentMessageItemContentItem> content() {
-        return get("content", Json.list(AgentMessageItemContentItem::of));
+        return getList("content", Json.list(AgentMessageItemContentItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class AgentMessageItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code recipient}, or {@code null} when absent
+     * @return JSON field {@code recipient}, {@code null} (a list or map: empty) when absent
      */
     public String recipient() {
         return get("recipient", Json::string);
@@ -73,7 +73,7 @@ public final class AgentMessageItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -128,6 +128,30 @@ public final class AgentMessageItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(AgentMessageItemContentItem value) {
+            Json.add(json, "content", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(InputText value) {
+            Json.add(json, "content", AgentMessageItemContentItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(AgentMessageItemContentItemObject value) {
+            Json.add(json, "content", AgentMessageItemContentItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(AgentMessageItemContentItemEncryptedContent value) {
+            Json.add(json, "content", AgentMessageItemContentItem.of(value));
+            return this;
+        }
+
         /** Sets {@code id}.  */
         public Builder id(String value) {
             Json.put(json, "id", value);
@@ -168,7 +192,7 @@ public final class AgentMessageItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

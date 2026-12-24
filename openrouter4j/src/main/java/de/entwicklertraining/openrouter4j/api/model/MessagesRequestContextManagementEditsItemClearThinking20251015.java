@@ -28,7 +28,7 @@ public final class MessagesRequestContextManagementEditsItemClearThinking2025101
     /**
      *
      *
-     * @return JSON field {@code keep}, or {@code null} when absent
+     * @return JSON field {@code keep}, {@code null} (a list or map: empty) when absent
      */
     public MessagesRequestContextManagementEditsItemClearThinking20251015Keep keep() {
         return get("keep", MessagesRequestContextManagementEditsItemClearThinking20251015Keep::of);
@@ -37,7 +37,7 @@ public final class MessagesRequestContextManagementEditsItemClearThinking2025101
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -96,7 +96,7 @@ public final class MessagesRequestContextManagementEditsItemClearThinking2025101
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

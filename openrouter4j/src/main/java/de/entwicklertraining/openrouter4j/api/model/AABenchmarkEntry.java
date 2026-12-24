@@ -22,14 +22,15 @@ public final class AABenchmarkEntry extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "agentic_index") && Json.has(raw, "coding_agent_index") && Json.has(raw, "coding_index") && Json.has(raw, "cyber_index") && Json.has(raw, "decision_index") && Json.has(raw, "economics_index") && Json.has(raw, "engineering_index") && Json.has(raw, "finance_and_accounting_index") && Json.has(raw, "healthcare_and_medical_index") && Json.has(raw, "intelligence_index") && Json.has(raw, "legal_index") && Json.has(raw, "multilingual_index") && Json.has(raw, "openness_index") && Json.has(raw, "strategy_and_ops_index") && raw != null;
     }
 
     /**
      * Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
      *
-     * @return JSON field {@code agentic_index}, or {@code null} when absent
+     * @return JSON field {@code agentic_index}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public Double agenticIndex() {
         return get("agentic_index", Json::number);
     }
@@ -37,7 +38,7 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
      *
-     * @return JSON field {@code coding_agent_index}, or {@code null} when absent
+     * @return JSON field {@code coding_agent_index}, {@code null} (a list or map: empty) when absent
      */
     public Double codingAgentIndex() {
         return get("coding_agent_index", Json::number);
@@ -46,8 +47,9 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
      *
-     * @return JSON field {@code coding_index}, or {@code null} when absent
+     * @return JSON field {@code coding_index}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public Double codingIndex() {
         return get("coding_index", Json::number);
     }
@@ -55,7 +57,7 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
      *
-     * @return JSON field {@code cyber_index}, or {@code null} when absent
+     * @return JSON field {@code cyber_index}, {@code null} (a list or map: empty) when absent
      */
     public Double cyberIndex() {
         return get("cyber_index", Json::number);
@@ -64,7 +66,7 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
      *
-     * @return JSON field {@code decision_index}, or {@code null} when absent
+     * @return JSON field {@code decision_index}, {@code null} (a list or map: empty) when absent
      */
     public Double decisionIndex() {
         return get("decision_index", Json::number);
@@ -73,7 +75,7 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Artificial Analysis Economics Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
      *
-     * @return JSON field {@code economics_index}, or {@code null} when absent
+     * @return JSON field {@code economics_index}, {@code null} (a list or map: empty) when absent
      */
     public Double economicsIndex() {
         return get("economics_index", Json::number);
@@ -82,7 +84,7 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Artificial Analysis Engineering Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
      *
-     * @return JSON field {@code engineering_index}, or {@code null} when absent
+     * @return JSON field {@code engineering_index}, {@code null} (a list or map: empty) when absent
      */
     public Double engineeringIndex() {
         return get("engineering_index", Json::number);
@@ -91,7 +93,7 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Artificial Analysis Finance &amp; Accounting Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
      *
-     * @return JSON field {@code finance_and_accounting_index}, or {@code null} when absent
+     * @return JSON field {@code finance_and_accounting_index}, {@code null} (a list or map: empty) when absent
      */
     public Double financeAndAccountingIndex() {
         return get("finance_and_accounting_index", Json::number);
@@ -100,7 +102,7 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Artificial Analysis Healthcare &amp; Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
      *
-     * @return JSON field {@code healthcare_and_medical_index}, or {@code null} when absent
+     * @return JSON field {@code healthcare_and_medical_index}, {@code null} (a list or map: empty) when absent
      */
     public Double healthcareAndMedicalIndex() {
         return get("healthcare_and_medical_index", Json::number);
@@ -109,7 +111,7 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
      *
-     * @return JSON field {@code intelligence_index}, or {@code null} when absent
+     * @return JSON field {@code intelligence_index}, {@code null} (a list or map: empty) when absent
      */
     public Double intelligenceIndex() {
         return get("intelligence_index", Json::number);
@@ -118,7 +120,7 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
      *
-     * @return JSON field {@code legal_index}, or {@code null} when absent
+     * @return JSON field {@code legal_index}, {@code null} (a list or map: empty) when absent
      */
     public Double legalIndex() {
         return get("legal_index", Json::number);
@@ -127,7 +129,7 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
      *
-     * @return JSON field {@code multilingual_index}, or {@code null} when absent
+     * @return JSON field {@code multilingual_index}, {@code null} (a list or map: empty) when absent
      */
     public Double multilingualIndex() {
         return get("multilingual_index", Json::number);
@@ -136,7 +138,7 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
      *
-     * @return JSON field {@code openness_index}, or {@code null} when absent
+     * @return JSON field {@code openness_index}, {@code null} (a list or map: empty) when absent
      */
     public Double opennessIndex() {
         return get("openness_index", Json::number);
@@ -145,7 +147,7 @@ public final class AABenchmarkEntry extends JsonValue {
     /**
      * Artificial Analysis Strategy &amp; Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
      *
-     * @return JSON field {@code strategy_and_ops_index}, or {@code null} when absent
+     * @return JSON field {@code strategy_and_ops_index}, {@code null} (a list or map: empty) when absent
      */
     public Double strategyAndOpsIndex() {
         return get("strategy_and_ops_index", Json::number);
@@ -164,12 +166,14 @@ public final class AABenchmarkEntry extends JsonValue {
         }
 
         /** Sets {@code agentic_index}. Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null. */
+        @Deprecated
         public Builder agenticIndex(Double value) {
             Json.put(json, "agentic_index", value);
             return this;
         }
 
         /** Sets {@code agentic_index}. Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null. */
+        @Deprecated
         public Builder agenticIndex(double value) {
             Json.put(json, "agentic_index", value);
             return this;
@@ -200,12 +204,14 @@ public final class AABenchmarkEntry extends JsonValue {
         }
 
         /** Sets {@code coding_index}. Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null. */
+        @Deprecated
         public Builder codingIndex(Double value) {
             Json.put(json, "coding_index", value);
             return this;
         }
 
         /** Sets {@code coding_index}. Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null. */
+        @Deprecated
         public Builder codingIndex(double value) {
             Json.put(json, "coding_index", value);
             return this;
@@ -451,7 +457,7 @@ public final class AABenchmarkEntry extends JsonValue {
 
             Json.require(json, "strategy_and_ops_index");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

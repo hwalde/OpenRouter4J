@@ -22,13 +22,13 @@ public final class AnthropicToolUnionCustom extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "input_schema") && Json.has(raw, "name") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cache_control}, or {@code null} when absent
+     * @return JSON field {@code cache_control}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicCacheControlDirective cacheControl() {
         return get("cache_control", AnthropicCacheControlDirective::of);
@@ -37,7 +37,7 @@ public final class AnthropicToolUnionCustom extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code defer_loading}, or {@code null} when absent
+     * @return JSON field {@code defer_loading}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deferLoading() {
         return get("defer_loading", Json::bool);
@@ -46,7 +46,7 @@ public final class AnthropicToolUnionCustom extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -55,7 +55,7 @@ public final class AnthropicToolUnionCustom extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_schema}, or {@code null} when absent
+     * @return JSON field {@code input_schema}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicToolUnionCustomInputSchema inputSchema() {
         return get("input_schema", AnthropicToolUnionCustomInputSchema::of);
@@ -64,7 +64,7 @@ public final class AnthropicToolUnionCustom extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -73,7 +73,7 @@ public final class AnthropicToolUnionCustom extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code strict}, or {@code null} when absent
+     * @return JSON field {@code strict}, {@code null} (a list or map: empty) when absent
      */
     public Boolean strict() {
         return get("strict", Json::bool);
@@ -82,7 +82,7 @@ public final class AnthropicToolUnionCustom extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -178,7 +178,7 @@ public final class AnthropicToolUnionCustom extends JsonValue {
 
             Json.require(json, "name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

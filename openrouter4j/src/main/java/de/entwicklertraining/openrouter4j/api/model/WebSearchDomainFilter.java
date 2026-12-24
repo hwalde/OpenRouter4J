@@ -28,28 +28,28 @@ public final class WebSearchDomainFilter extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code allowed_domains}, or {@code null} when absent
+     * @return JSON field {@code allowed_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedDomains() {
-        return get("allowed_domains", Json.list(Json::string));
+        return getList("allowed_domains", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code blocked_domains}, or {@code null} when absent
+     * @return JSON field {@code blocked_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> blockedDomains() {
-        return get("blocked_domains", Json.list(Json::string));
+        return getList("blocked_domains", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code excluded_domains}, or {@code null} when absent
+     * @return JSON field {@code excluded_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> excludedDomains() {
-        return get("excluded_domains", Json.list(Json::string));
+        return getList("excluded_domains", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -76,6 +76,12 @@ public final class WebSearchDomainFilter extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_domains}.  */
+        public Builder addAllowedDomain(String value) {
+            Json.add(json, "allowed_domains", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code allowed_domains}. */
         public Builder allowedDomainsNull() {
             json.put("allowed_domains", JSONObject.NULL);
@@ -91,6 +97,12 @@ public final class WebSearchDomainFilter extends JsonValue {
         /** Sets {@code blocked_domains}.  */
         public Builder blockedDomains(String... values) {
             Json.put(json, "blocked_domains", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code blocked_domains}.  */
+        public Builder addBlockedDomain(String value) {
+            Json.add(json, "blocked_domains", value);
             return this;
         }
 
@@ -112,6 +124,12 @@ public final class WebSearchDomainFilter extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code excluded_domains}.  */
+        public Builder addExcludedDomain(String value) {
+            Json.add(json, "excluded_domains", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code excluded_domains}. */
         public Builder excludedDomainsNull() {
             json.put("excluded_domains", JSONObject.NULL);
@@ -126,7 +144,7 @@ public final class WebSearchDomainFilter extends JsonValue {
 
         public WebSearchDomainFilter build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

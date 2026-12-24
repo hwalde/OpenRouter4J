@@ -28,7 +28,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code background}, or {@code null} when absent
+     * @return JSON field {@code background}, {@code null} (a list or map: empty) when absent
      */
     public Boolean background() {
         return get("background", Json::bool);
@@ -37,7 +37,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code completed_at}, or {@code null} when absent
+     * @return JSON field {@code completed_at}, {@code null} (a list or map: empty) when absent
      */
     public Long completedAt() {
         return get("completed_at", Json::integer);
@@ -46,7 +46,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public Long createdAt() {
         return get("created_at", Json::integer);
@@ -55,7 +55,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public OpenResponsesErrorField error() {
         return get("error", OpenResponsesErrorField::of);
@@ -64,7 +64,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code frequency_penalty}, or {@code null} when absent
+     * @return JSON field {@code frequency_penalty}, {@code null} (a list or map: empty) when absent
      */
     public Double frequencyPenalty() {
         return get("frequency_penalty", Json::number);
@@ -73,7 +73,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -82,7 +82,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code incomplete_details}, or {@code null} when absent
+     * @return JSON field {@code incomplete_details}, {@code null} (a list or map: empty) when absent
      */
     public IncompleteDetails incompleteDetails() {
         return get("incomplete_details", IncompleteDetails::of);
@@ -91,7 +91,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public BaseInputs instructions() {
         return get("instructions", BaseInputs::of);
@@ -100,7 +100,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_output_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_output_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxOutputTokens() {
         return get("max_output_tokens", Json::integer);
@@ -109,7 +109,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code max_tool_calls}, or {@code null} when absent
+     * @return JSON field {@code max_tool_calls}, {@code null} (a list or map: empty) when absent
      */
     public Long maxToolCalls() {
         return get("max_tool_calls", Json::integer);
@@ -118,16 +118,16 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      * Metadata key-value pairs for the request. Keys must be ≤64 characters and cannot contain brackets. Values must be ≤512 characters. Maximum 16 pairs allowed.
      *
-     * @return JSON field {@code metadata}, or {@code null} when absent
+     * @return JSON field {@code metadata}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> metadata() {
-        return get("metadata", Json.map(Json::string));
+        return getMap("metadata", Json.map(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -136,7 +136,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -145,16 +145,16 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output}, or {@code null} when absent
+     * @return JSON field {@code output}, {@code null} (a list or map: empty) when absent
      */
     public List<OutputItems> output() {
-        return get("output", Json.list(OutputItems::of));
+        return getList("output", Json.list(OutputItems::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code output_text}, or {@code null} when absent
+     * @return JSON field {@code output_text}, {@code null} (a list or map: empty) when absent
      */
     public String outputText() {
         return get("output_text", Json::string);
@@ -163,7 +163,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code parallel_tool_calls}, or {@code null} when absent
+     * @return JSON field {@code parallel_tool_calls}, {@code null} (a list or map: empty) when absent
      */
     public Boolean parallelToolCalls() {
         return get("parallel_tool_calls", Json::bool);
@@ -172,7 +172,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code presence_penalty}, or {@code null} when absent
+     * @return JSON field {@code presence_penalty}, {@code null} (a list or map: empty) when absent
      */
     public Double presencePenalty() {
         return get("presence_penalty", Json::number);
@@ -181,7 +181,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code previous_response_id}, or {@code null} when absent
+     * @return JSON field {@code previous_response_id}, {@code null} (a list or map: empty) when absent
      */
     public String previousResponseId() {
         return get("previous_response_id", Json::string);
@@ -190,7 +190,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public StoredPromptTemplate prompt() {
         return get("prompt", StoredPromptTemplate::of);
@@ -199,7 +199,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_cache_key}, or {@code null} when absent
+     * @return JSON field {@code prompt_cache_key}, {@code null} (a list or map: empty) when absent
      */
     public String promptCacheKey() {
         return get("prompt_cache_key", Json::string);
@@ -208,7 +208,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_cache_options}, or {@code null} when absent
+     * @return JSON field {@code prompt_cache_options}, {@code null} (a list or map: empty) when absent
      */
     public PromptCacheOptionsEcho promptCacheOptions() {
         return get("prompt_cache_options", PromptCacheOptionsEcho::of);
@@ -217,7 +217,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reasoning}, or {@code null} when absent
+     * @return JSON field {@code reasoning}, {@code null} (a list or map: empty) when absent
      */
     public BaseReasoningConfig reasoning() {
         return get("reasoning", BaseReasoningConfig::of);
@@ -226,7 +226,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code safety_identifier}, or {@code null} when absent
+     * @return JSON field {@code safety_identifier}, {@code null} (a list or map: empty) when absent
      */
     public String safetyIdentifier() {
         return get("safety_identifier", Json::string);
@@ -235,7 +235,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code service_tier}, or {@code null} when absent
+     * @return JSON field {@code service_tier}, {@code null} (a list or map: empty) when absent
      */
     public String serviceTier() {
         return get("service_tier", Json::string);
@@ -244,7 +244,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public OpenAIResponsesResponseStatus status() {
         return get("status", OpenAIResponsesResponseStatus::of);
@@ -253,7 +253,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code store}, or {@code null} when absent
+     * @return JSON field {@code store}, {@code null} (a list or map: empty) when absent
      */
     public Boolean store() {
         return get("store", Json::bool);
@@ -262,7 +262,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code temperature}, or {@code null} when absent
+     * @return JSON field {@code temperature}, {@code null} (a list or map: empty) when absent
      */
     public Double temperature() {
         return get("temperature", Json::number);
@@ -271,7 +271,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public TextExtendedConfig text() {
         return get("text", TextExtendedConfig::of);
@@ -280,7 +280,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tool_choice}, or {@code null} when absent
+     * @return JSON field {@code tool_choice}, {@code null} (a list or map: empty) when absent
      */
     public OpenAIResponsesToolChoice toolChoice() {
         return get("tool_choice", OpenAIResponsesToolChoice::of);
@@ -289,16 +289,16 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tools}, or {@code null} when absent
+     * @return JSON field {@code tools}, {@code null} (a list or map: empty) when absent
      */
     public List<BaseResponsesResultToolsItem> tools() {
-        return get("tools", Json.list(BaseResponsesResultToolsItem::of));
+        return getList("tools", Json.list(BaseResponsesResultToolsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code top_logprobs}, or {@code null} when absent
+     * @return JSON field {@code top_logprobs}, {@code null} (a list or map: empty) when absent
      */
     public Long topLogprobs() {
         return get("top_logprobs", Json::integer);
@@ -307,7 +307,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code top_p}, or {@code null} when absent
+     * @return JSON field {@code top_p}, {@code null} (a list or map: empty) when absent
      */
     public Double topP() {
         return get("top_p", Json::number);
@@ -316,7 +316,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code truncation}, or {@code null} when absent
+     * @return JSON field {@code truncation}, {@code null} (a list or map: empty) when absent
      */
     public Truncation truncation() {
         return get("truncation", Truncation::of);
@@ -325,7 +325,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public Usage usage() {
         return get("usage", Usage::of);
@@ -334,7 +334,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -343,7 +343,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code access_programs}, or {@code null} when absent
+     * @return JSON field {@code access_programs}, {@code null} (a list or map: empty) when absent
      */
     public OpenResponsesResultAccessPrograms accessPrograms() {
         return get("access_programs", OpenResponsesResultAccessPrograms::of);
@@ -352,7 +352,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code alignment}, or {@code null} when absent
+     * @return JSON field {@code alignment}, {@code null} (a list or map: empty) when absent
      */
     public Alignment alignment() {
         return get("alignment", Alignment::of);
@@ -361,7 +361,7 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code error_type}, or {@code null} when absent
+     * @return JSON field {@code error_type}, {@code null} (a list or map: empty) when absent
      */
     public ApiErrorType errorType() {
         return get("error_type", ApiErrorType::of);
@@ -370,16 +370,16 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      * Input items the upstream provider changed before inference (OpenAI `input_transformations`). Present only when the provider reported the field; empty when it changed nothing.
      *
-     * @return JSON field {@code input_transformations}, or {@code null} when absent
+     * @return JSON field {@code input_transformations}, {@code null} (a list or map: empty) when absent
      */
     public List<ResponsesInputTransformation> inputTransformations() {
-        return get("input_transformations", Json.list(ResponsesInputTransformation::of));
+        return getList("input_transformations", Json.list(ResponsesInputTransformation::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code openrouter_metadata}, or {@code null} when absent
+     * @return JSON field {@code openrouter_metadata}, {@code null} (a list or map: empty) when absent
      */
     public OpenRouterMetadata openrouterMetadata() {
         return get("openrouter_metadata", OpenRouterMetadata::of);
@@ -388,19 +388,19 @@ public final class OpenResponsesResult extends JsonValue {
     /**
      * The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
      *
-     * @return JSON field {@code safeguard_results}, or {@code null} when absent
+     * @return JSON field {@code safeguard_results}, {@code null} (a list or map: empty) when absent
      */
     public List<OpenResponsesResultSafeguardResultsItem> safeguardResults() {
-        return get("safeguard_results", Json.list(OpenResponsesResultSafeguardResultsItem::of));
+        return getList("safeguard_results", Json.list(OpenResponsesResultSafeguardResultsItem::of));
     }
 
     /**
      * Notices about how OpenRouter served the request, e.g. a 12h prompt cache setting that was not applied because the provider does not support 12h. Absent when there are none.
      *
-     * @return JSON field {@code warnings}, or {@code null} when absent
+     * @return JSON field {@code warnings}, {@code null} (a list or map: empty) when absent
      */
     public List<String> warnings() {
-        return get("warnings", Json.list(Json::string));
+        return getList("warnings", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -537,14 +537,14 @@ public final class OpenResponsesResult extends JsonValue {
         }
 
         /** Sets {@code instructions}.  */
-        public Builder instructions(List<BaseInputsListItem> value) {
-            Json.put(json, "instructions", BaseInputs.ofListBaseInputsListItem(value));
+        public Builder instructions(List<BaseInputsObjectListItem> value) {
+            Json.put(json, "instructions", BaseInputs.ofListBaseInputsObjectListItem(value));
             return this;
         }
 
         /** Sets {@code instructions}.  */
-        public Builder instructions(BaseInputsListItem... values) {
-            Json.put(json, "instructions", BaseInputs.ofListBaseInputsListItem(java.util.Arrays.asList(values)));
+        public Builder instructions(BaseInputsObjectListItem... values) {
+            Json.put(json, "instructions", BaseInputs.ofListBaseInputsObjectListItem(java.util.Arrays.asList(values)));
             return this;
         }
 
@@ -596,6 +596,12 @@ public final class OpenResponsesResult extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code metadata}. Metadata key-value pairs for the request. Keys must be ≤64 characters and cannot contain brackets. Values must be ≤512 characters. Maximum 16 pairs allowed. */
+        public Builder addMetadata(String key, String value) {
+            Json.entry(json, "metadata", key, value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code metadata}. */
         public Builder metadataNull() {
             json.put("metadata", JSONObject.NULL);
@@ -623,6 +629,264 @@ public final class OpenResponsesResult extends JsonValue {
         /** Sets {@code output}.  */
         public Builder output(OutputItems... values) {
             Json.put(json, "output", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputItems value) {
+            Json.add(json, "output", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputMessageItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputReasoningItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputFunctionCallItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputWebSearchCallItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputFileSearchCallItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputImageGenerationCallItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputCodeInterpreterCallItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputComputerCallItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputDatetimeItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputWebSearchServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputCodeInterpreterServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputFileSearchServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputImageGenerationServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputBrowserUseServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputBashServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputTextEditorServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputApplyPatchServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputApplyPatchCallItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputCompactionItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(ReasoningDeadlineItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(CurrentTimeReminderItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(ClockCallItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(ClockCallOutputItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputShellCallItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputShellCallOutputItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputShellServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputWebFetchServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputToolSearchServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputMemoryServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(McpListToolsItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(McpCallItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(McpApprovalRequestItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputSearchModelsServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputFusionServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputAdvisorServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputSubagentServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputFilesServerToolItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputCustomToolCallItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputToolSearchCallItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputArmorBlockedItem value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputItemVideoMetadataCall value) {
+            Json.add(json, "output", OutputItems.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output}.  */
+        public Builder addOutput(OutputItemVideoReadCall value) {
+            Json.add(json, "output", OutputItems.of(value));
             return this;
         }
 
@@ -884,6 +1148,114 @@ public final class OpenResponsesResult extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(BaseResponsesResultToolsItem value) {
+            Json.add(json, "tools", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(BaseResponsesResultToolsItemObject value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(PreviewWebSearchServerTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(Preview20250311WebSearchServerTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(LegacyWebSearchServerTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(WebSearchServerTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(FileSearchServerTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ComputerUseServerTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(CodeInterpreterServerTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(McpServerTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ImageGenerationServerTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(CodexLocalShellTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ShellServerTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ApplyPatchServerTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(CustomTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(NamespaceTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(ClockTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(VideoReadTool value) {
+            Json.add(json, "tools", BaseResponsesResultToolsItem.of(value));
+            return this;
+        }
+
         /** Sets {@code top_logprobs}.  */
         public Builder topLogprobs(Long value) {
             Json.put(json, "top_logprobs", value);
@@ -1016,6 +1388,18 @@ public final class OpenResponsesResult extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code input_transformations}. Input items the upstream provider changed before inference (OpenAI `input_transformations`). Present only when the provider reported the field; empty when it changed nothing. */
+        public Builder addInputTransformation(ResponsesInputTransformation value) {
+            Json.add(json, "input_transformations", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_transformations}. Input items the upstream provider changed before inference (OpenAI `input_transformations`). Present only when the provider reported the field; empty when it changed nothing. */
+        public Builder addInputTransformation(UnaryOperator<ResponsesInputTransformation.Builder> spec) {
+            Json.add(json, "input_transformations", spec.apply(ResponsesInputTransformation.builder()).build());
+            return this;
+        }
+
         /** Sets {@code openrouter_metadata}.  */
         public Builder openrouterMetadata(OpenRouterMetadata value) {
             Json.put(json, "openrouter_metadata", value);
@@ -1040,6 +1424,24 @@ public final class OpenResponsesResult extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code safeguard_results}. The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in. */
+        public Builder addSafeguardResult(OpenResponsesResultSafeguardResultsItem value) {
+            Json.add(json, "safeguard_results", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code safeguard_results}. The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in. */
+        public Builder addSafeguardResult(AnthropicSafeguardResult value) {
+            Json.add(json, "safeguard_results", OpenResponsesResultSafeguardResultsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code safeguard_results}. The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in. */
+        public Builder addSafeguardResult(ArmorSafeguardResult value) {
+            Json.add(json, "safeguard_results", OpenResponsesResultSafeguardResultsItem.of(value));
+            return this;
+        }
+
         /** Sets {@code warnings}. Notices about how OpenRouter served the request, e.g. a 12h prompt cache setting that was not applied because the provider does not support 12h. Absent when there are none. */
         public Builder warnings(List<String> value) {
             Json.put(json, "warnings", value);
@@ -1049,6 +1451,12 @@ public final class OpenResponsesResult extends JsonValue {
         /** Sets {@code warnings}. Notices about how OpenRouter served the request, e.g. a 12h prompt cache setting that was not applied because the provider does not support 12h. Absent when there are none. */
         public Builder warnings(String... values) {
             Json.put(json, "warnings", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code warnings}. Notices about how OpenRouter served the request, e.g. a 12h prompt cache setting that was not applied because the provider does not support 12h. Absent when there are none. */
+        public Builder addWarning(String value) {
+            Json.add(json, "warnings", value);
             return this;
         }
 
@@ -1096,7 +1504,7 @@ public final class OpenResponsesResult extends JsonValue {
 
             Json.require(json, "top_p");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

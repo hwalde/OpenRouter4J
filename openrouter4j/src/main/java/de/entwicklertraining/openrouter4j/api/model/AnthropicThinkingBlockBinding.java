@@ -28,8 +28,9 @@ public final class AnthropicThinkingBlockBinding extends JsonValue {
     /**
      * Deprecated: legacy alias of prefix_mismatch_behavior. Send only one of the two.
      *
-     * @return JSON field {@code mismatch_behavior}, or {@code null} when absent
+     * @return JSON field {@code mismatch_behavior}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public String mismatchBehavior() {
         return get("mismatch_behavior", Json::string);
     }
@@ -37,7 +38,7 @@ public final class AnthropicThinkingBlockBinding extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prefix_mismatch_behavior}, or {@code null} when absent
+     * @return JSON field {@code prefix_mismatch_behavior}, {@code null} (a list or map: empty) when absent
      */
     public String prefixMismatchBehavior() {
         return get("prefix_mismatch_behavior", Json::string);
@@ -56,6 +57,7 @@ public final class AnthropicThinkingBlockBinding extends JsonValue {
         }
 
         /** Sets {@code mismatch_behavior}. Deprecated: legacy alias of prefix_mismatch_behavior. Send only one of the two. */
+        @Deprecated
         public Builder mismatchBehavior(String value) {
             Json.put(json, "mismatch_behavior", value);
             return this;
@@ -87,7 +89,7 @@ public final class AnthropicThinkingBlockBinding extends JsonValue {
 
         public AnthropicThinkingBlockBinding build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class PrivateEndpoint extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "base_url") && Json.has(raw, "declared_parameters") && Json.has(raw, "declared_region") && Json.has(raw, "declared_zdr") && Json.has(raw, "id") && Json.has(raw, "model_name") && Json.has(raw, "model_permaslug") && Json.has(raw, "model_slug") && Json.has(raw, "pricing") && Json.has(raw, "provider_name") && Json.has(raw, "provider_slug") && Json.has(raw, "settings") && Json.has(raw, "status") && Json.has(raw, "tested_parameters") && Json.has(raw, "upstream_model_id") && raw != null;
     }
 
     /**
      * HTTPS base URL of your deployment, or `null` for providers whose URL is derived from the BYOK credential (Azure, Amazon Bedrock, Google Vertex).
      *
-     * @return JSON field {@code base_url}, or {@code null} when absent
+     * @return JSON field {@code base_url}, {@code null} (a list or map: empty) when absent
      */
     public String baseUrl() {
         return get("base_url", Json::string);
@@ -37,16 +37,16 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      * Parameters you declared the upstream supports. Requests that use a parameter route to this endpoint when it is declared, tested, or was inherited from the catalog for this model and provider when the endpoint was created.
      *
-     * @return JSON field {@code declared_parameters}, or {@code null} when absent
+     * @return JSON field {@code declared_parameters}, {@code null} (a list or map: empty) when absent
      */
     public List<String> declaredParameters() {
-        return get("declared_parameters", Json.list(Json::string));
+        return getList("declared_parameters", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code declared_region}, or {@code null} when absent
+     * @return JSON field {@code declared_region}, {@code null} (a list or map: empty) when absent
      */
     public PrivateEndpointDeclaredRegion declaredRegion() {
         return get("declared_region", PrivateEndpointDeclaredRegion::of);
@@ -55,7 +55,7 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      * Whether you attest this deployment retains no prompt or completion data. `null` means undeclared.
      *
-     * @return JSON field {@code declared_zdr}, or {@code null} when absent
+     * @return JSON field {@code declared_zdr}, {@code null} (a list or map: empty) when absent
      */
     public Boolean declaredZdr() {
         return get("declared_zdr", Json::bool);
@@ -64,7 +64,7 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      * Stable identifier of the private endpoint.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -73,7 +73,7 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      * Most completion tokens a request routed to this endpoint can produce, or `null` when the endpoint sets no cap beyond the model context length.
      *
-     * @return JSON field {@code max_completion_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_completion_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxCompletionTokens() {
         return get("max_completion_tokens", Json::integer);
@@ -82,7 +82,7 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      * Display name of the model, or `null` when the model is no longer listed.
      *
-     * @return JSON field {@code model_name}, or {@code null} when absent
+     * @return JSON field {@code model_name}, {@code null} (a list or map: empty) when absent
      */
     public String modelName() {
         return get("model_name", Json::string);
@@ -91,7 +91,7 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      * Permanent slug of the model this endpoint serves.
      *
-     * @return JSON field {@code model_permaslug}, or {@code null} when absent
+     * @return JSON field {@code model_permaslug}, {@code null} (a list or map: empty) when absent
      */
     public String modelPermaslug() {
         return get("model_permaslug", Json::string);
@@ -100,7 +100,7 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      * Public model slug, or `null` when the model is no longer listed.
      *
-     * @return JSON field {@code model_slug}, or {@code null} when absent
+     * @return JSON field {@code model_slug}, {@code null} (a list or map: empty) when absent
      */
     public String modelSlug() {
         return get("model_slug", Json::string);
@@ -109,7 +109,7 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code pricing}, or {@code null} when absent
+     * @return JSON field {@code pricing}, {@code null} (a list or map: empty) when absent
      */
     public PrivateEndpointPricing pricing() {
         return get("pricing", PrivateEndpointPricing::of);
@@ -118,7 +118,7 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      * Display name of the upstream provider.
      *
-     * @return JSON field {@code provider_name}, or {@code null} when absent
+     * @return JSON field {@code provider_name}, {@code null} (a list or map: empty) when absent
      */
     public String providerName() {
         return get("provider_name", Json::string);
@@ -127,7 +127,7 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      * Slug of the upstream provider, or `null` when the provider is no longer listed.
      *
-     * @return JSON field {@code provider_slug}, or {@code null} when absent
+     * @return JSON field {@code provider_slug}, {@code null} (a list or map: empty) when absent
      */
     public String providerSlug() {
         return get("provider_slug", Json::string);
@@ -136,7 +136,7 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code settings}, or {@code null} when absent
+     * @return JSON field {@code settings}, {@code null} (a list or map: empty) when absent
      */
     public PrivateEndpointSettings settings() {
         return get("settings", PrivateEndpointSettings::of);
@@ -145,7 +145,7 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public PrivateEndpointStatus status() {
         return get("status", PrivateEndpointStatus::of);
@@ -154,16 +154,16 @@ public final class PrivateEndpoint extends JsonValue {
     /**
      * Parameters a validation run proved the upstream honors (`tools`, `tool_choice`, `response_format`, `structured_outputs`, `stop`). Read-only; cleared when the upstream configuration changes.
      *
-     * @return JSON field {@code tested_parameters}, or {@code null} when absent
+     * @return JSON field {@code tested_parameters}, {@code null} (a list or map: empty) when absent
      */
     public List<String> testedParameters() {
-        return get("tested_parameters", Json.list(Json::string));
+        return getList("tested_parameters", Json.list(Json::string));
     }
 
     /**
      * Model or deployment identifier sent to the upstream provider.
      *
-     * @return JSON field {@code upstream_model_id}, or {@code null} when absent
+     * @return JSON field {@code upstream_model_id}, {@code null} (a list or map: empty) when absent
      */
     public String upstreamModelId() {
         return get("upstream_model_id", Json::string);
@@ -202,6 +202,12 @@ public final class PrivateEndpoint extends JsonValue {
         /** Sets {@code declared_parameters}. Parameters you declared the upstream supports. Requests that use a parameter route to this endpoint when it is declared, tested, or was inherited from the catalog for this model and provider when the endpoint was created. */
         public Builder declaredParameters(String... values) {
             Json.put(json, "declared_parameters", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code declared_parameters}. Parameters you declared the upstream supports. Requests that use a parameter route to this endpoint when it is declared, tested, or was inherited from the catalog for this model and provider when the endpoint was created. */
+        public Builder addDeclaredParameter(String value) {
+            Json.add(json, "declared_parameters", value);
             return this;
         }
 
@@ -361,6 +367,12 @@ public final class PrivateEndpoint extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tested_parameters}. Parameters a validation run proved the upstream honors (`tools`, `tool_choice`, `response_format`, `structured_outputs`, `stop`). Read-only; cleared when the upstream configuration changes. */
+        public Builder addTestedParameter(String value) {
+            Json.add(json, "tested_parameters", value);
+            return this;
+        }
+
         /** Sets {@code upstream_model_id}. Model or deployment identifier sent to the upstream provider. */
         public Builder upstreamModelId(String value) {
             Json.put(json, "upstream_model_id", value);
@@ -405,7 +417,7 @@ public final class PrivateEndpoint extends JsonValue {
 
             Json.require(json, "upstream_model_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

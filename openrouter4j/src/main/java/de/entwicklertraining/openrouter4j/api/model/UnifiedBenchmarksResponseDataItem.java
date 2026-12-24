@@ -64,4 +64,19 @@ public final class UnifiedBenchmarksResponseDataItem extends JsonValue {
     public UnifiedBenchmarksSearchItem asUnifiedBenchmarksSearchItem() {
         return Json.<UnifiedBenchmarksSearchItem>as(raw(), UnifiedBenchmarksSearchItem::matches, UnifiedBenchmarksSearchItem::of);
     }
+
+    /** @return JSON field {@code display_name}, which every form has, or {@code null} when absent */
+    public String displayName() {
+        return get("display_name", Json::string);
+    }
+
+    /** @return JSON field {@code model_permaslug}, which every form has, or {@code null} when absent */
+    public String modelPermaslug() {
+        return get("model_permaslug", Json::string);
+    }
+
+    /** @return JSON field {@code source}, which every form has, or {@code null} when absent */
+    public String source() {
+        return get("source", Json::string);
+    }
 }

@@ -22,43 +22,43 @@ public final class GetAnalyticsMetaResultData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "dimensions") && Json.has(raw, "granularities") && Json.has(raw, "metrics") && Json.has(raw, "operators") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code dimensions}, or {@code null} when absent
+     * @return JSON field {@code dimensions}, {@code null} (a list or map: empty) when absent
      */
     public List<GetAnalyticsMetaResultDataDimensionsItem> dimensions() {
-        return get("dimensions", Json.list(GetAnalyticsMetaResultDataDimensionsItem::of));
+        return getList("dimensions", Json.list(GetAnalyticsMetaResultDataDimensionsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code granularities}, or {@code null} when absent
+     * @return JSON field {@code granularities}, {@code null} (a list or map: empty) when absent
      */
     public List<GetAnalyticsMetaResultDataGranularitiesItem> granularities() {
-        return get("granularities", Json.list(GetAnalyticsMetaResultDataGranularitiesItem::of));
+        return getList("granularities", Json.list(GetAnalyticsMetaResultDataGranularitiesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code metrics}, or {@code null} when absent
+     * @return JSON field {@code metrics}, {@code null} (a list or map: empty) when absent
      */
     public List<GetAnalyticsMetaResultDataMetricsItem> metrics() {
-        return get("metrics", Json.list(GetAnalyticsMetaResultDataMetricsItem::of));
+        return getList("metrics", Json.list(GetAnalyticsMetaResultDataMetricsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code operators}, or {@code null} when absent
+     * @return JSON field {@code operators}, {@code null} (a list or map: empty) when absent
      */
     public List<Operator> operators() {
-        return get("operators", Json.list(Operator::of));
+        return getList("operators", Json.list(Operator::of));
     }
 
     public static Builder builder() {
@@ -85,6 +85,18 @@ public final class GetAnalyticsMetaResultData extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code dimensions}.  */
+        public Builder addDimension(GetAnalyticsMetaResultDataDimensionsItem value) {
+            Json.add(json, "dimensions", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code dimensions}.  */
+        public Builder addDimension(UnaryOperator<GetAnalyticsMetaResultDataDimensionsItem.Builder> spec) {
+            Json.add(json, "dimensions", spec.apply(GetAnalyticsMetaResultDataDimensionsItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code granularities}.  */
         public Builder granularities(List<GetAnalyticsMetaResultDataGranularitiesItem> value) {
             Json.put(json, "granularities", value);
@@ -94,6 +106,18 @@ public final class GetAnalyticsMetaResultData extends JsonValue {
         /** Sets {@code granularities}.  */
         public Builder granularities(GetAnalyticsMetaResultDataGranularitiesItem... values) {
             Json.put(json, "granularities", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code granularities}.  */
+        public Builder addGranularity(GetAnalyticsMetaResultDataGranularitiesItem value) {
+            Json.add(json, "granularities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code granularities}.  */
+        public Builder addGranularity(UnaryOperator<GetAnalyticsMetaResultDataGranularitiesItem.Builder> spec) {
+            Json.add(json, "granularities", spec.apply(GetAnalyticsMetaResultDataGranularitiesItem.builder()).build());
             return this;
         }
 
@@ -109,6 +133,18 @@ public final class GetAnalyticsMetaResultData extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code metrics}.  */
+        public Builder addMetric(GetAnalyticsMetaResultDataMetricsItem value) {
+            Json.add(json, "metrics", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code metrics}.  */
+        public Builder addMetric(UnaryOperator<GetAnalyticsMetaResultDataMetricsItem.Builder> spec) {
+            Json.add(json, "metrics", spec.apply(GetAnalyticsMetaResultDataMetricsItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code operators}.  */
         public Builder operators(List<Operator> value) {
             Json.put(json, "operators", value);
@@ -118,6 +154,18 @@ public final class GetAnalyticsMetaResultData extends JsonValue {
         /** Sets {@code operators}.  */
         public Builder operators(Operator... values) {
             Json.put(json, "operators", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code operators}.  */
+        public Builder addOperator(Operator value) {
+            Json.add(json, "operators", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code operators}.  */
+        public Builder addOperator(UnaryOperator<Operator.Builder> spec) {
+            Json.add(json, "operators", spec.apply(Operator.builder()).build());
             return this;
         }
 
@@ -137,7 +185,7 @@ public final class GetAnalyticsMetaResultData extends JsonValue {
 
             Json.require(json, "operators");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

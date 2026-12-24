@@ -22,13 +22,13 @@ public final class ConfigurationUpdate extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "reasoning") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code reasoning}, or {@code null} when absent
+     * @return JSON field {@code reasoning}, {@code null} (a list or map: empty) when absent
      */
     public ConfigurationUpdateReasoning reasoning() {
         return get("reasoning", ConfigurationUpdateReasoning::of);
@@ -68,7 +68,7 @@ public final class ConfigurationUpdate extends JsonValue {
 
             Json.require(json, "reasoning");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

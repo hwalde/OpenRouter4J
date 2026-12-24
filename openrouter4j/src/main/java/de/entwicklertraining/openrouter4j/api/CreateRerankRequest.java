@@ -91,6 +91,24 @@ public final class CreateRerankRequest extends OpenRouterRequest<CreateRerankRes
             return this;
         }
 
+        /** Adds one entry to {@code documents}. The list of documents to rerank. Documents may be plain strings, or structured objects with `text` and/or `image` for multimodal models. */
+        public Builder addDocument(CreateRerankBodyDocumentsItem value) {
+            Json.add(json, "documents", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code documents}. The list of documents to rerank. Documents may be plain strings, or structured objects with `text` and/or `image` for multimodal models. */
+        public Builder addDocument(String value) {
+            Json.add(json, "documents", CreateRerankBodyDocumentsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code documents}. The list of documents to rerank. Documents may be plain strings, or structured objects with `text` and/or `image` for multimodal models. */
+        public Builder addDocument(CreateRerankBodyDocumentsItemObject value) {
+            Json.add(json, "documents", CreateRerankBodyDocumentsItem.of(value));
+            return this;
+        }
+
         /** Sets {@code model}. The rerank model to use */
         public Builder model(String value) {
             Json.put(json, "model", value);

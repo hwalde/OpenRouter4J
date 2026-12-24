@@ -28,16 +28,16 @@ public final class OutputItemWebSearchCallActionSearch extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code queries}, or {@code null} when absent
+     * @return JSON field {@code queries}, {@code null} (a list or map: empty) when absent
      */
     public List<String> queries() {
-        return get("queries", Json.list(Json::string));
+        return getList("queries", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code query}, or {@code null} when absent
+     * @return JSON field {@code query}, {@code null} (a list or map: empty) when absent
      */
     public String query() {
         return get("query", Json::string);
@@ -46,16 +46,16 @@ public final class OutputItemWebSearchCallActionSearch extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sources}, or {@code null} when absent
+     * @return JSON field {@code sources}, {@code null} (a list or map: empty) when absent
      */
     public List<WebSearchSource> sources() {
-        return get("sources", Json.list(WebSearchSource::of));
+        return getList("sources", Json.list(WebSearchSource::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -86,6 +86,12 @@ public final class OutputItemWebSearchCallActionSearch extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code queries}.  */
+        public Builder addQuery(String value) {
+            Json.add(json, "queries", value);
+            return this;
+        }
+
         /** Sets {@code query}.  */
         public Builder query(String value) {
             Json.put(json, "query", value);
@@ -101,6 +107,18 @@ public final class OutputItemWebSearchCallActionSearch extends JsonValue {
         /** Sets {@code sources}.  */
         public Builder sources(WebSearchSource... values) {
             Json.put(json, "sources", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code sources}.  */
+        public Builder addSource(WebSearchSource value) {
+            Json.add(json, "sources", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code sources}.  */
+        public Builder addSource(UnaryOperator<WebSearchSource.Builder> spec) {
+            Json.add(json, "sources", spec.apply(WebSearchSource.builder()).build());
             return this;
         }
 
@@ -122,7 +140,7 @@ public final class OutputItemWebSearchCallActionSearch extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

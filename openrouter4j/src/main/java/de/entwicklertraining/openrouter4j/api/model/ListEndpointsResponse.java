@@ -22,13 +22,13 @@ public final class ListEndpointsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "architecture") && Json.has(raw, "created") && Json.has(raw, "description") && Json.has(raw, "endpoints") && Json.has(raw, "id") && Json.has(raw, "name") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code architecture}, or {@code null} when absent
+     * @return JSON field {@code architecture}, {@code null} (a list or map: empty) when absent
      */
     public ListEndpointsResponseArchitecture architecture() {
         return get("architecture", ListEndpointsResponseArchitecture::of);
@@ -37,7 +37,7 @@ public final class ListEndpointsResponse extends JsonValue {
     /**
      * Unix timestamp of when the model was created
      *
-     * @return JSON field {@code created}, or {@code null} when absent
+     * @return JSON field {@code created}, {@code null} (a list or map: empty) when absent
      */
     public Long created() {
         return get("created", Json::integer);
@@ -46,7 +46,7 @@ public final class ListEndpointsResponse extends JsonValue {
     /**
      * Description of the model
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -55,16 +55,16 @@ public final class ListEndpointsResponse extends JsonValue {
     /**
      * List of available endpoints for this model
      *
-     * @return JSON field {@code endpoints}, or {@code null} when absent
+     * @return JSON field {@code endpoints}, {@code null} (a list or map: empty) when absent
      */
     public List<PublicEndpoint> endpoints() {
-        return get("endpoints", Json.list(PublicEndpoint::of));
+        return getList("endpoints", Json.list(PublicEndpoint::of));
     }
 
     /**
      * Unique identifier for the model
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -73,7 +73,7 @@ public final class ListEndpointsResponse extends JsonValue {
     /**
      * Display name of the model
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -133,6 +133,18 @@ public final class ListEndpointsResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code endpoints}. List of available endpoints for this model */
+        public Builder addEndpoint(PublicEndpoint value) {
+            Json.add(json, "endpoints", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code endpoints}. List of available endpoints for this model */
+        public Builder addEndpoint(UnaryOperator<PublicEndpoint.Builder> spec) {
+            Json.add(json, "endpoints", spec.apply(PublicEndpoint.builder()).build());
+            return this;
+        }
+
         /** Sets {@code id}. Unique identifier for the model */
         public Builder id(String value) {
             Json.put(json, "id", value);
@@ -165,7 +177,7 @@ public final class ListEndpointsResponse extends JsonValue {
 
             Json.require(json, "name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

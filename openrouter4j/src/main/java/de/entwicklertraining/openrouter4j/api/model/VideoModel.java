@@ -22,22 +22,22 @@ public final class VideoModel extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "allowed_passthrough_parameters") && Json.has(raw, "canonical_slug") && Json.has(raw, "created") && Json.has(raw, "creativity") && Json.has(raw, "generate_audio") && Json.has(raw, "id") && Json.has(raw, "name") && Json.has(raw, "required_input_modalities") && Json.has(raw, "seed") && Json.has(raw, "supported_aspect_ratios") && Json.has(raw, "supported_durations") && Json.has(raw, "supported_frame_images") && Json.has(raw, "supported_qualities") && Json.has(raw, "supported_resolutions") && Json.has(raw, "supported_sizes") && Json.has(raw, "supported_tasks") && Json.has(raw, "upscale_factor") && raw != null;
     }
 
     /**
      * List of parameters that are allowed to be passed through to the provider
      *
-     * @return JSON field {@code allowed_passthrough_parameters}, or {@code null} when absent
+     * @return JSON field {@code allowed_passthrough_parameters}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedPassthroughParameters() {
-        return get("allowed_passthrough_parameters", Json.list(Json::string));
+        return getList("allowed_passthrough_parameters", Json.list(Json::string));
     }
 
     /**
      * Canonical slug for the model
      *
-     * @return JSON field {@code canonical_slug}, or {@code null} when absent
+     * @return JSON field {@code canonical_slug}, {@code null} (a list or map: empty) when absent
      */
     public String canonicalSlug() {
         return get("canonical_slug", Json::string);
@@ -46,7 +46,7 @@ public final class VideoModel extends JsonValue {
     /**
      * Unix timestamp of when the model was created
      *
-     * @return JSON field {@code created}, or {@code null} when absent
+     * @return JSON field {@code created}, {@code null} (a list or map: empty) when absent
      */
     public Long created() {
         return get("created", Json::integer);
@@ -55,16 +55,16 @@ public final class VideoModel extends JsonValue {
     /**
      * Supported creativity levels for video upscaling models
      *
-     * @return JSON field {@code creativity}, or {@code null} when absent
+     * @return JSON field {@code creativity}, {@code null} (a list or map: empty) when absent
      */
     public List<Long> creativity() {
-        return get("creativity", Json.list(Json::integer));
+        return getList("creativity", Json.list(Json::integer));
     }
 
     /**
      * Resolution the model renders and bills at when the request omits resolution. Omitted when the model does not publish one.
      *
-     * @return JSON field {@code default_resolution}, or {@code null} when absent
+     * @return JSON field {@code default_resolution}, {@code null} (a list or map: empty) when absent
      */
     public String defaultResolution() {
         return get("default_resolution", Json::string);
@@ -73,7 +73,7 @@ public final class VideoModel extends JsonValue {
     /**
      * Description of the model
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -82,7 +82,7 @@ public final class VideoModel extends JsonValue {
     /**
      * Whether the model generates audio alongside video by default (models with always-on audio report true here and omit generate_audio from output_modalities supported_parameters)
      *
-     * @return JSON field {@code generate_audio}, or {@code null} when absent
+     * @return JSON field {@code generate_audio}, {@code null} (a list or map: empty) when absent
      */
     public Boolean generateAudio() {
         return get("generate_audio", Json::bool);
@@ -91,7 +91,7 @@ public final class VideoModel extends JsonValue {
     /**
      * Hugging Face model identifier, if applicable
      *
-     * @return JSON field {@code hugging_face_id}, or {@code null} when absent
+     * @return JSON field {@code hugging_face_id}, {@code null} (a list or map: empty) when absent
      */
     public String huggingFaceId() {
         return get("hugging_face_id", Json::string);
@@ -100,7 +100,7 @@ public final class VideoModel extends JsonValue {
     /**
      * Unique identifier for the model
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -109,16 +109,16 @@ public final class VideoModel extends JsonValue {
     /**
      * Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take.
      *
-     * @return JSON field {@code input_modalities}, or {@code null} when absent
+     * @return JSON field {@code input_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<ModelInputModalityV2> inputModalities() {
-        return get("input_modalities", Json.list(ModelInputModalityV2::of));
+        return getList("input_modalities", Json.list(ModelInputModalityV2::of));
     }
 
     /**
      * Display name of the model
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -127,34 +127,34 @@ public final class VideoModel extends JsonValue {
     /**
      * Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`.
      *
-     * @return JSON field {@code output_modalities}, or {@code null} when absent
+     * @return JSON field {@code output_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<ModelOutputModalityV2> outputModalities() {
-        return get("output_modalities", Json.list(ModelOutputModalityV2::of));
+        return getList("output_modalities", Json.list(ModelOutputModalityV2::of));
     }
 
     /**
      * Pricing SKUs with provider prefix stripped, values as strings
      *
-     * @return JSON field {@code pricing_skus}, or {@code null} when absent
+     * @return JSON field {@code pricing_skus}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> pricingSkus() {
-        return get("pricing_skus", Json.map(Json::string));
+        return getMap("pricing_skus", Json.map(Json::string));
     }
 
     /**
      * Baseline input modalities required for requests to the model (union of model-declared and adapter-enforced requirements). Empty when none are required. Some models allow a provider passthrough option to substitute for a required modality at request time (for example, HeyGen Avatar IV accepts an allowed provider.options.heygen.voice_id in place of an audio reference).
      *
-     * @return JSON field {@code required_input_modalities}, or {@code null} when absent
+     * @return JSON field {@code required_input_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<String> requiredInputModalities() {
-        return get("required_input_modalities", Json.list(Json::string));
+        return getList("required_input_modalities", Json.list(Json::string));
     }
 
     /**
      * Whether the model supports deterministic generation via seed parameter
      *
-     * @return JSON field {@code seed}, or {@code null} when absent
+     * @return JSON field {@code seed}, {@code null} (a list or map: empty) when absent
      */
     public Boolean seed() {
         return get("seed", Json::bool);
@@ -163,70 +163,70 @@ public final class VideoModel extends JsonValue {
     /**
      * Supported output aspect ratios
      *
-     * @return JSON field {@code supported_aspect_ratios}, or {@code null} when absent
+     * @return JSON field {@code supported_aspect_ratios}, {@code null} (a list or map: empty) when absent
      */
     public List<String> supportedAspectRatios() {
-        return get("supported_aspect_ratios", Json.list(Json::string));
+        return getList("supported_aspect_ratios", Json.list(Json::string));
     }
 
     /**
      * Supported video durations in seconds. -1 means the model accepts duration -1 and chooses the length itself.
      *
-     * @return JSON field {@code supported_durations}, or {@code null} when absent
+     * @return JSON field {@code supported_durations}, {@code null} (a list or map: empty) when absent
      */
     public List<Long> supportedDurations() {
-        return get("supported_durations", Json.list(Json::integer));
+        return getList("supported_durations", Json.list(Json::integer));
     }
 
     /**
      * Supported frame image types (e.g. first_frame, last_frame)
      *
-     * @return JSON field {@code supported_frame_images}, or {@code null} when absent
+     * @return JSON field {@code supported_frame_images}, {@code null} (a list or map: empty) when absent
      */
     public List<String> supportedFrameImages() {
-        return get("supported_frame_images", Json.list(Json::string));
+        return getList("supported_frame_images", Json.list(Json::string));
     }
 
     /**
      * Supported rendering quality tiers (e.g. low, high)
      *
-     * @return JSON field {@code supported_qualities}, or {@code null} when absent
+     * @return JSON field {@code supported_qualities}, {@code null} (a list or map: empty) when absent
      */
     public List<String> supportedQualities() {
-        return get("supported_qualities", Json.list(Json::string));
+        return getList("supported_qualities", Json.list(Json::string));
     }
 
     /**
      * Supported output resolutions
      *
-     * @return JSON field {@code supported_resolutions}, or {@code null} when absent
+     * @return JSON field {@code supported_resolutions}, {@code null} (a list or map: empty) when absent
      */
     public List<String> supportedResolutions() {
-        return get("supported_resolutions", Json.list(Json::string));
+        return getList("supported_resolutions", Json.list(Json::string));
     }
 
     /**
      * Supported output sizes (width x height)
      *
-     * @return JSON field {@code supported_sizes}, or {@code null} when absent
+     * @return JSON field {@code supported_sizes}, {@code null} (a list or map: empty) when absent
      */
     public List<String> supportedSizes() {
-        return get("supported_sizes", Json.list(Json::string));
+        return getList("supported_sizes", Json.list(Json::string));
     }
 
     /**
      * Request task values the model accepts (generate, edit, extend). Null means generate only.
      *
-     * @return JSON field {@code supported_tasks}, or {@code null} when absent
+     * @return JSON field {@code supported_tasks}, {@code null} (a list or map: empty) when absent
      */
     public List<String> supportedTasks() {
-        return get("supported_tasks", Json.list(Json::string));
+        return getList("supported_tasks", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code upscale_factor}, or {@code null} when absent
+     * @return JSON field {@code upscale_factor}, {@code null} (a list or map: empty) when absent
      */
     public VideoModelUpscaleFactor upscaleFactor() {
         return get("upscale_factor", VideoModelUpscaleFactor::of);
@@ -253,6 +253,12 @@ public final class VideoModel extends JsonValue {
         /** Sets {@code allowed_passthrough_parameters}. List of parameters that are allowed to be passed through to the provider */
         public Builder allowedPassthroughParameters(String... values) {
             Json.put(json, "allowed_passthrough_parameters", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_passthrough_parameters}. List of parameters that are allowed to be passed through to the provider */
+        public Builder addAllowedPassthroughParameter(String value) {
+            Json.add(json, "allowed_passthrough_parameters", value);
             return this;
         }
 
@@ -283,6 +289,12 @@ public final class VideoModel extends JsonValue {
         /** Sets {@code creativity}. Supported creativity levels for video upscaling models */
         public Builder creativity(Long... values) {
             Json.put(json, "creativity", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code creativity}. Supported creativity levels for video upscaling models */
+        public Builder addCreativity(Long value) {
+            Json.add(json, "creativity", value);
             return this;
         }
 
@@ -352,6 +364,48 @@ public final class VideoModel extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take. */
+        public Builder addInputModality(ModelInputModalityV2 value) {
+            Json.add(json, "input_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take. */
+        public Builder addInputModality(ModelInputModalityV2Text value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take. */
+        public Builder addInputModality(ModelInputModalityV2Image value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take. */
+        public Builder addInputModality(ModelInputModalityV2Video value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take. */
+        public Builder addInputModality(ModelInputModalityV2Audio value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take. */
+        public Builder addInputModality(ModelInputModalityV2File value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take. */
+        public Builder addInputModality(ModelInputModalityV2Decisions value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
         /** Sets {@code name}. Display name of the model */
         public Builder name(String value) {
             Json.put(json, "name", value);
@@ -370,9 +424,75 @@ public final class VideoModel extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`. */
+        public Builder addOutputModality(ModelOutputModalityV2 value) {
+            Json.add(json, "output_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`. */
+        public Builder addOutputModality(ModelOutputModalityV2Text value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`. */
+        public Builder addOutputModality(ModelOutputModalityV2Image value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`. */
+        public Builder addOutputModality(ModelOutputModalityV2Video value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`. */
+        public Builder addOutputModality(ModelOutputModalityV2Speech value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`. */
+        public Builder addOutputModality(ModelOutputModalityV2Transcription value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`. */
+        public Builder addOutputModality(ModelOutputModalityV2Embeddings value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`. */
+        public Builder addOutputModality(ModelOutputModalityV2Rerank value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`. */
+        public Builder addOutputModality(ModelOutputModalityV2Decisions value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`. */
+        public Builder addOutputModality(ModelOutputModalityV2Audio value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
         /** Sets {@code pricing_skus}. Pricing SKUs with provider prefix stripped, values as strings */
         public Builder pricingSkus(Map<String, String> value) {
             Json.put(json, "pricing_skus", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code pricing_skus}. Pricing SKUs with provider prefix stripped, values as strings */
+        public Builder addPricingSku(String key, String value) {
+            Json.entry(json, "pricing_skus", key, value);
             return this;
         }
 
@@ -391,6 +511,12 @@ public final class VideoModel extends JsonValue {
         /** Sets {@code required_input_modalities}. Baseline input modalities required for requests to the model (union of model-declared and adapter-enforced requirements). Empty when none are required. Some models allow a provider passthrough option to substitute for a required modality at request time (for example, HeyGen Avatar IV accepts an allowed provider.options.heygen.voice_id in place of an audio reference). */
         public Builder requiredInputModalities(String... values) {
             Json.put(json, "required_input_modalities", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code required_input_modalities}. Baseline input modalities required for requests to the model (union of model-declared and adapter-enforced requirements). Empty when none are required. Some models allow a provider passthrough option to substitute for a required modality at request time (for example, HeyGen Avatar IV accepts an allowed provider.options.heygen.voice_id in place of an audio reference). */
+        public Builder addRequiredInputModality(String value) {
+            Json.add(json, "required_input_modalities", value);
             return this;
         }
 
@@ -424,6 +550,12 @@ public final class VideoModel extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code supported_aspect_ratios}. Supported output aspect ratios */
+        public Builder addSupportedAspectRatio(String value) {
+            Json.add(json, "supported_aspect_ratios", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code supported_aspect_ratios}. */
         public Builder supportedAspectRatiosNull() {
             json.put("supported_aspect_ratios", JSONObject.NULL);
@@ -439,6 +571,12 @@ public final class VideoModel extends JsonValue {
         /** Sets {@code supported_durations}. Supported video durations in seconds. -1 means the model accepts duration -1 and chooses the length itself. */
         public Builder supportedDurations(Long... values) {
             Json.put(json, "supported_durations", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_durations}. Supported video durations in seconds. -1 means the model accepts duration -1 and chooses the length itself. */
+        public Builder addSupportedDuration(Long value) {
+            Json.add(json, "supported_durations", value);
             return this;
         }
 
@@ -460,6 +598,12 @@ public final class VideoModel extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code supported_frame_images}. Supported frame image types (e.g. first_frame, last_frame) */
+        public Builder addSupportedFrameImage(String value) {
+            Json.add(json, "supported_frame_images", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code supported_frame_images}. */
         public Builder supportedFrameImagesNull() {
             json.put("supported_frame_images", JSONObject.NULL);
@@ -475,6 +619,12 @@ public final class VideoModel extends JsonValue {
         /** Sets {@code supported_qualities}. Supported rendering quality tiers (e.g. low, high) */
         public Builder supportedQualities(String... values) {
             Json.put(json, "supported_qualities", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_qualities}. Supported rendering quality tiers (e.g. low, high) */
+        public Builder addSupportedQuality(String value) {
+            Json.add(json, "supported_qualities", value);
             return this;
         }
 
@@ -496,6 +646,12 @@ public final class VideoModel extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code supported_resolutions}. Supported output resolutions */
+        public Builder addSupportedResolution(String value) {
+            Json.add(json, "supported_resolutions", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code supported_resolutions}. */
         public Builder supportedResolutionsNull() {
             json.put("supported_resolutions", JSONObject.NULL);
@@ -514,6 +670,12 @@ public final class VideoModel extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code supported_sizes}. Supported output sizes (width x height) */
+        public Builder addSupportedSize(String value) {
+            Json.add(json, "supported_sizes", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code supported_sizes}. */
         public Builder supportedSizesNull() {
             json.put("supported_sizes", JSONObject.NULL);
@@ -529,6 +691,12 @@ public final class VideoModel extends JsonValue {
         /** Sets {@code supported_tasks}. Request task values the model accepts (generate, edit, extend). Null means generate only. */
         public Builder supportedTasks(String... values) {
             Json.put(json, "supported_tasks", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_tasks}. Request task values the model accepts (generate, edit, extend). Null means generate only. */
+        public Builder addSupportedTask(String value) {
+            Json.add(json, "supported_tasks", value);
             return this;
         }
 
@@ -598,7 +766,7 @@ public final class VideoModel extends JsonValue {
 
             Json.require(json, "upscale_factor");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

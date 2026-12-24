@@ -22,22 +22,22 @@ public final class ListToolsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "links") && Json.has(raw, "total_count") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ServerTool> data() {
-        return get("data", Json.list(ServerTool::of));
+        return getList("data", Json.list(ServerTool::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code links}, or {@code null} when absent
+     * @return JSON field {@code links}, {@code null} (a list or map: empty) when absent
      */
     public ListToolsResponseLinks links() {
         return get("links", ListToolsResponseLinks::of);
@@ -46,7 +46,7 @@ public final class ListToolsResponse extends JsonValue {
     /**
      * Total number of tools
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return get("total_count", Json::integer);
@@ -73,6 +73,18 @@ public final class ListToolsResponse extends JsonValue {
         /** Sets {@code data}.  */
         public Builder data(ServerTool... values) {
             Json.put(json, "data", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(ServerTool value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnaryOperator<ServerTool.Builder> spec) {
+            Json.add(json, "data", spec.apply(ServerTool.builder()).build());
             return this;
         }
 
@@ -114,7 +126,7 @@ public final class ListToolsResponse extends JsonValue {
 
             Json.require(json, "total_count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

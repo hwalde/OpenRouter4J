@@ -28,7 +28,7 @@ public final class ToolChoiceAllowed extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code mode}, or {@code null} when absent
+     * @return JSON field {@code mode}, {@code null} (a list or map: empty) when absent
      */
     public String mode() {
         return get("mode", Json::string);
@@ -37,16 +37,16 @@ public final class ToolChoiceAllowed extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tools}, or {@code null} when absent
+     * @return JSON field {@code tools}, {@code null} (a list or map: empty) when absent
      */
     public List<Map<String, Object>> tools() {
-        return get("tools", Json.list(Json.map(Json::any)));
+        return getList("tools", Json.list(Json.map(Json::any)));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -77,6 +77,12 @@ public final class ToolChoiceAllowed extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tools}.  */
+        public Builder addTool(Map<String, Object> value) {
+            Json.add(json, "tools", value);
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -97,7 +103,7 @@ public final class ToolChoiceAllowed extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

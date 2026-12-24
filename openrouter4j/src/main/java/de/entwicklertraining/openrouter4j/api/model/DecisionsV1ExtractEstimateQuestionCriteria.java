@@ -22,13 +22,13 @@ public final class DecisionsV1ExtractEstimateQuestionCriteria extends JsonValue 
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "max") && Json.has(raw, "min") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code max}, or {@code null} when absent
+     * @return JSON field {@code max}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsV1ExtractEstimateQuestionCriteriaMax max() {
         return get("max", DecisionsV1ExtractEstimateQuestionCriteriaMax::of);
@@ -37,7 +37,7 @@ public final class DecisionsV1ExtractEstimateQuestionCriteria extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code min}, or {@code null} when absent
+     * @return JSON field {@code min}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsV1ExtractEstimateQuestionCriteriaMin min() {
         return get("min", DecisionsV1ExtractEstimateQuestionCriteriaMin::of);
@@ -46,7 +46,7 @@ public final class DecisionsV1ExtractEstimateQuestionCriteria extends JsonValue 
     /**
      * Not read on this field type: no model takes a null threshold here, and a request that sets it fails with a 400.
      *
-     * @return JSON field {@code null_threshold}, or {@code null} when absent
+     * @return JSON field {@code null_threshold}, {@code null} (a list or map: empty) when absent
      */
     public Double nullThreshold() {
         return get("null_threshold", Json::number);
@@ -55,7 +55,7 @@ public final class DecisionsV1ExtractEstimateQuestionCriteria extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code scale}, or {@code null} when absent
+     * @return JSON field {@code scale}, {@code null} (a list or map: empty) when absent
      */
     public String scale() {
         return get("scale", Json::string);
@@ -64,7 +64,7 @@ public final class DecisionsV1ExtractEstimateQuestionCriteria extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code step}, or {@code null} when absent
+     * @return JSON field {@code step}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsV1ExtractEstimateQuestionCriteriaStep step() {
         return get("step", DecisionsV1ExtractEstimateQuestionCriteriaStep::of);
@@ -73,7 +73,7 @@ public final class DecisionsV1ExtractEstimateQuestionCriteria extends JsonValue 
     /**
      * Unit label for the value.
      *
-     * @return JSON field {@code unit}, or {@code null} when absent
+     * @return JSON field {@code unit}, {@code null} (a list or map: empty) when absent
      */
     public String unit() {
         return get("unit", Json::string);
@@ -199,7 +199,7 @@ public final class DecisionsV1ExtractEstimateQuestionCriteria extends JsonValue 
 
             Json.require(json, "min");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

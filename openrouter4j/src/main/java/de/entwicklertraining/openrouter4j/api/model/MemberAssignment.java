@@ -22,13 +22,13 @@ public final class MemberAssignment extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "assigned_by") && Json.has(raw, "created_at") && Json.has(raw, "guardrail_id") && Json.has(raw, "id") && Json.has(raw, "organization_id") && Json.has(raw, "user_id") && raw != null;
     }
 
     /**
      * User ID of who made the assignment
      *
-     * @return JSON field {@code assigned_by}, or {@code null} when absent
+     * @return JSON field {@code assigned_by}, {@code null} (a list or map: empty) when absent
      */
     public String assignedBy() {
         return get("assigned_by", Json::string);
@@ -37,7 +37,7 @@ public final class MemberAssignment extends JsonValue {
     /**
      * ISO 8601 timestamp of when the assignment was created
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -46,7 +46,7 @@ public final class MemberAssignment extends JsonValue {
     /**
      * ID of the guardrail
      *
-     * @return JSON field {@code guardrail_id}, or {@code null} when absent
+     * @return JSON field {@code guardrail_id}, {@code null} (a list or map: empty) when absent
      */
     public String guardrailId() {
         return get("guardrail_id", Json::string);
@@ -55,7 +55,7 @@ public final class MemberAssignment extends JsonValue {
     /**
      * Unique identifier for the assignment
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class MemberAssignment extends JsonValue {
     /**
      * Organization ID
      *
-     * @return JSON field {@code organization_id}, or {@code null} when absent
+     * @return JSON field {@code organization_id}, {@code null} (a list or map: empty) when absent
      */
     public String organizationId() {
         return get("organization_id", Json::string);
@@ -73,7 +73,7 @@ public final class MemberAssignment extends JsonValue {
     /**
      * Clerk user ID of the assigned member
      *
-     * @return JSON field {@code user_id}, or {@code null} when absent
+     * @return JSON field {@code user_id}, {@code null} (a list or map: empty) when absent
      */
     public String userId() {
         return get("user_id", Json::string);
@@ -153,7 +153,7 @@ public final class MemberAssignment extends JsonValue {
 
             Json.require(json, "user_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class OutputItemMcpApprovalRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code arguments}, or {@code null} when absent
+     * @return JSON field {@code arguments}, {@code null} (a list or map: empty) when absent
      */
     public String arguments() {
         return get("arguments", Json::string);
@@ -37,7 +37,7 @@ public final class OutputItemMcpApprovalRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class OutputItemMcpApprovalRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -55,7 +55,7 @@ public final class OutputItemMcpApprovalRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code server_label}, or {@code null} when absent
+     * @return JSON field {@code server_label}, {@code null} (a list or map: empty) when absent
      */
     public String serverLabel() {
         return get("server_label", Json::string);
@@ -64,7 +64,7 @@ public final class OutputItemMcpApprovalRequest extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -131,7 +131,7 @@ public final class OutputItemMcpApprovalRequest extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

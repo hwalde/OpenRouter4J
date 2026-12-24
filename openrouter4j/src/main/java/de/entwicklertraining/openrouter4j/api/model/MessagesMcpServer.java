@@ -28,7 +28,7 @@ public final class MessagesMcpServer extends JsonValue {
     /**
      * OAuth access token sent to the server as a bearer token.
      *
-     * @return JSON field {@code authorization_token}, or {@code null} when absent
+     * @return JSON field {@code authorization_token}, {@code null} (a list or map: empty) when absent
      */
     public String authorizationToken() {
         return get("authorization_token", Json::string);
@@ -37,7 +37,7 @@ public final class MessagesMcpServer extends JsonValue {
     /**
      * ID (a UUID) of an MCP connection stored in the caller's workspace, used instead of url and authorization_token. Needs deferred_tools; without it the request is refused. Not yet available: a request naming one is refused until stored connections are enabled.
      *
-     * @return JSON field {@code connection_id}, or {@code null} when absent
+     * @return JSON field {@code connection_id}, {@code null} (a list or map: empty) when absent
      */
     public String connectionId() {
         return get("connection_id", Json::string);
@@ -46,7 +46,7 @@ public final class MessagesMcpServer extends JsonValue {
     /**
      * Name of the MCP server; prefixes its tools.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -55,7 +55,7 @@ public final class MessagesMcpServer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tool_configuration}, or {@code null} when absent
+     * @return JSON field {@code tool_configuration}, {@code null} (a list or map: empty) when absent
      */
     public MessagesMcpServerToolConfiguration toolConfiguration() {
         return get("tool_configuration", MessagesMcpServerToolConfiguration::of);
@@ -64,7 +64,7 @@ public final class MessagesMcpServer extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -73,7 +73,7 @@ public final class MessagesMcpServer extends JsonValue {
     /**
      * Streamable HTTP address of the server.
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -164,7 +164,7 @@ public final class MessagesMcpServer extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

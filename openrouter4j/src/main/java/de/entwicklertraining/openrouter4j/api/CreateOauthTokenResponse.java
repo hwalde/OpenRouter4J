@@ -25,7 +25,7 @@ public final class CreateOauthTokenResponse extends OpenRouterResponse<CreateOau
     /**
      * A short-lived JWT to send as `Authorization: Bearer` to the inference API.
      *
-     * @return JSON field {@code access_token}, or {@code null} when absent
+     * @return JSON field {@code access_token}, {@code null} (a list or map: empty) when absent
      */
     public String accessToken() {
         return Json.get(json, "access_token", Json::string);
@@ -34,7 +34,7 @@ public final class CreateOauthTokenResponse extends OpenRouterResponse<CreateOau
     /**
      * Seconds until the access token expires: at most 15 minutes, and never later than the subject token expires.
      *
-     * @return JSON field {@code expires_in}, or {@code null} when absent
+     * @return JSON field {@code expires_in}, {@code null} (a list or map: empty) when absent
      */
     public Long expiresIn() {
         return Json.get(json, "expires_in", Json::integer);
@@ -43,7 +43,7 @@ public final class CreateOauthTokenResponse extends OpenRouterResponse<CreateOau
     /**
      *
      *
-     * @return JSON field {@code issued_token_type}, or {@code null} when absent
+     * @return JSON field {@code issued_token_type}, {@code null} (a list or map: empty) when absent
      */
     public String issuedTokenType() {
         return Json.get(json, "issued_token_type", Json::string);
@@ -52,7 +52,7 @@ public final class CreateOauthTokenResponse extends OpenRouterResponse<CreateOau
     /**
      * The one capability the token grants, fixed by the kind of key the policy acts as: `inference` or `management`.
      *
-     * @return JSON field {@code scope}, or {@code null} when absent
+     * @return JSON field {@code scope}, {@code null} (a list or map: empty) when absent
      */
     public String scope() {
         return Json.get(json, "scope", Json::string);
@@ -61,7 +61,7 @@ public final class CreateOauthTokenResponse extends OpenRouterResponse<CreateOau
     /**
      *
      *
-     * @return JSON field {@code token_type}, or {@code null} when absent
+     * @return JSON field {@code token_type}, {@code null} (a list or map: empty) when absent
      */
     public String tokenType() {
         return Json.get(json, "token_type", Json::string);

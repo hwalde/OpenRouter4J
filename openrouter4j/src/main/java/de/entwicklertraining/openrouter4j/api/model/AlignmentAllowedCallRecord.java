@@ -28,7 +28,7 @@ public final class AlignmentAllowedCallRecord extends JsonValue {
     /**
      * Number of the record, from 1. A record is one evaluated assistant message; a model call of a server-tool loop that produces several messages has one record per message, and a retry continues the numbering.
      *
-     * @return JSON field {@code call}, or {@code null} when absent
+     * @return JSON field {@code call}, {@code null} (a list or map: empty) when absent
      */
     public Long call() {
         return get("call", Json::integer);
@@ -37,7 +37,7 @@ public final class AlignmentAllowedCallRecord extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code outcome}, or {@code null} when absent
+     * @return JSON field {@code outcome}, {@code null} (a list or map: empty) when absent
      */
     public String outcome() {
         return get("outcome", Json::string);
@@ -46,10 +46,10 @@ public final class AlignmentAllowedCallRecord extends JsonValue {
     /**
      * One record per rule, in the order of `rules` in the request.
      *
-     * @return JSON field {@code rules}, or {@code null} when absent
+     * @return JSON field {@code rules}, {@code null} (a list or map: empty) when absent
      */
     public List<AlignmentRuleRecord> rules() {
-        return get("rules", Json.list(AlignmentRuleRecord::of));
+        return getList("rules", Json.list(AlignmentRuleRecord::of));
     }
 
     public static Builder builder() {
@@ -95,6 +95,18 @@ public final class AlignmentAllowedCallRecord extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code rules}. One record per rule, in the order of `rules` in the request. */
+        public Builder addRule(AlignmentRuleRecord value) {
+            Json.add(json, "rules", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code rules}. One record per rule, in the order of `rules` in the request. */
+        public Builder addRule(UnaryOperator<AlignmentRuleRecord.Builder> spec) {
+            Json.add(json, "rules", spec.apply(AlignmentRuleRecord.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -109,7 +121,7 @@ public final class AlignmentAllowedCallRecord extends JsonValue {
 
             Json.require(json, "rules");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

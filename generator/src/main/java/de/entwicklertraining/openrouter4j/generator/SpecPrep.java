@@ -13,6 +13,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Normalizes the published OpenRouter specification before generation.
@@ -22,14 +23,17 @@ import java.util.Set;
  *   <li>drops the headers the client sets centrally</li>
  *   <li>gives every anonymous union variant a title derived from its content instead of its position, so that
  *       inserting a variant does not rename its neighbours</li>
+ *   <li>carries over what the last release had, see {@link Retain}</li>
  * </ol>
  *
- * Usage: {@code SpecPrep <spec.json> <overlay.json> <out.json>}
+ * Usage: {@code SpecPrep <spec.json> <overlay.json> <released.json> <out.json>}
  */
 public final class SpecPrep {
 
     private static final Set<String> CLIENT_HEADERS =
             Set.of("http-referer", "x-openrouter-title", "x-openrouter-categories", "authorization");
+
+    private static final Pattern PLAIN = Pattern.compile("[\\p{L}\\p{N} _.,:;/$#@+*%&=()\\[\\]{}<>|~!?'-]*(?<!\\*/)");
 
     private SpecPrep() {
     }
@@ -40,6 +44,7 @@ public final class SpecPrep {
         for (JsonNode change : mapper.readTree(Path.of(args[1]).toFile())) {
             apply(spec, change);
         }
+        checkNames(spec, "");
         dropClientHeaders(spec);
         ObjectNode schemas = (ObjectNode) spec.at("/components/schemas");
         for (Map.Entry<String, JsonNode> e : schemas.properties()) {
@@ -52,7 +57,39 @@ public final class SpecPrep {
                 }
             }
         }
-        Files.writeString(Path.of(args[2]), mapper.writeValueAsString(spec));
+        Path released = Path.of(args[2]);
+        if (Files.exists(released)) {
+            Retain.merge((ObjectNode) mapper.readTree(released.toFile()), spec);
+        }
+        Files.writeString(Path.of(args[3]), mapper.writeValueAsString(spec) + "\n");
+    }
+
+    /**
+     * The specification is foreign input that becomes signed code. Everything that ends up in a Java literal or
+     * identifier must be plain text; anything else stops the generation for a human to look at.
+     */
+    private static void checkNames(JsonNode node, String at) {
+        for (Map.Entry<String, JsonNode> e : node.properties()) {
+            if (!PLAIN.matcher(e.getKey()).matches()) {
+                throw new IllegalStateException("suspicious name in the specification at " + at + ": " + e.getKey());
+            }
+            // examples and descriptions never become code
+            if (!Set.of("example", "examples", "description", "summary").contains(e.getKey())
+                    || at.endsWith("/properties")) {
+                checkNames(e.getValue(), at + "/" + e.getKey());
+            }
+        }
+        for (String key : List.of("enum", "const", "name", "operationId", "title", "$ref", "required")) {
+            JsonNode value = node.path(key);
+            for (JsonNode v : value.isArray() ? value : List.of(value)) {
+                if (v.isTextual() && !PLAIN.matcher(v.asText()).matches()) {
+                    throw new IllegalStateException("suspicious value in the specification at " + at + "/" + key + ": " + v);
+                }
+            }
+        }
+        if (node.isArray()) {
+            node.forEach(n -> checkNames(n, at + "[]"));
+        }
     }
 
     /** One overlay entry: {@code {"reason", "op": "set"|"remove", "at": <JSON pointer>, "value"}}. */
@@ -120,6 +157,12 @@ public final class SpecPrep {
         if (!(schema instanceof ObjectNode node) || node.has("$ref")) {
             return;
         }
+        if (node.has("const") && !node.has("enum")) {
+            node.putArray("enum").add(node.get("const"));
+        }
+        if (node.remove("x-class") instanceof JsonNode chosen) {
+            path = chosen.asText();
+        }
         if (title) {
             node.put("title", path);
         } else {
@@ -168,7 +211,9 @@ public final class SpecPrep {
         for (JsonNode view : views) {
             String type = view.path("type").isArray() ? view.path("type").get(0).asText() : view.path("type").asText();
             if (type.equals("array")) {
-                return "List";
+                JsonNode item = view.path("items");
+                return (item.has("$ref") ? pascal(item.get("$ref").asText().replaceAll(".*/", "")) : variantLabel(item))
+                        + "List";
             }
             if (!type.isEmpty() && !type.equals("object")) {
                 return pascal(type);

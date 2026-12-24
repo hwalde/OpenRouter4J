@@ -22,13 +22,13 @@ public final class VaultRoutingTable extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "agent_id") && Json.has(raw, "custom_origins") && Json.has(raw, "github") && Json.has(raw, "google") && Json.has(raw, "host_rules") && Json.has(raw, "mcp_origins") && Json.has(raw, "read_at") && Json.has(raw, "secrets") && Json.has(raw, "slack") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code agent_id}, or {@code null} when absent
+     * @return JSON field {@code agent_id}, {@code null} (a list or map: empty) when absent
      */
     public String agentId() {
         return get("agent_id", Json::string);
@@ -37,16 +37,16 @@ public final class VaultRoutingTable extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code custom_origins}, or {@code null} when absent
+     * @return JSON field {@code custom_origins}, {@code null} (a list or map: empty) when absent
      */
     public List<VaultRoutingTableCustomOriginsItem> customOrigins() {
-        return get("custom_origins", Json.list(VaultRoutingTableCustomOriginsItem::of));
+        return getList("custom_origins", Json.list(VaultRoutingTableCustomOriginsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code github}, or {@code null} when absent
+     * @return JSON field {@code github}, {@code null} (a list or map: empty) when absent
      */
     public VaultRoutingTableGithub github() {
         return get("github", VaultRoutingTableGithub::of);
@@ -55,7 +55,7 @@ public final class VaultRoutingTable extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code google}, or {@code null} when absent
+     * @return JSON field {@code google}, {@code null} (a list or map: empty) when absent
      */
     public VaultRoutingTableGoogle google() {
         return get("google", VaultRoutingTableGoogle::of);
@@ -64,25 +64,25 @@ public final class VaultRoutingTable extends JsonValue {
     /**
      * Built-in hosts the vault injects a named secret for, and whether that secret is stored.
      *
-     * @return JSON field {@code host_rules}, or {@code null} when absent
+     * @return JSON field {@code host_rules}, {@code null} (a list or map: empty) when absent
      */
     public List<VaultRoutingTableHostRulesItem> hostRules() {
-        return get("host_rules", Json.list(VaultRoutingTableHostRulesItem::of));
+        return getList("host_rules", Json.list(VaultRoutingTableHostRulesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code mcp_origins}, or {@code null} when absent
+     * @return JSON field {@code mcp_origins}, {@code null} (a list or map: empty) when absent
      */
     public List<VaultRoutingTableMcpOriginsItem> mcpOrigins() {
-        return get("mcp_origins", Json.list(VaultRoutingTableMcpOriginsItem::of));
+        return getList("mcp_origins", Json.list(VaultRoutingTableMcpOriginsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code read_at}, or {@code null} when absent
+     * @return JSON field {@code read_at}, {@code null} (a list or map: empty) when absent
      */
     public String readAt() {
         return get("read_at", Json::string);
@@ -91,16 +91,16 @@ public final class VaultRoutingTable extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code secrets}, or {@code null} when absent
+     * @return JSON field {@code secrets}, {@code null} (a list or map: empty) when absent
      */
     public List<VaultRoutingTableSecretsItem> secrets() {
-        return get("secrets", Json.list(VaultRoutingTableSecretsItem::of));
+        return getList("secrets", Json.list(VaultRoutingTableSecretsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code slack}, or {@code null} when absent
+     * @return JSON field {@code slack}, {@code null} (a list or map: empty) when absent
      */
     public VaultRoutingTableSlack slack() {
         return get("slack", VaultRoutingTableSlack::of);
@@ -133,6 +133,18 @@ public final class VaultRoutingTable extends JsonValue {
         /** Sets {@code custom_origins}.  */
         public Builder customOrigins(VaultRoutingTableCustomOriginsItem... values) {
             Json.put(json, "custom_origins", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code custom_origins}.  */
+        public Builder addCustomOrigin(VaultRoutingTableCustomOriginsItem value) {
+            Json.add(json, "custom_origins", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code custom_origins}.  */
+        public Builder addCustomOrigin(UnaryOperator<VaultRoutingTableCustomOriginsItem.Builder> spec) {
+            Json.add(json, "custom_origins", spec.apply(VaultRoutingTableCustomOriginsItem.builder()).build());
             return this;
         }
 
@@ -172,6 +184,18 @@ public final class VaultRoutingTable extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code host_rules}. Built-in hosts the vault injects a named secret for, and whether that secret is stored. */
+        public Builder addHostRule(VaultRoutingTableHostRulesItem value) {
+            Json.add(json, "host_rules", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code host_rules}. Built-in hosts the vault injects a named secret for, and whether that secret is stored. */
+        public Builder addHostRule(UnaryOperator<VaultRoutingTableHostRulesItem.Builder> spec) {
+            Json.add(json, "host_rules", spec.apply(VaultRoutingTableHostRulesItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code mcp_origins}.  */
         public Builder mcpOrigins(List<VaultRoutingTableMcpOriginsItem> value) {
             Json.put(json, "mcp_origins", value);
@@ -181,6 +205,18 @@ public final class VaultRoutingTable extends JsonValue {
         /** Sets {@code mcp_origins}.  */
         public Builder mcpOrigins(VaultRoutingTableMcpOriginsItem... values) {
             Json.put(json, "mcp_origins", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code mcp_origins}.  */
+        public Builder addMcpOrigin(VaultRoutingTableMcpOriginsItem value) {
+            Json.add(json, "mcp_origins", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code mcp_origins}.  */
+        public Builder addMcpOrigin(UnaryOperator<VaultRoutingTableMcpOriginsItem.Builder> spec) {
+            Json.add(json, "mcp_origins", spec.apply(VaultRoutingTableMcpOriginsItem.builder()).build());
             return this;
         }
 
@@ -199,6 +235,18 @@ public final class VaultRoutingTable extends JsonValue {
         /** Sets {@code secrets}.  */
         public Builder secrets(VaultRoutingTableSecretsItem... values) {
             Json.put(json, "secrets", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code secrets}.  */
+        public Builder addSecret(VaultRoutingTableSecretsItem value) {
+            Json.add(json, "secrets", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code secrets}.  */
+        public Builder addSecret(UnaryOperator<VaultRoutingTableSecretsItem.Builder> spec) {
+            Json.add(json, "secrets", spec.apply(VaultRoutingTableSecretsItem.builder()).build());
             return this;
         }
 
@@ -240,7 +288,7 @@ public final class VaultRoutingTable extends JsonValue {
 
             Json.require(json, "slack");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

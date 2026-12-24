@@ -194,4 +194,9 @@ public final class DecisionsV1RequestQuestionsValue extends JsonValue {
     public DecisionsV1ExtractForecastQuestion asDecisionsV1ExtractForecastQuestion() {
         return Json.<DecisionsV1ExtractForecastQuestion>as(raw(), DecisionsV1ExtractForecastQuestion::matches, DecisionsV1ExtractForecastQuestion::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

@@ -1,12 +1,11 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.privateendpoints.OpenRouterManagedPrivateEndpoint;
-import de.entwicklertraining.openrouter4j.privateendpoints.OpenRouterPrivateEndpoint;
-import de.entwicklertraining.openrouter4j.privateendpoints.OpenRouterPrivateEndpointPricing;
-import de.entwicklertraining.openrouter4j.privateendpoints.OpenRouterPrivateEndpointSettingsUpdate;
-import de.entwicklertraining.openrouter4j.privateendpoints.OpenRouterPrivateEndpointValidation;
-import de.entwicklertraining.openrouter4j.privateendpoints.OpenRouterPrivateEndpointsListResponse;
+import de.entwicklertraining.openrouter4j.api.model.ManagedPrivateEndpoint;
+import de.entwicklertraining.openrouter4j.api.model.PrivateEndpoint;
+import de.entwicklertraining.openrouter4j.api.model.PrivateEndpointListItem;
+import de.entwicklertraining.openrouter4j.api.model.PrivateEndpointValidation;
+
 import java.util.List;
 
 /**
@@ -21,11 +20,11 @@ import java.util.List;
  * - GET /private-endpoints/{id} (read the full endpoint incl. the parameters
  *   the create response does not echo)
  * - GET /private-endpoints (list, drafts included)
- * - PATCH /private-endpoints/{id} (partial update; settings null clears)
+ * - PATCH /private-endpoints/{id} (partial update; ...Null() clears)
  * - POST /private-endpoints/{id}/disable and /enable (pause and resume routing)
  * - DELETE /private-endpoints/{id} (with draft_only)
  *
- * The draft lifecycle in one call is create(...).activate(workspaceId).
+ * The draft lifecycle in one call is {@code create()...activate(a -> a.workspaceId(id))}.
  */
 public class OpenRouterPrivateEndpointsExample {
 
@@ -36,22 +35,18 @@ public class OpenRouterPrivateEndpointsExample {
         // NOT echo declared_parameters or tested_parameters - read those with
         // get(). The Idempotency-Key header makes retries safe (a repeated
         // key with the same request replays the first endpoint).
-        OpenRouterManagedPrivateEndpoint draft = client.privateEndpoints().create()
+        ManagedPrivateEndpoint draft = client.privateEndpoints().create()
                 .modelPermaslug("openai/gpt-4o-2024-08-06")
                 .providerSlug("azure")
                 .upstreamModelId("gpt-4o-prod")
                 .baseUrl("https://contoso.openai.azure.com")
-                .declaredParameters(List.of("tools", "tool_choice", "temperature"))
+                .declaredParameters("tools", "tool_choice", "temperature")
                 .declaredRegion("europe")
                 .declaredZdr(true)
-                .pricing(OpenRouterPrivateEndpointPricing.builder()
-                        .prompt("0.0000025")
-                        .completion("0.00001")
-                        .build())
-                .settings(OpenRouterPrivateEndpointSettingsUpdate.builder()
+                .pricing(p -> p.prompt("0.0000025").completion("0.00001"))
+                .settings(s -> s
                         .contextLength(128000)
-                        .reasoningSupported(true)
-                        .build())
+                        .reasoning(r -> r.supported(true)))
                 .idempotencyKey("wayfair-gpt-4o-eastus-2026-09")
                 .execute()
                 .data();
@@ -60,8 +55,9 @@ public class OpenRouterPrivateEndpointsExample {
         // Validate the draft against the upstream with a workspace's BYOK
         // credential. Failed checks are not an error: the call answers 200
         // with passed=false and the failed checks.
-        OpenRouterPrivateEndpointValidation validation = client.privateEndpoints()
-                .validate(draft.id(), "550e8400-e29b-41d4-a716-446655440000")
+        PrivateEndpointValidation validation = client.privateEndpoints()
+                .validate(draft.id())
+                .workspaceId("550e8400-e29b-41d4-a716-446655440000")
                 .execute()
                 .data();
         System.out.println("Validation passed: " + validation.passed()
@@ -69,7 +65,7 @@ public class OpenRouterPrivateEndpointsExample {
 
         // Activate the validated draft - 409 when never validated, when the
         // validation is stale, or when it is already active.
-        OpenRouterManagedPrivateEndpoint active = client.privateEndpoints()
+        ManagedPrivateEndpoint active = client.privateEndpoints()
                 .activate(draft.id())
                 .execute()
                 .data();
@@ -77,7 +73,7 @@ public class OpenRouterPrivateEndpointsExample {
 
         // The full endpoint view carries the upstream configuration, pricing
         // and the declared/tested parameters the managed view omits.
-        OpenRouterPrivateEndpoint endpoint = client.privateEndpoints()
+        PrivateEndpoint endpoint = client.privateEndpoints()
                 .get(draft.id())
                 .execute()
                 .data();
@@ -87,22 +83,23 @@ public class OpenRouterPrivateEndpointsExample {
                 + " tested=" + endpoint.testedParameters());
 
         // List all endpoints of the organization, drafts included.
-        OpenRouterPrivateEndpointsListResponse<?> all = client.privateEndpoints()
+        List<PrivateEndpointListItem> all = client.privateEndpoints()
                 .list()
-                .execute();
-        System.out.println("Endpoints: " + all.items().size());
-        all.items().forEach(row -> System.out.println("  " + row.id()
+                .execute()
+                .data();
+        System.out.println("Endpoints: " + all.size());
+        all.forEach(row -> System.out.println("  " + row.id()
                 + " " + row.status() + " " + row.modelPermaslug()));
 
         // PATCH: only the fields present change. The settings object is a
-        // partial update itself - here an explicit null clears the prompt cap
-        // and restores the provider default for a flag.
-        OpenRouterPrivateEndpoint updated = client.privateEndpoints()
+        // partial update itself - the ...Null() methods send an explicit null,
+        // which here clears the prompt cap and restores the provider default
+        // for a flag (a setter called with null would just not send the field).
+        PrivateEndpoint updated = client.privateEndpoints()
                 .update(draft.id())
-                .settings(OpenRouterPrivateEndpointSettingsUpdate.builder()
-                        .maxPromptTokens(null)
-                        .completionsChat(null)
-                        .build())
+                .settings(s -> s
+                        .maxPromptTokensNull()
+                        .completions(c -> c.chatNull()))
                 .execute()
                 .data();
         System.out.println("Updated: max_prompt_tokens="
@@ -114,12 +111,13 @@ public class OpenRouterPrivateEndpointsExample {
         System.out.println("Enabled: " + client.privateEndpoints()
                 .enable(draft.id()).execute().data().status());
 
-        // Delete it. draftOnly(true) refuses (409) when it was ever
+        // Delete it. draftOnly("true") refuses (409) when it was ever
         // activated - drop the flag to delete unconditionally.
         String deleted = client.privateEndpoints()
                 .delete(draft.id())
-                .draftOnly(true)
+                .draftOnly("true")
                 .execute()
+                .data()
                 .id();
         System.out.println("Deleted: " + deleted);
     }

@@ -22,13 +22,13 @@ public final class CreateKeysResult extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "key") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public CreateKeysResultData data() {
         return get("data", CreateKeysResultData::of);
@@ -37,7 +37,7 @@ public final class CreateKeysResult extends JsonValue {
     /**
      * The actual API key string (only shown once)
      *
-     * @return JSON field {@code key}, or {@code null} when absent
+     * @return JSON field {@code key}, {@code null} (a list or map: empty) when absent
      */
     public String key() {
         return get("key", Json::string);
@@ -85,7 +85,7 @@ public final class CreateKeysResult extends JsonValue {
 
             Json.require(json, "key");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

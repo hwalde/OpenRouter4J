@@ -54,4 +54,14 @@ public final class DeferredToolsSearchStrategy extends JsonValue {
     public DeferredCustomSearch asDeferredCustomSearch() {
         return Json.<DeferredCustomSearch>as(raw(), DeferredCustomSearch::matches, DeferredCustomSearch::of);
     }
+
+    /** @return JSON field {@code max_results}, which every form has, or {@code null} when absent */
+    public Long maxResults() {
+        return get("max_results", Json::integer);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

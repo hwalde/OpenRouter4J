@@ -22,22 +22,22 @@ public final class SubagentNestedTool extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "type") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code parameters}, or {@code null} when absent
+     * @return JSON field {@code parameters}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> parameters() {
-        return get("parameters", Json.map(Json::any));
+        return getMap("parameters", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -67,6 +67,12 @@ public final class SubagentNestedTool extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code parameters}.  */
+        public Builder addParameter(String key, Object value) {
+            Json.entry(json, "parameters", key, value);
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -83,7 +89,7 @@ public final class SubagentNestedTool extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

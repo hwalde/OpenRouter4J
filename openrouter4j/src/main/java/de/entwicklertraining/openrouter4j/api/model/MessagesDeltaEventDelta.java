@@ -22,13 +22,13 @@ public final class MessagesDeltaEventDelta extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "container") && Json.has(raw, "stop_details") && Json.has(raw, "stop_reason") && Json.has(raw, "stop_sequence") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code container}, or {@code null} when absent
+     * @return JSON field {@code container}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicContainer container() {
         return get("container", AnthropicContainer::of);
@@ -37,16 +37,16 @@ public final class MessagesDeltaEventDelta extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code safeguard_results}, or {@code null} when absent
+     * @return JSON field {@code safeguard_results}, {@code null} (a list or map: empty) when absent
      */
     public List<AnthropicSafeguardResult> safeguardResults() {
-        return get("safeguard_results", Json.list(AnthropicSafeguardResult::of));
+        return getList("safeguard_results", Json.list(AnthropicSafeguardResult::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code stop_details}, or {@code null} when absent
+     * @return JSON field {@code stop_details}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicRefusalStopDetails stopDetails() {
         return get("stop_details", AnthropicRefusalStopDetails::of);
@@ -55,7 +55,7 @@ public final class MessagesDeltaEventDelta extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stop_reason}, or {@code null} when absent
+     * @return JSON field {@code stop_reason}, {@code null} (a list or map: empty) when absent
      */
     public ORAnthropicStopReason stopReason() {
         return get("stop_reason", ORAnthropicStopReason::of);
@@ -64,7 +64,7 @@ public final class MessagesDeltaEventDelta extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code stop_sequence}, or {@code null} when absent
+     * @return JSON field {@code stop_sequence}, {@code null} (a list or map: empty) when absent
      */
     public String stopSequence() {
         return get("stop_sequence", Json::string);
@@ -109,6 +109,18 @@ public final class MessagesDeltaEventDelta extends JsonValue {
         /** Sets {@code safeguard_results}.  */
         public Builder safeguardResults(AnthropicSafeguardResult... values) {
             Json.put(json, "safeguard_results", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code safeguard_results}.  */
+        public Builder addSafeguardResult(AnthropicSafeguardResult value) {
+            Json.add(json, "safeguard_results", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code safeguard_results}.  */
+        public Builder addSafeguardResult(UnaryOperator<AnthropicSafeguardResult.Builder> spec) {
+            Json.add(json, "safeguard_results", spec.apply(AnthropicSafeguardResult.builder()).build());
             return this;
         }
 
@@ -182,7 +194,7 @@ public final class MessagesDeltaEventDelta extends JsonValue {
 
             Json.require(json, "stop_sequence");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,14 +22,15 @@ public final class PrivateEndpointCheck extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "name") && Json.has(raw, "passed") && raw != null;
     }
 
     /**
      * Deprecated: validation no longer compares the model the upstream reports, so this field is never returned.
      *
-     * @return JSON field {@code actual_model}, or {@code null} when absent
+     * @return JSON field {@code actual_model}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public String actualModel() {
         return get("actual_model", Json::string);
     }
@@ -37,7 +38,7 @@ public final class PrivateEndpointCheck extends JsonValue {
     /**
      * Check name.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -46,7 +47,7 @@ public final class PrivateEndpointCheck extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code passed}, or {@code null} when absent
+     * @return JSON field {@code passed}, {@code null} (a list or map: empty) when absent
      */
     public Boolean passed() {
         return get("passed", Json::bool);
@@ -55,7 +56,7 @@ public final class PrivateEndpointCheck extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reason}, or {@code null} when absent
+     * @return JSON field {@code reason}, {@code null} (a list or map: empty) when absent
      */
     public PrivateEndpointCheckReason reason() {
         return get("reason", PrivateEndpointCheckReason::of);
@@ -64,7 +65,7 @@ public final class PrivateEndpointCheck extends JsonValue {
     /**
      * Error message returned by your deployment when the call failed.
      *
-     * @return JSON field {@code upstream_message}, or {@code null} when absent
+     * @return JSON field {@code upstream_message}, {@code null} (a list or map: empty) when absent
      */
     public String upstreamMessage() {
         return get("upstream_message", Json::string);
@@ -73,7 +74,7 @@ public final class PrivateEndpointCheck extends JsonValue {
     /**
      * HTTP status returned by your deployment when the call failed.
      *
-     * @return JSON field {@code upstream_status}, or {@code null} when absent
+     * @return JSON field {@code upstream_status}, {@code null} (a list or map: empty) when absent
      */
     public Long upstreamStatus() {
         return get("upstream_status", Json::integer);
@@ -92,6 +93,7 @@ public final class PrivateEndpointCheck extends JsonValue {
         }
 
         /** Sets {@code actual_model}. Deprecated: validation no longer compares the model the upstream reports, so this field is never returned. */
+        @Deprecated
         public Builder actualModel(String value) {
             Json.put(json, "actual_model", value);
             return this;
@@ -169,7 +171,7 @@ public final class PrivateEndpointCheck extends JsonValue {
 
             Json.require(json, "passed");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

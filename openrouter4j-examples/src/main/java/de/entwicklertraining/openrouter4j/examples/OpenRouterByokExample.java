@@ -1,9 +1,7 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.byok.OpenRouterByokCreateResponse;
-import de.entwicklertraining.openrouter4j.byok.OpenRouterByokKey;
-import de.entwicklertraining.openrouter4j.byok.OpenRouterByokListResponse;
+import de.entwicklertraining.openrouter4j.api.model.BYOKKey;
 
 import java.util.List;
 
@@ -23,10 +21,9 @@ public class OpenRouterByokExample {
         OpenRouterClient client = new OpenRouterClient();
 
         // 1. List the credentials of the account.
-        OpenRouterByokListResponse list = client.byok().list().execute();
-        List<OpenRouterByokKey> keys = list.items();
+        List<BYOKKey> keys = client.byok().list().execute().data();
         System.out.println("BYOK credentials: " + keys.size());
-        for (OpenRouterByokKey key : keys) {
+        for (BYOKKey key : keys) {
             System.out.printf("  %s on %s (%s), sort order %s%n",
                     key.name(), key.provider(), key.label(), key.sortOrder());
         }
@@ -42,33 +39,35 @@ public class OpenRouterByokExample {
         //    us.openrouter.ai for that provider (Azure accepts both, Anthropic
         //    "us" only; for OpenAI/Fireworks the value must match the region in
         //    the key material).
-        OpenRouterByokCreateResponse created = client.byok().create()
+        BYOKKey created = client.byok().create()
                 .provider("deepseek")
                 .key("sk-example-do-not-log")
                 .name("Example DeepSeek Key")
-                .allowedModels(List.of("deepseek/deepseek-v4-flash-0731"))
+                .allowedModels("deepseek/deepseek-v4-flash-0731")
                 .declaredZdr(true)
                 .declaredRegion("europe")
-                .execute();
-        String id = created.data() != null ? created.data().id() : null;
+                .execute()
+                .data();
+        String id = created.id();
         System.out.println("Created credential " + id
-                + " with masked label " + (created.data() != null ? created.data().label() : null)
-                + ", declared ZDR: " + (created.data() != null ? created.data().declaredZdr() : null)
-                + ", declared region: " + (created.data() != null ? created.data().declaredRegion() : null));
+                + " with masked label " + created.label()
+                + ", declared ZDR: " + created.declaredZdr()
+                + ", declared region: " + created.declaredRegion());
 
         // 3. Read one credential by id (metadata only - the raw key never
         //    comes back).
-        OpenRouterByokKey fetched = client.byok().get(id).execute().data();
+        BYOKKey fetched = client.byok().get(id).execute().data();
         System.out.println("Fetched credential " + fetched.provider() + ", disabled: " + fetched.disabled());
 
         // 4. Rotate the credential in-place (the masked label regenerates)
-        //    and revise the ZDR self-declaration. declaredRegion(null) clears
-        //    the region declaration back to undeclared ("the credential
-        //    follows the region OpenRouter records for the endpoint").
+        //    and revise the ZDR self-declaration. declaredRegionNull() sends
+        //    an explicit JSON null, which clears the region declaration back to
+        //    undeclared ("the credential follows the region OpenRouter records
+        //    for the endpoint"); declaredRegion(null) would just leave it unset.
         client.byok().update(id)
                 .key("sk-example-rotated-do-not-log")
                 .declaredZdr(false)
-                .declaredRegion(null)
+                .declaredRegionNull()
                 .execute();
         System.out.println("Rotated credential " + id);
 

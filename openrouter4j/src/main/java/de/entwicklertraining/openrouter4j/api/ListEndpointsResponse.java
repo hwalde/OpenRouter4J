@@ -25,7 +25,7 @@ public final class ListEndpointsResponse extends OpenRouterResponse<ListEndpoint
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public de.entwicklertraining.openrouter4j.api.model.ListEndpointsResponse data() {
         return Json.get(json, "data", de.entwicklertraining.openrouter4j.api.model.ListEndpointsResponse::of);

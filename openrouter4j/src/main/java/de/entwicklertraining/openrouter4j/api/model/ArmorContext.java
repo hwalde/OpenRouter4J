@@ -22,13 +22,13 @@ public final class ArmorContext extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "v") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code auto_mode}, or {@code null} when absent
+     * @return JSON field {@code auto_mode}, {@code null} (a list or map: empty) when absent
      */
     public ArmorAutoMode autoMode() {
         return get("auto_mode", ArmorAutoMode::of);
@@ -37,7 +37,7 @@ public final class ArmorContext extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code v}, or {@code null} when absent
+     * @return JSON field {@code v}, {@code null} (a list or map: empty) when absent
      */
     public Double v() {
         return get("v", Json::number);
@@ -89,7 +89,7 @@ public final class ArmorContext extends JsonValue {
 
             Json.require(json, "v");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -1,8 +1,9 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.privateproviders.OpenRouterPrivateProvider;
-import de.entwicklertraining.openrouter4j.privateproviders.OpenRouterPrivateProvidersListResponse;
+import de.entwicklertraining.openrouter4j.api.model.PrivateProvider;
+
+import java.util.List;
 
 /**
  * Demonstrates the private providers (management key required, plus the
@@ -31,7 +32,7 @@ public class OpenRouterPrivateProvidersExample {
         // ("Acme Inference" becomes "acme-inference") and cannot be changed
         // later; the base URL is what private endpoints under this provider
         // use when they set no URL of their own.
-        OpenRouterPrivateProvider created = client.privateProviders()
+        PrivateProvider created = client.privateProviders()
                 .create()
                 .name("Acme Inference")
                 .slug("acme-inference")
@@ -43,17 +44,18 @@ public class OpenRouterPrivateProvidersExample {
                 + " (" + created.displayName() + ", created " + createdAt(created) + ")");
 
         // List the organization's providers - one page, no pagination.
-        OpenRouterPrivateProvidersListResponse<?> page = client.privateProviders()
+        List<PrivateProvider> page = client.privateProviders()
                 .list()
-                .execute();
-        System.out.println("Providers: " + page.items().size());
-        for (OpenRouterPrivateProvider provider : page.items()) {
+                .execute()
+                .data();
+        System.out.println("Providers: " + page.size());
+        for (PrivateProvider provider : page) {
             System.out.println("  " + provider.slug()
                     + " base=" + provider.baseUrl());
         }
 
         // Read one provider by slug (the slug travels URL-encoded in the path).
-        OpenRouterPrivateProvider one = client.privateProviders()
+        PrivateProvider one = client.privateProviders()
                 .get("acme-inference")
                 .execute()
                 .data();
@@ -61,7 +63,7 @@ public class OpenRouterPrivateProvidersExample {
 
         // Only display name and base URL can change; name and slug are
         // immutable and a PATCH with no editable field is rejected (400).
-        OpenRouterPrivateProvider updated = client.privateProviders()
+        PrivateProvider updated = client.privateProviders()
                 .update("acme-inference")
                 .displayName("Acme Inference GmbH")
                 .execute()
@@ -73,11 +75,12 @@ public class OpenRouterPrivateProvidersExample {
         String deletedSlug = client.privateProviders()
                 .delete("acme-inference")
                 .execute()
+                .data()
                 .slug();
         System.out.println("Deleted: " + deletedSlug);
     }
 
-    private static String createdAt(OpenRouterPrivateProvider provider) {
+    private static String createdAt(PrivateProvider provider) {
         return provider.createdAt() != null ? provider.createdAt() : "unknown";
     }
 }

@@ -28,7 +28,7 @@ public final class PersistentReasoning extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code deadline}, or {@code null} when absent
+     * @return JSON field {@code deadline}, {@code null} (a list or map: empty) when absent
      */
     public String deadline() {
         return get("deadline", Json::string);
@@ -63,7 +63,7 @@ public final class PersistentReasoning extends JsonValue {
 
             Json.require(json, "deadline");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

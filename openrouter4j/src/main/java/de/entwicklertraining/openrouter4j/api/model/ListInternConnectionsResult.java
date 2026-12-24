@@ -22,22 +22,22 @@ public final class ListInternConnectionsResult extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "routing") && Json.has(raw, "routing_text") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ListInternConnectionsResultDataItem> data() {
-        return get("data", Json.list(ListInternConnectionsResultDataItem::of));
+        return getList("data", Json.list(ListInternConnectionsResultDataItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code routing}, or {@code null} when absent
+     * @return JSON field {@code routing}, {@code null} (a list or map: empty) when absent
      */
     public VaultRoutingTable routing() {
         return get("routing", VaultRoutingTable::of);
@@ -46,7 +46,7 @@ public final class ListInternConnectionsResult extends JsonValue {
     /**
      * The routing table as the plain lines the intern reads in its instructions' Connections section, or a notice that it could not be read; null for a caller other than the intern.
      *
-     * @return JSON field {@code routing_text}, or {@code null} when absent
+     * @return JSON field {@code routing_text}, {@code null} (a list or map: empty) when absent
      */
     public String routingText() {
         return get("routing_text", Json::string);
@@ -73,6 +73,18 @@ public final class ListInternConnectionsResult extends JsonValue {
         /** Sets {@code data}.  */
         public Builder data(ListInternConnectionsResultDataItem... values) {
             Json.put(json, "data", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(ListInternConnectionsResultDataItem value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnaryOperator<ListInternConnectionsResultDataItem.Builder> spec) {
+            Json.add(json, "data", spec.apply(ListInternConnectionsResultDataItem.builder()).build());
             return this;
         }
 
@@ -120,7 +132,7 @@ public final class ListInternConnectionsResult extends JsonValue {
 
             Json.require(json, "routing_text");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

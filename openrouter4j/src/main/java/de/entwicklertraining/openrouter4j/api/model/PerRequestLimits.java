@@ -22,13 +22,13 @@ public final class PerRequestLimits extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "completion_tokens") && Json.has(raw, "prompt_tokens") && raw != null;
     }
 
     /**
      * Maximum completion tokens per request
      *
-     * @return JSON field {@code completion_tokens}, or {@code null} when absent
+     * @return JSON field {@code completion_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Double completionTokens() {
         return get("completion_tokens", Json::number);
@@ -37,7 +37,7 @@ public final class PerRequestLimits extends JsonValue {
     /**
      * Maximum prompt tokens per request
      *
-     * @return JSON field {@code prompt_tokens}, or {@code null} when absent
+     * @return JSON field {@code prompt_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Double promptTokens() {
         return get("prompt_tokens", Json::number);
@@ -91,7 +91,7 @@ public final class PerRequestLimits extends JsonValue {
 
             Json.require(json, "prompt_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class CapacityGuardrailPolicySummary extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code api_key_count}, or {@code null} when absent
+     * @return JSON field {@code api_key_count}, {@code null} (a list or map: empty) when absent
      */
     public Long apiKeyCount() {
         return get("api_key_count", Json::integer);
@@ -37,7 +37,7 @@ public final class CapacityGuardrailPolicySummary extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code config}, or {@code null} when absent
+     * @return JSON field {@code config}, {@code null} (a list or map: empty) when absent
      */
     public GuardrailCapacityPolicyConfig config() {
         return get("config", GuardrailCapacityPolicyConfig::of);
@@ -46,7 +46,7 @@ public final class CapacityGuardrailPolicySummary extends JsonValue {
     /**
      * Policy ID
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class CapacityGuardrailPolicySummary extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code is_workspace_default}, or {@code null} when absent
+     * @return JSON field {@code is_workspace_default}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isWorkspaceDefault() {
         return get("is_workspace_default", Json::bool);
@@ -64,7 +64,7 @@ public final class CapacityGuardrailPolicySummary extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code member_count}, or {@code null} when absent
+     * @return JSON field {@code member_count}, {@code null} (a list or map: empty) when absent
      */
     public Long memberCount() {
         return get("member_count", Json::integer);
@@ -73,7 +73,7 @@ public final class CapacityGuardrailPolicySummary extends JsonValue {
     /**
      * Policy name
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -82,7 +82,7 @@ public final class CapacityGuardrailPolicySummary extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code policy_type}, or {@code null} when absent
+     * @return JSON field {@code policy_type}, {@code null} (a list or map: empty) when absent
      */
     public String policyType() {
         return get("policy_type", Json::string);
@@ -91,7 +91,7 @@ public final class CapacityGuardrailPolicySummary extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -210,7 +210,7 @@ public final class CapacityGuardrailPolicySummary extends JsonValue {
 
             Json.require(json, "updated_at");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

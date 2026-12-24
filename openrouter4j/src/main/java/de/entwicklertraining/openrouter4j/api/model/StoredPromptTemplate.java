@@ -22,13 +22,13 @@ public final class StoredPromptTemplate extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "id") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -37,10 +37,10 @@ public final class StoredPromptTemplate extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code variables}, or {@code null} when absent
+     * @return JSON field {@code variables}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, StoredPromptTemplateVariablesValue> variables() {
-        return get("variables", Json.map(StoredPromptTemplateVariablesValue::of));
+        return getMap("variables", Json.map(StoredPromptTemplateVariablesValue::of));
     }
 
     public static Builder builder() {
@@ -67,6 +67,36 @@ public final class StoredPromptTemplate extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code variables}.  */
+        public Builder addVariable(String key, StoredPromptTemplateVariablesValue value) {
+            Json.entry(json, "variables", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code variables}.  */
+        public Builder addVariable(String key, String value) {
+            Json.entry(json, "variables", key, StoredPromptTemplateVariablesValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code variables}.  */
+        public Builder addVariable(String key, InputText value) {
+            Json.entry(json, "variables", key, StoredPromptTemplateVariablesValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code variables}.  */
+        public Builder addVariable(String key, InputImage value) {
+            Json.entry(json, "variables", key, StoredPromptTemplateVariablesValue.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code variables}.  */
+        public Builder addVariable(String key, InputFile value) {
+            Json.entry(json, "variables", key, StoredPromptTemplateVariablesValue.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code variables}. */
         public Builder variablesNull() {
             json.put("variables", JSONObject.NULL);
@@ -83,7 +113,7 @@ public final class StoredPromptTemplate extends JsonValue {
 
             Json.require(json, "id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

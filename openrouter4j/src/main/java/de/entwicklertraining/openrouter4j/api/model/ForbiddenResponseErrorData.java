@@ -22,13 +22,13 @@ public final class ForbiddenResponseErrorData extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "code") && Json.has(raw, "message") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code code}, or {@code null} when absent
+     * @return JSON field {@code code}, {@code null} (a list or map: empty) when absent
      */
     public Long code() {
         return get("code", Json::integer);
@@ -37,7 +37,7 @@ public final class ForbiddenResponseErrorData extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public String message() {
         return get("message", Json::string);
@@ -46,10 +46,10 @@ public final class ForbiddenResponseErrorData extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code metadata}, or {@code null} when absent
+     * @return JSON field {@code metadata}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> metadata() {
-        return get("metadata", Json.map(Json::any));
+        return getMap("metadata", Json.map(Json::any));
     }
 
     public static Builder builder() {
@@ -94,6 +94,12 @@ public final class ForbiddenResponseErrorData extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code metadata}.  */
+        public Builder addMetadata(String key, Object value) {
+            Json.entry(json, "metadata", key, value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code metadata}. */
         public Builder metadataNull() {
             json.put("metadata", JSONObject.NULL);
@@ -112,7 +118,7 @@ public final class ForbiddenResponseErrorData extends JsonValue {
 
             Json.require(json, "message");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class MessagesStreamingResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "event") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public MessagesStreamEvents data() {
         return get("data", MessagesStreamEvents::of);
@@ -37,7 +37,7 @@ public final class MessagesStreamingResponse extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code event}, or {@code null} when absent
+     * @return JSON field {@code event}, {@code null} (a list or map: empty) when absent
      */
     public String event() {
         return get("event", Json::string);
@@ -127,7 +127,7 @@ public final class MessagesStreamingResponse extends JsonValue {
 
             Json.require(json, "event");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

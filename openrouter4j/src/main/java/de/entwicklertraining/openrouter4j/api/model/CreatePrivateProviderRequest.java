@@ -22,13 +22,13 @@ public final class CreatePrivateProviderRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "name") && raw != null;
     }
 
     /**
      * HTTPS base URL of an OpenAI-compatible API, used by private endpoints under this provider that set no URL of their own. Without it, each endpoint must set its own. Private, internal, metadata and OpenRouter hosts are rejected.
      *
-     * @return JSON field {@code base_url}, or {@code null} when absent
+     * @return JSON field {@code base_url}, {@code null} (a list or map: empty) when absent
      */
     public String baseUrl() {
         return get("base_url", Json::string);
@@ -37,7 +37,7 @@ public final class CreatePrivateProviderRequest extends JsonValue {
     /**
      * Defaults to `name`.
      *
-     * @return JSON field {@code display_name}, or {@code null} when absent
+     * @return JSON field {@code display_name}, {@code null} (a list or map: empty) when absent
      */
     public String displayName() {
         return get("display_name", Json::string);
@@ -46,7 +46,7 @@ public final class CreatePrivateProviderRequest extends JsonValue {
     /**
      * Provider name, shown in your activity, logs and Broadcast output. 2-64 letters, numbers, spaces, dots, underscores or hyphens. Cannot be changed later. Neither the name nor its slug may match a public provider name or slug (case-insensitive); other customers may use the same name.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -55,7 +55,7 @@ public final class CreatePrivateProviderRequest extends JsonValue {
     /**
      * 2-64 lowercase letters and numbers, separated by single hyphens. Cannot be changed later. Defaults to the name lowercased, with every run of other characters replaced by a hyphen (`Acme Inference` becomes `acme-inference`).
      *
-     * @return JSON field {@code slug}, or {@code null} when absent
+     * @return JSON field {@code slug}, {@code null} (a list or map: empty) when absent
      */
     public String slug() {
         return get("slug", Json::string);
@@ -107,7 +107,7 @@ public final class CreatePrivateProviderRequest extends JsonValue {
 
             Json.require(json, "name");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

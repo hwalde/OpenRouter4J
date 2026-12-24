@@ -28,7 +28,7 @@ public final class VideoReadCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -37,7 +37,7 @@ public final class VideoReadCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code compression}, or {@code null} when absent
+     * @return JSON field {@code compression}, {@code null} (a list or map: empty) when absent
      */
     public Double compression() {
         return get("compression", Json::number);
@@ -46,7 +46,7 @@ public final class VideoReadCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code end_seconds}, or {@code null} when absent
+     * @return JSON field {@code end_seconds}, {@code null} (a list or map: empty) when absent
      */
     public Double endSeconds() {
         return get("end_seconds", Json::number);
@@ -55,7 +55,7 @@ public final class VideoReadCallItem extends JsonValue {
     /**
      * Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them.
      *
-     * @return JSON field {@code execution}, or {@code null} when absent
+     * @return JSON field {@code execution}, {@code null} (a list or map: empty) when absent
      */
     public String execution() {
         return get("execution", Json::string);
@@ -64,7 +64,7 @@ public final class VideoReadCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code frames}, or {@code null} when absent
+     * @return JSON field {@code frames}, {@code null} (a list or map: empty) when absent
      */
     public VideoReadFrames frames() {
         return get("frames", VideoReadFrames::of);
@@ -73,7 +73,7 @@ public final class VideoReadCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -82,16 +82,16 @@ public final class VideoReadCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code modalities}, or {@code null} when absent
+     * @return JSON field {@code modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<String> modalities() {
-        return get("modalities", Json.list(Json::string));
+        return getList("modalities", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code start_seconds}, or {@code null} when absent
+     * @return JSON field {@code start_seconds}, {@code null} (a list or map: empty) when absent
      */
     public Double startSeconds() {
         return get("start_seconds", Json::number);
@@ -100,7 +100,7 @@ public final class VideoReadCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -109,7 +109,7 @@ public final class VideoReadCallItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -118,7 +118,7 @@ public final class VideoReadCallItem extends JsonValue {
     /**
      * Your own identifier for the video. It is never resolved by OpenRouter or OpenAI.
      *
-     * @return JSON field {@code video_id}, or {@code null} when absent
+     * @return JSON field {@code video_id}, {@code null} (a list or map: empty) when absent
      */
     public String videoId() {
         return get("video_id", Json::string);
@@ -222,6 +222,12 @@ public final class VideoReadCallItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code modalities}.  */
+        public Builder addModality(String value) {
+            Json.add(json, "modalities", value);
+            return this;
+        }
+
         /** Sets {@code start_seconds}.  */
         public Builder startSeconds(Double value) {
             Json.put(json, "start_seconds", value);
@@ -280,7 +286,7 @@ public final class VideoReadCallItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -30,7 +30,7 @@ public final class ImageGenerationProviderPreferences extends JsonValue {
      * - true: (default) when the primary provider (or your custom providers in "order") is unavailable, use the next best provider.
      * - false: use only the primary/custom provider, and return the upstream error if it's unavailable.
      *
-     * @return JSON field {@code allow_fallbacks}, or {@code null} when absent
+     * @return JSON field {@code allow_fallbacks}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowFallbacks() {
         return get("allow_fallbacks", Json::bool);
@@ -42,7 +42,7 @@ public final class ImageGenerationProviderPreferences extends JsonValue {
      *
      * - deny: use only providers that do not train on user data. Providers may still retain prompts; set `zdr: true` to exclude retention.
      *
-     * @return JSON field {@code data_collection}, or {@code null} when absent
+     * @return JSON field {@code data_collection}, {@code null} (a list or map: empty) when absent
      */
     public String dataCollection() {
         return get("data_collection", Json::string);
@@ -51,25 +51,25 @@ public final class ImageGenerationProviderPreferences extends JsonValue {
     /**
      * List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.
      *
-     * @return JSON field {@code ignore}, or {@code null} when absent
+     * @return JSON field {@code ignore}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageGenerationProviderPreferencesIgnoreItem> ignore() {
-        return get("ignore", Json.list(ImageGenerationProviderPreferencesIgnoreItem::of));
+        return getList("ignore", Json.list(ImageGenerationProviderPreferencesIgnoreItem::of));
     }
 
     /**
      * List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.
      *
-     * @return JSON field {@code only}, or {@code null} when absent
+     * @return JSON field {@code only}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageGenerationProviderPreferencesOnlyItem> only() {
-        return get("only", Json.list(ImageGenerationProviderPreferencesOnlyItem::of));
+        return getList("only", Json.list(ImageGenerationProviderPreferencesOnlyItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code options}, or {@code null} when absent
+     * @return JSON field {@code options}, {@code null} (a list or map: empty) when absent
      */
     public ProviderOptions options() {
         return get("options", ProviderOptions::of);
@@ -78,16 +78,16 @@ public final class ImageGenerationProviderPreferences extends JsonValue {
     /**
      * An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.
      *
-     * @return JSON field {@code order}, or {@code null} when absent
+     * @return JSON field {@code order}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageGenerationProviderPreferencesOrderItem> order() {
-        return get("order", Json.list(ImageGenerationProviderPreferencesOrderItem::of));
+        return getList("order", Json.list(ImageGenerationProviderPreferencesOrderItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code sort}, or {@code null} when absent
+     * @return JSON field {@code sort}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationProviderPreferencesSort sort() {
         return get("sort", ImageGenerationProviderPreferencesSort::of);
@@ -96,7 +96,7 @@ public final class ImageGenerationProviderPreferences extends JsonValue {
     /**
      * Whether to restrict routing to only ZDR (Zero Data Retention) endpoints. When true, only endpoints that do not retain prompts will be used.
      *
-     * @return JSON field {@code zdr}, or {@code null} when absent
+     * @return JSON field {@code zdr}, {@code null} (a list or map: empty) when absent
      */
     public Boolean zdr() {
         return get("zdr", Json::bool);
@@ -169,6 +169,24 @@ public final class ImageGenerationProviderPreferences extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
+        public Builder addIgnore(ImageGenerationProviderPreferencesIgnoreItem value) {
+            Json.add(json, "ignore", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
+        public Builder addIgnore(ProviderName value) {
+            Json.add(json, "ignore", ImageGenerationProviderPreferencesIgnoreItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
+        public Builder addIgnore(String value) {
+            Json.add(json, "ignore", ImageGenerationProviderPreferencesIgnoreItem.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code ignore}. */
         public Builder ignoreNull() {
             json.put("ignore", JSONObject.NULL);
@@ -190,6 +208,24 @@ public final class ImageGenerationProviderPreferences extends JsonValue {
         /** Sets {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
         public Builder only(String... values) {
             Json.put(json, "only", java.util.Arrays.stream(values).map(ImageGenerationProviderPreferencesOnlyItem::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(ImageGenerationProviderPreferencesOnlyItem value) {
+            Json.add(json, "only", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(ProviderName value) {
+            Json.add(json, "only", ImageGenerationProviderPreferencesOnlyItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
+        public Builder addOnly(String value) {
+            Json.add(json, "only", ImageGenerationProviderPreferencesOnlyItem.of(value));
             return this;
         }
 
@@ -226,6 +262,24 @@ public final class ImageGenerationProviderPreferences extends JsonValue {
         /** Sets {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
         public Builder order(String... values) {
             Json.put(json, "order", java.util.Arrays.stream(values).map(ImageGenerationProviderPreferencesOrderItem::of).toList());
+            return this;
+        }
+
+        /** Adds one entry to {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
+        public Builder addOrder(ImageGenerationProviderPreferencesOrderItem value) {
+            Json.add(json, "order", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
+        public Builder addOrder(ProviderName value) {
+            Json.add(json, "order", ImageGenerationProviderPreferencesOrderItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
+        public Builder addOrder(String value) {
+            Json.add(json, "order", ImageGenerationProviderPreferencesOrderItem.of(value));
             return this;
         }
 
@@ -285,7 +339,7 @@ public final class ImageGenerationProviderPreferences extends JsonValue {
 
         public ImageGenerationProviderPreferences build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

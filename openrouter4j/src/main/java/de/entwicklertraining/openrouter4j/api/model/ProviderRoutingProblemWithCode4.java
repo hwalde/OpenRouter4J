@@ -28,7 +28,7 @@ public final class ProviderRoutingProblemWithCode4 extends JsonValue {
     /**
      * No live model accessible to this account matches this permaslug.
      *
-     * @return JSON field {@code code}, or {@code null} when absent
+     * @return JSON field {@code code}, {@code null} (a list or map: empty) when absent
      */
     public String code() {
         return get("code", Json::string);
@@ -37,7 +37,7 @@ public final class ProviderRoutingProblemWithCode4 extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code list}, or {@code null} when absent
+     * @return JSON field {@code list}, {@code null} (a list or map: empty) when absent
      */
     public ProviderRoutingListRef list() {
         return get("list", ProviderRoutingListRef::of);
@@ -92,7 +92,7 @@ public final class ProviderRoutingProblemWithCode4 extends JsonValue {
 
             Json.require(json, "list");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

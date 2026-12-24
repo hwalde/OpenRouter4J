@@ -22,13 +22,13 @@ public final class VideoReadResultAudio extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "audio_url") && Json.has(raw, "start_seconds") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code audio_url}, or {@code null} when absent
+     * @return JSON field {@code audio_url}, {@code null} (a list or map: empty) when absent
      */
     public String audioUrl() {
         return get("audio_url", Json::string);
@@ -37,7 +37,7 @@ public final class VideoReadResultAudio extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code start_seconds}, or {@code null} when absent
+     * @return JSON field {@code start_seconds}, {@code null} (a list or map: empty) when absent
      */
     public Double startSeconds() {
         return get("start_seconds", Json::number);
@@ -85,7 +85,7 @@ public final class VideoReadResultAudio extends JsonValue {
 
             Json.require(json, "start_seconds");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

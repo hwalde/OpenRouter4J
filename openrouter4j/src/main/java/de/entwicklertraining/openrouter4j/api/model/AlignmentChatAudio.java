@@ -22,13 +22,13 @@ public final class AlignmentChatAudio extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "transcript") && raw != null;
     }
 
     /**
      * The provider id of the audio.
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -37,7 +37,7 @@ public final class AlignmentChatAudio extends JsonValue {
     /**
      * The transcript of the audio.
      *
-     * @return JSON field {@code transcript}, or {@code null} when absent
+     * @return JSON field {@code transcript}, {@code null} (a list or map: empty) when absent
      */
     public String transcript() {
         return get("transcript", Json::string);
@@ -77,7 +77,7 @@ public final class AlignmentChatAudio extends JsonValue {
 
             Json.require(json, "transcript");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

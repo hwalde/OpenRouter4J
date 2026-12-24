@@ -25,7 +25,7 @@ public final class GetGenerationResponse extends OpenRouterResponse<GetGeneratio
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public GenerationResponseData data() {
         return Json.get(json, "data", GenerationResponseData::of);

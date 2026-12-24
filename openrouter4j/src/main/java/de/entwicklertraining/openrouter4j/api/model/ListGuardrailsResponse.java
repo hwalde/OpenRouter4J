@@ -22,22 +22,22 @@ public final class ListGuardrailsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "total_count") && raw != null;
     }
 
     /**
      * List of guardrails
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<Guardrail> data() {
-        return get("data", Json.list(Guardrail::of));
+        return getList("data", Json.list(Guardrail::of));
     }
 
     /**
      * Total number of guardrails
      *
-     * @return JSON field {@code total_count}, or {@code null} when absent
+     * @return JSON field {@code total_count}, {@code null} (a list or map: empty) when absent
      */
     public Long totalCount() {
         return get("total_count", Json::integer);
@@ -67,6 +67,18 @@ public final class ListGuardrailsResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}. List of guardrails */
+        public Builder addData(Guardrail value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. List of guardrails */
+        public Builder addData(UnaryOperator<Guardrail.Builder> spec) {
+            Json.add(json, "data", spec.apply(Guardrail.builder()).build());
+            return this;
+        }
+
         /** Sets {@code total_count}. Total number of guardrails */
         public Builder totalCount(Long value) {
             Json.put(json, "total_count", value);
@@ -91,7 +103,7 @@ public final class ListGuardrailsResponse extends JsonValue {
 
             Json.require(json, "total_count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

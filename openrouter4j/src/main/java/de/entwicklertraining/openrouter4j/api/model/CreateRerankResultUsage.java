@@ -28,7 +28,7 @@ public final class CreateRerankResultUsage extends JsonValue {
     /**
      * Cost of the request in credits
      *
-     * @return JSON field {@code cost}, or {@code null} when absent
+     * @return JSON field {@code cost}, {@code null} (a list or map: empty) when absent
      */
     public Double cost() {
         return get("cost", Json::number);
@@ -37,7 +37,7 @@ public final class CreateRerankResultUsage extends JsonValue {
     /**
      * Number of search units consumed (Cohere billing)
      *
-     * @return JSON field {@code search_units}, or {@code null} when absent
+     * @return JSON field {@code search_units}, {@code null} (a list or map: empty) when absent
      */
     public Long searchUnits() {
         return get("search_units", Json::integer);
@@ -46,7 +46,7 @@ public final class CreateRerankResultUsage extends JsonValue {
     /**
      * Total number of tokens used
      *
-     * @return JSON field {@code total_tokens}, or {@code null} when absent
+     * @return JSON field {@code total_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long totalTokens() {
         return get("total_tokens", Json::integer);
@@ -108,7 +108,7 @@ public final class CreateRerankResultUsage extends JsonValue {
 
         public CreateRerankResultUsage build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

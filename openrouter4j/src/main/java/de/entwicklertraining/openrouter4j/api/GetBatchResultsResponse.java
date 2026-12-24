@@ -25,16 +25,16 @@ public final class GetBatchResultsResponse extends OpenRouterResponse<GetBatchRe
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchResult> data() {
-        return Json.get(json, "data", Json.list(BatchResult::of));
+        return Json.getList(json, "data", Json.list(BatchResult::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code has_more}, or {@code null} when absent
+     * @return JSON field {@code has_more}, {@code null} (a list or map: empty) when absent
      */
     public Boolean hasMore() {
         return Json.get(json, "has_more", Json::bool);
@@ -43,7 +43,7 @@ public final class GetBatchResultsResponse extends OpenRouterResponse<GetBatchRe
     /**
      *
      *
-     * @return JSON field {@code next_cursor}, or {@code null} when absent
+     * @return JSON field {@code next_cursor}, {@code null} (a list or map: empty) when absent
      */
     public String nextCursor() {
         return Json.get(json, "next_cursor", Json::string);
@@ -52,7 +52,7 @@ public final class GetBatchResultsResponse extends OpenRouterResponse<GetBatchRe
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return Json.get(json, "object", Json::string);

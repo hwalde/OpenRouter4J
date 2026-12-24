@@ -28,16 +28,16 @@ public final class ContainerAutoEnvironment extends JsonValue {
     /**
      * Workspace file ids (or_file_…) to attach into the container before the first command runs. Each file is copied to the container home as a writable copy named {last 8 characters of the file id}-{base filename} (a file stored as data/report.csv with id or_file_…NR6q4V8w attaches to ~/NR6q4V8w-report.csv), so same-named files never collide; the source document is never modified. Unknown, foreign, or malformed ids fail the request with a 400 before any command executes. Max 20 ids.
      *
-     * @return JSON field {@code file_ids}, or {@code null} when absent
+     * @return JSON field {@code file_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> fileIds() {
-        return get("file_ids", Json.list(Json::string));
+        return getList("file_ids", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code network_policy}, or {@code null} when absent
+     * @return JSON field {@code network_policy}, {@code null} (a list or map: empty) when absent
      */
     public ContainerNetworkPolicy networkPolicy() {
         return get("network_policy", ContainerNetworkPolicy::of);
@@ -46,7 +46,7 @@ public final class ContainerAutoEnvironment extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -74,6 +74,12 @@ public final class ContainerAutoEnvironment extends JsonValue {
         /** Sets {@code file_ids}. Workspace file ids (or_file_…) to attach into the container before the first command runs. Each file is copied to the container home as a writable copy named {last 8 characters of the file id}-{base filename} (a file stored as data/report.csv with id or_file_…NR6q4V8w attaches to ~/NR6q4V8w-report.csv), so same-named files never collide; the source document is never modified. Unknown, foreign, or malformed ids fail the request with a 400 before any command executes. Max 20 ids. */
         public Builder fileIds(String... values) {
             Json.put(json, "file_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code file_ids}. Workspace file ids (or_file_…) to attach into the container before the first command runs. Each file is copied to the container home as a writable copy named {last 8 characters of the file id}-{base filename} (a file stored as data/report.csv with id or_file_…NR6q4V8w attaches to ~/NR6q4V8w-report.csv), so same-named files never collide; the source document is never modified. Unknown, foreign, or malformed ids fail the request with a 400 before any command executes. Max 20 ids. */
+        public Builder addFileId(String value) {
+            Json.add(json, "file_ids", value);
             return this;
         }
 
@@ -111,7 +117,7 @@ public final class ContainerAutoEnvironment extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

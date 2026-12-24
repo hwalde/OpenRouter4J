@@ -28,7 +28,7 @@ public final class PricingOverride extends JsonValue {
     /**
      * Overridden price in USD per audio input token
      *
-     * @return JSON field {@code audio}, or {@code null} when absent
+     * @return JSON field {@code audio}, {@code null} (a list or map: empty) when absent
      */
     public String audio() {
         return get("audio", Json::string);
@@ -37,7 +37,7 @@ public final class PricingOverride extends JsonValue {
     /**
      * Overridden price in USD per token for completion (output) generation
      *
-     * @return JSON field {@code completion}, or {@code null} when absent
+     * @return JSON field {@code completion}, {@code null} (a list or map: empty) when absent
      */
     public String completion() {
         return get("completion", Json::string);
@@ -46,7 +46,7 @@ public final class PricingOverride extends JsonValue {
     /**
      * Overridden price in USD per cached audio input token
      *
-     * @return JSON field {@code input_audio_cache}, or {@code null} when absent
+     * @return JSON field {@code input_audio_cache}, {@code null} (a list or map: empty) when absent
      */
     public String inputAudioCache() {
         return get("input_audio_cache", Json::string);
@@ -55,7 +55,7 @@ public final class PricingOverride extends JsonValue {
     /**
      * Overridden price in USD per cached input token (read)
      *
-     * @return JSON field {@code input_cache_read}, or {@code null} when absent
+     * @return JSON field {@code input_cache_read}, {@code null} (a list or map: empty) when absent
      */
     public String inputCacheRead() {
         return get("input_cache_read", Json::string);
@@ -64,7 +64,7 @@ public final class PricingOverride extends JsonValue {
     /**
      * Overridden price in USD per cache-write token
      *
-     * @return JSON field {@code input_cache_write}, or {@code null} when absent
+     * @return JSON field {@code input_cache_write}, {@code null} (a list or map: empty) when absent
      */
     public String inputCacheWrite() {
         return get("input_cache_write", Json::string);
@@ -73,7 +73,7 @@ public final class PricingOverride extends JsonValue {
     /**
      * Overridden price in USD per 1-hour cache-write token
      *
-     * @return JSON field {@code input_cache_write_1h}, or {@code null} when absent
+     * @return JSON field {@code input_cache_write_1h}, {@code null} (a list or map: empty) when absent
      */
     public String inputCacheWrite1h() {
         return get("input_cache_write_1h", Json::string);
@@ -82,7 +82,7 @@ public final class PricingOverride extends JsonValue {
     /**
      * Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
      *
-     * @return JSON field {@code min_prompt_tokens}, or {@code null} when absent
+     * @return JSON field {@code min_prompt_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Double minPromptTokens() {
         return get("min_prompt_tokens", Json::number);
@@ -91,7 +91,7 @@ public final class PricingOverride extends JsonValue {
     /**
      * Overridden price in USD per token for prompt (input) processing
      *
-     * @return JSON field {@code prompt}, or {@code null} when absent
+     * @return JSON field {@code prompt}, {@code null} (a list or map: empty) when absent
      */
     public String prompt() {
         return get("prompt", Json::string);
@@ -100,16 +100,16 @@ public final class PricingOverride extends JsonValue {
     /**
      * Condition: UTC weekdays the entry applies on, evaluated at the request instant. Scopes the utc_start/utc_end window (or, without a window, the whole UTC day) to the listed days. Absent means every day.
      *
-     * @return JSON field {@code utc_days}, or {@code null} when absent
+     * @return JSON field {@code utc_days}, {@code null} (a list or map: empty) when absent
      */
     public List<String> utcDays() {
-        return get("utc_days", Json.list(Json::string));
+        return getList("utc_days", Json.list(Json::string));
     }
 
     /**
      * Condition: exclusive end of a daily UTC time window as an HHMM clock number (e.g. 400 = 04:00)
      *
-     * @return JSON field {@code utc_end}, or {@code null} when absent
+     * @return JSON field {@code utc_end}, {@code null} (a list or map: empty) when absent
      */
     public Double utcEnd() {
         return get("utc_end", Json::number);
@@ -118,7 +118,7 @@ public final class PricingOverride extends JsonValue {
     /**
      * Condition: inclusive start of a daily UTC time window as an HHMM clock number (e.g. 100 = 01:00, 1030 = 10:30). The entry applies while the current UTC time is inside the half-open window [utc_start, utc_end), which may wrap past midnight (utc_start &gt; utc_end).
      *
-     * @return JSON field {@code utc_start}, or {@code null} when absent
+     * @return JSON field {@code utc_start}, {@code null} (a list or map: empty) when absent
      */
     public Double utcStart() {
         return get("utc_start", Json::number);
@@ -202,6 +202,12 @@ public final class PricingOverride extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code utc_days}. Condition: UTC weekdays the entry applies on, evaluated at the request instant. Scopes the utc_start/utc_end window (or, without a window, the whole UTC day) to the listed days. Absent means every day. */
+        public Builder addUtcDay(String value) {
+            Json.add(json, "utc_days", value);
+            return this;
+        }
+
         /** Sets {@code utc_end}. Condition: exclusive end of a daily UTC time window as an HHMM clock number (e.g. 400 = 04:00) */
         public Builder utcEnd(Double value) {
             Json.put(json, "utc_end", value);
@@ -234,7 +240,7 @@ public final class PricingOverride extends JsonValue {
 
         public PricingOverride build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

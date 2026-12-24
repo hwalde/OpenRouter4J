@@ -28,7 +28,7 @@ public final class AnthropicMessageOutputConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code effort}, or {@code null} when absent
+     * @return JSON field {@code effort}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicOutputEffort effort() {
         return get("effort", AnthropicOutputEffort::of);
@@ -72,7 +72,7 @@ public final class AnthropicMessageOutputConfig extends JsonValue {
 
         public AnthropicMessageOutputConfig build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

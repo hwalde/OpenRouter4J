@@ -64,4 +64,9 @@ public final class OpenAIResponseInputMessageItemContentItem extends JsonValue {
     public InputAudio asInputAudio() {
         return Json.<InputAudio>as(raw(), InputAudio::matches, InputAudio::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

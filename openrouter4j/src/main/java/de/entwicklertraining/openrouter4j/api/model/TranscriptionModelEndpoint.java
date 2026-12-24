@@ -22,31 +22,31 @@ public final class TranscriptionModelEndpoint extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "input_modalities") && Json.has(raw, "output_modalities") && Json.has(raw, "provider_name") && Json.has(raw, "provider_slug") && raw != null;
     }
 
     /**
      * Typed inputs the model accepts, following the Models API V2 document.
      *
-     * @return JSON field {@code input_modalities}, or {@code null} when absent
+     * @return JSON field {@code input_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<ModelInputModalityV2> inputModalities() {
-        return get("input_modalities", Json.list(ModelInputModalityV2::of));
+        return getList("input_modalities", Json.list(ModelInputModalityV2::of));
     }
 
     /**
      * Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document.
      *
-     * @return JSON field {@code output_modalities}, or {@code null} when absent
+     * @return JSON field {@code output_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<ModelOutputModalityV2> outputModalities() {
-        return get("output_modalities", Json.list(ModelOutputModalityV2::of));
+        return getList("output_modalities", Json.list(ModelOutputModalityV2::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code provider_name}, or {@code null} when absent
+     * @return JSON field {@code provider_name}, {@code null} (a list or map: empty) when absent
      */
     public String providerName() {
         return get("provider_name", Json::string);
@@ -55,7 +55,7 @@ public final class TranscriptionModelEndpoint extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code provider_slug}, or {@code null} when absent
+     * @return JSON field {@code provider_slug}, {@code null} (a list or map: empty) when absent
      */
     public String providerSlug() {
         return get("provider_slug", Json::string);
@@ -85,6 +85,48 @@ public final class TranscriptionModelEndpoint extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2 value) {
+            Json.add(json, "input_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2Text value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2Image value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2Video value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2Audio value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2File value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        public Builder addInputModality(ModelInputModalityV2Decisions value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
         /** Sets {@code output_modalities}. Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document. */
         public Builder outputModalities(List<ModelOutputModalityV2> value) {
             Json.put(json, "output_modalities", value);
@@ -94,6 +136,66 @@ public final class TranscriptionModelEndpoint extends JsonValue {
         /** Sets {@code output_modalities}. Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document. */
         public Builder outputModalities(ModelOutputModalityV2... values) {
             Json.put(json, "output_modalities", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2 value) {
+            Json.add(json, "output_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Text value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Image value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Video value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Speech value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Transcription value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Embeddings value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Rerank value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Decisions value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the /api/v1/audio/transcriptions request fields each accepts, following the Models API V2 document. */
+        public Builder addOutputModality(ModelOutputModalityV2Audio value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
             return this;
         }
 
@@ -125,7 +227,7 @@ public final class TranscriptionModelEndpoint extends JsonValue {
 
             Json.require(json, "provider_slug");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class PersistentUpdateAddedTool extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "definition") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code definition}, or {@code null} when absent
+     * @return JSON field {@code definition}, {@code null} (a list or map: empty) when absent
      */
     public PersistentUpdateClockToolDefinition definition() {
         return get("definition", PersistentUpdateClockToolDefinition::of);
@@ -68,7 +68,7 @@ public final class PersistentUpdateAddedTool extends JsonValue {
 
             Json.require(json, "definition");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

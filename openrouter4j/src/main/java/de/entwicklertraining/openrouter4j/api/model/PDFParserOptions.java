@@ -28,7 +28,7 @@ public final class PDFParserOptions extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code engine}, or {@code null} when absent
+     * @return JSON field {@code engine}, {@code null} (a list or map: empty) when absent
      */
     public PDFParserEngine engine() {
         return get("engine", PDFParserEngine::of);
@@ -66,7 +66,7 @@ public final class PDFParserOptions extends JsonValue {
 
         public PDFParserOptions build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

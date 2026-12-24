@@ -1,5 +1,7 @@
 package de.entwicklertraining.openrouter4j.api.model;
 
+import java.util.List;
+import java.util.Map;
 import java.util.function.Function;
 import org.json.JSONObject;
 
@@ -24,6 +26,14 @@ public abstract class JsonValue {
 
     final <T> T get(String name, Function<Object, T> reader) {
         return raw instanceof JSONObject o ? Json.get(o, name, reader) : null;
+    }
+
+    final <T> List<T> getList(String name, Function<Object, List<T>> reader) {
+        return raw instanceof JSONObject o ? Json.getList(o, name, reader) : List.of();
+    }
+
+    final <T> Map<String, T> getMap(String name, Function<Object, Map<String, T>> reader) {
+        return raw instanceof JSONObject o ? Json.getMap(o, name, reader) : Map.of();
     }
 
     @Override

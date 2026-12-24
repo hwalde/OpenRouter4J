@@ -25,7 +25,7 @@ public final class GetModerationPolicyResponse extends OpenRouterResponse<GetMod
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public ModerationGuardrailPolicyDetail data() {
         return Json.get(json, "data", ModerationGuardrailPolicyDetail::of);

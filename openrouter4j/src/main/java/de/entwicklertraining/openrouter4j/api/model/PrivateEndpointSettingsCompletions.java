@@ -22,13 +22,13 @@ public final class PrivateEndpointSettingsCompletions extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "chat") && Json.has(raw, "text") && raw != null;
     }
 
     /**
      * Serves `/chat/completions`; `null` uses the provider default.
      *
-     * @return JSON field {@code chat}, or {@code null} when absent
+     * @return JSON field {@code chat}, {@code null} (a list or map: empty) when absent
      */
     public Boolean chat() {
         return get("chat", Json::bool);
@@ -37,7 +37,7 @@ public final class PrivateEndpointSettingsCompletions extends JsonValue {
     /**
      * Serves `/completions`; `null` uses the provider default.
      *
-     * @return JSON field {@code text}, or {@code null} when absent
+     * @return JSON field {@code text}, {@code null} (a list or map: empty) when absent
      */
     public Boolean text() {
         return get("text", Json::bool);
@@ -103,7 +103,7 @@ public final class PrivateEndpointSettingsCompletions extends JsonValue {
 
             Json.require(json, "text");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

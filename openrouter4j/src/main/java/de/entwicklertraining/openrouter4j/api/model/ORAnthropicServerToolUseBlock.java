@@ -28,7 +28,7 @@ public final class ORAnthropicServerToolUseBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code caller}, or {@code null} when absent
+     * @return JSON field {@code caller}, {@code null} (a list or map: empty) when absent
      */
     public ORAnthropicNullableCaller caller() {
         return get("caller", ORAnthropicNullableCaller::of);
@@ -37,7 +37,7 @@ public final class ORAnthropicServerToolUseBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class ORAnthropicServerToolUseBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input}, or {@code null} when absent
+     * @return JSON field {@code input}, {@code null} (a list or map: empty) when absent
      */
     public Object input() {
         return get("input", Json::any);
@@ -55,7 +55,7 @@ public final class ORAnthropicServerToolUseBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -64,7 +64,7 @@ public final class ORAnthropicServerToolUseBlock extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -157,7 +157,7 @@ public final class ORAnthropicServerToolUseBlock extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

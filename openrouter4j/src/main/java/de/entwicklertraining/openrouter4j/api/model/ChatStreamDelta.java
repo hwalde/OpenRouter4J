@@ -28,7 +28,7 @@ public final class ChatStreamDelta extends JsonValue {
     /**
      * Audio output data
      *
-     * @return JSON field {@code audio}, or {@code null} when absent
+     * @return JSON field {@code audio}, {@code null} (a list or map: empty) when absent
      */
     public ChatAudioOutput audio() {
         return get("audio", ChatAudioOutput::of);
@@ -37,7 +37,7 @@ public final class ChatStreamDelta extends JsonValue {
     /**
      * Message content delta
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public String content() {
         return get("content", Json::string);
@@ -46,7 +46,7 @@ public final class ChatStreamDelta extends JsonValue {
     /**
      * Reasoning content delta
      *
-     * @return JSON field {@code reasoning}, or {@code null} when absent
+     * @return JSON field {@code reasoning}, {@code null} (a list or map: empty) when absent
      */
     public String reasoning() {
         return get("reasoning", Json::string);
@@ -55,16 +55,16 @@ public final class ChatStreamDelta extends JsonValue {
     /**
      * Reasoning details for extended thinking models
      *
-     * @return JSON field {@code reasoning_details}, or {@code null} when absent
+     * @return JSON field {@code reasoning_details}, {@code null} (a list or map: empty) when absent
      */
     public List<ReasoningDetailUnion> reasoningDetails() {
-        return get("reasoning_details", Json.list(ReasoningDetailUnion::of));
+        return getList("reasoning_details", Json.list(ReasoningDetailUnion::of));
     }
 
     /**
      * Refusal message delta
      *
-     * @return JSON field {@code refusal}, or {@code null} when absent
+     * @return JSON field {@code refusal}, {@code null} (a list or map: empty) when absent
      */
     public String refusal() {
         return get("refusal", Json::string);
@@ -73,7 +73,7 @@ public final class ChatStreamDelta extends JsonValue {
     /**
      * The role of the message author
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -82,10 +82,10 @@ public final class ChatStreamDelta extends JsonValue {
     /**
      * Tool calls delta
      *
-     * @return JSON field {@code tool_calls}, or {@code null} when absent
+     * @return JSON field {@code tool_calls}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatStreamToolCall> toolCalls() {
-        return get("tool_calls", Json.list(ChatStreamToolCall::of));
+        return getList("tool_calls", Json.list(ChatStreamToolCall::of));
     }
 
     public static Builder builder() {
@@ -148,6 +148,36 @@ public final class ChatStreamDelta extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code reasoning_details}. Reasoning details for extended thinking models */
+        public Builder addReasoningDetail(ReasoningDetailUnion value) {
+            Json.add(json, "reasoning_details", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}. Reasoning details for extended thinking models */
+        public Builder addReasoningDetail(ReasoningDetailSummary value) {
+            Json.add(json, "reasoning_details", ReasoningDetailUnion.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}. Reasoning details for extended thinking models */
+        public Builder addReasoningDetail(ReasoningDetailEncrypted value) {
+            Json.add(json, "reasoning_details", ReasoningDetailUnion.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}. Reasoning details for extended thinking models */
+        public Builder addReasoningDetail(ReasoningDetailText value) {
+            Json.add(json, "reasoning_details", ReasoningDetailUnion.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}. Reasoning details for extended thinking models */
+        public Builder addReasoningDetail(ReasoningDetailServerToolCall value) {
+            Json.add(json, "reasoning_details", ReasoningDetailUnion.of(value));
+            return this;
+        }
+
         /** Sets {@code refusal}. Refusal message delta */
         public Builder refusal(String value) {
             Json.put(json, "refusal", value);
@@ -178,6 +208,18 @@ public final class ChatStreamDelta extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code tool_calls}. Tool calls delta */
+        public Builder addToolCall(ChatStreamToolCall value) {
+            Json.add(json, "tool_calls", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tool_calls}. Tool calls delta */
+        public Builder addToolCall(UnaryOperator<ChatStreamToolCall.Builder> spec) {
+            Json.add(json, "tool_calls", spec.apply(ChatStreamToolCall.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -186,7 +228,7 @@ public final class ChatStreamDelta extends JsonValue {
 
         public ChatStreamDelta build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

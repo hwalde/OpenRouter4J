@@ -25,7 +25,7 @@ public final class CreateKeysResponse extends OpenRouterResponse<CreateKeysReque
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public CreateKeysResultData data() {
         return Json.get(json, "data", CreateKeysResultData::of);
@@ -34,7 +34,7 @@ public final class CreateKeysResponse extends OpenRouterResponse<CreateKeysReque
     /**
      * The actual API key string (only shown once)
      *
-     * @return JSON field {@code key}, or {@code null} when absent
+     * @return JSON field {@code key}, {@code null} (a list or map: empty) when absent
      */
     public String key() {
         return Json.get(json, "key", Json::string);

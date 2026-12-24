@@ -28,16 +28,16 @@ public final class MessagesOutputConfigFormat extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code schema}, or {@code null} when absent
+     * @return JSON field {@code schema}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> schema() {
-        return get("schema", Json.map(Json::any));
+        return getMap("schema", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -68,6 +68,12 @@ public final class MessagesOutputConfigFormat extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code schema}.  */
+        public Builder addSchema(String key, Object value) {
+            Json.entry(json, "schema", key, value);
+            return this;
+        }
+
         /** Sets {@code type}.  */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -86,7 +92,7 @@ public final class MessagesOutputConfigFormat extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

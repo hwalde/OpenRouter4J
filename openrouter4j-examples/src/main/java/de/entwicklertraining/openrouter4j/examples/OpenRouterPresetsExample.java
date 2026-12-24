@@ -1,12 +1,13 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.presets.OpenRouterPreset;
-import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetDeleteRequest;
-import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetRestoreRequest;
-import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetUpsertFromChatRequest;
-import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetUpsertResponse;
-import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetsListResponse;
+import de.entwicklertraining.openrouter4j.api.DeletePresetRequest;
+import de.entwicklertraining.openrouter4j.api.ListPresetsResponse;
+import de.entwicklertraining.openrouter4j.api.RestorePresetRequest;
+import de.entwicklertraining.openrouter4j.api.model.ChatMessages;
+import de.entwicklertraining.openrouter4j.api.model.ChatSystemMessage;
+import de.entwicklertraining.openrouter4j.api.model.Preset;
+import de.entwicklertraining.openrouter4j.api.model.PresetWithDesignatedVersion;
 
 /**
  * Demonstrates the preset read and management surface: {@code GET /presets},
@@ -22,7 +23,7 @@ import de.entwicklertraining.openrouter4j.presets.OpenRouterPresetsListResponse;
  * <p>The create/update routes are NOT inference routes: the request body is
  * stored as a new version of the preset (create-not-infer semantics) and a
  * management key is required - a normal inference key is rejected with an
- * authorization error. The body is reused verbatim from an ordinary
+ * authorization error. The builder offers the same options as an ordinary
  * chat-completions request; the {@code messages} and {@code stream} fields
  * are silently ignored when storing.
  */
@@ -32,9 +33,9 @@ public class OpenRouterPresetsExample {
         OpenRouterClient client = new OpenRouterClient();
 
         // Read: list the presets of the account.
-        OpenRouterPresetsListResponse list = client.presets().list().limit(20).execute();
+        ListPresetsResponse list = client.presets().list().limit(20).execute();
         System.out.println("Total presets: " + list.totalCount());
-        for (OpenRouterPreset preset : list.presets()) {
+        for (Preset preset : list.data()) {
             System.out.println("  " + preset.slug() + " (" + preset.status() + ")"
                     + " -> version " + preset.designatedVersionId());
         }
@@ -42,7 +43,7 @@ public class OpenRouterPresetsExample {
         // Read: one preset with its currently designated version - the
         // existence check for a slug before inference.
         String slug = "my-preset";
-        OpenRouterPreset existing = client.presets().get(slug).execute().preset();
+        PresetWithDesignatedVersion existing = client.presets().get(slug).execute().data();
         if (existing == null) {
             System.out.println(slug + " does not exist yet; creating it.");
         } else {
@@ -50,19 +51,16 @@ public class OpenRouterPresetsExample {
         }
 
         // Create/update: store an ordinary chat-completions request body as
-        // a new version of the preset (management key required). The chat
-        // builder's default model is always emitted, so set .model(...)
-        // explicitly to pin the model the preset should use.
-        OpenRouterPresetUpsertResponse<OpenRouterPresetUpsertFromChatRequest> upsert =
-                client.presets()
-                        .upsertFromChat(slug)
-                        .body(client.chat().completion()
-                                .model("openai/gpt-4o")
-                                .addMessage("system", "You are a terse assistant.")
-                                .temperature(0.3)
-                                .build())
-                        .execute();
-        OpenRouterPreset stored = upsert.preset();
+        // a new version of the preset (management key required). Only the
+        // options set here are stored, so .model(...) pins the model the
+        // preset should use.
+        PresetWithDesignatedVersion stored = client.presets()
+                .upsertFromChat(slug)
+                .model("openai/gpt-4o")
+                .messages(ChatMessages.of(ChatSystemMessage.builder().content("You are a terse assistant.").build()))
+                .temperature(0.3)
+                .execute()
+                .data();
         if (stored != null && stored.designatedVersion() != null) {
             System.out.println("Stored version " + stored.designatedVersion().version()
                     + " with config " + stored.designatedVersion().config());
@@ -79,14 +77,14 @@ public class OpenRouterPresetsExample {
         // - restore(slug) re-activates an archived preset without creating a
         //   new version or changing designated_version_id (409 on disabled).
         String workspaceId = "750e8400-e29b-41d4-a716-446655440002";
-        OpenRouterPresetDeleteRequest archiveReq = client.presets()
+        DeletePresetRequest archiveReq = client.presets()
                 .delete(slug)
                 .workspaceId(workspaceId)
                 .build();
         System.out.println("Archive preset request: " + archiveReq.getHttpMethod()
                 + " " + archiveReq.getRelativeUrl());
 
-        OpenRouterPresetRestoreRequest restoreReq = client.presets()
+        RestorePresetRequest restoreReq = client.presets()
                 .restore(slug)
                 .workspaceId(workspaceId)
                 .build();

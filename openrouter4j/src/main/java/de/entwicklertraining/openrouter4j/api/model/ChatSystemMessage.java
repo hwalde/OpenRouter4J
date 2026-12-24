@@ -28,7 +28,7 @@ public final class ChatSystemMessage extends JsonValue {
     /**
      * OpenRouter extension. Changes reasoning effort from this point in the conversation onward without invalidating the prompt cache for the preceding turns. Place it on a content-less system message (`content: ""`) directly before the user message it should apply to, and keep it at that position in later requests. Equivalent to the OpenAI Responses `configuration_update` input item and the Anthropic Messages per-message `output_config.effort`.
      *
-     * @return JSON field {@code configuration_update}, or {@code null} when absent
+     * @return JSON field {@code configuration_update}, {@code null} (a list or map: empty) when absent
      */
     public ConfigurationUpdate configurationUpdate() {
         return get("configuration_update", ConfigurationUpdate::of);
@@ -37,7 +37,7 @@ public final class ChatSystemMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public ChatSystemMessageContent content() {
         return get("content", ChatSystemMessageContent::of);
@@ -46,7 +46,7 @@ public final class ChatSystemMessage extends JsonValue {
     /**
      * Optional name for the system message
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -55,7 +55,7 @@ public final class ChatSystemMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -140,7 +140,7 @@ public final class ChatSystemMessage extends JsonValue {
 
             Json.require(json, "role");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

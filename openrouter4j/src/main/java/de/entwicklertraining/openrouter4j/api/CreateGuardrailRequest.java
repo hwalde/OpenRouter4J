@@ -159,6 +159,18 @@ public final class CreateGuardrailRequest extends OpenRouterRequest<CreateGuardr
             return this;
         }
 
+        /** Adds one entry to {@code allowed_data_regions}. Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected. */
+        public Builder addAllowedDataRegion(GuardrailDataRegion value) {
+            Json.add(json, "allowed_data_regions", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_data_regions}. Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected. */
+        public Builder addAllowedDataRegion(String value) {
+            Json.add(json, "allowed_data_regions", GuardrailDataRegion.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code allowed_data_regions}. */
         public Builder allowedDataRegionsNull() {
             json.put("allowed_data_regions", JSONObject.NULL);
@@ -174,6 +186,12 @@ public final class CreateGuardrailRequest extends OpenRouterRequest<CreateGuardr
         /** Sets {@code allowed_models}. Array of model identifiers (slug or canonical_slug accepted) */
         public Builder allowedModels(String... values) {
             Json.put(json, "allowed_models", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_models}. Array of model identifiers (slug or canonical_slug accepted) */
+        public Builder addAllowedModel(String value) {
+            Json.add(json, "allowed_models", value);
             return this;
         }
 
@@ -195,6 +213,12 @@ public final class CreateGuardrailRequest extends OpenRouterRequest<CreateGuardr
             return this;
         }
 
+        /** Adds one entry to {@code allowed_providers}. List of allowed provider IDs */
+        public Builder addAllowedProvider(String value) {
+            Json.add(json, "allowed_providers", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code allowed_providers}. */
         public Builder allowedProvidersNull() {
             json.put("allowed_providers", JSONObject.NULL);
@@ -213,6 +237,18 @@ public final class CreateGuardrailRequest extends OpenRouterRequest<CreateGuardr
             return this;
         }
 
+        /** Adds one entry to {@code content_filter_builtins}. Builtin content filters to apply. Every builtin slug supports "block", "redact", and the detect-only "flag" action. */
+        public Builder addContentFilterBuiltin(ContentFilterBuiltinEntryInput value) {
+            Json.add(json, "content_filter_builtins", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code content_filter_builtins}. Builtin content filters to apply. Every builtin slug supports "block", "redact", and the detect-only "flag" action. */
+        public Builder addContentFilterBuiltin(UnaryOperator<ContentFilterBuiltinEntryInput.Builder> spec) {
+            Json.add(json, "content_filter_builtins", spec.apply(ContentFilterBuiltinEntryInput.builder()).build());
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code content_filter_builtins}. */
         public Builder contentFilterBuiltinsNull() {
             json.put("content_filter_builtins", JSONObject.NULL);
@@ -228,6 +264,18 @@ public final class CreateGuardrailRequest extends OpenRouterRequest<CreateGuardr
         /** Sets {@code content_filters}. Custom regex content filters to apply to request messages */
         public Builder contentFilters(ContentFilterEntry... values) {
             Json.put(json, "content_filters", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code content_filters}. Custom regex content filters to apply to request messages */
+        public Builder addContentFilter(ContentFilterEntry value) {
+            Json.add(json, "content_filters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code content_filters}. Custom regex content filters to apply to request messages */
+        public Builder addContentFilter(UnaryOperator<ContentFilterEntry.Builder> spec) {
+            Json.add(json, "content_filters", spec.apply(ContentFilterEntry.builder()).build());
             return this;
         }
 
@@ -340,12 +388,14 @@ public final class CreateGuardrailRequest extends OpenRouterRequest<CreateGuardr
         }
 
         /** Sets {@code enforce_zdr}. Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request. */
+        @Deprecated
         public Builder enforceZdr(Boolean value) {
             Json.put(json, "enforce_zdr", value);
             return this;
         }
 
         /** Sets {@code enforce_zdr}. Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request. */
+        @Deprecated
         public Builder enforceZdr(boolean value) {
             Json.put(json, "enforce_zdr", value);
             return this;
@@ -459,6 +509,12 @@ public final class CreateGuardrailRequest extends OpenRouterRequest<CreateGuardr
             return this;
         }
 
+        /** Adds one entry to {@code ignored_models}. Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry. */
+        public Builder addIgnoredModel(String value) {
+            Json.add(json, "ignored_models", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code ignored_models}. */
         public Builder ignoredModelsNull() {
             json.put("ignored_models", JSONObject.NULL);
@@ -474,6 +530,12 @@ public final class CreateGuardrailRequest extends OpenRouterRequest<CreateGuardr
         /** Sets {@code ignored_providers}. List of provider IDs to exclude from routing */
         public Builder ignoredProviders(String... values) {
             Json.put(json, "ignored_providers", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code ignored_providers}. List of provider IDs to exclude from routing */
+        public Builder addIgnoredProvider(String value) {
+            Json.add(json, "ignored_providers", value);
             return this;
         }
 

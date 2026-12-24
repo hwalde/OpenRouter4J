@@ -28,7 +28,7 @@ public final class McpServerToolParametersRequireApprovalObjectAlways extends Js
     /**
      *
      *
-     * @return JSON field {@code read_only}, or {@code null} when absent
+     * @return JSON field {@code read_only}, {@code null} (a list or map: empty) when absent
      */
     public Boolean readOnly() {
         return get("read_only", Json::bool);
@@ -37,10 +37,10 @@ public final class McpServerToolParametersRequireApprovalObjectAlways extends Js
     /**
      *
      *
-     * @return JSON field {@code tool_names}, or {@code null} when absent
+     * @return JSON field {@code tool_names}, {@code null} (a list or map: empty) when absent
      */
     public List<String> toolNames() {
-        return get("tool_names", Json.list(Json::string));
+        return getList("tool_names", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -79,6 +79,12 @@ public final class McpServerToolParametersRequireApprovalObjectAlways extends Js
             return this;
         }
 
+        /** Adds one entry to {@code tool_names}.  */
+        public Builder addToolName(String value) {
+            Json.add(json, "tool_names", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -87,7 +93,7 @@ public final class McpServerToolParametersRequireApprovalObjectAlways extends Js
 
         public McpServerToolParametersRequireApprovalObjectAlways build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

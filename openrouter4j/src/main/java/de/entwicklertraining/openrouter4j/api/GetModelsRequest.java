@@ -179,6 +179,12 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code distillable}. Filter by distillation capability. "true" returns only distillable models, "false" excludes them. */
+        public Builder distillable(boolean value) {
+            query.put("distillable", value);
+            return this;
+        }
+
         /** Query parameter {@code zdr}. Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region. */
         public Builder zdr(String value) {
             query.put("zdr", value);

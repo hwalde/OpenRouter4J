@@ -22,13 +22,13 @@ public final class VaultRoutingTableSlackMemberLinksItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "holds_token") && Json.has(raw, "slack_user_id") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code holds_token}, or {@code null} when absent
+     * @return JSON field {@code holds_token}, {@code null} (a list or map: empty) when absent
      */
     public Boolean holdsToken() {
         return get("holds_token", Json::bool);
@@ -37,7 +37,7 @@ public final class VaultRoutingTableSlackMemberLinksItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code slack_user_id}, or {@code null} when absent
+     * @return JSON field {@code slack_user_id}, {@code null} (a list or map: empty) when absent
      */
     public String slackUserId() {
         return get("slack_user_id", Json::string);
@@ -85,7 +85,7 @@ public final class VaultRoutingTableSlackMemberLinksItem extends JsonValue {
 
             Json.require(json, "slack_user_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

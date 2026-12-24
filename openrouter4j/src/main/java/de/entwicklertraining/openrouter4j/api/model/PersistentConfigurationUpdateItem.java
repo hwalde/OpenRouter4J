@@ -28,7 +28,7 @@ public final class PersistentConfigurationUpdateItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -37,7 +37,7 @@ public final class PersistentConfigurationUpdateItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reasoning}, or {@code null} when absent
+     * @return JSON field {@code reasoning}, {@code null} (a list or map: empty) when absent
      */
     public PersistentReasoningUpdate reasoning() {
         return get("reasoning", PersistentReasoningUpdate::of);
@@ -46,7 +46,7 @@ public final class PersistentConfigurationUpdateItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code tools}, or {@code null} when absent
+     * @return JSON field {@code tools}, {@code null} (a list or map: empty) when absent
      */
     public PersistentConfigurationUpdateTools tools() {
         return get("tools", PersistentConfigurationUpdateTools::of);
@@ -55,7 +55,7 @@ public final class PersistentConfigurationUpdateItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -128,7 +128,7 @@ public final class PersistentConfigurationUpdateItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

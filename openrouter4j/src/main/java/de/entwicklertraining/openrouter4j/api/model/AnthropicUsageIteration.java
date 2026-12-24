@@ -64,4 +64,34 @@ public final class AnthropicUsageIteration extends JsonValue {
     public AnthropicUnknownUsageIteration asAnthropicUnknownUsageIteration() {
         return Json.<AnthropicUnknownUsageIteration>as(raw(), AnthropicUnknownUsageIteration::matches, AnthropicUnknownUsageIteration::of);
     }
+
+    /** @return JSON field {@code cache_creation}, which every form has, or {@code null} when absent */
+    public AnthropicIterationCacheCreation cacheCreation() {
+        return get("cache_creation", AnthropicIterationCacheCreation::of);
+    }
+
+    /** @return JSON field {@code cache_creation_input_tokens}, which every form has, or {@code null} when absent */
+    public Long cacheCreationInputTokens() {
+        return get("cache_creation_input_tokens", Json::integer);
+    }
+
+    /** @return JSON field {@code cache_read_input_tokens}, which every form has, or {@code null} when absent */
+    public Long cacheReadInputTokens() {
+        return get("cache_read_input_tokens", Json::integer);
+    }
+
+    /** @return JSON field {@code input_tokens}, which every form has, or {@code null} when absent */
+    public Long inputTokens() {
+        return get("input_tokens", Json::integer);
+    }
+
+    /** @return JSON field {@code output_tokens}, which every form has, or {@code null} when absent */
+    public Long outputTokens() {
+        return get("output_tokens", Json::integer);
+    }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

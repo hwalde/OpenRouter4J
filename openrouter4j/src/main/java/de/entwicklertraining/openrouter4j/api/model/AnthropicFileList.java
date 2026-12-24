@@ -28,7 +28,7 @@ public final class AnthropicFileList extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code _shape}, or {@code null} when absent
+     * @return JSON field {@code _shape}, {@code null} (a list or map: empty) when absent
      */
     public String shape() {
         return get("_shape", Json::string);
@@ -37,16 +37,16 @@ public final class AnthropicFileList extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<AnthropicFile> data() {
-        return get("data", Json.list(AnthropicFile::of));
+        return getList("data", Json.list(AnthropicFile::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code first_id}, or {@code null} when absent
+     * @return JSON field {@code first_id}, {@code null} (a list or map: empty) when absent
      */
     public String firstId() {
         return get("first_id", Json::string);
@@ -55,7 +55,7 @@ public final class AnthropicFileList extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code has_more}, or {@code null} when absent
+     * @return JSON field {@code has_more}, {@code null} (a list or map: empty) when absent
      */
     public Boolean hasMore() {
         return get("has_more", Json::bool);
@@ -64,7 +64,7 @@ public final class AnthropicFileList extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code last_id}, or {@code null} when absent
+     * @return JSON field {@code last_id}, {@code null} (a list or map: empty) when absent
      */
     public String lastId() {
         return get("last_id", Json::string);
@@ -98,6 +98,18 @@ public final class AnthropicFileList extends JsonValue {
         /** Sets {@code data}.  */
         public Builder data(AnthropicFile... values) {
             Json.put(json, "data", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(AnthropicFile value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}.  */
+        public Builder addData(UnaryOperator<AnthropicFile.Builder> spec) {
+            Json.add(json, "data", spec.apply(AnthropicFile.builder()).build());
             return this;
         }
 
@@ -155,7 +167,7 @@ public final class AnthropicFileList extends JsonValue {
 
             Json.require(json, "last_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

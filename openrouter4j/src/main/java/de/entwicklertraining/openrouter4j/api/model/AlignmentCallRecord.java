@@ -54,4 +54,14 @@ public final class AlignmentCallRecord extends JsonValue {
     public AlignmentUnavailableCallRecord asAlignmentUnavailableCallRecord() {
         return Json.<AlignmentUnavailableCallRecord>as(raw(), AlignmentUnavailableCallRecord::matches, AlignmentUnavailableCallRecord::of);
     }
+
+    /** @return JSON field {@code call}, which every form has, or {@code null} when absent */
+    public Long call() {
+        return get("call", Json::integer);
+    }
+
+    /** @return JSON field {@code outcome}, which every form has, or {@code null} when absent */
+    public String outcome() {
+        return get("outcome", Json::string);
+    }
 }

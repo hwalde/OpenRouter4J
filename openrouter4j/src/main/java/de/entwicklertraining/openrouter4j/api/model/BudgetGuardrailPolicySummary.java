@@ -28,7 +28,7 @@ public final class BudgetGuardrailPolicySummary extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code api_key_count}, or {@code null} when absent
+     * @return JSON field {@code api_key_count}, {@code null} (a list or map: empty) when absent
      */
     public Long apiKeyCount() {
         return get("api_key_count", Json::integer);
@@ -37,7 +37,7 @@ public final class BudgetGuardrailPolicySummary extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code config}, or {@code null} when absent
+     * @return JSON field {@code config}, {@code null} (a list or map: empty) when absent
      */
     public GuardrailBudgetPolicyConfig config() {
         return get("config", GuardrailBudgetPolicyConfig::of);
@@ -46,7 +46,7 @@ public final class BudgetGuardrailPolicySummary extends JsonValue {
     /**
      * Policy ID
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class BudgetGuardrailPolicySummary extends JsonValue {
     /**
      * Whether the policy is kept in sync with a v1 guardrail
      *
-     * @return JSON field {@code is_legacy_mapped}, or {@code null} when absent
+     * @return JSON field {@code is_legacy_mapped}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isLegacyMapped() {
         return get("is_legacy_mapped", Json::bool);
@@ -64,7 +64,7 @@ public final class BudgetGuardrailPolicySummary extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code is_workspace_default}, or {@code null} when absent
+     * @return JSON field {@code is_workspace_default}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isWorkspaceDefault() {
         return get("is_workspace_default", Json::bool);
@@ -73,16 +73,16 @@ public final class BudgetGuardrailPolicySummary extends JsonValue {
     /**
      * IDs of the v1 guardrails this policy was migrated from
      *
-     * @return JSON field {@code legacy_guardrail_ids}, or {@code null} when absent
+     * @return JSON field {@code legacy_guardrail_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> legacyGuardrailIds() {
-        return get("legacy_guardrail_ids", Json.list(Json::string));
+        return getList("legacy_guardrail_ids", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code member_count}, or {@code null} when absent
+     * @return JSON field {@code member_count}, {@code null} (a list or map: empty) when absent
      */
     public Long memberCount() {
         return get("member_count", Json::integer);
@@ -91,7 +91,7 @@ public final class BudgetGuardrailPolicySummary extends JsonValue {
     /**
      * Policy name
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -100,7 +100,7 @@ public final class BudgetGuardrailPolicySummary extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code policy_type}, or {@code null} when absent
+     * @return JSON field {@code policy_type}, {@code null} (a list or map: empty) when absent
      */
     public String policyType() {
         return get("policy_type", Json::string);
@@ -109,16 +109,16 @@ public final class BudgetGuardrailPolicySummary extends JsonValue {
     /**
      * IDs of the v1 guardrails this policy replaced
      *
-     * @return JSON field {@code replaced_legacy_guardrail_ids}, or {@code null} when absent
+     * @return JSON field {@code replaced_legacy_guardrail_ids}, {@code null} (a list or map: empty) when absent
      */
     public List<String> replacedLegacyGuardrailIds() {
-        return get("replaced_legacy_guardrail_ids", Json.list(Json::string));
+        return getList("replaced_legacy_guardrail_ids", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -203,6 +203,12 @@ public final class BudgetGuardrailPolicySummary extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code legacy_guardrail_ids}. IDs of the v1 guardrails this policy was migrated from */
+        public Builder addLegacyGuardrailId(String value) {
+            Json.add(json, "legacy_guardrail_ids", value);
+            return this;
+        }
+
         /** Sets {@code member_count}.  */
         public Builder memberCount(Long value) {
             Json.put(json, "member_count", value);
@@ -236,6 +242,12 @@ public final class BudgetGuardrailPolicySummary extends JsonValue {
         /** Sets {@code replaced_legacy_guardrail_ids}. IDs of the v1 guardrails this policy replaced */
         public Builder replacedLegacyGuardrailIds(String... values) {
             Json.put(json, "replaced_legacy_guardrail_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code replaced_legacy_guardrail_ids}. IDs of the v1 guardrails this policy replaced */
+        public Builder addReplacedLegacyGuardrailId(String value) {
+            Json.add(json, "replaced_legacy_guardrail_ids", value);
             return this;
         }
 
@@ -273,7 +285,7 @@ public final class BudgetGuardrailPolicySummary extends JsonValue {
 
             Json.require(json, "updated_at");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

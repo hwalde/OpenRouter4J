@@ -22,13 +22,13 @@ public final class ObservabilityDatadogDestinationConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "apiKey") && Json.has(raw, "mlApp") && raw != null;
     }
 
     /**
      * Datadog API key must have LLM Observability permissions. Create at:
      *
-     * @return JSON field {@code apiKey}, or {@code null} when absent
+     * @return JSON field {@code apiKey}, {@code null} (a list or map: empty) when absent
      */
     public String apiKey() {
         return get("apiKey", Json::string);
@@ -37,16 +37,16 @@ public final class ObservabilityDatadogDestinationConfig extends JsonValue {
     /**
      * Custom HTTP headers to include in requests to this destination.
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     /**
      * Name to identify your application in Datadog LLM Observability
      *
-     * @return JSON field {@code mlApp}, or {@code null} when absent
+     * @return JSON field {@code mlApp}, {@code null} (a list or map: empty) when absent
      */
     public String mlApp() {
         return get("mlApp", Json::string);
@@ -55,7 +55,7 @@ public final class ObservabilityDatadogDestinationConfig extends JsonValue {
     /**
      * Datadog API URL for your region (e.g., https://api.datadoghq.com, https://api.us3.datadoghq.com, https://api.us5.datadoghq.com, https://api.datadoghq.eu)
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -85,6 +85,12 @@ public final class ObservabilityDatadogDestinationConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code headers}. Custom HTTP headers to include in requests to this destination. */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
+            return this;
+        }
+
         /** Sets {@code mlApp}. Name to identify your application in Datadog LLM Observability */
         public Builder mlApp(String value) {
             Json.put(json, "mlApp", value);
@@ -109,7 +115,7 @@ public final class ObservabilityDatadogDestinationConfig extends JsonValue {
 
             Json.require(json, "mlApp");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

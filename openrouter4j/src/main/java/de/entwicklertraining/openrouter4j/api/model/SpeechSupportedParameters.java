@@ -28,7 +28,7 @@ public final class SpeechSupportedParameters extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public SpeechUnknownParameter instructions() {
         return get("instructions", SpeechUnknownParameter::of);
@@ -37,7 +37,7 @@ public final class SpeechSupportedParameters extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code response_format}, or {@code null} when absent
+     * @return JSON field {@code response_format}, {@code null} (a list or map: empty) when absent
      */
     public SpeechEnumParameter responseFormat() {
         return get("response_format", SpeechEnumParameter::of);
@@ -46,7 +46,7 @@ public final class SpeechSupportedParameters extends JsonValue {
     /**
      * Present when the endpoint accepts `separate_tracks` (split one audio clip into speech, sound effect and music tracks). Absent: track separation is not supported.
      *
-     * @return JSON field {@code separate_tracks}, or {@code null} when absent
+     * @return JSON field {@code separate_tracks}, {@code null} (a list or map: empty) when absent
      */
     public SpeechUnknownParameter separateTracks() {
         return get("separate_tracks", SpeechUnknownParameter::of);
@@ -55,7 +55,7 @@ public final class SpeechSupportedParameters extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code speed}, or {@code null} when absent
+     * @return JSON field {@code speed}, {@code null} (a list or map: empty) when absent
      */
     public SpeechRangeParameter speed() {
         return get("speed", SpeechRangeParameter::of);
@@ -64,7 +64,7 @@ public final class SpeechSupportedParameters extends JsonValue {
     /**
      * The `stream_format` values the endpoint supports (`audio`, `sse`).
      *
-     * @return JSON field {@code stream_format}, or {@code null} when absent
+     * @return JSON field {@code stream_format}, {@code null} (a list or map: empty) when absent
      */
     public SpeechEnumParameter streamFormat() {
         return get("stream_format", SpeechEnumParameter::of);
@@ -73,7 +73,7 @@ public final class SpeechSupportedParameters extends JsonValue {
     /**
      * The `timestamp_granularities` values the endpoint can return (`word`, `character`). Absent: timings are not supported.
      *
-     * @return JSON field {@code timestamp_granularities}, or {@code null} when absent
+     * @return JSON field {@code timestamp_granularities}, {@code null} (a list or map: empty) when absent
      */
     public SpeechEnumParameter timestampGranularities() {
         return get("timestamp_granularities", SpeechEnumParameter::of);
@@ -82,7 +82,7 @@ public final class SpeechSupportedParameters extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code voice}, or {@code null} when absent
+     * @return JSON field {@code voice}, {@code null} (a list or map: empty) when absent
      */
     public SpeechVoiceParameter voice() {
         return get("voice", SpeechVoiceParameter::of);
@@ -192,7 +192,7 @@ public final class SpeechSupportedParameters extends JsonValue {
 
         public SpeechSupportedParameters build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

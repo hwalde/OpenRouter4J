@@ -22,22 +22,22 @@ public final class VaultSecretWriteRequest extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "hosts") && Json.has(raw, "value") && raw != null;
     }
 
     /**
      * Exact DNS hostnames the secret may be sent to, 1 to 100 entries. Each entry is lowercased and a trailing dot is removed, so `API.Example.com.` is stored as `api.example.com`. Schemes, ports, paths, wildcards and empty values are rejected. Duplicates after normalization are collapsed. Matching is exact: a secret bound to `api.example.com` is never released to `example.com` or any other hostname.
      *
-     * @return JSON field {@code hosts}, or {@code null} when absent
+     * @return JSON field {@code hosts}, {@code null} (a list or map: empty) when absent
      */
     public List<String> hosts() {
-        return get("hosts", Json.list(Json::string));
+        return getList("hosts", Json.list(Json::string));
     }
 
     /**
      * Secret value, 1 to 65536 characters; a header-set credential (a JSON object of header name to value) may run to 985721 characters. It is encrypted at rest and never returned.
      *
-     * @return JSON field {@code value}, or {@code null} when absent
+     * @return JSON field {@code value}, {@code null} (a list or map: empty) when absent
      */
     public String value() {
         return get("value", Json::string);
@@ -67,6 +67,12 @@ public final class VaultSecretWriteRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code hosts}. Exact DNS hostnames the secret may be sent to, 1 to 100 entries. Each entry is lowercased and a trailing dot is removed, so `API.Example.com.` is stored as `api.example.com`. Schemes, ports, paths, wildcards and empty values are rejected. Duplicates after normalization are collapsed. Matching is exact: a secret bound to `api.example.com` is never released to `example.com` or any other hostname. */
+        public Builder addHost(String value) {
+            Json.add(json, "hosts", value);
+            return this;
+        }
+
         /** Sets {@code value}. Secret value, 1 to 65536 characters; a header-set credential (a JSON object of header name to value) may run to 985721 characters. It is encrypted at rest and never returned. */
         public Builder value(String value) {
             Json.put(json, "value", value);
@@ -85,7 +91,7 @@ public final class VaultSecretWriteRequest extends JsonValue {
 
             Json.require(json, "value");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

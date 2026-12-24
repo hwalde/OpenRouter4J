@@ -54,4 +54,9 @@ public final class ContentPartAddedEventPart extends JsonValue {
     public OpenAIResponsesRefusalContent asOpenAIResponsesRefusalContent() {
         return Json.<OpenAIResponsesRefusalContent>as(raw(), OpenAIResponsesRefusalContent::matches, OpenAIResponsesRefusalContent::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

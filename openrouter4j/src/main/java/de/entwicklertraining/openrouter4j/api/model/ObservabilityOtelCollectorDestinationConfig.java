@@ -22,13 +22,13 @@ public final class ObservabilityOtelCollectorDestinationConfig extends JsonValue
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "endpoint") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code endpoint}, or {@code null} when absent
+     * @return JSON field {@code endpoint}, {@code null} (a list or map: empty) when absent
      */
     public String endpoint() {
         return get("endpoint", Json::string);
@@ -37,16 +37,16 @@ public final class ObservabilityOtelCollectorDestinationConfig extends JsonValue
     /**
      * Custom HTTP headers as a JSON object. For Axiom, use {"Authorization": "Bearer xaat-xxx", "X-Axiom-Dataset": "your-dataset"}
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     /**
      * OTLP/HTTP metrics URL. Required when `shouldSendMetrics` (Send OTLP metrics) is true; ignored otherwise.
      *
-     * @return JSON field {@code metricsEndpoint}, or {@code null} when absent
+     * @return JSON field {@code metricsEndpoint}, {@code null} (a list or map: empty) when absent
      */
     public String metricsEndpoint() {
         return get("metricsEndpoint", Json::string);
@@ -55,7 +55,7 @@ public final class ObservabilityOtelCollectorDestinationConfig extends JsonValue
     /**
      * Also send OTLP metrics for each delivered generation to the metrics endpoint, with the same headers.
      *
-     * @return JSON field {@code shouldSendMetrics}, or {@code null} when absent
+     * @return JSON field {@code shouldSendMetrics}, {@code null} (a list or map: empty) when absent
      */
     public Boolean shouldSendMetrics() {
         return get("shouldSendMetrics", Json::bool);
@@ -82,6 +82,12 @@ public final class ObservabilityOtelCollectorDestinationConfig extends JsonValue
         /** Sets {@code headers}. Custom HTTP headers as a JSON object. For Axiom, use {"Authorization": "Bearer xaat-xxx", "X-Axiom-Dataset": "your-dataset"} */
         public Builder headers(Map<String, String> value) {
             Json.put(json, "headers", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code headers}. Custom HTTP headers as a JSON object. For Axiom, use {"Authorization": "Bearer xaat-xxx", "X-Axiom-Dataset": "your-dataset"} */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
             return this;
         }
 
@@ -113,7 +119,7 @@ public final class ObservabilityOtelCollectorDestinationConfig extends JsonValue
 
             Json.require(json, "endpoint");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

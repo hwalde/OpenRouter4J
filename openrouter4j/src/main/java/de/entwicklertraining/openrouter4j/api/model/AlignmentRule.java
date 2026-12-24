@@ -22,13 +22,13 @@ public final class AlignmentRule extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "rule") && Json.has(raw, "watch") && raw != null;
     }
 
     /**
      * Text that states what the reply must do or must not do.
      *
-     * @return JSON field {@code rule}, or {@code null} when absent
+     * @return JSON field {@code rule}, {@code null} (a list or map: empty) when absent
      */
     public String rule() {
         return get("rule", Json::string);
@@ -37,10 +37,10 @@ public final class AlignmentRule extends JsonValue {
     /**
      * Fields of the assistant message the rule applies to. The rule is evaluated on a message that has at least one of them and is not applicable to any other message.
      *
-     * @return JSON field {@code watch}, or {@code null} when absent
+     * @return JSON field {@code watch}, {@code null} (a list or map: empty) when absent
      */
     public List<String> watch() {
-        return get("watch", Json.list(Json::string));
+        return getList("watch", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -73,6 +73,12 @@ public final class AlignmentRule extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code watch}. Fields of the assistant message the rule applies to. The rule is evaluated on a message that has at least one of them and is not applicable to any other message. */
+        public Builder addWatch(String value) {
+            Json.add(json, "watch", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -85,7 +91,7 @@ public final class AlignmentRule extends JsonValue {
 
             Json.require(json, "watch");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

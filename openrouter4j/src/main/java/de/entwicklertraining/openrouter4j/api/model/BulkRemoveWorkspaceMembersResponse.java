@@ -22,13 +22,13 @@ public final class BulkRemoveWorkspaceMembersResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "removed_count") && raw != null;
     }
 
     /**
      * Number of members removed
      *
-     * @return JSON field {@code removed_count}, or {@code null} when absent
+     * @return JSON field {@code removed_count}, {@code null} (a list or map: empty) when absent
      */
     public Long removedCount() {
         return get("removed_count", Json::integer);
@@ -68,7 +68,7 @@ public final class BulkRemoveWorkspaceMembersResponse extends JsonValue {
 
             Json.require(json, "removed_count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

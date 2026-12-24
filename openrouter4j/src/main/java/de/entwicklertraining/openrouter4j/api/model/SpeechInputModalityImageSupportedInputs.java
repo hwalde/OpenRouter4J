@@ -22,13 +22,13 @@ public final class SpeechInputModalityImageSupportedInputs extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "references") && raw != null;
     }
 
     /**
      * `required`: an image reference is accepted only together with an audio reference. `excluded`: only without one. Absent: either.
      *
-     * @return JSON field {@code audio}, or {@code null} when absent
+     * @return JSON field {@code audio}, {@code null} (a list or map: empty) when absent
      */
     public String audio() {
         return get("audio", Json::string);
@@ -37,7 +37,7 @@ public final class SpeechInputModalityImageSupportedInputs extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code references}, or {@code null} when absent
+     * @return JSON field {@code references}, {@code null} (a list or map: empty) when absent
      */
     public SpeechReferenceCount references() {
         return get("references", SpeechReferenceCount::of);
@@ -83,7 +83,7 @@ public final class SpeechInputModalityImageSupportedInputs extends JsonValue {
 
             Json.require(json, "references");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

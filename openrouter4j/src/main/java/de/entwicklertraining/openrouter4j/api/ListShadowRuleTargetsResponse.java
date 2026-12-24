@@ -25,7 +25,7 @@ public final class ListShadowRuleTargetsResponse extends OpenRouterResponse<List
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public ListShadowRuleTargetsResponseData data() {
         return Json.get(json, "data", ListShadowRuleTargetsResponseData::of);

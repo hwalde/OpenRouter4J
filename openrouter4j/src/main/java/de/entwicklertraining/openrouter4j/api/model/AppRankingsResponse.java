@@ -22,22 +22,22 @@ public final class AppRankingsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && Json.has(raw, "meta") && raw != null;
     }
 
     /**
      * Apps ranked per the requested `sort`, re-numbered 1..N after category filtering. `popular` sorts by `total_tokens` descending; `trending` sorts by absolute excess token growth descending and may return fewer than `limit` rows when few apps are growing.
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<AppRankingsItem> data() {
-        return get("data", Json.list(AppRankingsItem::of));
+        return getList("data", Json.list(AppRankingsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code meta}, or {@code null} when absent
+     * @return JSON field {@code meta}, {@code null} (a list or map: empty) when absent
      */
     public RankingsDailyMeta meta() {
         return get("meta", RankingsDailyMeta::of);
@@ -67,6 +67,18 @@ public final class AppRankingsResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}. Apps ranked per the requested `sort`, re-numbered 1..N after category filtering. `popular` sorts by `total_tokens` descending; `trending` sorts by absolute excess token growth descending and may return fewer than `limit` rows when few apps are growing. */
+        public Builder addData(AppRankingsItem value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. Apps ranked per the requested `sort`, re-numbered 1..N after category filtering. `popular` sorts by `total_tokens` descending; `trending` sorts by absolute excess token growth descending and may return fewer than `limit` rows when few apps are growing. */
+        public Builder addData(UnaryOperator<AppRankingsItem.Builder> spec) {
+            Json.add(json, "data", spec.apply(AppRankingsItem.builder()).build());
+            return this;
+        }
+
         /** Sets {@code meta}.  */
         public Builder meta(RankingsDailyMeta value) {
             Json.put(json, "meta", value);
@@ -91,7 +103,7 @@ public final class AppRankingsResponse extends JsonValue {
 
             Json.require(json, "meta");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

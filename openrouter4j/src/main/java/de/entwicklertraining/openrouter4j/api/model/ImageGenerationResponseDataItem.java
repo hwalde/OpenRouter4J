@@ -28,25 +28,30 @@ public final class ImageGenerationResponseDataItem extends JsonValue {
     /**
      * Base64-encoded image bytes. Present unless the request asked for `response_format: "url"` and `url` was issued.
      *
-     * @return JSON field {@code b64_json}, or {@code null} when absent
+     * @return JSON field {@code b64_json}, {@code null} (a list or map: empty) when absent
      */
     public String b64Json() {
         return get("b64_json", Json::string);
     }
 
+    /** @return the decoded {@code b64_json}, or {@code null} when absent */
+    public byte[] b64JsonBytes() {
+        return Json.base64(b64Json());
+    }
+
     /**
      * Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it.
      *
-     * @return JSON field {@code image_edit_details}, or {@code null} when absent
+     * @return JSON field {@code image_edit_details}, {@code null} (a list or map: empty) when absent
      */
     public List<ImageEditDetail> imageEditDetails() {
-        return get("image_edit_details", Json.list(ImageEditDetail::of));
+        return getList("image_edit_details", Json.list(ImageEditDetail::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code layer}, or {@code null} when absent
+     * @return JSON field {@code layer}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationLayer layer() {
         return get("layer", ImageGenerationLayer::of);
@@ -55,7 +60,7 @@ public final class ImageGenerationResponseDataItem extends JsonValue {
     /**
      * Media type (MIME type) of the image, e.g. `image/png`, `image/jpeg`, `image/webp`, `image/svg+xml`. May be omitted if the format could not be determined.
      *
-     * @return JSON field {@code media_type}, or {@code null} when absent
+     * @return JSON field {@code media_type}, {@code null} (a list or map: empty) when absent
      */
     public String mediaType() {
         return get("media_type", Json::string);
@@ -64,7 +69,7 @@ public final class ImageGenerationResponseDataItem extends JsonValue {
     /**
      * Signed download URL for the image bytes, issued for `response_format: "url"` requests. Valid until `expires_at`. Absent when the response fell back to `b64_json`.
      *
-     * @return JSON field {@code url}, or {@code null} when absent
+     * @return JSON field {@code url}, {@code null} (a list or map: empty) when absent
      */
     public String url() {
         return get("url", Json::string);
@@ -100,6 +105,18 @@ public final class ImageGenerationResponseDataItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code image_edit_details}. Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it. */
+        public Builder addImageEditDetail(ImageEditDetail value) {
+            Json.add(json, "image_edit_details", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code image_edit_details}. Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it. */
+        public Builder addImageEditDetail(UnaryOperator<ImageEditDetail.Builder> spec) {
+            Json.add(json, "image_edit_details", spec.apply(ImageEditDetail.builder()).build());
+            return this;
+        }
+
         /** Sets {@code layer}.  */
         public Builder layer(ImageGenerationLayer value) {
             Json.put(json, "layer", value);
@@ -132,7 +149,7 @@ public final class ImageGenerationResponseDataItem extends JsonValue {
 
         public ImageGenerationResponseDataItem build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

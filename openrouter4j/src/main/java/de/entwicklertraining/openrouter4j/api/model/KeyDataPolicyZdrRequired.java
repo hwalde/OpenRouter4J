@@ -22,13 +22,13 @@ public final class KeyDataPolicyZdrRequired extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "anthropic") && Json.has(raw, "google") && Json.has(raw, "openai") && Json.has(raw, "other") && Json.has(raw, "xai") && raw != null;
     }
 
     /**
      * Anthropic models
      *
-     * @return JSON field {@code anthropic}, or {@code null} when absent
+     * @return JSON field {@code anthropic}, {@code null} (a list or map: empty) when absent
      */
     public Boolean anthropic() {
         return get("anthropic", Json::bool);
@@ -37,7 +37,7 @@ public final class KeyDataPolicyZdrRequired extends JsonValue {
     /**
      * Google models
      *
-     * @return JSON field {@code google}, or {@code null} when absent
+     * @return JSON field {@code google}, {@code null} (a list or map: empty) when absent
      */
     public Boolean google() {
         return get("google", Json::bool);
@@ -46,7 +46,7 @@ public final class KeyDataPolicyZdrRequired extends JsonValue {
     /**
      * OpenAI models
      *
-     * @return JSON field {@code openai}, or {@code null} when absent
+     * @return JSON field {@code openai}, {@code null} (a list or map: empty) when absent
      */
     public Boolean openai() {
         return get("openai", Json::bool);
@@ -55,7 +55,7 @@ public final class KeyDataPolicyZdrRequired extends JsonValue {
     /**
      * Models from every other author
      *
-     * @return JSON field {@code other}, or {@code null} when absent
+     * @return JSON field {@code other}, {@code null} (a list or map: empty) when absent
      */
     public Boolean other() {
         return get("other", Json::bool);
@@ -64,7 +64,7 @@ public final class KeyDataPolicyZdrRequired extends JsonValue {
     /**
      * SpaceXSI models (author `x-ai`)
      *
-     * @return JSON field {@code xai}, or {@code null} when absent
+     * @return JSON field {@code xai}, {@code null} (a list or map: empty) when absent
      */
     public Boolean xai() {
         return get("xai", Json::bool);
@@ -160,7 +160,7 @@ public final class KeyDataPolicyZdrRequired extends JsonValue {
 
             Json.require(json, "xai");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

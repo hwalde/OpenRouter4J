@@ -22,13 +22,13 @@ public final class DecisionsV1ExtractForecastQuestionCriteria extends JsonValue 
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "horizon") && Json.has(raw, "interval") && Json.has(raw, "max") && Json.has(raw, "min") && raw != null;
     }
 
     /**
      * Number of forecast steps.
      *
-     * @return JSON field {@code horizon}, or {@code null} when absent
+     * @return JSON field {@code horizon}, {@code null} (a list or map: empty) when absent
      */
     public Long horizon() {
         return get("horizon", Json::integer);
@@ -37,7 +37,7 @@ public final class DecisionsV1ExtractForecastQuestionCriteria extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code interval}, or {@code null} when absent
+     * @return JSON field {@code interval}, {@code null} (a list or map: empty) when absent
      */
     public String interval() {
         return get("interval", Json::string);
@@ -46,7 +46,7 @@ public final class DecisionsV1ExtractForecastQuestionCriteria extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code max}, or {@code null} when absent
+     * @return JSON field {@code max}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsV1ExtractForecastQuestionCriteriaMax max() {
         return get("max", DecisionsV1ExtractForecastQuestionCriteriaMax::of);
@@ -55,7 +55,7 @@ public final class DecisionsV1ExtractForecastQuestionCriteria extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code min}, or {@code null} when absent
+     * @return JSON field {@code min}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsV1ExtractForecastQuestionCriteriaMin min() {
         return get("min", DecisionsV1ExtractForecastQuestionCriteriaMin::of);
@@ -64,7 +64,7 @@ public final class DecisionsV1ExtractForecastQuestionCriteria extends JsonValue 
     /**
      * Not read on this field type: no model takes a null threshold here, and a request that sets it fails with a 400.
      *
-     * @return JSON field {@code null_threshold}, or {@code null} when absent
+     * @return JSON field {@code null_threshold}, {@code null} (a list or map: empty) when absent
      */
     public Double nullThreshold() {
         return get("null_threshold", Json::number);
@@ -73,7 +73,7 @@ public final class DecisionsV1ExtractForecastQuestionCriteria extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code scale}, or {@code null} when absent
+     * @return JSON field {@code scale}, {@code null} (a list or map: empty) when absent
      */
     public String scale() {
         return get("scale", Json::string);
@@ -82,7 +82,7 @@ public final class DecisionsV1ExtractForecastQuestionCriteria extends JsonValue 
     /**
      *
      *
-     * @return JSON field {@code step}, or {@code null} when absent
+     * @return JSON field {@code step}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsV1ExtractForecastQuestionCriteriaStep step() {
         return get("step", DecisionsV1ExtractForecastQuestionCriteriaStep::of);
@@ -91,7 +91,7 @@ public final class DecisionsV1ExtractForecastQuestionCriteria extends JsonValue 
     /**
      * Unit label for the value.
      *
-     * @return JSON field {@code unit}, or {@code null} when absent
+     * @return JSON field {@code unit}, {@code null} (a list or map: empty) when absent
      */
     public String unit() {
         return get("unit", Json::string);
@@ -239,7 +239,7 @@ public final class DecisionsV1ExtractForecastQuestionCriteria extends JsonValue 
 
             Json.require(json, "min");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

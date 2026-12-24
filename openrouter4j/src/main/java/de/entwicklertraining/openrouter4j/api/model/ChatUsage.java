@@ -22,13 +22,13 @@ public final class ChatUsage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "completion_tokens") && Json.has(raw, "prompt_tokens") && Json.has(raw, "total_tokens") && raw != null;
     }
 
     /**
      * Number of tokens in the completion
      *
-     * @return JSON field {@code completion_tokens}, or {@code null} when absent
+     * @return JSON field {@code completion_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long completionTokens() {
         return get("completion_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class ChatUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code completion_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code completion_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public ChatUsageCompletionTokensDetails completionTokensDetails() {
         return get("completion_tokens_details", ChatUsageCompletionTokensDetails::of);
@@ -46,7 +46,7 @@ public final class ChatUsage extends JsonValue {
     /**
      * Cost of the completion
      *
-     * @return JSON field {@code cost}, or {@code null} when absent
+     * @return JSON field {@code cost}, {@code null} (a list or map: empty) when absent
      */
     public Double cost() {
         return get("cost", Json::number);
@@ -55,7 +55,7 @@ public final class ChatUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cost_details}, or {@code null} when absent
+     * @return JSON field {@code cost_details}, {@code null} (a list or map: empty) when absent
      */
     public CostDetails costDetails() {
         return get("cost_details", CostDetails::of);
@@ -64,7 +64,7 @@ public final class ChatUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code deferred_tools_details}, or {@code null} when absent
+     * @return JSON field {@code deferred_tools_details}, {@code null} (a list or map: empty) when absent
      */
     public DeferredToolsDetails deferredToolsDetails() {
         return get("deferred_tools_details", DeferredToolsDetails::of);
@@ -73,7 +73,7 @@ public final class ChatUsage extends JsonValue {
     /**
      * Whether a request was made using a Bring Your Own Key configuration
      *
-     * @return JSON field {@code is_byok}, or {@code null} when absent
+     * @return JSON field {@code is_byok}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isByok() {
         return get("is_byok", Json::bool);
@@ -82,7 +82,7 @@ public final class ChatUsage extends JsonValue {
     /**
      * Number of tokens in the prompt
      *
-     * @return JSON field {@code prompt_tokens}, or {@code null} when absent
+     * @return JSON field {@code prompt_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long promptTokens() {
         return get("prompt_tokens", Json::integer);
@@ -91,7 +91,7 @@ public final class ChatUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code prompt_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code prompt_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public ChatUsagePromptTokensDetails promptTokensDetails() {
         return get("prompt_tokens_details", ChatUsagePromptTokensDetails::of);
@@ -100,7 +100,7 @@ public final class ChatUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code server_tool_use_details}, or {@code null} when absent
+     * @return JSON field {@code server_tool_use_details}, {@code null} (a list or map: empty) when absent
      */
     public ServerToolUseDetails serverToolUseDetails() {
         return get("server_tool_use_details", ServerToolUseDetails::of);
@@ -109,7 +109,7 @@ public final class ChatUsage extends JsonValue {
     /**
      * Total number of tokens
      *
-     * @return JSON field {@code total_tokens}, or {@code null} when absent
+     * @return JSON field {@code total_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long totalTokens() {
         return get("total_tokens", Json::integer);
@@ -291,7 +291,7 @@ public final class ChatUsage extends JsonValue {
 
             Json.require(json, "total_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

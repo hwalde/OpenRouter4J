@@ -28,7 +28,7 @@ public final class FileSearchServerToolRankingOptions extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code ranker}, or {@code null} when absent
+     * @return JSON field {@code ranker}, {@code null} (a list or map: empty) when absent
      */
     public String ranker() {
         return get("ranker", Json::string);
@@ -37,7 +37,7 @@ public final class FileSearchServerToolRankingOptions extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code score_threshold}, or {@code null} when absent
+     * @return JSON field {@code score_threshold}, {@code null} (a list or map: empty) when absent
      */
     public Double scoreThreshold() {
         return get("score_threshold", Json::number);
@@ -81,7 +81,7 @@ public final class FileSearchServerToolRankingOptions extends JsonValue {
 
         public FileSearchServerToolRankingOptions build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

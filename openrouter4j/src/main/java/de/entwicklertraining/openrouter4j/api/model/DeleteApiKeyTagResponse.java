@@ -22,13 +22,13 @@ public final class DeleteApiKeyTagResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "deleted") && Json.has(raw, "removed_from_key_count") && raw != null;
     }
 
     /**
      * Confirmation that the tag key was deleted
      *
-     * @return JSON field {@code deleted}, or {@code null} when absent
+     * @return JSON field {@code deleted}, {@code null} (a list or map: empty) when absent
      */
     public Boolean deleted() {
         return get("deleted", Json::bool);
@@ -37,7 +37,7 @@ public final class DeleteApiKeyTagResponse extends JsonValue {
     /**
      * How many API keys carried the tag key and had it removed
      *
-     * @return JSON field {@code removed_from_key_count}, or {@code null} when absent
+     * @return JSON field {@code removed_from_key_count}, {@code null} (a list or map: empty) when absent
      */
     public Long removedFromKeyCount() {
         return get("removed_from_key_count", Json::integer);
@@ -91,7 +91,7 @@ public final class DeleteApiKeyTagResponse extends JsonValue {
 
             Json.require(json, "removed_from_key_count");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -25,16 +25,16 @@ public final class GetSessionCostResponse extends OpenRouterResponse<GetSessionC
     /**
      *
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<SessionCostItem> data() {
-        return Json.get(json, "data", Json.list(SessionCostItem::of));
+        return Json.getList(json, "data", Json.list(SessionCostItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code meta}, or {@code null} when absent
+     * @return JSON field {@code meta}, {@code null} (a list or map: empty) when absent
      */
     public SessionCostMeta meta() {
         return Json.get(json, "meta", SessionCostMeta::of);

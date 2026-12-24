@@ -28,7 +28,7 @@ public final class ProviderRoutingProblemWithCode5List extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code level}, or {@code null} when absent
+     * @return JSON field {@code level}, {@code null} (a list or map: empty) when absent
      */
     public String level() {
         return get("level", Json::string);
@@ -63,7 +63,7 @@ public final class ProviderRoutingProblemWithCode5List extends JsonValue {
 
             Json.require(json, "level");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

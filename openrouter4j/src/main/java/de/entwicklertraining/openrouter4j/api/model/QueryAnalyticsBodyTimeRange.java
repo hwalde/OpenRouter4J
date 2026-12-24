@@ -22,13 +22,13 @@ public final class QueryAnalyticsBodyTimeRange extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "end") && Json.has(raw, "start") && raw != null;
     }
 
     /**
      * ISO 8601 UTC timestamp. Must include seconds (YYYY-MM-DDTHH:MM:SSZ; fractional seconds allowed); minute-precision timestamps are rejected.
      *
-     * @return JSON field {@code end}, or {@code null} when absent
+     * @return JSON field {@code end}, {@code null} (a list or map: empty) when absent
      */
     public String end() {
         return get("end", Json::string);
@@ -37,7 +37,7 @@ public final class QueryAnalyticsBodyTimeRange extends JsonValue {
     /**
      * ISO 8601 UTC timestamp. Must include seconds (YYYY-MM-DDTHH:MM:SSZ; fractional seconds allowed); minute-precision timestamps are rejected.
      *
-     * @return JSON field {@code start}, or {@code null} when absent
+     * @return JSON field {@code start}, {@code null} (a list or map: empty) when absent
      */
     public String start() {
         return get("start", Json::string);
@@ -79,7 +79,7 @@ public final class QueryAnalyticsBodyTimeRange extends JsonValue {
 
             Json.require(json, "start");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

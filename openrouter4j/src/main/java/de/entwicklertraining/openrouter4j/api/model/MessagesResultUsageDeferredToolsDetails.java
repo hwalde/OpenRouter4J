@@ -22,13 +22,13 @@ public final class MessagesResultUsageDeferredToolsDetails extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "completion_tokens") && Json.has(raw, "prompt_tokens") && Json.has(raw, "total_tokens") && Json.has(raw, "turns") && raw != null;
     }
 
     /**
      * Completion tokens summed over every upstream call
      *
-     * @return JSON field {@code completion_tokens}, or {@code null} when absent
+     * @return JSON field {@code completion_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long completionTokens() {
         return get("completion_tokens", Json::integer);
@@ -37,7 +37,7 @@ public final class MessagesResultUsageDeferredToolsDetails extends JsonValue {
     /**
      * Prompt tokens summed over every upstream call
      *
-     * @return JSON field {@code prompt_tokens}, or {@code null} when absent
+     * @return JSON field {@code prompt_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long promptTokens() {
         return get("prompt_tokens", Json::integer);
@@ -46,7 +46,7 @@ public final class MessagesResultUsageDeferredToolsDetails extends JsonValue {
     /**
      * Sum of the above two fields
      *
-     * @return JSON field {@code total_tokens}, or {@code null} when absent
+     * @return JSON field {@code total_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long totalTokens() {
         return get("total_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class MessagesResultUsageDeferredToolsDetails extends JsonValue {
     /**
      * Upstream model calls the run made
      *
-     * @return JSON field {@code turns}, or {@code null} when absent
+     * @return JSON field {@code turns}, {@code null} (a list or map: empty) when absent
      */
     public Long turns() {
         return get("turns", Json::integer);
@@ -137,7 +137,7 @@ public final class MessagesResultUsageDeferredToolsDetails extends JsonValue {
 
             Json.require(json, "turns");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

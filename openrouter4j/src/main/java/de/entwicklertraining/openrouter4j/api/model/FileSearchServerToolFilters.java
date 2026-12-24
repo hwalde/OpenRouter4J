@@ -44,4 +44,9 @@ public final class FileSearchServerToolFilters extends JsonValue {
     public CompoundFilter asCompoundFilter() {
         return Json.<CompoundFilter>as(raw(), CompoundFilter::matches, CompoundFilter::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

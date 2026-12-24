@@ -22,22 +22,22 @@ public final class WorkspaceApiKeyTagPolicy extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "effective_required_tag_keys") && Json.has(raw, "is_admin_defined_keys_only") && Json.has(raw, "is_tags_required_on_new_keys") && Json.has(raw, "required_tag_keys") && raw != null;
     }
 
     /**
      * Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
      *
-     * @return JSON field {@code effective_required_tag_keys}, or {@code null} when absent
+     * @return JSON field {@code effective_required_tag_keys}, {@code null} (a list or map: empty) when absent
      */
     public List<String> effectiveRequiredTagKeys() {
-        return get("effective_required_tag_keys", Json.list(Json::string));
+        return getList("effective_required_tag_keys", Json.list(Json::string));
     }
 
     /**
      * When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
      *
-     * @return JSON field {@code is_admin_defined_keys_only}, or {@code null} when absent
+     * @return JSON field {@code is_admin_defined_keys_only}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isAdminDefinedKeysOnly() {
         return get("is_admin_defined_keys_only", Json::bool);
@@ -46,7 +46,7 @@ public final class WorkspaceApiKeyTagPolicy extends JsonValue {
     /**
      * When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
      *
-     * @return JSON field {@code is_tags_required_on_new_keys}, or {@code null} when absent
+     * @return JSON field {@code is_tags_required_on_new_keys}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isTagsRequiredOnNewKeys() {
         return get("is_tags_required_on_new_keys", Json::bool);
@@ -55,10 +55,10 @@ public final class WorkspaceApiKeyTagPolicy extends JsonValue {
     /**
      * Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
      *
-     * @return JSON field {@code required_tag_keys}, or {@code null} when absent
+     * @return JSON field {@code required_tag_keys}, {@code null} (a list or map: empty) when absent
      */
     public List<String> requiredTagKeys() {
-        return get("required_tag_keys", Json.list(Json::string));
+        return getList("required_tag_keys", Json.list(Json::string));
     }
 
     public static Builder builder() {
@@ -82,6 +82,12 @@ public final class WorkspaceApiKeyTagPolicy extends JsonValue {
         /** Sets {@code effective_required_tag_keys}. Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags. */
         public Builder effectiveRequiredTagKeys(String... values) {
             Json.put(json, "effective_required_tag_keys", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code effective_required_tag_keys}. Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags. */
+        public Builder addEffectiveRequiredTagKey(String value) {
+            Json.add(json, "effective_required_tag_keys", value);
             return this;
         }
 
@@ -121,6 +127,12 @@ public final class WorkspaceApiKeyTagPolicy extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code required_tag_keys}. Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys. */
+        public Builder addRequiredTagKey(String value) {
+            Json.add(json, "required_tag_keys", value);
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -137,7 +149,7 @@ public final class WorkspaceApiKeyTagPolicy extends JsonValue {
 
             Json.require(json, "required_tag_keys");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

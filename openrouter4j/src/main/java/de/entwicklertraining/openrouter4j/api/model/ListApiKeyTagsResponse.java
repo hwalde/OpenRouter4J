@@ -22,16 +22,16 @@ public final class ListApiKeyTagsResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data") && raw != null;
     }
 
     /**
      * Defined tag keys, sorted by key
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public List<ApiKeyTag> data() {
-        return get("data", Json.list(ApiKeyTag::of));
+        return getList("data", Json.list(ApiKeyTag::of));
     }
 
     public static Builder builder() {
@@ -58,6 +58,18 @@ public final class ListApiKeyTagsResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code data}. Defined tag keys, sorted by key */
+        public Builder addData(ApiKeyTag value) {
+            Json.add(json, "data", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code data}. Defined tag keys, sorted by key */
+        public Builder addData(UnaryOperator<ApiKeyTag.Builder> spec) {
+            Json.add(json, "data", spec.apply(ApiKeyTag.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -68,7 +80,7 @@ public final class ListApiKeyTagsResponse extends JsonValue {
 
             Json.require(json, "data");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

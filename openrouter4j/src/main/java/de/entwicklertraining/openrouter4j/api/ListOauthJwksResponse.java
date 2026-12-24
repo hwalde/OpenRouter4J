@@ -25,9 +25,9 @@ public final class ListOauthJwksResponse extends OpenRouterResponse<ListOauthJwk
     /**
      *
      *
-     * @return JSON field {@code keys}, or {@code null} when absent
+     * @return JSON field {@code keys}, {@code null} (a list or map: empty) when absent
      */
     public List<OAuthJwksKeysItem> keys() {
-        return Json.get(json, "keys", Json.list(OAuthJwksKeysItem::of));
+        return Json.getList(json, "keys", Json.list(OAuthJwksKeysItem::of));
     }
 }

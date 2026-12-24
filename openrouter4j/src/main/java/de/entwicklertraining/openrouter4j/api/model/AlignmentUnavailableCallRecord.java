@@ -28,7 +28,7 @@ public final class AlignmentUnavailableCallRecord extends JsonValue {
     /**
      * Number of the record, from 1. A record is one evaluated assistant message; a model call of a server-tool loop that produces several messages has one record per message, and a retry continues the numbering.
      *
-     * @return JSON field {@code call}, or {@code null} when absent
+     * @return JSON field {@code call}, {@code null} (a list or map: empty) when absent
      */
     public Long call() {
         return get("call", Json::integer);
@@ -37,7 +37,7 @@ public final class AlignmentUnavailableCallRecord extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code outcome}, or {@code null} when absent
+     * @return JSON field {@code outcome}, {@code null} (a list or map: empty) when absent
      */
     public String outcome() {
         return get("outcome", Json::string);
@@ -46,7 +46,7 @@ public final class AlignmentUnavailableCallRecord extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reason}, or {@code null} when absent
+     * @return JSON field {@code reason}, {@code null} (a list or map: empty) when absent
      */
     public String reason() {
         return get("reason", Json::string);
@@ -103,7 +103,7 @@ public final class AlignmentUnavailableCallRecord extends JsonValue {
 
             Json.require(json, "reason");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

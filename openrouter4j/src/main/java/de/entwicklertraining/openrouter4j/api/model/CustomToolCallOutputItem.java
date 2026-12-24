@@ -28,7 +28,7 @@ public final class CustomToolCallOutputItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code call_id}, or {@code null} when absent
+     * @return JSON field {@code call_id}, {@code null} (a list or map: empty) when absent
      */
     public String callId() {
         return get("call_id", Json::string);
@@ -37,7 +37,7 @@ public final class CustomToolCallOutputItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class CustomToolCallOutputItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output}, or {@code null} when absent
+     * @return JSON field {@code output}, {@code null} (a list or map: empty) when absent
      */
     public CustomToolCallOutputItemOutput output() {
         return get("output", CustomToolCallOutputItemOutput::of);
@@ -55,7 +55,7 @@ public final class CustomToolCallOutputItem extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -99,14 +99,14 @@ public final class CustomToolCallOutputItem extends JsonValue {
         }
 
         /** Sets {@code output}.  */
-        public Builder output(List<CustomToolCallOutputItemOutputListItem> value) {
-            Json.put(json, "output", CustomToolCallOutputItemOutput.ofListCustomToolCallOutputItemOutputListItem(value));
+        public Builder output(List<CustomToolCallOutputItemOutputObjectListItem> value) {
+            Json.put(json, "output", CustomToolCallOutputItemOutput.ofListCustomToolCallOutputItemOutputObjectListItem(value));
             return this;
         }
 
         /** Sets {@code output}.  */
-        public Builder output(CustomToolCallOutputItemOutputListItem... values) {
-            Json.put(json, "output", CustomToolCallOutputItemOutput.ofListCustomToolCallOutputItemOutputListItem(java.util.Arrays.asList(values)));
+        public Builder output(CustomToolCallOutputItemOutputObjectListItem... values) {
+            Json.put(json, "output", CustomToolCallOutputItemOutput.ofListCustomToolCallOutputItemOutputObjectListItem(java.util.Arrays.asList(values)));
             return this;
         }
 
@@ -130,7 +130,7 @@ public final class CustomToolCallOutputItem extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

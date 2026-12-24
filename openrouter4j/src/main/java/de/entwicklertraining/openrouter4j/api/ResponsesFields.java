@@ -137,14 +137,14 @@ public abstract class ResponsesFields<B extends ResponsesFields<B, R>, R extends
     }
 
     /** Sets {@code input}.  */
-    public B input(List<InputsListItem> value) {
-        Json.put(specFields, "input", Inputs.ofListInputsListItem(value));
+    public B input(List<InputsObjectListItem> value) {
+        Json.put(specFields, "input", Inputs.ofListInputsObjectListItem(value));
         return self();
     }
 
     /** Sets {@code input}.  */
-    public B input(InputsListItem... values) {
-        Json.put(specFields, "input", Inputs.ofListInputsListItem(java.util.Arrays.asList(values)));
+    public B input(InputsObjectListItem... values) {
+        Json.put(specFields, "input", Inputs.ofListInputsObjectListItem(java.util.Arrays.asList(values)));
         return self();
     }
 
@@ -287,12 +287,14 @@ public abstract class ResponsesFields<B extends ResponsesFields<B, R>, R extends
     }
 
     /** Sets {@code route}.  */
+    @Deprecated
     public B route(DeprecatedRoute value) {
         Json.put(specFields, "route", value);
         return self();
     }
 
     /** Sets {@code route}.  */
+    @Deprecated
     public B route(String value) {
         Json.put(specFields, "route", DeprecatedRoute.of(value));
         return self();

@@ -22,13 +22,13 @@ public final class TaskClassificationItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "category_token_share") && Json.has(raw, "category_usage_share") && Json.has(raw, "display_name") && Json.has(raw, "macro_category") && Json.has(raw, "models") && Json.has(raw, "tag") && Json.has(raw, "token_share") && Json.has(raw, "usage_share") && raw != null;
     }
 
     /**
      * Fraction of this classification's token volume within its macro-category (0–1). Sums to 1 across all classifications sharing the same `macro_category`.
      *
-     * @return JSON field {@code category_token_share}, or {@code null} when absent
+     * @return JSON field {@code category_token_share}, {@code null} (a list or map: empty) when absent
      */
     public Double categoryTokenShare() {
         return get("category_token_share", Json::number);
@@ -37,7 +37,7 @@ public final class TaskClassificationItem extends JsonValue {
     /**
      * Fraction of this classification's usage within its macro-category (0–1). Sums to 1 across all classifications sharing the same `macro_category`.
      *
-     * @return JSON field {@code category_usage_share}, or {@code null} when absent
+     * @return JSON field {@code category_usage_share}, {@code null} (a list or map: empty) when absent
      */
     public Double categoryUsageShare() {
         return get("category_usage_share", Json::number);
@@ -46,7 +46,7 @@ public final class TaskClassificationItem extends JsonValue {
     /**
      * Human-readable label for the classification.
      *
-     * @return JSON field {@code display_name}, or {@code null} when absent
+     * @return JSON field {@code display_name}, {@code null} (a list or map: empty) when absent
      */
     public String displayName() {
         return get("display_name", Json::string);
@@ -55,7 +55,7 @@ public final class TaskClassificationItem extends JsonValue {
     /**
      * Coarse grouping derived from the tag prefix: `code`, `data`, `agent`, or `general`.
      *
-     * @return JSON field {@code macro_category}, or {@code null} when absent
+     * @return JSON field {@code macro_category}, {@code null} (a list or map: empty) when absent
      */
     public String macroCategory() {
         return get("macro_category", Json::string);
@@ -64,16 +64,16 @@ public final class TaskClassificationItem extends JsonValue {
     /**
      * Top models for this classification by request volume, sorted descending. Each entry reports the model's share of this classification's requests and tokens.
      *
-     * @return JSON field {@code models}, or {@code null} when absent
+     * @return JSON field {@code models}, {@code null} (a list or map: empty) when absent
      */
     public List<TaskClassificationModel> models() {
-        return get("models", Json.list(TaskClassificationModel::of));
+        return getList("models", Json.list(TaskClassificationModel::of));
     }
 
     /**
      * Classification tag identifier (e.g. `code:general_impl`, `agent:web_search`).
      *
-     * @return JSON field {@code tag}, or {@code null} when absent
+     * @return JSON field {@code tag}, {@code null} (a list or map: empty) when absent
      */
     public String tag() {
         return get("tag", Json::string);
@@ -82,7 +82,7 @@ public final class TaskClassificationItem extends JsonValue {
     /**
      * Fraction of classified sampled token volume (prompt + completion) attributed to this classification (0–1). The unclassified `other` bucket is excluded from the denominator.
      *
-     * @return JSON field {@code token_share}, or {@code null} when absent
+     * @return JSON field {@code token_share}, {@code null} (a list or map: empty) when absent
      */
     public Double tokenShare() {
         return get("token_share", Json::number);
@@ -91,7 +91,7 @@ public final class TaskClassificationItem extends JsonValue {
     /**
      * Fraction of classified sampled requests attributed to this classification (0–1). The unclassified `other` bucket is excluded from the denominator.
      *
-     * @return JSON field {@code usage_share}, or {@code null} when absent
+     * @return JSON field {@code usage_share}, {@code null} (a list or map: empty) when absent
      */
     public Double usageShare() {
         return get("usage_share", Json::number);
@@ -157,6 +157,18 @@ public final class TaskClassificationItem extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code models}. Top models for this classification by request volume, sorted descending. Each entry reports the model's share of this classification's requests and tokens. */
+        public Builder addModel(TaskClassificationModel value) {
+            Json.add(json, "models", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code models}. Top models for this classification by request volume, sorted descending. Each entry reports the model's share of this classification's requests and tokens. */
+        public Builder addModel(UnaryOperator<TaskClassificationModel.Builder> spec) {
+            Json.add(json, "models", spec.apply(TaskClassificationModel.builder()).build());
+            return this;
+        }
+
         /** Sets {@code tag}. Classification tag identifier (e.g. `code:general_impl`, `agent:web_search`). */
         public Builder tag(String value) {
             Json.put(json, "tag", value);
@@ -211,7 +223,7 @@ public final class TaskClassificationItem extends JsonValue {
 
             Json.require(json, "usage_share");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

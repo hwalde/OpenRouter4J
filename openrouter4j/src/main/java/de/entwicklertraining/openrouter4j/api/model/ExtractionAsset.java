@@ -22,13 +22,13 @@ public final class ExtractionAsset extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "data_base64") && Json.has(raw, "format") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code data_base64}, or {@code null} when absent
+     * @return JSON field {@code data_base64}, {@code null} (a list or map: empty) when absent
      */
     public String dataBase64() {
         return get("data_base64", Json::string);
@@ -37,7 +37,7 @@ public final class ExtractionAsset extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code format}, or {@code null} when absent
+     * @return JSON field {@code format}, {@code null} (a list or map: empty) when absent
      */
     public String format() {
         return get("format", Json::string);
@@ -46,7 +46,7 @@ public final class ExtractionAsset extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -94,7 +94,7 @@ public final class ExtractionAsset extends JsonValue {
 
             Json.require(json, "format");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

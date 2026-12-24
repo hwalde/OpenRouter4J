@@ -22,13 +22,13 @@ public final class OpenResponsesResultAccessPrograms extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "cyber") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cyber}, or {@code null} when absent
+     * @return JSON field {@code cyber}, {@code null} (a list or map: empty) when absent
      */
     public String cyber() {
         return get("cyber", Json::string);
@@ -62,7 +62,7 @@ public final class OpenResponsesResultAccessPrograms extends JsonValue {
 
             Json.require(json, "cyber");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

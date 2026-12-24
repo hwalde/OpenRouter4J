@@ -28,16 +28,16 @@ public final class OutputMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public List<OutputMessageContentItem> content() {
-        return get("content", Json.list(OutputMessageContentItem::of));
+        return getList("content", Json.list(OutputMessageContentItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class OutputMessage extends JsonValue {
     /**
      * The phase of an assistant message. Use `commentary` for an intermediate assistant message and `final_answer` for the final assistant message. For follow-up requests with models like `gpt-5.3-codex` and later, preserve and resend phase on all assistant messages. Omitting it can degrade performance. Not used for user messages.
      *
-     * @return JSON field {@code phase}, or {@code null} when absent
+     * @return JSON field {@code phase}, {@code null} (a list or map: empty) when absent
      */
     public String phase() {
         return get("phase", Json::string);
@@ -55,7 +55,7 @@ public final class OutputMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -64,7 +64,7 @@ public final class OutputMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -73,7 +73,7 @@ public final class OutputMessage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -102,6 +102,24 @@ public final class OutputMessage extends JsonValue {
         /** Sets {@code content}.  */
         public Builder content(OutputMessageContentItem... values) {
             Json.put(json, "content", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(OutputMessageContentItem value) {
+            Json.add(json, "content", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(ResponseOutputText value) {
+            Json.add(json, "content", OutputMessageContentItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code content}.  */
+        public Builder addContent(OpenAIResponsesRefusalContent value) {
+            Json.add(json, "content", OutputMessageContentItem.of(value));
             return this;
         }
 
@@ -157,7 +175,7 @@ public final class OutputMessage extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

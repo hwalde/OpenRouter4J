@@ -22,13 +22,13 @@ public final class DecisionsResponseUsage extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "input_tokens") && Json.has(raw, "output_tokens") && raw != null;
     }
 
     /**
      * What OpenRouter charges for the request, in credits. On a BYOK request this is the OpenRouter fee only.
      *
-     * @return JSON field {@code cost}, or {@code null} when absent
+     * @return JSON field {@code cost}, {@code null} (a list or map: empty) when absent
      */
     public Double cost() {
         return get("cost", Json::number);
@@ -37,7 +37,7 @@ public final class DecisionsResponseUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cost_details}, or {@code null} when absent
+     * @return JSON field {@code cost_details}, {@code null} (a list or map: empty) when absent
      */
     public CostDetails costDetails() {
         return get("cost_details", CostDetails::of);
@@ -46,7 +46,7 @@ public final class DecisionsResponseUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_tokens}, or {@code null} when absent
+     * @return JSON field {@code input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long inputTokens() {
         return get("input_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class DecisionsResponseUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_tokens_details}, or {@code null} when absent
+     * @return JSON field {@code input_tokens_details}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsUsageInputTokensDetails inputTokensDetails() {
         return get("input_tokens_details", DecisionsUsageInputTokensDetails::of);
@@ -64,7 +64,7 @@ public final class DecisionsResponseUsage extends JsonValue {
     /**
      * Whether a request was made using a Bring Your Own Key configuration
      *
-     * @return JSON field {@code is_byok}, or {@code null} when absent
+     * @return JSON field {@code is_byok}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isByok() {
         return get("is_byok", Json::bool);
@@ -73,7 +73,7 @@ public final class DecisionsResponseUsage extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_tokens}, or {@code null} when absent
+     * @return JSON field {@code output_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long outputTokens() {
         return get("output_tokens", Json::integer);
@@ -181,7 +181,7 @@ public final class DecisionsResponseUsage extends JsonValue {
 
             Json.require(json, "output_tokens");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ListOrganizationMembersResultDataItem extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "email") && Json.has(raw, "external_id") && Json.has(raw, "first_name") && Json.has(raw, "id") && Json.has(raw, "last_name") && Json.has(raw, "role") && raw != null;
     }
 
     /**
      * Email address of the member
      *
-     * @return JSON field {@code email}, or {@code null} when absent
+     * @return JSON field {@code email}, {@code null} (a list or map: empty) when absent
      */
     public String email() {
         return get("email", Json::string);
@@ -37,7 +37,7 @@ public final class ListOrganizationMembersResultDataItem extends JsonValue {
     /**
      * The member's user ID at your identity provider. When OpenRouter has set your organization's SSO connection to copy a SCIM attribute (for Entra, the object ID), it is that value, recorded when your SCIM directory provisions the member. Otherwise it is the user ID your identity provider sends when the member signs in through that connection (for Okta, `id` = `user.id`; for other identity providers, contact support), recorded after that sign-in. Set for members your organization's SCIM directory provisioned, once OpenRouter syncs them. Null before then, or when this organization's directory did not provision the member. Members can keep their last synced value after the directory is removed.
      *
-     * @return JSON field {@code external_id}, or {@code null} when absent
+     * @return JSON field {@code external_id}, {@code null} (a list or map: empty) when absent
      */
     public String externalId() {
         return get("external_id", Json::string);
@@ -46,7 +46,7 @@ public final class ListOrganizationMembersResultDataItem extends JsonValue {
     /**
      * First name of the member
      *
-     * @return JSON field {@code first_name}, or {@code null} when absent
+     * @return JSON field {@code first_name}, {@code null} (a list or map: empty) when absent
      */
     public String firstName() {
         return get("first_name", Json::string);
@@ -55,7 +55,7 @@ public final class ListOrganizationMembersResultDataItem extends JsonValue {
     /**
      * User ID of the organization member
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -64,7 +64,7 @@ public final class ListOrganizationMembersResultDataItem extends JsonValue {
     /**
      * Last name of the member
      *
-     * @return JSON field {@code last_name}, or {@code null} when absent
+     * @return JSON field {@code last_name}, {@code null} (a list or map: empty) when absent
      */
     public String lastName() {
         return get("last_name", Json::string);
@@ -73,7 +73,7 @@ public final class ListOrganizationMembersResultDataItem extends JsonValue {
     /**
      * Role of the member in the organization. `org:viewer` is coming soon and not yet available. Once launched, it has read-only organization access: it can view organization settings, billing and workspaces but not change them. Workspace roles can still grant write access in specific workspaces.
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -165,7 +165,7 @@ public final class ListOrganizationMembersResultDataItem extends JsonValue {
 
             Json.require(json, "role");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

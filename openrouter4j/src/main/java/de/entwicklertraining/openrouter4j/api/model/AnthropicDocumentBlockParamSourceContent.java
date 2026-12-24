@@ -28,7 +28,7 @@ public final class AnthropicDocumentBlockParamSourceContent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicDocumentBlockParamSourceContentContent content() {
         return get("content", AnthropicDocumentBlockParamSourceContentContent::of);
@@ -37,7 +37,7 @@ public final class AnthropicDocumentBlockParamSourceContent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -69,14 +69,14 @@ public final class AnthropicDocumentBlockParamSourceContent extends JsonValue {
         }
 
         /** Sets {@code content}.  */
-        public Builder content(List<AnthropicDocumentBlockParamSourceContentContentListItem> value) {
-            Json.put(json, "content", AnthropicDocumentBlockParamSourceContentContent.ofListAnthropicDocumentBlockParamSourceContentContentListItem(value));
+        public Builder content(List<AnthropicDocumentBlockParamSourceContentContentObjectListItem> value) {
+            Json.put(json, "content", AnthropicDocumentBlockParamSourceContentContent.ofListAnthropicDocumentBlockParamSourceContentContentObjectListItem(value));
             return this;
         }
 
         /** Sets {@code content}.  */
-        public Builder content(AnthropicDocumentBlockParamSourceContentContentListItem... values) {
-            Json.put(json, "content", AnthropicDocumentBlockParamSourceContentContent.ofListAnthropicDocumentBlockParamSourceContentContentListItem(java.util.Arrays.asList(values)));
+        public Builder content(AnthropicDocumentBlockParamSourceContentContentObjectListItem... values) {
+            Json.put(json, "content", AnthropicDocumentBlockParamSourceContentContent.ofListAnthropicDocumentBlockParamSourceContentContentObjectListItem(java.util.Arrays.asList(values)));
             return this;
         }
 
@@ -98,7 +98,7 @@ public final class AnthropicDocumentBlockParamSourceContent extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class ObservabilityFilterRuleGroup extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "rules") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code logic}, or {@code null} when absent
+     * @return JSON field {@code logic}, {@code null} (a list or map: empty) when absent
      */
     public String logic() {
         return get("logic", Json::string);
@@ -37,10 +37,10 @@ public final class ObservabilityFilterRuleGroup extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code rules}, or {@code null} when absent
+     * @return JSON field {@code rules}, {@code null} (a list or map: empty) when absent
      */
     public List<ObservabilityFilterRuleGroupRulesItem> rules() {
-        return get("rules", Json.list(ObservabilityFilterRuleGroupRulesItem::of));
+        return getList("rules", Json.list(ObservabilityFilterRuleGroupRulesItem::of));
     }
 
     public static Builder builder() {
@@ -73,6 +73,18 @@ public final class ObservabilityFilterRuleGroup extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code rules}.  */
+        public Builder addRule(ObservabilityFilterRuleGroupRulesItem value) {
+            Json.add(json, "rules", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code rules}.  */
+        public Builder addRule(UnaryOperator<ObservabilityFilterRuleGroupRulesItem.Builder> spec) {
+            Json.add(json, "rules", spec.apply(ObservabilityFilterRuleGroupRulesItem.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -83,7 +95,7 @@ public final class ObservabilityFilterRuleGroup extends JsonValue {
 
             Json.require(json, "rules");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

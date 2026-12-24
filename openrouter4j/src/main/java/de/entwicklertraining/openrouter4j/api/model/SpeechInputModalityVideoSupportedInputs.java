@@ -22,13 +22,13 @@ public final class SpeechInputModalityVideoSupportedInputs extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "references") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code references}, or {@code null} when absent
+     * @return JSON field {@code references}, {@code null} (a list or map: empty) when absent
      */
     public SpeechReferenceCount references() {
         return get("references", SpeechReferenceCount::of);
@@ -68,7 +68,7 @@ public final class SpeechInputModalityVideoSupportedInputs extends JsonValue {
 
             Json.require(json, "references");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

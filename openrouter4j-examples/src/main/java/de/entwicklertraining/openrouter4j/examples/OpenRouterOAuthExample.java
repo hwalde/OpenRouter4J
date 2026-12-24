@@ -1,13 +1,15 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.oauth.OpenRouterAuthorizationCodeExchangeResponse;
-import de.entwicklertraining.openrouter4j.oauth.OpenRouterCreateAuthorizationCodeResponse;
-import de.entwicklertraining.openrouter4j.oauth.OpenRouterPkce;
+import de.entwicklertraining.openrouter4j.api.ExchangeAuthCodeForAPIKeyResponse;
+import de.entwicklertraining.openrouter4j.api.model.CreateAuthKeysCodeResultData;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.Base64;
 
 /**
  * Demonstrates the OAuth 2.0 authorization-code flow with PKCE that turns a
@@ -37,21 +39,22 @@ public class OpenRouterOAuthExample {
         if (args.length == 0 || args[0].isBlank()) {
             // Phase 1: create the authorization code and persist the verifier
             // for the exchange in phase 2.
-            String verifier = OpenRouterPkce.generateCodeVerifier();
-            String challenge = OpenRouterPkce.codeChallengeS256(verifier);
+            String verifier = generateCodeVerifier();
+            String challenge = codeChallengeS256(verifier);
 
-            OpenRouterCreateAuthorizationCodeResponse codeResponse = client.createAuthorizationCode()
+            CreateAuthKeysCodeResultData code = client.createAuthorizationCode()
                     .callbackUrl("http://localhost:9876/callback")
                     .codeChallenge(challenge)
                     .codeChallengeMethod("S256")
                     .keyLabel("OpenRouter4J OAuth example")
                     .limit(5.0)
                     .usageLimitType("monthly")
-                    .execute();
+                    .execute()
+                    .data();
 
             Files.writeString(VERIFIER_FILE, verifier, StandardCharsets.UTF_8);
-            System.out.println("Authorization code id: " + codeResponse.id());
-            System.out.println("Created at:            " + codeResponse.createdAt());
+            System.out.println("Authorization code id: " + code.id());
+            System.out.println("Created at:            " + code.createdAt());
             System.out.println("PKCE verifier stored in " + VERIFIER_FILE + " (keep it secret).");
             System.out.println("Phase 1 requires OPENROUTER_API_KEY to be set (HTTP 401 otherwise).");
             System.out.println("How the user authorizes this code is not documented by OpenRouter;");
@@ -71,7 +74,7 @@ public class OpenRouterOAuthExample {
         // stored verifier that pairs with the challenge of phase 1.
         String verifier = Files.readString(VERIFIER_FILE, StandardCharsets.UTF_8).trim();
 
-        OpenRouterAuthorizationCodeExchangeResponse exchange;
+        ExchangeAuthCodeForAPIKeyResponse exchange;
         try {
             exchange = client.exchangeAuthorizationCode()
                     .code(args[0])
@@ -85,5 +88,18 @@ public class OpenRouterOAuthExample {
         System.out.println("API key created for user: " + exchange.userId());
         System.out.println("(the key itself is intentionally not printed - treat it as a secret)");
         System.out.println("(the stored verifier file was deleted)");
+    }
+
+    /** 32 random bytes, base64url without padding: the 43 characters RFC 7636 asks for as a minimum. */
+    private static String generateCodeVerifier() {
+        byte[] random = new byte[32];
+        new SecureRandom().nextBytes(random);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(random);
+    }
+
+    /** The S256 challenge: BASE64URL(SHA256(ASCII(verifier))). */
+    private static String codeChallengeS256(String verifier) throws Exception {
+        byte[] hash = MessageDigest.getInstance("SHA-256").digest(verifier.getBytes(StandardCharsets.US_ASCII));
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(hash);
     }
 }

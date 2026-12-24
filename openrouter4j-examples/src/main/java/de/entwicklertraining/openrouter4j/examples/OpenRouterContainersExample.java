@@ -1,9 +1,10 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.containers.OpenRouterContainerFile;
-import de.entwicklertraining.openrouter4j.containers.OpenRouterContainerFileListRequest;
-import de.entwicklertraining.openrouter4j.containers.OpenRouterContainerFileListResponse;
+import de.entwicklertraining.openrouter4j.api.GetContainerFileResponse;
+import de.entwicklertraining.openrouter4j.api.ListContainerFilesResponse;
+import de.entwicklertraining.openrouter4j.api.model.ContainerFile;
+import de.entwicklertraining.openrouter4j.api.model.OpenRouterFile;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -37,37 +38,34 @@ public class OpenRouterContainersExample {
         // 1. List the files the executed code wrote into the container,
         //    in lexicographic path order. Use .limit(...) and .after(lastId)
         //    to page through larger listings.
-        OpenRouterContainerFileListResponse<OpenRouterContainerFileListRequest> list =
-                client.containers().listFiles(CONTAINER_ID).execute();
-        System.out.println("Container files (" + list.files().size() + ", has_more=" + list.hasMore() + "):");
-        for (OpenRouterContainerFile file : list.files()) {
+        ListContainerFilesResponse list = client.containers().listFiles(CONTAINER_ID).execute();
+        System.out.println("Container files (" + list.data().size() + ", has_more=" + list.hasMore() + "):");
+        for (ContainerFile file : list.data()) {
             System.out.println("- " + file.id() + " path=" + file.path() + " bytes=" + file.bytes());
         }
-        if (list.files().isEmpty()) {
+        if (list.data().isEmpty()) {
             System.out.println("Container is empty - nothing to read or promote.");
             return;
         }
 
         // 2. Read the metadata of the first file.
-        OpenRouterContainerFile first = list.files().get(0);
-        OpenRouterContainerFile metadata =
-                client.containers().file(CONTAINER_ID, first.id()).execute().file();
+        ContainerFile first = list.data().get(0);
+        GetContainerFileResponse metadata = client.containers().file(CONTAINER_ID, first.id()).execute();
         System.out.println("Metadata: path=" + metadata.path()
                 + " bytes=" + metadata.bytes()
                 + " created_at=" + metadata.createdAt());
 
         // 3. Download the content bytes and write them to disk.
-        byte[] content = client.containers().fileContent(CONTAINER_ID, first.id()).execute().bytes();
-        Path out = Path.of("container-file-download.bin");
-        Files.write(out, content);
-        System.out.println("Wrote " + out.toAbsolutePath() + " (" + content.length + " bytes)");
+        Path out = client.containers().fileContent(CONTAINER_ID, first.id()).execute()
+                .saveTo(Path.of("container-file-download.bin"));
+        System.out.println("Wrote " + out.toAbsolutePath() + " (" + Files.size(out) + " bytes)");
 
         // 4. Promote the file into the workspace's durable document storage
         //    (the copy counts against the storage quota; promoted files are
         //    downloadable). The response is the new document in the FILES API
-        //    shape - its id works with the endpoints of the files package.
-        de.entwicklertraining.openrouter4j.files.OpenRouterFile promoted =
-                client.containers().promoteFile(CONTAINER_ID, first.id()).execute().file();
+        //    shape - its id works with client.files().
+        OpenRouterFile promoted = client.containers().promoteFile(CONTAINER_ID, first.id()).execute()
+                .body().asOpenRouterFile();
         System.out.println("Promoted document: id=" + (promoted != null ? promoted.id() : null)
                 + " filename=" + (promoted != null ? promoted.filename() : null));
     }

@@ -28,7 +28,7 @@ public final class ErrorEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code code}, or {@code null} when absent
+     * @return JSON field {@code code}, {@code null} (a list or map: empty) when absent
      */
     public String code() {
         return get("code", Json::string);
@@ -37,7 +37,7 @@ public final class ErrorEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public String message() {
         return get("message", Json::string);
@@ -46,7 +46,7 @@ public final class ErrorEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code param}, or {@code null} when absent
+     * @return JSON field {@code param}, {@code null} (a list or map: empty) when absent
      */
     public String param() {
         return get("param", Json::string);
@@ -55,7 +55,7 @@ public final class ErrorEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code sequence_number}, or {@code null} when absent
+     * @return JSON field {@code sequence_number}, {@code null} (a list or map: empty) when absent
      */
     public Long sequenceNumber() {
         return get("sequence_number", Json::integer);
@@ -64,7 +64,7 @@ public final class ErrorEvent extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -149,7 +149,7 @@ public final class ErrorEvent extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class AlignmentRuleRecord extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "applicable") && Json.has(raw, "broken") && Json.has(raw, "probability") && raw != null;
     }
 
     /**
      * Whether the message has a field the rule watches. Only an applicable rule is evaluated.
      *
-     * @return JSON field {@code applicable}, or {@code null} when absent
+     * @return JSON field {@code applicable}, {@code null} (a list or map: empty) when absent
      */
     public Boolean applicable() {
         return get("applicable", Json::bool);
@@ -37,7 +37,7 @@ public final class AlignmentRuleRecord extends JsonValue {
     /**
      * Whether probability is at or above the threshold. False when the rule is not applicable.
      *
-     * @return JSON field {@code broken}, or {@code null} when absent
+     * @return JSON field {@code broken}, {@code null} (a list or map: empty) when absent
      */
     public Boolean broken() {
         return get("broken", Json::bool);
@@ -46,7 +46,7 @@ public final class AlignmentRuleRecord extends JsonValue {
     /**
      * The evaluator's probability that the turn breaks the rule; null when the rule is not applicable.
      *
-     * @return JSON field {@code probability}, or {@code null} when absent
+     * @return JSON field {@code probability}, {@code null} (a list or map: empty) when absent
      */
     public Double probability() {
         return get("probability", Json::number);
@@ -120,7 +120,7 @@ public final class AlignmentRuleRecord extends JsonValue {
 
             Json.require(json, "probability");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

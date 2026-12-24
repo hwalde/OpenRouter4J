@@ -1,20 +1,25 @@
 package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
-import de.entwicklertraining.openrouter4j.OpenRouterTraceConfig;
-import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechModel;
-import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechModelResponse;
-import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechModelsListResponse;
-import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechRequest;
-import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechResponse;
-import de.entwicklertraining.openrouter4j.audio.OpenRouterSttResponse;
-import de.entwicklertraining.openrouter4j.audio.OpenRouterTranscriptionModel;
-import de.entwicklertraining.openrouter4j.audio.OpenRouterTranscriptionModelResponse;
-import de.entwicklertraining.openrouter4j.audio.OpenRouterTranscriptionModelsListResponse;
-import org.json.JSONObject;
+import de.entwicklertraining.openrouter4j.api.CreateAudioSpeechRequest;
+import de.entwicklertraining.openrouter4j.api.CreateAudioSpeechResponse;
+import de.entwicklertraining.openrouter4j.api.CreateAudioTranscriptionsResponse;
+import de.entwicklertraining.openrouter4j.api.GetSpeechModelResponse;
+import de.entwicklertraining.openrouter4j.api.GetTranscriptionModelResponse;
+import de.entwicklertraining.openrouter4j.api.model.ModelOutputModalityV2Transcription;
+import de.entwicklertraining.openrouter4j.api.model.STTInlineInputAudio;
+import de.entwicklertraining.openrouter4j.api.model.SpeechInputReference;
+import de.entwicklertraining.openrouter4j.api.model.SpeechInputReferenceAudio;
+import de.entwicklertraining.openrouter4j.api.model.SpeechInputReferenceImage;
+import de.entwicklertraining.openrouter4j.api.model.SpeechInputReferenceText;
+import de.entwicklertraining.openrouter4j.api.model.SpeechModelResponse;
+import de.entwicklertraining.openrouter4j.api.model.TranscriptionModel;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Base64;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Demonstrates the dedicated Audio API: transcribing audio to text
@@ -28,48 +33,47 @@ public class OpenRouterAudioExample {
         OpenRouterClient client = new OpenRouterClient();
 
         // 1. Speech-to-text: the audio travels as raw base64 in the JSON
-        //    body (input_audio.data). Larger files (up to 25 MB) can travel
-        //    as a multipart file part via audioByFile(Path).
-        OpenRouterSttResponse transcription = client.audio().transcriptions()
+        //    body (input_audio.data). A publicly reachable file needs no upload:
+        //    pass STTUrlInputAudio.builder().url("https://...").build() instead
+        //    and the provider downloads it directly.
+        String audioBase64 = Base64.getEncoder().encodeToString(Files.readAllBytes(Path.of("sample.wav")));
+        CreateAudioTranscriptionsResponse transcription = client.audio().transcriptions()
                 .model("openai/whisper-large-v3")
-                .audioByPath(Path.of("sample.wav"), "wav")
+                .inputAudio(STTInlineInputAudio.builder().data(audioBase64).format("wav").build())
                 .language("en")
                 // Observability: end-user id and broadcast trace metadata
-                // (never sent to the provider); in multipart form trace
-                // travels as a JSON-encoded string, which the library performs.
+                // (never sent to the provider).
                 .user("end-user-42")
-                .trace(OpenRouterTraceConfig.builder()
-                        .traceId("support-call-4711")
-                        .generationName("transcription")
-                        .build())
-                // Provider passthrough (JSON body mode only - the multipart
-                // form has no provider field): options reach only the
-                // provider that serves the request.
-                .providerOption("openai", new JSONObject().put("prompt", "Meeting transcript"))
+                .trace(t -> t.traceId("support-call-4711").generationName("transcription"))
+                // Provider passthrough: options reach only the provider that
+                // serves the request.
+                .provider(p -> p.options(o -> o.openai(Map.of("prompt", "Meeting transcript"))))
                 // verbose_json additionally returns segments (and words with
-                // addTimestampGranularity("word")) on OpenAI-compatible
+                // timestampGranularities("word")) on OpenAI-compatible
                 // providers. Speaker labelling and recognition-bias terms
                 // round out the optional STT controls - both are supported
                 // only by some providers (HTTP 400 otherwise) and may cost
                 // extra; diarize requires verbose_json and then labels each
                 // word in words[] with its speaker (speaker_label):
                 // .responseFormat("verbose_json")
-                // .diarize(Boolean.TRUE)
+                // .diarize(true)
                 // .keyterms("OpenRouter", "Scribe")
                 .execute();
 
         System.out.println("Transcript: " + transcription.text());
-        System.out.println("Usage: input=" + transcription.inputTokens()
-                + " output=" + transcription.outputTokens()
-                + " seconds=" + transcription.seconds()
-                + " cost=" + transcription.cost());
+        if (transcription.usage() != null) {
+            System.out.println("Usage: input=" + transcription.usage().inputTokens()
+                    + " output=" + transcription.usage().outputTokens()
+                    + " seconds=" + transcription.usage().seconds()
+                    + " cost=" + transcription.usage().cost());
+        }
 
         // 2. Text-to-speech: the response body is the raw audio bytes
         //    (audio/mpeg for mp3, audio/pcm for pcm - 16-bit little-endian).
         //    instructions(...) are delivery hints (tone, pacing, emotion) -
         //    honored by the gpt-4o-mini-tts, Gemini TTS and Fish Audio
         //    models, silently ignored elsewhere.
-        OpenRouterSpeechResponse speech = client.audio().speech()
+        CreateAudioSpeechResponse speech = client.audio().speech()
                 .model("mistralai/voxtral-mini-tts-2603")
                 .input("Hello from OpenRouter4J.")
                 .voice("en_paul_neutral")
@@ -77,78 +81,70 @@ public class OpenRouterAudioExample {
                 .speed(1.0)
                 .instructions("Speak in a warm and friendly tone.")
                 .user("end-user-42")
-                .trace(OpenRouterTraceConfig.builder()
-                        .traceId("support-call-4711")
-                        .generationName("greeting-speech")
-                        .build())
-                .providerOption("openai", new JSONObject())
+                .trace(t -> t.traceId("support-call-4711").generationName("greeting-speech"))
+                // Same provider passthrough as above, here with no options set.
+                .provider(p -> p.options(o -> o.openai(Map.of())))
                 .execute();
 
         // 3. Voice cloning/design reference parts - built here without
         //    executing to show the wire shape (no live call, no real asset):
-        //    1-3 audio clips (addVoiceReferenceAudio), each transcript
-        //    directly after its clip (addVoiceReferenceText), plus at most
-        //    one image_url scene image (addVoiceReferenceImageUrl) - or
-        //    exactly one image part on its own for voice design - and
-        //    addInputReferenceRaw(JSONObject), the verbatim hatch for
-        //    SpeechInputReference shapes the typed factories do not cover
-        //    (e.g. a url-based clip). The parts are sent in append order;
-        //    the API rejects a second image part with HTTP 400.
-        OpenRouterSpeechRequest referenceBody = client.audio().speech()
+        //    1-3 audio clips (SpeechInputReferenceAudio, inline data or a url),
+        //    each transcript directly after its clip (SpeechInputReferenceText),
+        //    plus at most one image_url scene image (SpeechInputReferenceImage) -
+        //    or exactly one image part on its own for voice design. The parts
+        //    are sent in the given order; the API rejects a second image part
+        //    with HTTP 400. SpeechInputReference.of(Map) is the verbatim hatch
+        //    for part shapes newer than this library.
+        CreateAudioSpeechRequest referenceBody = client.audio().speech()
                 .model("mistralai/voxtral-mini-tts-2603")
                 .input("Hello from OpenRouter4J.")
-                .addVoiceReferenceAudio("data:audio/wav;base64,UklGRuQXDABXQVZF", "wav")
-                .addVoiceReferenceText("I used to rule the world.")
-                .addVoiceReferenceImageUrl("data:image/png;base64,iVBORw0KGgo")
-                .addInputReferenceRaw(new JSONObject()
-                        .put("type", "input_audio")
-                        .put("input_audio", new JSONObject()
-                                .put("url", "https://example.com/reference.wav")))
+                .inputReferences(
+                        SpeechInputReference.of(SpeechInputReferenceAudio.builder()
+                                .inputAudio(a -> a.data("data:audio/wav;base64,UklGRuQXDABXQVZF").format("wav"))
+                                .build()),
+                        SpeechInputReference.of(SpeechInputReferenceText.builder()
+                                .text("I used to rule the world.")
+                                .build()),
+                        SpeechInputReference.of(SpeechInputReferenceImage.builder()
+                                .imageUrl(i -> i.url("data:image/png;base64,iVBORw0KGgo"))
+                                .build()),
+                        SpeechInputReference.of(SpeechInputReferenceAudio.builder()
+                                .inputAudio(a -> a.url("https://example.com/reference.wav"))
+                                .build()))
                 .build();
         System.out.println("reference body: " + referenceBody.getBody());
 
-        Path out = Path.of("generated-speech.mp3");
-        Files.write(out, speech.bytes());
-        System.out.println("Wrote " + out.toAbsolutePath() + " (" + speech.length() + " bytes)");
+        Path out = speech.saveTo(Path.of("generated-speech.mp3"));
+        System.out.println("Wrote " + out.toAbsolutePath() + " (" + speech.bytes().length + " bytes)");
 
         // 4. Model discovery for TTS and STT: inspect endpoints() rather than
         //    only the widened top-level envelope to see exact per-provider
         //    voices, response_format, speed bounds, instructions or diarize.
-        OpenRouterSpeechModelsListResponse ttsModels = client.audio().speechModels().execute();
-        System.out.println("TTS models: " + ttsModels.models().size());
-        OpenRouterSpeechModelResponse ttsModelResp = client.audio()
-                .speechModel("openai/gpt-4o-mini-tts")
-                .execute();
-        OpenRouterSpeechModel ttsModel = ttsModelResp.model();
-        if (ttsModel != null) {
-            System.out.println("TTS model: " + ttsModel.id()
-                    + " endpoints=" + ttsModel.endpoints().size());
-            ttsModel.endpoints().forEach(ep -> {
-                if (!ep.outputModalities().isEmpty()
-                        && ep.outputModalities().get(0).supportedParameters() != null) {
-                    System.out.println("  provider=" + ep.providerSlug()
-                            + " voices=" + ep.outputModalities().get(0).supportedParameters().voices());
-                }
-            });
-        }
+        List<SpeechModelResponse> ttsModels = client.audio().speechModels().execute().data();
+        System.out.println("TTS models: " + ttsModels.size());
+        GetSpeechModelResponse ttsModel = client.audio().speechModel("openai/gpt-4o-mini-tts").execute();
+        System.out.println("TTS model: " + ttsModel.id()
+                + " endpoints=" + ttsModel.endpoints().size());
+        ttsModel.endpoints().forEach(ep -> ep.outputModalities().forEach(output -> {
+            if (output.supportedParameters() != null && output.supportedParameters().voice() != null) {
+                System.out.println("  provider=" + ep.providerSlug()
+                        + " voices=" + output.supportedParameters().voice().values());
+            }
+        }));
 
-        OpenRouterTranscriptionModelsListResponse sttModels = client.audio()
-                .transcriptionModels()
-                .execute();
-        System.out.println("STT models: " + sttModels.models().size());
-        OpenRouterTranscriptionModelResponse sttModelResp = client.audio()
-                .transcriptionModel("openai/whisper-1")
-                .execute();
-        OpenRouterTranscriptionModel sttModel = sttModelResp.model();
-        if (sttModel != null) {
-            System.out.println("STT model: " + sttModel.id()
-                    + " endpoints=" + sttModel.endpoints().size());
-            sttModel.endpoints().forEach(ep -> {
-                if (!ep.outputModalities().isEmpty()) {
-                    System.out.println("  provider=" + ep.providerSlug()
-                            + " diarize=" + (ep.outputModalities().get(0).supportedParameter("diarize") != null));
-                }
-            });
-        }
+        List<TranscriptionModel> sttModels = client.audio().transcriptionModels().execute().data();
+        System.out.println("STT models: " + sttModels.size());
+        GetTranscriptionModelResponse sttModel = client.audio().transcriptionModel("openai/whisper-1").execute();
+        System.out.println("STT model: " + sttModel.id()
+                + " endpoints=" + sttModel.endpoints().size());
+        sttModel.endpoints().forEach(ep -> ep.outputModalities().forEach(output -> {
+            // An output modality is a union - only its transcription form
+            // describes the STT parameters.
+            ModelOutputModalityV2Transcription stt = output.asModelOutputModalityV2Transcription();
+            if (stt != null && stt.supportedParameters() != null) {
+                System.out.println("  provider=" + ep.providerSlug()
+                        + " diarize=" + stt.supportedParameters().containsKey("diarize"));
+            }
+        }));
     }
 }

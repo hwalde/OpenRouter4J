@@ -22,25 +22,25 @@ public final class GuardrailCapacityPolicyAuthoringConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "bucket_by") && Json.has(raw, "limits") && raw != null;
     }
 
     /**
      * Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
      *
-     * @return JSON field {@code bucket_by}, or {@code null} when absent
+     * @return JSON field {@code bucket_by}, {@code null} (a list or map: empty) when absent
      */
     public List<String> bucketBy() {
-        return get("bucket_by", Json.list(Json::string));
+        return getList("bucket_by", Json.list(Json::string));
     }
 
     /**
      * One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
      *
-     * @return JSON field {@code limits}, or {@code null} when absent
+     * @return JSON field {@code limits}, {@code null} (a list or map: empty) when absent
      */
     public List<GuardrailCapacityAuthoringLimit> limits() {
-        return get("limits", Json.list(GuardrailCapacityAuthoringLimit::of));
+        return getList("limits", Json.list(GuardrailCapacityAuthoringLimit::of));
     }
 
     public static Builder builder() {
@@ -67,6 +67,12 @@ public final class GuardrailCapacityPolicyAuthoringConfig extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code bucket_by}. Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`. */
+        public Builder addBucketBy(String value) {
+            Json.add(json, "bucket_by", value);
+            return this;
+        }
+
         /** Sets {@code limits}. One or more per-minute token or request limits (up to 200 entries and 200 listed models total). */
         public Builder limits(List<GuardrailCapacityAuthoringLimit> value) {
             Json.put(json, "limits", value);
@@ -76,6 +82,18 @@ public final class GuardrailCapacityPolicyAuthoringConfig extends JsonValue {
         /** Sets {@code limits}. One or more per-minute token or request limits (up to 200 entries and 200 listed models total). */
         public Builder limits(GuardrailCapacityAuthoringLimit... values) {
             Json.put(json, "limits", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code limits}. One or more per-minute token or request limits (up to 200 entries and 200 listed models total). */
+        public Builder addLimit(GuardrailCapacityAuthoringLimit value) {
+            Json.add(json, "limits", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code limits}. One or more per-minute token or request limits (up to 200 entries and 200 listed models total). */
+        public Builder addLimit(UnaryOperator<GuardrailCapacityAuthoringLimit.Builder> spec) {
+            Json.add(json, "limits", spec.apply(GuardrailCapacityAuthoringLimit.builder()).build());
             return this;
         }
 
@@ -91,7 +109,7 @@ public final class GuardrailCapacityPolicyAuthoringConfig extends JsonValue {
 
             Json.require(json, "limits");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

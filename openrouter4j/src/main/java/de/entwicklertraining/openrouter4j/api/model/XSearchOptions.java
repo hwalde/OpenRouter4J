@@ -28,16 +28,16 @@ public final class XSearchOptions extends JsonValue {
     /**
      * Only include posts from these X handles (max 20). Cannot be used with excluded_x_handles.
      *
-     * @return JSON field {@code allowed_x_handles}, or {@code null} when absent
+     * @return JSON field {@code allowed_x_handles}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedXHandles() {
-        return get("allowed_x_handles", Json.list(Json::string));
+        return getList("allowed_x_handles", Json.list(Json::string));
     }
 
     /**
      * Analyze images attached to matching posts.
      *
-     * @return JSON field {@code enable_image_understanding}, or {@code null} when absent
+     * @return JSON field {@code enable_image_understanding}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enableImageUnderstanding() {
         return get("enable_image_understanding", Json::bool);
@@ -46,7 +46,7 @@ public final class XSearchOptions extends JsonValue {
     /**
      * Analyze videos attached to matching posts.
      *
-     * @return JSON field {@code enable_video_understanding}, or {@code null} when absent
+     * @return JSON field {@code enable_video_understanding}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enableVideoUnderstanding() {
         return get("enable_video_understanding", Json::bool);
@@ -55,16 +55,16 @@ public final class XSearchOptions extends JsonValue {
     /**
      * Exclude posts from these X handles (max 20). Cannot be used with allowed_x_handles.
      *
-     * @return JSON field {@code excluded_x_handles}, or {@code null} when absent
+     * @return JSON field {@code excluded_x_handles}, {@code null} (a list or map: empty) when absent
      */
     public List<String> excludedXHandles() {
-        return get("excluded_x_handles", Json.list(Json::string));
+        return getList("excluded_x_handles", Json.list(Json::string));
     }
 
     /**
      * Start of the post date range (ISO 8601 date, e.g. "2025-01-01").
      *
-     * @return JSON field {@code from_date}, or {@code null} when absent
+     * @return JSON field {@code from_date}, {@code null} (a list or map: empty) when absent
      */
     public String fromDate() {
         return get("from_date", Json::string);
@@ -73,7 +73,7 @@ public final class XSearchOptions extends JsonValue {
     /**
      * End of the post date range (ISO 8601 date, e.g. "2025-12-31").
      *
-     * @return JSON field {@code to_date}, or {@code null} when absent
+     * @return JSON field {@code to_date}, {@code null} (a list or map: empty) when absent
      */
     public String toDate() {
         return get("to_date", Json::string);
@@ -100,6 +100,12 @@ public final class XSearchOptions extends JsonValue {
         /** Sets {@code allowed_x_handles}. Only include posts from these X handles (max 20). Cannot be used with excluded_x_handles. */
         public Builder allowedXHandles(String... values) {
             Json.put(json, "allowed_x_handles", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_x_handles}. Only include posts from these X handles (max 20). Cannot be used with excluded_x_handles. */
+        public Builder addAllowedXHandle(String value) {
+            Json.add(json, "allowed_x_handles", value);
             return this;
         }
 
@@ -139,6 +145,12 @@ public final class XSearchOptions extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code excluded_x_handles}. Exclude posts from these X handles (max 20). Cannot be used with allowed_x_handles. */
+        public Builder addExcludedXHandle(String value) {
+            Json.add(json, "excluded_x_handles", value);
+            return this;
+        }
+
         /** Sets {@code from_date}. Start of the post date range (ISO 8601 date, e.g. "2025-01-01"). */
         public Builder fromDate(String value) {
             Json.put(json, "from_date", value);
@@ -159,7 +171,7 @@ public final class XSearchOptions extends JsonValue {
 
         public XSearchOptions build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

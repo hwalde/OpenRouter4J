@@ -28,16 +28,16 @@ public final class DecisionsMultiChoiceQuestion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code criteria}, or {@code null} when absent
+     * @return JSON field {@code criteria}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, DecisionsMultiChoiceQuestionCriteriaValue> criteria() {
-        return get("criteria", Json.map(DecisionsMultiChoiceQuestionCriteriaValue::of));
+        return getMap("criteria", Json.map(DecisionsMultiChoiceQuestionCriteriaValue::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code instructions}, or {@code null} when absent
+     * @return JSON field {@code instructions}, {@code null} (a list or map: empty) when absent
      */
     public DecisionsMultiChoiceQuestionInstructions instructions() {
         return get("instructions", DecisionsMultiChoiceQuestionInstructions::of);
@@ -46,7 +46,7 @@ public final class DecisionsMultiChoiceQuestion extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -68,6 +68,18 @@ public final class DecisionsMultiChoiceQuestion extends JsonValue {
         /** Sets {@code criteria}.  */
         public Builder criteria(Map<String, DecisionsMultiChoiceQuestionCriteriaValue> value) {
             Json.put(json, "criteria", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code criteria}.  */
+        public Builder addCriteria(String key, DecisionsMultiChoiceQuestionCriteriaValue value) {
+            Json.entry(json, "criteria", key, value);
+            return this;
+        }
+
+        /** Adds one entry to {@code criteria}.  */
+        public Builder addCriteria(String key, String value) {
+            Json.entry(json, "criteria", key, DecisionsMultiChoiceQuestionCriteriaValue.of(value));
             return this;
         }
 
@@ -119,7 +131,7 @@ public final class DecisionsMultiChoiceQuestion extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

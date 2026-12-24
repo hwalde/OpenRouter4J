@@ -28,7 +28,7 @@ public final class ModelInputModalityV2ImageSupportedInputsReferences extends Js
     /**
      *
      *
-     * @return JSON field {@code max}, or {@code null} when absent
+     * @return JSON field {@code max}, {@code null} (a list or map: empty) when absent
      */
     public Long max() {
         return get("max", Json::integer);
@@ -37,7 +37,7 @@ public final class ModelInputModalityV2ImageSupportedInputsReferences extends Js
     /**
      *
      *
-     * @return JSON field {@code min}, or {@code null} when absent
+     * @return JSON field {@code min}, {@code null} (a list or map: empty) when absent
      */
     public Long min() {
         return get("min", Json::integer);
@@ -46,7 +46,7 @@ public final class ModelInputModalityV2ImageSupportedInputsReferences extends Js
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -55,7 +55,7 @@ public final class ModelInputModalityV2ImageSupportedInputsReferences extends Js
     /**
      *
      *
-     * @return JSON field {@code unit}, or {@code null} when absent
+     * @return JSON field {@code unit}, {@code null} (a list or map: empty) when absent
      */
     public String unit() {
         return get("unit", Json::string);
@@ -120,7 +120,7 @@ public final class ModelInputModalityV2ImageSupportedInputsReferences extends Js
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

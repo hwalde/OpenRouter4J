@@ -28,7 +28,7 @@ public final class ImageGenerationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code background}, or {@code null} when absent
+     * @return JSON field {@code background}, {@code null} (a list or map: empty) when absent
      */
     public String background() {
         return get("background", Json::string);
@@ -37,7 +37,7 @@ public final class ImageGenerationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_fidelity}, or {@code null} when absent
+     * @return JSON field {@code input_fidelity}, {@code null} (a list or map: empty) when absent
      */
     public String inputFidelity() {
         return get("input_fidelity", Json::string);
@@ -46,7 +46,7 @@ public final class ImageGenerationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_image_mask}, or {@code null} when absent
+     * @return JSON field {@code input_image_mask}, {@code null} (a list or map: empty) when absent
      */
     public ImageGenerationServerToolInputImageMask inputImageMask() {
         return get("input_image_mask", ImageGenerationServerToolInputImageMask::of);
@@ -55,7 +55,7 @@ public final class ImageGenerationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -64,7 +64,7 @@ public final class ImageGenerationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code moderation}, or {@code null} when absent
+     * @return JSON field {@code moderation}, {@code null} (a list or map: empty) when absent
      */
     public String moderation() {
         return get("moderation", Json::string);
@@ -73,7 +73,7 @@ public final class ImageGenerationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_compression}, or {@code null} when absent
+     * @return JSON field {@code output_compression}, {@code null} (a list or map: empty) when absent
      */
     public Long outputCompression() {
         return get("output_compression", Json::integer);
@@ -82,7 +82,7 @@ public final class ImageGenerationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_format}, or {@code null} when absent
+     * @return JSON field {@code output_format}, {@code null} (a list or map: empty) when absent
      */
     public String outputFormat() {
         return get("output_format", Json::string);
@@ -91,7 +91,7 @@ public final class ImageGenerationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code partial_images}, or {@code null} when absent
+     * @return JSON field {@code partial_images}, {@code null} (a list or map: empty) when absent
      */
     public Long partialImages() {
         return get("partial_images", Json::integer);
@@ -100,7 +100,7 @@ public final class ImageGenerationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code quality}, or {@code null} when absent
+     * @return JSON field {@code quality}, {@code null} (a list or map: empty) when absent
      */
     public String quality() {
         return get("quality", Json::string);
@@ -109,7 +109,7 @@ public final class ImageGenerationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code size}, or {@code null} when absent
+     * @return JSON field {@code size}, {@code null} (a list or map: empty) when absent
      */
     public String size() {
         return get("size", Json::string);
@@ -118,7 +118,7 @@ public final class ImageGenerationServerTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -237,7 +237,7 @@ public final class ImageGenerationServerTool extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class AnthropicDocumentBlockParamCitations extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code enabled}, or {@code null} when absent
+     * @return JSON field {@code enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enabled() {
         return get("enabled", Json::bool);
@@ -66,7 +66,7 @@ public final class AnthropicDocumentBlockParamCitations extends JsonValue {
 
         public AnthropicDocumentBlockParamCitations build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

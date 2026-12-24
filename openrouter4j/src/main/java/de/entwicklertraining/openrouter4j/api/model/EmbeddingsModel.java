@@ -22,13 +22,13 @@ public final class EmbeddingsModel extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "architecture") && Json.has(raw, "canonical_slug") && Json.has(raw, "context_length") && Json.has(raw, "created") && Json.has(raw, "default_parameters") && Json.has(raw, "endpoints") && Json.has(raw, "id") && Json.has(raw, "links") && Json.has(raw, "name") && Json.has(raw, "per_request_limits") && Json.has(raw, "pricing") && Json.has(raw, "supported_parameters") && Json.has(raw, "supported_voices") && Json.has(raw, "top_provider") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code alias_target}, or {@code null} when absent
+     * @return JSON field {@code alias_target}, {@code null} (a list or map: empty) when absent
      */
     public ModelAliasTarget aliasTarget() {
         return get("alias_target", ModelAliasTarget::of);
@@ -37,7 +37,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code architecture}, or {@code null} when absent
+     * @return JSON field {@code architecture}, {@code null} (a list or map: empty) when absent
      */
     public ModelArchitecture architecture() {
         return get("architecture", ModelArchitecture::of);
@@ -46,7 +46,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code benchmarks}, or {@code null} when absent
+     * @return JSON field {@code benchmarks}, {@code null} (a list or map: empty) when absent
      */
     public ModelBenchmarks benchmarks() {
         return get("benchmarks", ModelBenchmarks::of);
@@ -55,7 +55,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      * Canonical slug for the model
      *
-     * @return JSON field {@code canonical_slug}, or {@code null} when absent
+     * @return JSON field {@code canonical_slug}, {@code null} (a list or map: empty) when absent
      */
     public String canonicalSlug() {
         return get("canonical_slug", Json::string);
@@ -64,7 +64,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      * Maximum context length in tokens
      *
-     * @return JSON field {@code context_length}, or {@code null} when absent
+     * @return JSON field {@code context_length}, {@code null} (a list or map: empty) when absent
      */
     public Long contextLength() {
         return get("context_length", Json::integer);
@@ -73,7 +73,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      * Unix timestamp of when the model was created
      *
-     * @return JSON field {@code created}, or {@code null} when absent
+     * @return JSON field {@code created}, {@code null} (a list or map: empty) when absent
      */
     public Long created() {
         return get("created", Json::integer);
@@ -82,7 +82,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code default_parameters}, or {@code null} when absent
+     * @return JSON field {@code default_parameters}, {@code null} (a list or map: empty) when absent
      */
     public DefaultParameters defaultParameters() {
         return get("default_parameters", DefaultParameters::of);
@@ -91,7 +91,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      * Description of the model
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -100,16 +100,16 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      * Request API paths that serve this model, derived from the same modality and adapter rules the routers use. A model served only through an alpha surface lists only that path.
      *
-     * @return JSON field {@code endpoints}, or {@code null} when absent
+     * @return JSON field {@code endpoints}, {@code null} (a list or map: empty) when absent
      */
     public List<String> endpoints() {
-        return get("endpoints", Json.list(Json::string));
+        return getList("endpoints", Json.list(Json::string));
     }
 
     /**
      * The date after which the model may be removed. ISO 8601 date string (YYYY-MM-DD) or null if no expiration.
      *
-     * @return JSON field {@code expiration_date}, or {@code null} when absent
+     * @return JSON field {@code expiration_date}, {@code null} (a list or map: empty) when absent
      */
     public String expirationDate() {
         return get("expiration_date", Json::string);
@@ -118,7 +118,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      * Hugging Face model identifier, if applicable
      *
-     * @return JSON field {@code hugging_face_id}, or {@code null} when absent
+     * @return JSON field {@code hugging_face_id}, {@code null} (a list or map: empty) when absent
      */
     public String huggingFaceId() {
         return get("hugging_face_id", Json::string);
@@ -127,7 +127,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      * Unique identifier for the model
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -136,7 +136,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      * Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
      *
-     * @return JSON field {@code is_open_weight}, or {@code null} when absent
+     * @return JSON field {@code is_open_weight}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isOpenWeight() {
         return get("is_open_weight", Json::bool);
@@ -145,7 +145,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      * The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
      *
-     * @return JSON field {@code knowledge_cutoff}, or {@code null} when absent
+     * @return JSON field {@code knowledge_cutoff}, {@code null} (a list or map: empty) when absent
      */
     public String knowledgeCutoff() {
         return get("knowledge_cutoff", Json::string);
@@ -154,7 +154,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code links}, or {@code null} when absent
+     * @return JSON field {@code links}, {@code null} (a list or map: empty) when absent
      */
     public ModelLinks links() {
         return get("links", ModelLinks::of);
@@ -163,7 +163,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      * Display name of the model
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -172,7 +172,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code per_request_limits}, or {@code null} when absent
+     * @return JSON field {@code per_request_limits}, {@code null} (a list or map: empty) when absent
      */
     public PerRequestLimits perRequestLimits() {
         return get("per_request_limits", PerRequestLimits::of);
@@ -181,7 +181,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code pricing}, or {@code null} when absent
+     * @return JSON field {@code pricing}, {@code null} (a list or map: empty) when absent
      */
     public PublicPricing pricing() {
         return get("pricing", PublicPricing::of);
@@ -190,7 +190,7 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reasoning}, or {@code null} when absent
+     * @return JSON field {@code reasoning}, {@code null} (a list or map: empty) when absent
      */
     public ModelReasoning reasoning() {
         return get("reasoning", ModelReasoning::of);
@@ -199,25 +199,25 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      * List of supported parameters for this model
      *
-     * @return JSON field {@code supported_parameters}, or {@code null} when absent
+     * @return JSON field {@code supported_parameters}, {@code null} (a list or map: empty) when absent
      */
     public List<Parameter> supportedParameters() {
-        return get("supported_parameters", Json.list(Parameter::of));
+        return getList("supported_parameters", Json.list(Parameter::of));
     }
 
     /**
      * List of supported voice identifiers for TTS models. Null for non-TTS models.
      *
-     * @return JSON field {@code supported_voices}, or {@code null} when absent
+     * @return JSON field {@code supported_voices}, {@code null} (a list or map: empty) when absent
      */
     public List<String> supportedVoices() {
-        return get("supported_voices", Json.list(Json::string));
+        return getList("supported_voices", Json.list(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code top_provider}, or {@code null} when absent
+     * @return JSON field {@code top_provider}, {@code null} (a list or map: empty) when absent
      */
     public TopProviderInfo topProvider() {
         return get("top_provider", TopProviderInfo::of);
@@ -226,19 +226,19 @@ public final class EmbeddingsModel extends JsonValue {
     /**
      * Typed inputs the model accepts, following the Models API V2 document. The text input carries the context length.
      *
-     * @return JSON field {@code input_modalities}, or {@code null} when absent
+     * @return JSON field {@code input_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<ModelInputModalityV2> inputModalities() {
-        return get("input_modalities", Json.list(ModelInputModalityV2::of));
+        return getList("input_modalities", Json.list(ModelInputModalityV2::of));
     }
 
     /**
      * Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`.
      *
-     * @return JSON field {@code output_modalities}, or {@code null} when absent
+     * @return JSON field {@code output_modalities}, {@code null} (a list or map: empty) when absent
      */
     public List<ModelOutputModalityV2> outputModalities() {
-        return get("output_modalities", Json.list(ModelOutputModalityV2::of));
+        return getList("output_modalities", Json.list(ModelOutputModalityV2::of));
     }
 
     public static Builder builder() {
@@ -358,6 +358,12 @@ public final class EmbeddingsModel extends JsonValue {
         /** Sets {@code endpoints}. Request API paths that serve this model, derived from the same modality and adapter rules the routers use. A model served only through an alpha surface lists only that path. */
         public Builder endpoints(String... values) {
             Json.put(json, "endpoints", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code endpoints}. Request API paths that serve this model, derived from the same modality and adapter rules the routers use. A model served only through an alpha surface lists only that path. */
+        public Builder addEndpoint(String value) {
+            Json.add(json, "endpoints", value);
             return this;
         }
 
@@ -493,6 +499,18 @@ public final class EmbeddingsModel extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code supported_parameters}. List of supported parameters for this model */
+        public Builder addSupportedParameter(Parameter value) {
+            Json.add(json, "supported_parameters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_parameters}. List of supported parameters for this model */
+        public Builder addSupportedParameter(String value) {
+            Json.add(json, "supported_parameters", Parameter.of(value));
+            return this;
+        }
+
         /** Sets {@code supported_voices}. List of supported voice identifiers for TTS models. Null for non-TTS models. */
         public Builder supportedVoices(List<String> value) {
             Json.put(json, "supported_voices", value);
@@ -502,6 +520,12 @@ public final class EmbeddingsModel extends JsonValue {
         /** Sets {@code supported_voices}. List of supported voice identifiers for TTS models. Null for non-TTS models. */
         public Builder supportedVoices(String... values) {
             Json.put(json, "supported_voices", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code supported_voices}. List of supported voice identifiers for TTS models. Null for non-TTS models. */
+        public Builder addSupportedVoice(String value) {
+            Json.add(json, "supported_voices", value);
             return this;
         }
 
@@ -535,6 +559,48 @@ public final class EmbeddingsModel extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. The text input carries the context length. */
+        public Builder addInputModality(ModelInputModalityV2 value) {
+            Json.add(json, "input_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. The text input carries the context length. */
+        public Builder addInputModality(ModelInputModalityV2Text value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. The text input carries the context length. */
+        public Builder addInputModality(ModelInputModalityV2Image value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. The text input carries the context length. */
+        public Builder addInputModality(ModelInputModalityV2Video value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. The text input carries the context length. */
+        public Builder addInputModality(ModelInputModalityV2Audio value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. The text input carries the context length. */
+        public Builder addInputModality(ModelInputModalityV2File value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. The text input carries the context length. */
+        public Builder addInputModality(ModelInputModalityV2Decisions value) {
+            Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
+            return this;
+        }
+
         /** Sets {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`. */
         public Builder outputModalities(List<ModelOutputModalityV2> value) {
             Json.put(json, "output_modalities", value);
@@ -544,6 +610,66 @@ public final class EmbeddingsModel extends JsonValue {
         /** Sets {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`. */
         public Builder outputModalities(ModelOutputModalityV2... values) {
             Json.put(json, "output_modalities", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`. */
+        public Builder addOutputModality(ModelOutputModalityV2 value) {
+            Json.add(json, "output_modalities", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`. */
+        public Builder addOutputModality(ModelOutputModalityV2Text value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`. */
+        public Builder addOutputModality(ModelOutputModalityV2Image value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`. */
+        public Builder addOutputModality(ModelOutputModalityV2Video value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`. */
+        public Builder addOutputModality(ModelOutputModalityV2Speech value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`. */
+        public Builder addOutputModality(ModelOutputModalityV2Transcription value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`. */
+        public Builder addOutputModality(ModelOutputModalityV2Embeddings value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`. */
+        public Builder addOutputModality(ModelOutputModalityV2Rerank value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`. */
+        public Builder addOutputModality(ModelOutputModalityV2Decisions value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code output_modalities}. Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing`. */
+        public Builder addOutputModality(ModelOutputModalityV2Audio value) {
+            Json.add(json, "output_modalities", ModelOutputModalityV2.of(value));
             return this;
         }
 
@@ -583,7 +709,7 @@ public final class EmbeddingsModel extends JsonValue {
 
             Json.require(json, "top_provider");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

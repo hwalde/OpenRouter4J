@@ -22,13 +22,13 @@ public final class GenerationContentErrorAttempt extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "code") && Json.has(raw, "message") && Json.has(raw, "provider_name") && Json.has(raw, "raw") && raw != null;
     }
 
     /**
      * HTTP status returned by this attempt
      *
-     * @return JSON field {@code code}, or {@code null} when absent
+     * @return JSON field {@code code}, {@code null} (a list or map: empty) when absent
      */
     public Long code() {
         return get("code", Json::integer);
@@ -37,7 +37,7 @@ public final class GenerationContentErrorAttempt extends JsonValue {
     /**
      * Error message returned by this attempt
      *
-     * @return JSON field {@code message}, or {@code null} when absent
+     * @return JSON field {@code message}, {@code null} (a list or map: empty) when absent
      */
     public String message() {
         return get("message", Json::string);
@@ -46,7 +46,7 @@ public final class GenerationContentErrorAttempt extends JsonValue {
     /**
      * Provider that served this attempt, when known
      *
-     * @return JSON field {@code provider_name}, or {@code null} when absent
+     * @return JSON field {@code provider_name}, {@code null} (a list or map: empty) when absent
      */
     public String providerName() {
         return get("provider_name", Json::string);
@@ -55,7 +55,7 @@ public final class GenerationContentErrorAttempt extends JsonValue {
     /**
      * Raw error body returned by the provider, when stored
      *
-     * @return JSON field {@code raw}, or {@code null} when absent
+     * @return JSON field {@code raw}, {@code null} (a list or map: empty) when absent
      */
     public String raw_() {
         return get("raw", Json::string);
@@ -131,7 +131,7 @@ public final class GenerationContentErrorAttempt extends JsonValue {
 
             Json.require(json, "raw");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

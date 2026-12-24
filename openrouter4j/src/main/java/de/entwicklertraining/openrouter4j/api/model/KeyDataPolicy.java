@@ -22,13 +22,13 @@ public final class KeyDataPolicy extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "free_model_training_disabled") && Json.has(raw, "paid_model_training_disabled") && Json.has(raw, "zdr_required") && raw != null;
     }
 
     /**
      * Whether this key's account settings or guardrails stop providers from training on prompts to free models.
      *
-     * @return JSON field {@code free_model_training_disabled}, or {@code null} when absent
+     * @return JSON field {@code free_model_training_disabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean freeModelTrainingDisabled() {
         return get("free_model_training_disabled", Json::bool);
@@ -37,7 +37,7 @@ public final class KeyDataPolicy extends JsonValue {
     /**
      * Whether this key's account settings or guardrails stop providers from training on prompts to paid models.
      *
-     * @return JSON field {@code paid_model_training_disabled}, or {@code null} when absent
+     * @return JSON field {@code paid_model_training_disabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean paidModelTrainingDisabled() {
         return get("paid_model_training_disabled", Json::bool);
@@ -46,7 +46,7 @@ public final class KeyDataPolicy extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code zdr_required}, or {@code null} when absent
+     * @return JSON field {@code zdr_required}, {@code null} (a list or map: empty) when absent
      */
     public KeyDataPolicyZdrRequired zdrRequired() {
         return get("zdr_required", KeyDataPolicyZdrRequired::of);
@@ -114,7 +114,7 @@ public final class KeyDataPolicy extends JsonValue {
 
             Json.require(json, "zdr_required");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -22,13 +22,13 @@ public final class Guardrail extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created_at") && Json.has(raw, "id") && Json.has(raw, "include_byok_in_budgets") && Json.has(raw, "name") && Json.has(raw, "workspace_id") && raw != null;
     }
 
     /**
      * Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided.
      *
-     * @return JSON field {@code allow_provisional_providers}, or {@code null} when absent
+     * @return JSON field {@code allow_provisional_providers}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowProvisionalProviders() {
         return get("allow_provisional_providers", Json::bool);
@@ -37,7 +37,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
      *
-     * @return JSON field {@code allow_safety_retention_google}, or {@code null} when absent
+     * @return JSON field {@code allow_safety_retention_google}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowSafetyRetentionGoogle() {
         return get("allow_safety_retention_google", Json::bool);
@@ -46,7 +46,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting.
      *
-     * @return JSON field {@code allow_safety_retention_openai}, or {@code null} when absent
+     * @return JSON field {@code allow_safety_retention_openai}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowSafetyRetentionOpenai() {
         return get("allow_safety_retention_openai", Json::bool);
@@ -55,7 +55,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided.
      *
-     * @return JSON field {@code allow_safety_retention_other}, or {@code null} when absent
+     * @return JSON field {@code allow_safety_retention_other}, {@code null} (a list or map: empty) when absent
      */
     public Boolean allowSafetyRetentionOther() {
         return get("allow_safety_retention_other", Json::bool);
@@ -64,52 +64,52 @@ public final class Guardrail extends JsonValue {
     /**
      * Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value.
      *
-     * @return JSON field {@code allowed_data_regions}, or {@code null} when absent
+     * @return JSON field {@code allowed_data_regions}, {@code null} (a list or map: empty) when absent
      */
     public List<GuardrailDataRegion> allowedDataRegions() {
-        return get("allowed_data_regions", Json.list(GuardrailDataRegion::of));
+        return getList("allowed_data_regions", Json.list(GuardrailDataRegion::of));
     }
 
     /**
      * Array of model canonical_slugs (immutable identifiers)
      *
-     * @return JSON field {@code allowed_models}, or {@code null} when absent
+     * @return JSON field {@code allowed_models}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedModels() {
-        return get("allowed_models", Json.list(Json::string));
+        return getList("allowed_models", Json.list(Json::string));
     }
 
     /**
      * List of allowed provider IDs
      *
-     * @return JSON field {@code allowed_providers}, or {@code null} when absent
+     * @return JSON field {@code allowed_providers}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedProviders() {
-        return get("allowed_providers", Json.list(Json::string));
+        return getList("allowed_providers", Json.list(Json::string));
     }
 
     /**
      * Builtin content filters applied to requests. Includes PII detectors and the regex-based prompt injection detector.
      *
-     * @return JSON field {@code content_filter_builtins}, or {@code null} when absent
+     * @return JSON field {@code content_filter_builtins}, {@code null} (a list or map: empty) when absent
      */
     public List<ContentFilterBuiltinEntry> contentFilterBuiltins() {
-        return get("content_filter_builtins", Json.list(ContentFilterBuiltinEntry::of));
+        return getList("content_filter_builtins", Json.list(ContentFilterBuiltinEntry::of));
     }
 
     /**
      * Custom regex content filters applied to request messages
      *
-     * @return JSON field {@code content_filters}, or {@code null} when absent
+     * @return JSON field {@code content_filters}, {@code null} (a list or map: empty) when absent
      */
     public List<ContentFilterReadEntry> contentFilters() {
-        return get("content_filters", Json.list(ContentFilterReadEntry::of));
+        return getList("content_filters", Json.list(ContentFilterReadEntry::of));
     }
 
     /**
      * ISO 8601 timestamp of when the guardrail was created
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -118,7 +118,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Description of the guardrail
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -127,7 +127,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Whether this guardrail allows free endpoints that publish prompts.
      *
-     * @return JSON field {@code enable_free_model_publication}, or {@code null} when absent
+     * @return JSON field {@code enable_free_model_publication}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enableFreeModelPublication() {
         return get("enable_free_model_publication", Json::bool);
@@ -136,7 +136,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Whether this guardrail allows free endpoints that train on request data.
      *
-     * @return JSON field {@code enable_free_model_training}, or {@code null} when absent
+     * @return JSON field {@code enable_free_model_training}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enableFreeModelTraining() {
         return get("enable_free_model_training", Json::bool);
@@ -145,7 +145,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Whether this guardrail allows paid endpoints that train on request data.
      *
-     * @return JSON field {@code enable_paid_model_training}, or {@code null} when absent
+     * @return JSON field {@code enable_paid_model_training}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enablePaidModelTraining() {
         return get("enable_paid_model_training", Json::bool);
@@ -154,7 +154,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
      *
-     * @return JSON field {@code enforce_first_party_harness_models}, or {@code null} when absent
+     * @return JSON field {@code enforce_first_party_harness_models}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceFirstPartyHarnessModels() {
         return get("enforce_first_party_harness_models", Json::bool);
@@ -163,7 +163,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
      *
-     * @return JSON field {@code enforce_verified_zdr}, or {@code null} when absent
+     * @return JSON field {@code enforce_verified_zdr}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceVerifiedZdr() {
         return get("enforce_verified_zdr", Json::bool);
@@ -172,8 +172,9 @@ public final class Guardrail extends JsonValue {
     /**
      * Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
      *
-     * @return JSON field {@code enforce_zdr}, or {@code null} when absent
+     * @return JSON field {@code enforce_zdr}, {@code null} (a list or map: empty) when absent
      */
+    @Deprecated
     public Boolean enforceZdr() {
         return get("enforce_zdr", Json::bool);
     }
@@ -181,7 +182,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided.
      *
-     * @return JSON field {@code enforce_zdr_anthropic}, or {@code null} when absent
+     * @return JSON field {@code enforce_zdr_anthropic}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceZdrAnthropic() {
         return get("enforce_zdr_anthropic", Json::bool);
@@ -190,7 +191,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Whether to enforce zero data retention for Google models. Falls back to enforce_zdr when not provided.
      *
-     * @return JSON field {@code enforce_zdr_google}, or {@code null} when absent
+     * @return JSON field {@code enforce_zdr_google}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceZdrGoogle() {
         return get("enforce_zdr_google", Json::bool);
@@ -199,7 +200,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Whether to enforce zero data retention for OpenAI models. Falls back to enforce_zdr when not provided.
      *
-     * @return JSON field {@code enforce_zdr_openai}, or {@code null} when absent
+     * @return JSON field {@code enforce_zdr_openai}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceZdrOpenai() {
         return get("enforce_zdr_openai", Json::bool);
@@ -208,7 +209,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Whether to enforce zero data retention for models that are not from Anthropic, OpenAI, Google, or xAI. Falls back to enforce_zdr when not provided.
      *
-     * @return JSON field {@code enforce_zdr_other}, or {@code null} when absent
+     * @return JSON field {@code enforce_zdr_other}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceZdrOther() {
         return get("enforce_zdr_other", Json::bool);
@@ -217,7 +218,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Whether to enforce zero data retention for xAI models. Falls back to enforce_zdr when not provided.
      *
-     * @return JSON field {@code enforce_zdr_xai}, or {@code null} when absent
+     * @return JSON field {@code enforce_zdr_xai}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enforceZdrXai() {
         return get("enforce_zdr_xai", Json::bool);
@@ -226,7 +227,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Unique identifier for the guardrail
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -235,25 +236,25 @@ public final class Guardrail extends JsonValue {
     /**
      * Array of model canonical_slugs to exclude from routing. `["all"]` blocks every model.
      *
-     * @return JSON field {@code ignored_models}, or {@code null} when absent
+     * @return JSON field {@code ignored_models}, {@code null} (a list or map: empty) when absent
      */
     public List<String> ignoredModels() {
-        return get("ignored_models", Json.list(Json::string));
+        return getList("ignored_models", Json.list(Json::string));
     }
 
     /**
      * List of provider IDs to exclude from routing
      *
-     * @return JSON field {@code ignored_providers}, or {@code null} when absent
+     * @return JSON field {@code ignored_providers}, {@code null} (a list or map: empty) when absent
      */
     public List<String> ignoredProviders() {
-        return get("ignored_providers", Json.list(Json::string));
+        return getList("ignored_providers", Json.list(Json::string));
     }
 
     /**
      * Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend.
      *
-     * @return JSON field {@code include_byok_in_budgets}, or {@code null} when absent
+     * @return JSON field {@code include_byok_in_budgets}, {@code null} (a list or map: empty) when absent
      */
     public Boolean includeByokInBudgets() {
         return get("include_byok_in_budgets", Json::bool);
@@ -262,7 +263,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Spending limit in USD
      *
-     * @return JSON field {@code limit_usd}, or {@code null} when absent
+     * @return JSON field {@code limit_usd}, {@code null} (a list or map: empty) when absent
      */
     public Double limitUsd() {
         return get("limit_usd", Json::number);
@@ -271,7 +272,7 @@ public final class Guardrail extends JsonValue {
     /**
      * Name of the guardrail
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -280,7 +281,7 @@ public final class Guardrail extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reset_interval}, or {@code null} when absent
+     * @return JSON field {@code reset_interval}, {@code null} (a list or map: empty) when absent
      */
     public GuardrailInterval resetInterval() {
         return get("reset_interval", GuardrailInterval::of);
@@ -289,7 +290,7 @@ public final class Guardrail extends JsonValue {
     /**
      * ISO 8601 timestamp of when the guardrail was last updated
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -298,7 +299,7 @@ public final class Guardrail extends JsonValue {
     /**
      * The workspace this guardrail belongs to, or `null` for an unscoped legacy guardrail predating workspaces. Workspace membership organizes the guardrail; it does not apply the guardrail to the workspace's traffic. A `null` value does not mean the default workspace, and does not apply the guardrail across every workspace.
      *
-     * @return JSON field {@code workspace_id}, or {@code null} when absent
+     * @return JSON field {@code workspace_id}, {@code null} (a list or map: empty) when absent
      */
     public String workspaceId() {
         return get("workspace_id", Json::string);
@@ -406,6 +407,18 @@ public final class Guardrail extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_data_regions}. Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. */
+        public Builder addAllowedDataRegion(GuardrailDataRegion value) {
+            Json.add(json, "allowed_data_regions", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_data_regions}. Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. */
+        public Builder addAllowedDataRegion(String value) {
+            Json.add(json, "allowed_data_regions", GuardrailDataRegion.of(value));
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code allowed_data_regions}. */
         public Builder allowedDataRegionsNull() {
             json.put("allowed_data_regions", JSONObject.NULL);
@@ -421,6 +434,12 @@ public final class Guardrail extends JsonValue {
         /** Sets {@code allowed_models}. Array of model canonical_slugs (immutable identifiers) */
         public Builder allowedModels(String... values) {
             Json.put(json, "allowed_models", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_models}. Array of model canonical_slugs (immutable identifiers) */
+        public Builder addAllowedModel(String value) {
+            Json.add(json, "allowed_models", value);
             return this;
         }
 
@@ -442,6 +461,12 @@ public final class Guardrail extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_providers}. List of allowed provider IDs */
+        public Builder addAllowedProvider(String value) {
+            Json.add(json, "allowed_providers", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code allowed_providers}. */
         public Builder allowedProvidersNull() {
             json.put("allowed_providers", JSONObject.NULL);
@@ -460,6 +485,18 @@ public final class Guardrail extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code content_filter_builtins}. Builtin content filters applied to requests. Includes PII detectors and the regex-based prompt injection detector. */
+        public Builder addContentFilterBuiltin(ContentFilterBuiltinEntry value) {
+            Json.add(json, "content_filter_builtins", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code content_filter_builtins}. Builtin content filters applied to requests. Includes PII detectors and the regex-based prompt injection detector. */
+        public Builder addContentFilterBuiltin(UnaryOperator<ContentFilterBuiltinEntry.Builder> spec) {
+            Json.add(json, "content_filter_builtins", spec.apply(ContentFilterBuiltinEntry.builder()).build());
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code content_filter_builtins}. */
         public Builder contentFilterBuiltinsNull() {
             json.put("content_filter_builtins", JSONObject.NULL);
@@ -475,6 +512,18 @@ public final class Guardrail extends JsonValue {
         /** Sets {@code content_filters}. Custom regex content filters applied to request messages */
         public Builder contentFilters(ContentFilterReadEntry... values) {
             Json.put(json, "content_filters", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code content_filters}. Custom regex content filters applied to request messages */
+        public Builder addContentFilter(ContentFilterReadEntry value) {
+            Json.add(json, "content_filters", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code content_filters}. Custom regex content filters applied to request messages */
+        public Builder addContentFilter(UnaryOperator<ContentFilterReadEntry.Builder> spec) {
+            Json.add(json, "content_filters", spec.apply(ContentFilterReadEntry.builder()).build());
             return this;
         }
 
@@ -593,12 +642,14 @@ public final class Guardrail extends JsonValue {
         }
 
         /** Sets {@code enforce_zdr}. Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request. */
+        @Deprecated
         public Builder enforceZdr(Boolean value) {
             Json.put(json, "enforce_zdr", value);
             return this;
         }
 
         /** Sets {@code enforce_zdr}. Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request. */
+        @Deprecated
         public Builder enforceZdr(boolean value) {
             Json.put(json, "enforce_zdr", value);
             return this;
@@ -718,6 +769,12 @@ public final class Guardrail extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code ignored_models}. Array of model canonical_slugs to exclude from routing. `["all"]` blocks every model. */
+        public Builder addIgnoredModel(String value) {
+            Json.add(json, "ignored_models", value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code ignored_models}. */
         public Builder ignoredModelsNull() {
             json.put("ignored_models", JSONObject.NULL);
@@ -733,6 +790,12 @@ public final class Guardrail extends JsonValue {
         /** Sets {@code ignored_providers}. List of provider IDs to exclude from routing */
         public Builder ignoredProviders(String... values) {
             Json.put(json, "ignored_providers", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code ignored_providers}. List of provider IDs to exclude from routing */
+        public Builder addIgnoredProvider(String value) {
+            Json.add(json, "ignored_providers", value);
             return this;
         }
 
@@ -838,7 +901,7 @@ public final class Guardrail extends JsonValue {
 
             Json.require(json, "workspace_id");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

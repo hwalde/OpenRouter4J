@@ -831,22 +831,6 @@ public abstract class OpenRouterEndpoints extends ApiClient {
         }
     }
 
-    /** @return the {@code interns} operations */
-    public final InternsEndpoints interns() {
-        return new InternsEndpoints();
-    }
-
-    /** The {@code interns} operations. */
-    public final class InternsEndpoints {
-        private InternsEndpoints() {
-        }
-
-        /** List the connections an intern can use. {@code GET /vault/interns/{internId}/connections} */
-        public final ListInternConnectionsRequest.Builder connections(String internId) {
-            return ListInternConnectionsRequest.builder(client(), internId);
-        }
-    }
-
     /** @return the {@code keys} operations */
     public final KeysEndpoints keys() {
         return new KeysEndpoints();
@@ -873,8 +857,8 @@ public abstract class OpenRouterEndpoints extends ApiClient {
         }
 
         /** List API keys. {@code GET /keys} */
-        public final ListRequest.Builder list() {
-            return ListRequest.builder(client());
+        public final ListKeysRequest.Builder list() {
+            return ListKeysRequest.builder(client());
         }
 
         /** Update an API key. {@code PATCH /keys/{hash}} */
@@ -1301,6 +1285,11 @@ public abstract class OpenRouterEndpoints extends ApiClient {
         /** List the secrets an intern receives. {@code GET /vault/interns/{internId}/effective-secrets} */
         public final ListInternEffectiveVaultSecretsRequest.Builder effectiveInternSecrets(String internId) {
             return ListInternEffectiveVaultSecretsRequest.builder(client(), internId);
+        }
+
+        /** List the connections an intern can use. {@code GET /vault/interns/{internId}/connections} */
+        public final ListInternConnectionsRequest.Builder internConnections(String internId) {
+            return ListInternConnectionsRequest.builder(client(), internId);
         }
 
         /** List intern secrets. {@code GET /vault/interns/{internId}/secrets} */

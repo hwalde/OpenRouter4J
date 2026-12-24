@@ -22,13 +22,13 @@ public final class AnthropicUnknownUsageIteration extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "type") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code cache_creation}, or {@code null} when absent
+     * @return JSON field {@code cache_creation}, {@code null} (a list or map: empty) when absent
      */
     public AnthropicIterationCacheCreation cacheCreation() {
         return get("cache_creation", AnthropicIterationCacheCreation::of);
@@ -37,7 +37,7 @@ public final class AnthropicUnknownUsageIteration extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_creation_input_tokens}, or {@code null} when absent
+     * @return JSON field {@code cache_creation_input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long cacheCreationInputTokens() {
         return get("cache_creation_input_tokens", Json::integer);
@@ -46,7 +46,7 @@ public final class AnthropicUnknownUsageIteration extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cache_read_input_tokens}, or {@code null} when absent
+     * @return JSON field {@code cache_read_input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long cacheReadInputTokens() {
         return get("cache_read_input_tokens", Json::integer);
@@ -55,7 +55,7 @@ public final class AnthropicUnknownUsageIteration extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code input_tokens}, or {@code null} when absent
+     * @return JSON field {@code input_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long inputTokens() {
         return get("input_tokens", Json::integer);
@@ -64,7 +64,7 @@ public final class AnthropicUnknownUsageIteration extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output_tokens}, or {@code null} when absent
+     * @return JSON field {@code output_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long outputTokens() {
         return get("output_tokens", Json::integer);
@@ -73,7 +73,7 @@ public final class AnthropicUnknownUsageIteration extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -173,7 +173,7 @@ public final class AnthropicUnknownUsageIteration extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

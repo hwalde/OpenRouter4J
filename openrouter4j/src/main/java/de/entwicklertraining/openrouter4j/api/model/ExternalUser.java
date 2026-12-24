@@ -22,13 +22,13 @@ public final class ExternalUser extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "created_at") && Json.has(raw, "is_active") && Json.has(raw, "updated_at") && Json.has(raw, "user") && raw != null;
     }
 
     /**
      * Registration creation time.
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public String createdAt() {
         return get("created_at", Json::string);
@@ -37,7 +37,7 @@ public final class ExternalUser extends JsonValue {
     /**
      * Whether this registration is active. Not an inference authorization decision.
      *
-     * @return JSON field {@code is_active}, or {@code null} when absent
+     * @return JSON field {@code is_active}, {@code null} (a list or map: empty) when absent
      */
     public Boolean isActive() {
         return get("is_active", Json::bool);
@@ -46,7 +46,7 @@ public final class ExternalUser extends JsonValue {
     /**
      * Last registration lifecycle update time.
      *
-     * @return JSON field {@code updated_at}, or {@code null} when absent
+     * @return JSON field {@code updated_at}, {@code null} (a list or map: empty) when absent
      */
     public String updatedAt() {
         return get("updated_at", Json::string);
@@ -55,7 +55,7 @@ public final class ExternalUser extends JsonValue {
     /**
      * Immutable case-sensitive tracking string supplied as user on inference requests or as external.user on API keys: 1 to 512 characters, well-formed Unicode, no NUL, no surrounding whitespace. URL-encode it in resource paths; an ID of `.` or `..` cannot be addressed by path, so look it up with the list filter.
      *
-     * @return JSON field {@code user}, or {@code null} when absent
+     * @return JSON field {@code user}, {@code null} (a list or map: empty) when absent
      */
     public String user() {
         return get("user", Json::string);
@@ -119,7 +119,7 @@ public final class ExternalUser extends JsonValue {
 
             Json.require(json, "user");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

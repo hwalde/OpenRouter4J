@@ -28,16 +28,16 @@ public final class ContainerNetworkPolicyAllowlist extends JsonValue {
     /**
      * Hostnames the container may reach over ports 80/443 (max 50). Entries are lowercase hostnames or glob patterns where * matches any run of characters (e.g. *.example.com). An exact hostname does not cover its subdomains — use a glob or list each hostname. pip needs both pypi.org and files.pythonhosted.org (or *.pythonhosted.org).
      *
-     * @return JSON field {@code allowed_domains}, or {@code null} when absent
+     * @return JSON field {@code allowed_domains}, {@code null} (a list or map: empty) when absent
      */
     public List<String> allowedDomains() {
-        return get("allowed_domains", Json.list(Json::string));
+        return getList("allowed_domains", Json.list(Json::string));
     }
 
     /**
      * Outbound access restricted to the listed domains.
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -68,6 +68,12 @@ public final class ContainerNetworkPolicyAllowlist extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code allowed_domains}. Hostnames the container may reach over ports 80/443 (max 50). Entries are lowercase hostnames or glob patterns where * matches any run of characters (e.g. *.example.com). An exact hostname does not cover its subdomains — use a glob or list each hostname. pip needs both pypi.org and files.pythonhosted.org (or *.pythonhosted.org). */
+        public Builder addAllowedDomain(String value) {
+            Json.add(json, "allowed_domains", value);
+            return this;
+        }
+
         /** Sets {@code type}. Outbound access restricted to the listed domains. */
         public Builder type(String value) {
             Json.put(json, "type", value);
@@ -86,7 +92,7 @@ public final class ContainerNetworkPolicyAllowlist extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

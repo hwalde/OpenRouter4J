@@ -22,13 +22,13 @@ public final class ResponsesBadRequestResponse extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "error") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public ResponsesBadRequestResponseErrorData error() {
         return get("error", ResponsesBadRequestResponseErrorData::of);
@@ -37,25 +37,25 @@ public final class ResponsesBadRequestResponse extends JsonValue {
     /**
      * Validation details for string-coded errors; `raw` holds the serialized schema issues
      *
-     * @return JSON field {@code metadata}, or {@code null} when absent
+     * @return JSON field {@code metadata}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> metadata() {
-        return get("metadata", Json.map(Json::string));
+        return getMap("metadata", Json.map(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code openrouter_metadata}, or {@code null} when absent
+     * @return JSON field {@code openrouter_metadata}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> openrouterMetadata() {
-        return get("openrouter_metadata", Json.map(Json::any));
+        return getMap("openrouter_metadata", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code user_id}, or {@code null} when absent
+     * @return JSON field {@code user_id}, {@code null} (a list or map: empty) when absent
      */
     public String userId() {
         return get("user_id", Json::string);
@@ -91,6 +91,12 @@ public final class ResponsesBadRequestResponse extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code metadata}. Validation details for string-coded errors; `raw` holds the serialized schema issues */
+        public Builder addMetadata(String key, String value) {
+            Json.entry(json, "metadata", key, value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code metadata}. */
         public Builder metadataNull() {
             json.put("metadata", JSONObject.NULL);
@@ -106,6 +112,12 @@ public final class ResponsesBadRequestResponse extends JsonValue {
         /** Sets {@code openrouter_metadata}.  */
         public Builder openrouterMetadata(org.json.JSONObject value) {
             Json.put(json, "openrouter_metadata", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code openrouter_metadata}.  */
+        public Builder addOpenrouterMetadata(String key, Object value) {
+            Json.entry(json, "openrouter_metadata", key, value);
             return this;
         }
 
@@ -137,7 +149,7 @@ public final class ResponsesBadRequestResponse extends JsonValue {
 
             Json.require(json, "error");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class IncompleteDetails extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code reason}, or {@code null} when absent
+     * @return JSON field {@code reason}, {@code null} (a list or map: empty) when absent
      */
     public String reason() {
         return get("reason", Json::string);
@@ -60,7 +60,7 @@ public final class IncompleteDetails extends JsonValue {
 
         public IncompleteDetails build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

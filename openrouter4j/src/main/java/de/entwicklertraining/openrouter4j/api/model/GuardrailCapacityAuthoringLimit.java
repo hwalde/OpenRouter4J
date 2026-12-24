@@ -22,13 +22,13 @@ public final class GuardrailCapacityAuthoringLimit extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "limit") && Json.has(raw, "models") && Json.has(raw, "unit") && raw != null;
     }
 
     /**
      * Bucket capacity and per-minute refill rate.
      *
-     * @return JSON field {@code limit}, or {@code null} when absent
+     * @return JSON field {@code limit}, {@code null} (a list or map: empty) when absent
      */
     public Long limit() {
         return get("limit", Json::integer);
@@ -37,7 +37,7 @@ public final class GuardrailCapacityAuthoringLimit extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code models}, or {@code null} when absent
+     * @return JSON field {@code models}, {@code null} (a list or map: empty) when absent
      */
     public GuardrailCapacityLimitModels models() {
         return get("models", GuardrailCapacityLimitModels::of);
@@ -46,7 +46,7 @@ public final class GuardrailCapacityAuthoringLimit extends JsonValue {
     /**
      * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
      *
-     * @return JSON field {@code unit}, or {@code null} when absent
+     * @return JSON field {@code unit}, {@code null} (a list or map: empty) when absent
      */
     public String unit() {
         return get("unit", Json::string);
@@ -120,7 +120,7 @@ public final class GuardrailCapacityAuthoringLimit extends JsonValue {
 
             Json.require(json, "unit");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

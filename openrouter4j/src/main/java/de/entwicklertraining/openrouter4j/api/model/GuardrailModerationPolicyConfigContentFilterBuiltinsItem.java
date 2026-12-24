@@ -22,13 +22,13 @@ public final class GuardrailModerationPolicyConfigContentFilterBuiltinsItem exte
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "action") && Json.has(raw, "slug") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code action}, or {@code null} when absent
+     * @return JSON field {@code action}, {@code null} (a list or map: empty) when absent
      */
     public String action() {
         return get("action", Json::string);
@@ -37,7 +37,7 @@ public final class GuardrailModerationPolicyConfigContentFilterBuiltinsItem exte
     /**
      *
      *
-     * @return JSON field {@code label}, or {@code null} when absent
+     * @return JSON field {@code label}, {@code null} (a list or map: empty) when absent
      */
     public String label() {
         return get("label", Json::string);
@@ -46,7 +46,7 @@ public final class GuardrailModerationPolicyConfigContentFilterBuiltinsItem exte
     /**
      *
      *
-     * @return JSON field {@code scan_scope}, or {@code null} when absent
+     * @return JSON field {@code scan_scope}, {@code null} (a list or map: empty) when absent
      */
     public String scanScope() {
         return get("scan_scope", Json::string);
@@ -55,7 +55,7 @@ public final class GuardrailModerationPolicyConfigContentFilterBuiltinsItem exte
     /**
      *
      *
-     * @return JSON field {@code slug}, or {@code null} when absent
+     * @return JSON field {@code slug}, {@code null} (a list or map: empty) when absent
      */
     public String slug() {
         return get("slug", Json::string);
@@ -109,7 +109,7 @@ public final class GuardrailModerationPolicyConfigContentFilterBuiltinsItem exte
 
             Json.require(json, "slug");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

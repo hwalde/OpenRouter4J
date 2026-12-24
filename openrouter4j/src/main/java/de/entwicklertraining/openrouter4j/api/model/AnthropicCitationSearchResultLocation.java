@@ -28,7 +28,7 @@ public final class AnthropicCitationSearchResultLocation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code cited_text}, or {@code null} when absent
+     * @return JSON field {@code cited_text}, {@code null} (a list or map: empty) when absent
      */
     public String citedText() {
         return get("cited_text", Json::string);
@@ -37,7 +37,7 @@ public final class AnthropicCitationSearchResultLocation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code end_block_index}, or {@code null} when absent
+     * @return JSON field {@code end_block_index}, {@code null} (a list or map: empty) when absent
      */
     public Long endBlockIndex() {
         return get("end_block_index", Json::integer);
@@ -46,7 +46,7 @@ public final class AnthropicCitationSearchResultLocation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code search_result_index}, or {@code null} when absent
+     * @return JSON field {@code search_result_index}, {@code null} (a list or map: empty) when absent
      */
     public Long searchResultIndex() {
         return get("search_result_index", Json::integer);
@@ -55,7 +55,7 @@ public final class AnthropicCitationSearchResultLocation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code source}, or {@code null} when absent
+     * @return JSON field {@code source}, {@code null} (a list or map: empty) when absent
      */
     public String source() {
         return get("source", Json::string);
@@ -64,7 +64,7 @@ public final class AnthropicCitationSearchResultLocation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code start_block_index}, or {@code null} when absent
+     * @return JSON field {@code start_block_index}, {@code null} (a list or map: empty) when absent
      */
     public Long startBlockIndex() {
         return get("start_block_index", Json::integer);
@@ -73,7 +73,7 @@ public final class AnthropicCitationSearchResultLocation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code title}, or {@code null} when absent
+     * @return JSON field {@code title}, {@code null} (a list or map: empty) when absent
      */
     public String title() {
         return get("title", Json::string);
@@ -82,7 +82,7 @@ public final class AnthropicCitationSearchResultLocation extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -189,7 +189,7 @@ public final class AnthropicCitationSearchResultLocation extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

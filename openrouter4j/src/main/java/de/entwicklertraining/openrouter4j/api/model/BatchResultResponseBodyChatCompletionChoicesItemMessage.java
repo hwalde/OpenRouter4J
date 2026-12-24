@@ -28,16 +28,16 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessage exten
     /**
      *
      *
-     * @return JSON field {@code annotations}, or {@code null} when absent
+     * @return JSON field {@code annotations}, {@code null} (a list or map: empty) when absent
      */
     public List<ChatAnnotation> annotations() {
-        return get("annotations", Json.list(ChatAnnotation::of));
+        return getList("annotations", Json.list(ChatAnnotation::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code content}, or {@code null} when absent
+     * @return JSON field {@code content}, {@code null} (a list or map: empty) when absent
      */
     public String content() {
         return get("content", Json::string);
@@ -46,16 +46,16 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessage exten
     /**
      *
      *
-     * @return JSON field {@code images}, or {@code null} when absent
+     * @return JSON field {@code images}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchResultResponseBodyChatCompletionChoicesItemMessageImagesItem> images() {
-        return get("images", Json.list(BatchResultResponseBodyChatCompletionChoicesItemMessageImagesItem::of));
+        return getList("images", Json.list(BatchResultResponseBodyChatCompletionChoicesItemMessageImagesItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code reasoning}, or {@code null} when absent
+     * @return JSON field {@code reasoning}, {@code null} (a list or map: empty) when absent
      */
     public String reasoning() {
         return get("reasoning", Json::string);
@@ -64,16 +64,16 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessage exten
     /**
      *
      *
-     * @return JSON field {@code reasoning_details}, or {@code null} when absent
+     * @return JSON field {@code reasoning_details}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchResultResponseBodyChatCompletionChoicesItemMessageReasoningDetailsItem> reasoningDetails() {
-        return get("reasoning_details", Json.list(BatchResultResponseBodyChatCompletionChoicesItemMessageReasoningDetailsItem::of));
+        return getList("reasoning_details", Json.list(BatchResultResponseBodyChatCompletionChoicesItemMessageReasoningDetailsItem::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code refusal}, or {@code null} when absent
+     * @return JSON field {@code refusal}, {@code null} (a list or map: empty) when absent
      */
     public String refusal() {
         return get("refusal", Json::string);
@@ -82,7 +82,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessage exten
     /**
      *
      *
-     * @return JSON field {@code role}, or {@code null} when absent
+     * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
     public String role() {
         return get("role", Json::string);
@@ -91,10 +91,10 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessage exten
     /**
      *
      *
-     * @return JSON field {@code tool_calls}, or {@code null} when absent
+     * @return JSON field {@code tool_calls}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchResultResponseBodyChatCompletionChoicesItemMessageToolCallsItem> toolCalls() {
-        return get("tool_calls", Json.list(BatchResultResponseBodyChatCompletionChoicesItemMessageToolCallsItem::of));
+        return getList("tool_calls", Json.list(BatchResultResponseBodyChatCompletionChoicesItemMessageToolCallsItem::of));
     }
 
     public static Builder builder() {
@@ -122,6 +122,30 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessage exten
             return this;
         }
 
+        /** Adds one entry to {@code annotations}.  */
+        public Builder addAnnotation(ChatAnnotation value) {
+            Json.add(json, "annotations", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code annotations}.  */
+        public Builder addAnnotation(ChatFileAnnotation value) {
+            Json.add(json, "annotations", ChatAnnotation.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code annotations}.  */
+        public Builder addAnnotation(ChatUrlCitationAnnotation value) {
+            Json.add(json, "annotations", ChatAnnotation.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code annotations}.  */
+        public Builder addAnnotation(ChatWebSearchCitationAnnotation value) {
+            Json.add(json, "annotations", ChatAnnotation.of(value));
+            return this;
+        }
+
         /** Sets {@code content}.  */
         public Builder content(String value) {
             Json.put(json, "content", value);
@@ -143,6 +167,18 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessage exten
         /** Sets {@code images}.  */
         public Builder images(BatchResultResponseBodyChatCompletionChoicesItemMessageImagesItem... values) {
             Json.put(json, "images", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code images}.  */
+        public Builder addImage(BatchResultResponseBodyChatCompletionChoicesItemMessageImagesItem value) {
+            Json.add(json, "images", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code images}.  */
+        public Builder addImage(UnaryOperator<BatchResultResponseBodyChatCompletionChoicesItemMessageImagesItem.Builder> spec) {
+            Json.add(json, "images", spec.apply(BatchResultResponseBodyChatCompletionChoicesItemMessageImagesItem.builder()).build());
             return this;
         }
 
@@ -173,6 +209,36 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessage exten
         /** Sets {@code reasoning_details}.  */
         public Builder reasoningDetails(BatchResultResponseBodyChatCompletionChoicesItemMessageReasoningDetailsItem... values) {
             Json.put(json, "reasoning_details", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}.  */
+        public Builder addReasoningDetail(BatchResultResponseBodyChatCompletionChoicesItemMessageReasoningDetailsItem value) {
+            Json.add(json, "reasoning_details", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}.  */
+        public Builder addReasoningDetail(ReasoningDetailSummary value) {
+            Json.add(json, "reasoning_details", BatchResultResponseBodyChatCompletionChoicesItemMessageReasoningDetailsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}.  */
+        public Builder addReasoningDetail(ReasoningDetailEncrypted value) {
+            Json.add(json, "reasoning_details", BatchResultResponseBodyChatCompletionChoicesItemMessageReasoningDetailsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}.  */
+        public Builder addReasoningDetail(ReasoningDetailText value) {
+            Json.add(json, "reasoning_details", BatchResultResponseBodyChatCompletionChoicesItemMessageReasoningDetailsItem.of(value));
+            return this;
+        }
+
+        /** Adds one entry to {@code reasoning_details}.  */
+        public Builder addReasoningDetail(ReasoningDetailServerToolCall value) {
+            Json.add(json, "reasoning_details", BatchResultResponseBodyChatCompletionChoicesItemMessageReasoningDetailsItem.of(value));
             return this;
         }
 
@@ -212,6 +278,18 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessage exten
             return this;
         }
 
+        /** Adds one entry to {@code tool_calls}.  */
+        public Builder addToolCall(BatchResultResponseBodyChatCompletionChoicesItemMessageToolCallsItem value) {
+            Json.add(json, "tool_calls", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code tool_calls}.  */
+        public Builder addToolCall(UnaryOperator<BatchResultResponseBodyChatCompletionChoicesItemMessageToolCallsItem.Builder> spec) {
+            Json.add(json, "tool_calls", spec.apply(BatchResultResponseBodyChatCompletionChoicesItemMessageToolCallsItem.builder()).build());
+            return this;
+        }
+
         /** Sets any field, for options newer than this library. */
         public Builder set(String field, Object value) {
             Json.put(json, field, value);
@@ -226,7 +304,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessage exten
 
             Json.require(json, "role");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,7 +28,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessageToolCa
     /**
      *
      *
-     * @return JSON field {@code function}, or {@code null} when absent
+     * @return JSON field {@code function}, {@code null} (a list or map: empty) when absent
      */
     public BatchResultResponseBodyChatCompletionChoicesItemMessageToolCallsItemFunction function() {
         return get("function", BatchResultResponseBodyChatCompletionChoicesItemMessageToolCallsItemFunction::of);
@@ -37,7 +37,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessageToolCa
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -46,7 +46,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessageToolCa
     /**
      *
      *
-     * @return JSON field {@code index}, or {@code null} when absent
+     * @return JSON field {@code index}, {@code null} (a list or map: empty) when absent
      */
     public Long index() {
         return get("index", Json::integer);
@@ -55,7 +55,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessageToolCa
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -126,7 +126,7 @@ public final class BatchResultResponseBodyChatCompletionChoicesItemMessageToolCa
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

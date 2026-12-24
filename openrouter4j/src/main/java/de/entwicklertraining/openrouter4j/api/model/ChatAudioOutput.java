@@ -28,7 +28,7 @@ public final class ChatAudioOutput extends JsonValue {
     /**
      * Base64 encoded audio data
      *
-     * @return JSON field {@code data}, or {@code null} when absent
+     * @return JSON field {@code data}, {@code null} (a list or map: empty) when absent
      */
     public String data() {
         return get("data", Json::string);
@@ -37,7 +37,7 @@ public final class ChatAudioOutput extends JsonValue {
     /**
      * Audio expiration timestamp
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public Long expiresAt() {
         return get("expires_at", Json::integer);
@@ -46,7 +46,7 @@ public final class ChatAudioOutput extends JsonValue {
     /**
      * Audio output identifier
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -55,7 +55,7 @@ public final class ChatAudioOutput extends JsonValue {
     /**
      * Audio transcript
      *
-     * @return JSON field {@code transcript}, or {@code null} when absent
+     * @return JSON field {@code transcript}, {@code null} (a list or map: empty) when absent
      */
     public String transcript() {
         return get("transcript", Json::string);
@@ -111,7 +111,7 @@ public final class ChatAudioOutput extends JsonValue {
 
         public ChatAudioOutput build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

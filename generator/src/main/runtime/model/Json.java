@@ -77,12 +77,31 @@ public final class Json {
         return json.isNull(field) ? null : reader.apply(json.get(field));
     }
 
+    /** An absent list reads as an empty one, so that it can be iterated without a check. */
+    public static <T> List<T> getList(JSONObject json, String field, Function<Object, List<T>> reader) {
+        List<T> value = get(json, field, reader);
+        return value == null ? List.of() : value;
+    }
+
+    public static <T> Map<String, T> getMap(JSONObject json, String field, Function<Object, Map<String, T>> reader) {
+        Map<String, T> value = get(json, field, reader);
+        return value == null ? Map.of() : value;
+    }
+
     static <T> T as(Object raw, Predicate<Object> matches, Function<Object, T> reader) {
         return raw == JSONObject.NULL || !matches.test(raw) ? null : reader.apply(raw);
     }
 
-    static boolean is(Object raw, String field, String constant) {
-        return raw instanceof JSONObject o && constant.equals(o.opt(field));
+    static boolean is(Object raw, String field, String... values) {
+        return raw instanceof JSONObject o && java.util.Arrays.asList(values).contains(o.opt(field));
+    }
+
+    static boolean has(Object raw, String field) {
+        return raw instanceof JSONObject o && o.has(field);
+    }
+
+    static byte[] base64(String text) {
+        return text == null ? null : java.util.Base64.getDecoder().decode(text);
     }
 
     public static JSONObject object(String text) {
@@ -119,6 +138,39 @@ public final class Json {
         } else {
             json.put(field, wire(value));
         }
+    }
+
+    /** Copies lists and objects, so that a finished value does not change when its builder is used further. */
+    static Object copy(Object value) {
+        if (value instanceof JSONObject o) {
+            JSONObject result = new JSONObject();
+            o.keySet().forEach(k -> result.put(k, copy(o.get(k))));
+            return result;
+        }
+        if (value instanceof JSONArray a) {
+            JSONArray result = new JSONArray();
+            a.forEach(v -> result.put(copy(v)));
+            return result;
+        }
+        return value;
+    }
+
+    /** Appends to a list field. */
+    public static void add(JSONObject json, String field, Object value) {
+        JSONArray list = json.optJSONArray(field);
+        if (list == null) {
+            json.put(field, list = new JSONArray());
+        }
+        list.put(wire(value));
+    }
+
+    /** Sets one entry of a map field. */
+    public static void entry(JSONObject json, String field, String key, Object value) {
+        JSONObject map = json.optJSONObject(field);
+        if (map == null) {
+            json.put(field, map = new JSONObject());
+        }
+        map.put(key, wire(value));
     }
 
     public static void require(JSONObject json, String field) {

@@ -44,4 +44,9 @@ public final class AnthropicWebFetchContent extends JsonValue {
     public AnthropicWebFetchBlock asAnthropicWebFetchBlock() {
         return Json.<AnthropicWebFetchBlock>as(raw(), AnthropicWebFetchBlock::matches, AnthropicWebFetchBlock::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

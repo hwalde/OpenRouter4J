@@ -28,7 +28,7 @@ public final class AdvisorReasoning extends JsonValue {
     /**
      * Reasoning effort level for the advisor call.
      *
-     * @return JSON field {@code effort}, or {@code null} when absent
+     * @return JSON field {@code effort}, {@code null} (a list or map: empty) when absent
      */
     public String effort() {
         return get("effort", Json::string);
@@ -37,7 +37,7 @@ public final class AdvisorReasoning extends JsonValue {
     /**
      * Maximum number of reasoning tokens the advisor may use.
      *
-     * @return JSON field {@code max_tokens}, or {@code null} when absent
+     * @return JSON field {@code max_tokens}, {@code null} (a list or map: empty) when absent
      */
     public Long maxTokens() {
         return get("max_tokens", Json::integer);
@@ -81,7 +81,7 @@ public final class AdvisorReasoning extends JsonValue {
 
         public AdvisorReasoning build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

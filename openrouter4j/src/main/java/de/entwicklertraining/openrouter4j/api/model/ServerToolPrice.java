@@ -22,13 +22,13 @@ public final class ServerToolPrice extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "max_units_per_call") && Json.has(raw, "mode") && Json.has(raw, "price") && Json.has(raw, "unit") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code max_units_per_call}, or {@code null} when absent
+     * @return JSON field {@code max_units_per_call}, {@code null} (a list or map: empty) when absent
      */
     public Long maxUnitsPerCall() {
         return get("max_units_per_call", Json::integer);
@@ -37,7 +37,7 @@ public final class ServerToolPrice extends JsonValue {
     /**
      * The `parameters.mode` this price applies to; null for prices that do not depend on the mode. A request bills exactly one `request` row
      *
-     * @return JSON field {@code mode}, or {@code null} when absent
+     * @return JSON field {@code mode}, {@code null} (a list or map: empty) when absent
      */
     public String mode() {
         return get("mode", Json::string);
@@ -46,7 +46,7 @@ public final class ServerToolPrice extends JsonValue {
     /**
      * USD per unit, as a decimal string
      *
-     * @return JSON field {@code price}, or {@code null} when absent
+     * @return JSON field {@code price}, {@code null} (a list or map: empty) when absent
      */
     public String price() {
         return get("price", Json::string);
@@ -55,7 +55,7 @@ public final class ServerToolPrice extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code unit}, or {@code null} when absent
+     * @return JSON field {@code unit}, {@code null} (a list or map: empty) when absent
      */
     public String unit() {
         return get("unit", Json::string);
@@ -125,7 +125,7 @@ public final class ServerToolPrice extends JsonValue {
 
             Json.require(json, "unit");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

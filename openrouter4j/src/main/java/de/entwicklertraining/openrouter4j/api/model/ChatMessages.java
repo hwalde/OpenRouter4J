@@ -74,4 +74,9 @@ public final class ChatMessages extends JsonValue {
     public ChatToolMessage asChatToolMessage() {
         return Json.<ChatToolMessage>as(raw(), ChatToolMessage::matches, ChatToolMessage::of);
     }
+
+    /** @return JSON field {@code role}, which every form has, or {@code null} when absent */
+    public String role() {
+        return get("role", Json::string);
+    }
 }

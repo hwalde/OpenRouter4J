@@ -22,13 +22,13 @@ public final class ObservabilitySnowflakeDestinationConfig extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "account") && Json.has(raw, "token") && raw != null;
     }
 
     /**
      *
      *
-     * @return JSON field {@code account}, or {@code null} when absent
+     * @return JSON field {@code account}, {@code null} (a list or map: empty) when absent
      */
     public String account() {
         return get("account", Json::string);
@@ -37,7 +37,7 @@ public final class ObservabilitySnowflakeDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code database}, or {@code null} when absent
+     * @return JSON field {@code database}, {@code null} (a list or map: empty) when absent
      */
     public String database() {
         return get("database", Json::string);
@@ -46,16 +46,16 @@ public final class ObservabilitySnowflakeDestinationConfig extends JsonValue {
     /**
      * Custom HTTP headers to include in requests to this destination.
      *
-     * @return JSON field {@code headers}, or {@code null} when absent
+     * @return JSON field {@code headers}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, String> headers() {
-        return get("headers", Json.map(Json::string));
+        return getMap("headers", Json.map(Json::string));
     }
 
     /**
      *
      *
-     * @return JSON field {@code schema}, or {@code null} when absent
+     * @return JSON field {@code schema}, {@code null} (a list or map: empty) when absent
      */
     public String schema() {
         return get("schema", Json::string);
@@ -64,7 +64,7 @@ public final class ObservabilitySnowflakeDestinationConfig extends JsonValue {
     /**
      * Send the cache_write_tokens column (schema v2). Turn this on after the table has that column.
      *
-     * @return JSON field {@code shouldIncludeCacheWriteTokens}, or {@code null} when absent
+     * @return JSON field {@code shouldIncludeCacheWriteTokens}, {@code null} (a list or map: empty) when absent
      */
     public Boolean shouldIncludeCacheWriteTokens() {
         return get("shouldIncludeCacheWriteTokens", Json::bool);
@@ -73,7 +73,7 @@ public final class ObservabilitySnowflakeDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code table}, or {@code null} when absent
+     * @return JSON field {@code table}, {@code null} (a list or map: empty) when absent
      */
     public String table() {
         return get("table", Json::string);
@@ -82,7 +82,7 @@ public final class ObservabilitySnowflakeDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code token}, or {@code null} when absent
+     * @return JSON field {@code token}, {@code null} (a list or map: empty) when absent
      */
     public String token() {
         return get("token", Json::string);
@@ -91,7 +91,7 @@ public final class ObservabilitySnowflakeDestinationConfig extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code warehouse}, or {@code null} when absent
+     * @return JSON field {@code warehouse}, {@code null} (a list or map: empty) when absent
      */
     public String warehouse() {
         return get("warehouse", Json::string);
@@ -124,6 +124,12 @@ public final class ObservabilitySnowflakeDestinationConfig extends JsonValue {
         /** Sets {@code headers}. Custom HTTP headers to include in requests to this destination. */
         public Builder headers(Map<String, String> value) {
             Json.put(json, "headers", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code headers}. Custom HTTP headers to include in requests to this destination. */
+        public Builder addHeader(String key, String value) {
+            Json.entry(json, "headers", key, value);
             return this;
         }
 
@@ -175,7 +181,7 @@ public final class ObservabilitySnowflakeDestinationConfig extends JsonValue {
 
             Json.require(json, "token");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

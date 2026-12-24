@@ -28,7 +28,7 @@ public final class BatchObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code completion_window}, or {@code null} when absent
+     * @return JSON field {@code completion_window}, {@code null} (a list or map: empty) when absent
      */
     public String completionWindow() {
         return get("completion_window", Json::string);
@@ -37,7 +37,7 @@ public final class BatchObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code created_at}, or {@code null} when absent
+     * @return JSON field {@code created_at}, {@code null} (a list or map: empty) when absent
      */
     public Long createdAt() {
         return get("created_at", Json::integer);
@@ -46,7 +46,7 @@ public final class BatchObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code endpoint}, or {@code null} when absent
+     * @return JSON field {@code endpoint}, {@code null} (a list or map: empty) when absent
      */
     public String endpoint() {
         return get("endpoint", Json::string);
@@ -55,7 +55,7 @@ public final class BatchObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code error}, or {@code null} when absent
+     * @return JSON field {@code error}, {@code null} (a list or map: empty) when absent
      */
     public BatchObjectError error() {
         return get("error", BatchObjectError::of);
@@ -64,7 +64,7 @@ public final class BatchObject extends JsonValue {
     /**
      * Unix timestamp after which the assigned provider no longer completes unfinished requests. Derived from the provider's documented batch window, so it can exceed `created_at` plus `completion_window` (Google Vertex can take up to 96 hours). `null` when the provider documents no hard expiry.
      *
-     * @return JSON field {@code expires_at}, or {@code null} when absent
+     * @return JSON field {@code expires_at}, {@code null} (a list or map: empty) when absent
      */
     public Long expiresAt() {
         return get("expires_at", Json::integer);
@@ -73,7 +73,7 @@ public final class BatchObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code finalized_at}, or {@code null} when absent
+     * @return JSON field {@code finalized_at}, {@code null} (a list or map: empty) when absent
      */
     public Long finalizedAt() {
         return get("finalized_at", Json::integer);
@@ -82,7 +82,7 @@ public final class BatchObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code id}, or {@code null} when absent
+     * @return JSON field {@code id}, {@code null} (a list or map: empty) when absent
      */
     public String id() {
         return get("id", Json::string);
@@ -91,7 +91,7 @@ public final class BatchObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code model}, or {@code null} when absent
+     * @return JSON field {@code model}, {@code null} (a list or map: empty) when absent
      */
     public String model() {
         return get("model", Json::string);
@@ -100,7 +100,7 @@ public final class BatchObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code object}, or {@code null} when absent
+     * @return JSON field {@code object}, {@code null} (a list or map: empty) when absent
      */
     public String object() {
         return get("object", Json::string);
@@ -109,7 +109,7 @@ public final class BatchObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code output}, or {@code null} when absent
+     * @return JSON field {@code output}, {@code null} (a list or map: empty) when absent
      */
     public BatchOutputReference output() {
         return get("output", BatchOutputReference::of);
@@ -118,7 +118,7 @@ public final class BatchObject extends JsonValue {
     /**
      * Provider OpenRouter assigned to run the batch, using the same name as the `provider` field of sync responses.
      *
-     * @return JSON field {@code provider}, or {@code null} when absent
+     * @return JSON field {@code provider}, {@code null} (a list or map: empty) when absent
      */
     public String provider() {
         return get("provider", Json::string);
@@ -127,7 +127,7 @@ public final class BatchObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code request_counts}, or {@code null} when absent
+     * @return JSON field {@code request_counts}, {@code null} (a list or map: empty) when absent
      */
     public BatchObjectRequestCounts requestCounts() {
         return get("request_counts", BatchObjectRequestCounts::of);
@@ -136,16 +136,16 @@ public final class BatchObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code results}, or {@code null} when absent
+     * @return JSON field {@code results}, {@code null} (a list or map: empty) when absent
      */
     public List<BatchResult> results() {
-        return get("results", Json.list(BatchResult::of));
+        return getList("results", Json.list(BatchResult::of));
     }
 
     /**
      *
      *
-     * @return JSON field {@code status}, or {@code null} when absent
+     * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
     public String status() {
         return get("status", Json::string);
@@ -154,7 +154,7 @@ public final class BatchObject extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code usage}, or {@code null} when absent
+     * @return JSON field {@code usage}, {@code null} (a list or map: empty) when absent
      */
     public BatchObjectUsage usage() {
         return get("usage", BatchObjectUsage::of);
@@ -318,6 +318,18 @@ public final class BatchObject extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code results}.  */
+        public Builder addResult(BatchResult value) {
+            Json.add(json, "results", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code results}.  */
+        public Builder addResult(UnaryOperator<BatchResult.Builder> spec) {
+            Json.add(json, "results", spec.apply(BatchResult.builder()).build());
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code results}. */
         public Builder resultsNull() {
             json.put("results", JSONObject.NULL);
@@ -384,7 +396,7 @@ public final class BatchObject extends JsonValue {
 
             Json.require(json, "usage");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

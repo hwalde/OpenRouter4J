@@ -25,7 +25,7 @@ public final class BulkUnassignKeysFromGuardrailResponse extends OpenRouterRespo
     /**
      * Number of keys successfully unassigned
      *
-     * @return JSON field {@code unassigned_count}, or {@code null} when absent
+     * @return JSON field {@code unassigned_count}, {@code null} (a list or map: empty) when absent
      */
     public Long unassignedCount() {
         return Json.get(json, "unassigned_count", Json::integer);

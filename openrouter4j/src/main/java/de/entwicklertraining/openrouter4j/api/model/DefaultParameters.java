@@ -28,7 +28,7 @@ public final class DefaultParameters extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code frequency_penalty}, or {@code null} when absent
+     * @return JSON field {@code frequency_penalty}, {@code null} (a list or map: empty) when absent
      */
     public Double frequencyPenalty() {
         return get("frequency_penalty", Json::number);
@@ -37,7 +37,7 @@ public final class DefaultParameters extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code presence_penalty}, or {@code null} when absent
+     * @return JSON field {@code presence_penalty}, {@code null} (a list or map: empty) when absent
      */
     public Double presencePenalty() {
         return get("presence_penalty", Json::number);
@@ -46,7 +46,7 @@ public final class DefaultParameters extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code repetition_penalty}, or {@code null} when absent
+     * @return JSON field {@code repetition_penalty}, {@code null} (a list or map: empty) when absent
      */
     public Double repetitionPenalty() {
         return get("repetition_penalty", Json::number);
@@ -55,7 +55,7 @@ public final class DefaultParameters extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code temperature}, or {@code null} when absent
+     * @return JSON field {@code temperature}, {@code null} (a list or map: empty) when absent
      */
     public Double temperature() {
         return get("temperature", Json::number);
@@ -64,7 +64,7 @@ public final class DefaultParameters extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code top_k}, or {@code null} when absent
+     * @return JSON field {@code top_k}, {@code null} (a list or map: empty) when absent
      */
     public Long topK() {
         return get("top_k", Json::integer);
@@ -73,7 +73,7 @@ public final class DefaultParameters extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code top_p}, or {@code null} when absent
+     * @return JSON field {@code top_p}, {@code null} (a list or map: empty) when absent
      */
     public Double topP() {
         return get("top_p", Json::number);
@@ -207,7 +207,7 @@ public final class DefaultParameters extends JsonValue {
 
         public DefaultParameters build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

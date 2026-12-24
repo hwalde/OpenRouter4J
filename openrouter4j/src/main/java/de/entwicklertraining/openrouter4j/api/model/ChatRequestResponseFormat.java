@@ -74,4 +74,9 @@ public final class ChatRequestResponseFormat extends JsonValue {
     public ChatFormatPythonConfig asChatFormatPythonConfig() {
         return Json.<ChatFormatPythonConfig>as(raw(), ChatFormatPythonConfig::matches, ChatFormatPythonConfig::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

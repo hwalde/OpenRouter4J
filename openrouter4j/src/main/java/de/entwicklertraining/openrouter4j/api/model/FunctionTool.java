@@ -28,7 +28,7 @@ public final class FunctionTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code description}, or {@code null} when absent
+     * @return JSON field {@code description}, {@code null} (a list or map: empty) when absent
      */
     public String description() {
         return get("description", Json::string);
@@ -37,7 +37,7 @@ public final class FunctionTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -46,16 +46,16 @@ public final class FunctionTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code parameters}, or {@code null} when absent
+     * @return JSON field {@code parameters}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> parameters() {
-        return get("parameters", Json.map(Json::any));
+        return getMap("parameters", Json.map(Json::any));
     }
 
     /**
      *
      *
-     * @return JSON field {@code strict}, or {@code null} when absent
+     * @return JSON field {@code strict}, {@code null} (a list or map: empty) when absent
      */
     public Boolean strict() {
         return get("strict", Json::bool);
@@ -64,7 +64,7 @@ public final class FunctionTool extends JsonValue {
     /**
      *
      *
-     * @return JSON field {@code type}, or {@code null} when absent
+     * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
     public String type() {
         return get("type", Json::string);
@@ -113,6 +113,12 @@ public final class FunctionTool extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code parameters}.  */
+        public Builder addParameter(String key, Object value) {
+            Json.entry(json, "parameters", key, value);
+            return this;
+        }
+
         /** Sends an explicit JSON {@code null} for {@code parameters}. */
         public Builder parametersNull() {
             json.put("parameters", JSONObject.NULL);
@@ -157,7 +163,7 @@ public final class FunctionTool extends JsonValue {
 
             Json.require(json, "type");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

@@ -28,16 +28,16 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
     /**
      * Optional allowlist of OpenRouter API key hashes. `null` clears the filter (all keys). Omitting leaves the current value. Must contain at least one hash if provided. Every hash must belong to an API key in the destination's workspace; any other hash returns 400. A hash the destination already lists is kept even if that key has since moved to another workspace, so an already-listed hash can always be written back.
      *
-     * @return JSON field {@code api_key_hashes}, or {@code null} when absent
+     * @return JSON field {@code api_key_hashes}, {@code null} (a list or map: empty) when absent
      */
     public List<String> apiKeyHashes() {
-        return get("api_key_hashes", Json.list(Json::string));
+        return getList("api_key_hashes", Json.list(Json::string));
     }
 
     /**
      * Whether to include cost and billing generation metadata.
      *
-     * @return JSON field {@code broadcast_generation_cost}, or {@code null} when absent
+     * @return JSON field {@code broadcast_generation_cost}, {@code null} (a list or map: empty) when absent
      */
     public Boolean broadcastGenerationCost() {
         return get("broadcast_generation_cost", Json::bool);
@@ -46,7 +46,7 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
     /**
      * Beta. When true, include openrouter_cost_allocation: per-token-kind usage and cost, sent only when they reconcile with the billed cost.
      *
-     * @return JSON field {@code broadcast_generation_cost_allocation}, or {@code null} when absent
+     * @return JSON field {@code broadcast_generation_cost_allocation}, {@code null} (a list or map: empty) when absent
      */
     public Boolean broadcastGenerationCostAllocation() {
         return get("broadcast_generation_cost_allocation", Json::bool);
@@ -55,7 +55,7 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
     /**
      * Whether to include identity generation metadata.
      *
-     * @return JSON field {@code broadcast_generation_identity}, or {@code null} when absent
+     * @return JSON field {@code broadcast_generation_identity}, {@code null} (a list or map: empty) when absent
      */
     public Boolean broadcastGenerationIdentity() {
         return get("broadcast_generation_identity", Json::bool);
@@ -64,7 +64,7 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
     /**
      * Whether to include request-context generation metadata.
      *
-     * @return JSON field {@code broadcast_generation_request_context}, or {@code null} when absent
+     * @return JSON field {@code broadcast_generation_request_context}, {@code null} (a list or map: empty) when absent
      */
     public Boolean broadcastGenerationRequestContext() {
         return get("broadcast_generation_request_context", Json::bool);
@@ -73,16 +73,16 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
     /**
      * Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value; `null` clears a field so its default applies.
      *
-     * @return JSON field {@code config}, or {@code null} when absent
+     * @return JSON field {@code config}, {@code null} (a list or map: empty) when absent
      */
     public Map<String, Object> config() {
-        return get("config", Json.map(Json::any));
+        return getMap("config", Json.map(Json::any));
     }
 
     /**
      * Whether the destination is enabled.
      *
-     * @return JSON field {@code enabled}, or {@code null} when absent
+     * @return JSON field {@code enabled}, {@code null} (a list or map: empty) when absent
      */
     public Boolean enabled() {
         return get("enabled", Json::bool);
@@ -91,7 +91,7 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
     /**
      * Optional structured filter rules. `null` clears the rules. Omitting keeps the current value.
      *
-     * @return JSON field {@code filter_rules}, or {@code null} when absent
+     * @return JSON field {@code filter_rules}, {@code null} (a list or map: empty) when absent
      */
     public ObservabilityFilterRulesConfigNullable filterRules() {
         return get("filter_rules", ObservabilityFilterRulesConfigNullable::of);
@@ -100,7 +100,7 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
     /**
      * Human-readable name for the destination.
      *
-     * @return JSON field {@code name}, or {@code null} when absent
+     * @return JSON field {@code name}, {@code null} (a list or map: empty) when absent
      */
     public String name() {
         return get("name", Json::string);
@@ -109,7 +109,7 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
     /**
      * When true, request/response bodies are not forwarded — only metadata.
      *
-     * @return JSON field {@code privacy_mode}, or {@code null} when absent
+     * @return JSON field {@code privacy_mode}, {@code null} (a list or map: empty) when absent
      */
     public Boolean privacyMode() {
         return get("privacy_mode", Json::bool);
@@ -118,16 +118,16 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
     /**
      * Data regions this destination applies to. `eu` is accepted as an alias for `europe` and normalizes to `europe`. Omitting this field keeps the current value; it cannot be cleared.
      *
-     * @return JSON field {@code regions}, or {@code null} when absent
+     * @return JSON field {@code regions}, {@code null} (a list or map: empty) when absent
      */
     public List<ObservabilityDataRegionInput> regions() {
-        return get("regions", Json.list(ObservabilityDataRegionInput::of));
+        return getList("regions", Json.list(ObservabilityDataRegionInput::of));
     }
 
     /**
      * Sampling rate between 0.0001 and 1 (1 = 100%).
      *
-     * @return JSON field {@code sampling_rate}, or {@code null} when absent
+     * @return JSON field {@code sampling_rate}, {@code null} (a list or map: empty) when absent
      */
     public Double samplingRate() {
         return get("sampling_rate", Json::number);
@@ -154,6 +154,12 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
         /** Sets {@code api_key_hashes}. Optional allowlist of OpenRouter API key hashes. `null` clears the filter (all keys). Omitting leaves the current value. Must contain at least one hash if provided. Every hash must belong to an API key in the destination's workspace; any other hash returns 400. A hash the destination already lists is kept even if that key has since moved to another workspace, so an already-listed hash can always be written back. */
         public Builder apiKeyHashes(String... values) {
             Json.put(json, "api_key_hashes", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code api_key_hashes}. Optional allowlist of OpenRouter API key hashes. `null` clears the filter (all keys). Omitting leaves the current value. Must contain at least one hash if provided. Every hash must belong to an API key in the destination's workspace; any other hash returns 400. A hash the destination already lists is kept even if that key has since moved to another workspace, so an already-listed hash can always be written back. */
+        public Builder addApiKeyHash(String value) {
+            Json.add(json, "api_key_hashes", value);
             return this;
         }
 
@@ -223,6 +229,12 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code config}. Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value; `null` clears a field so its default applies. */
+        public Builder addConfig(String key, Object value) {
+            Json.entry(json, "config", key, value);
+            return this;
+        }
+
         /** Sets {@code enabled}. Whether the destination is enabled. */
         public Builder enabled(Boolean value) {
             Json.put(json, "enabled", value);
@@ -289,6 +301,18 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
             return this;
         }
 
+        /** Adds one entry to {@code regions}. Data regions this destination applies to. `eu` is accepted as an alias for `europe` and normalizes to `europe`. Omitting this field keeps the current value; it cannot be cleared. */
+        public Builder addRegion(ObservabilityDataRegionInput value) {
+            Json.add(json, "regions", value);
+            return this;
+        }
+
+        /** Adds one entry to {@code regions}. Data regions this destination applies to. `eu` is accepted as an alias for `europe` and normalizes to `europe`. Omitting this field keeps the current value; it cannot be cleared. */
+        public Builder addRegion(String value) {
+            Json.add(json, "regions", ObservabilityDataRegionInput.of(value));
+            return this;
+        }
+
         /** Sets {@code sampling_rate}. Sampling rate between 0.0001 and 1 (1 = 100%). */
         public Builder samplingRate(Double value) {
             Json.put(json, "sampling_rate", value);
@@ -309,7 +333,7 @@ public final class UpdateObservabilityDestinationRequest extends JsonValue {
 
         public UpdateObservabilityDestinationRequest build() {
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

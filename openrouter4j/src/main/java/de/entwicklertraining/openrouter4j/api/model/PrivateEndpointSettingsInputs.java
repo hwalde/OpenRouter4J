@@ -22,13 +22,13 @@ public final class PrivateEndpointSettingsInputs extends JsonValue {
     }
 
     static boolean matches(Object raw) {
-        return raw != null;
+        return Json.has(raw, "audio") && Json.has(raw, "base64_files") && Json.has(raw, "base64_images") && Json.has(raw, "file_urls") && Json.has(raw, "image_urls") && raw != null;
     }
 
     /**
      * Accepts audio input. `null` keeps the provider default.
      *
-     * @return JSON field {@code audio}, or {@code null} when absent
+     * @return JSON field {@code audio}, {@code null} (a list or map: empty) when absent
      */
     public Boolean audio() {
         return get("audio", Json::bool);
@@ -37,7 +37,7 @@ public final class PrivateEndpointSettingsInputs extends JsonValue {
     /**
      * Accepts base64 file data. `null` keeps the provider default.
      *
-     * @return JSON field {@code base64_files}, or {@code null} when absent
+     * @return JSON field {@code base64_files}, {@code null} (a list or map: empty) when absent
      */
     public Boolean base64Files() {
         return get("base64_files", Json::bool);
@@ -46,7 +46,7 @@ public final class PrivateEndpointSettingsInputs extends JsonValue {
     /**
      * Accepts base64 image data. `null` keeps the provider default.
      *
-     * @return JSON field {@code base64_images}, or {@code null} when absent
+     * @return JSON field {@code base64_images}, {@code null} (a list or map: empty) when absent
      */
     public Boolean base64Images() {
         return get("base64_images", Json::bool);
@@ -55,7 +55,7 @@ public final class PrivateEndpointSettingsInputs extends JsonValue {
     /**
      * Accepts file URLs. `null` keeps the provider default.
      *
-     * @return JSON field {@code file_urls}, or {@code null} when absent
+     * @return JSON field {@code file_urls}, {@code null} (a list or map: empty) when absent
      */
     public Boolean fileUrls() {
         return get("file_urls", Json::bool);
@@ -64,7 +64,7 @@ public final class PrivateEndpointSettingsInputs extends JsonValue {
     /**
      * Accepts image URLs. `null` keeps the provider default.
      *
-     * @return JSON field {@code image_urls}, or {@code null} when absent
+     * @return JSON field {@code image_urls}, {@code null} (a list or map: empty) when absent
      */
     public Boolean imageUrls() {
         return get("image_urls", Json::bool);
@@ -190,7 +190,7 @@ public final class PrivateEndpointSettingsInputs extends JsonValue {
 
             Json.require(json, "image_urls");
 
-            return of(json);
+            return of(Json.copy(json));
         }
     }
 }

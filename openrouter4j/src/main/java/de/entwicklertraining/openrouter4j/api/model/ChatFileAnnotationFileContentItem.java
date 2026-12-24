@@ -44,4 +44,9 @@ public final class ChatFileAnnotationFileContentItem extends JsonValue {
     public ChatFileAnnotationFileContentItemImageUrl asChatFileAnnotationFileContentItemImageUrl() {
         return Json.<ChatFileAnnotationFileContentItemImageUrl>as(raw(), ChatFileAnnotationFileContentItemImageUrl::matches, ChatFileAnnotationFileContentItemImageUrl::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }

@@ -54,4 +54,9 @@ public final class MessagesRequestContextManagementEditsItem extends JsonValue {
     public MessagesRequestContextManagementEditsItemCompact20260112 asMessagesRequestContextManagementEditsItemCompact20260112() {
         return Json.<MessagesRequestContextManagementEditsItemCompact20260112>as(raw(), MessagesRequestContextManagementEditsItemCompact20260112::matches, MessagesRequestContextManagementEditsItemCompact20260112::of);
     }
+
+    /** @return JSON field {@code type}, which every form has, or {@code null} when absent */
+    public String type() {
+        return get("type", Json::string);
+    }
 }
