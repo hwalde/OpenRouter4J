@@ -59,7 +59,7 @@ public final class SpecPrep {
         }
         Path released = Path.of(args[2]);
         if (Files.exists(released)) {
-            Retain.merge((ObjectNode) mapper.readTree(released.toFile()), spec);
+            Retain.merge(mapper.readTree(released.toFile()), spec);
         }
         Files.writeString(Path.of(args[3]), mapper.writeValueAsString(spec) + "\n");
     }
@@ -92,7 +92,7 @@ public final class SpecPrep {
         }
     }
 
-    /** One overlay entry: {@code {"reason", "op": "set"|"remove", "at": <JSON pointer>, "value"}}. */
+    /** One overlay entry: {@code {"reason", "op": "set"|"append"|"remove", "at": <JSON pointer>, "value"}}. */
     private static void apply(ObjectNode spec, JsonNode change) {
         String at = change.path("at").asText();
         String reason = change.path("reason").asText();
@@ -110,6 +110,15 @@ public final class SpecPrep {
                     throw new IllegalStateException("overlay entry is obsolete, the specification caught up: " + at);
                 }
                 parent.set(key, change.path("value"));
+            }
+            case "append" -> {
+                ArrayNode list = parent.withArrayProperty(key);
+                for (JsonNode present : list) {
+                    if (present.path("name").equals(change.path("value").path("name"))) {
+                        throw new IllegalStateException("overlay entry is obsolete, the specification caught up: " + at);
+                    }
+                }
+                list.add(change.path("value"));
             }
             case "remove" -> {
                 if (parent.remove(key) == null) {
@@ -141,6 +150,13 @@ public final class SpecPrep {
     }
 
     private static void nameOperation(JsonNode op) {
+        for (JsonNode p : op.path("parameters")) {
+            for (JsonNode type : p.path("schema").path("type")) {
+                if (type.asText().equals("number") || type.asText().equals("integer")) {
+                    ((ObjectNode) p).put("x-number", true);
+                }
+            }
+        }
         String id = pascal(op.get("operationId").asText());
         for (JsonNode content : op.path("requestBody").path("content")) {
             name(content.path("schema"), id + "Body", true);
@@ -153,7 +169,7 @@ public final class SpecPrep {
     }
 
     /** Assigns titles top-down. A title is the class name the generator will use. */
-    private static void name(JsonNode schema, String path, boolean title) {
+    static void name(JsonNode schema, String path, boolean title) {
         if (!(schema instanceof ObjectNode node) || node.has("$ref")) {
             return;
         }

@@ -26,6 +26,7 @@ public final class GetFilesUsageRequest extends OpenRouterRequest<GetFilesUsageR
         super(b);
         this.url = "/files/usage" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

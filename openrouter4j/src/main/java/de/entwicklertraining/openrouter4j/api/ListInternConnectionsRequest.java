@@ -26,6 +26,7 @@ public final class ListInternConnectionsRequest extends OpenRouterRequest<ListIn
         super(b);
         this.url = "/vault/interns/" + Json.segment(b.internId) + "/connections" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

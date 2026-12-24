@@ -26,6 +26,7 @@ public final class ListGuardrailsRequest extends OpenRouterRequest<ListGuardrail
         super(b);
         this.url = "/guardrails" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -26,6 +26,7 @@ public final class GetCreditsRequest extends OpenRouterRequest<GetCreditsRespons
         super(b);
         this.url = "/credits" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

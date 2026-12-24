@@ -26,6 +26,7 @@ public final class ListTranscriptionModelsRequest extends OpenRouterRequest<List
         super(b);
         this.url = "/audio/transcriptions/models" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

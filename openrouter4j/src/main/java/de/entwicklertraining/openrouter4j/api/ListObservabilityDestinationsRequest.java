@@ -26,6 +26,7 @@ public final class ListObservabilityDestinationsRequest extends OpenRouterReques
         super(b);
         this.url = "/observability/destinations" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

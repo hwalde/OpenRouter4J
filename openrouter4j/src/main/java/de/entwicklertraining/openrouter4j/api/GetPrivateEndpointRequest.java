@@ -26,6 +26,7 @@ public final class GetPrivateEndpointRequest extends OpenRouterRequest<GetPrivat
         super(b);
         this.url = "/private-endpoints/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

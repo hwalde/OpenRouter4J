@@ -26,6 +26,7 @@ public final class DeleteShadowRuleRequest extends OpenRouterRequest<DeleteShado
         super(b);
         this.url = "/routing/shadow-rules/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

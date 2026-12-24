@@ -26,6 +26,7 @@ public final class ListOauthJwksRequest extends OpenRouterRequest<ListOauthJwksR
         super(b);
         this.url = "/oauth/jwks" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

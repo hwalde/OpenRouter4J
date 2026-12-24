@@ -26,6 +26,7 @@ public final class ListInternEffectiveVaultSecretsRequest extends OpenRouterRequ
         super(b);
         this.url = "/vault/interns/" + Json.segment(b.internId) + "/effective-secrets" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

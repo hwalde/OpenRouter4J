@@ -26,6 +26,7 @@ public final class ListPresetsRequest extends OpenRouterRequest<ListPresetsRespo
         super(b);
         this.url = "/presets" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

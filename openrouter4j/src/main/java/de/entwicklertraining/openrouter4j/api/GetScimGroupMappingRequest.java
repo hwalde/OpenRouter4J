@@ -26,6 +26,7 @@ public final class GetScimGroupMappingRequest extends OpenRouterRequest<GetScimG
         super(b);
         this.url = "/scim/group-mappings/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

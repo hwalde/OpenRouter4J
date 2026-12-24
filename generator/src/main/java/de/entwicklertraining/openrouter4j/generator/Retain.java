@@ -18,10 +18,19 @@ final class Retain {
 
     private static final String GONE = "No longer part of the OpenRouter specification.";
 
-    private Retain() {
+    private final JsonNode released;
+    private final ObjectNode spec;
+
+    private Retain(JsonNode released, ObjectNode spec) {
+        this.released = released;
+        this.spec = spec;
     }
 
-    static void merge(ObjectNode released, ObjectNode spec) {
+    static void merge(JsonNode released, ObjectNode spec) {
+        new Retain(released, spec).merge();
+    }
+
+    private void merge() {
         ObjectNode schemas = (ObjectNode) spec.at("/components/schemas");
         for (Map.Entry<String, JsonNode> old : released.at("/components/schemas").properties()) {
             if (schemas.has(old.getKey())) {
@@ -38,7 +47,7 @@ final class Retain {
                     continue;
                 }
                 if (now.get(op.getKey()) instanceof ObjectNode present) {
-                    operation(op.getValue(), present, released, spec);
+                    operation(op.getValue(), present);
                 } else {
                     now.set(op.getKey(), gone(op.getValue()));
                 }
@@ -58,7 +67,7 @@ final class Retain {
         return copy;
     }
 
-    private static void operation(JsonNode old, ObjectNode now, JsonNode released, JsonNode spec) {
+    private void operation(JsonNode old, ObjectNode now) {
         ArrayNode parameters = now.withArrayProperty("parameters");
         Set<String> names = new HashSet<>();
         parameters.forEach(p -> names.add(name(resolve(p, spec))));
@@ -87,13 +96,14 @@ final class Retain {
         return parameter.path("in").asText() + ":" + parameter.path("name").asText();
     }
 
-    private static void schema(JsonNode old, JsonNode target) {
+    private void schema(JsonNode old, JsonNode target) {
         if (!(target instanceof ObjectNode now) || !old.isObject() || old.has("$ref") || now.has("$ref")) {
             return;
         }
         nullable(old, now);
         values(old, now);
         for (Map.Entry<String, JsonNode> p : old.path("properties").properties()) {
+            inline(p.getValue(), now.path("properties"), p.getKey());
             JsonNode present = now.path("properties").get(p.getKey());
             if (present == null) {
                 // a property that moved into an allOf part or became a reference is found there by the generator
@@ -104,8 +114,10 @@ final class Retain {
                 schema(p.getValue(), present);
             }
         }
-        schema(old.path("items"), now.path("items"));
-        schema(old.path("additionalProperties"), now.path("additionalProperties"));
+        for (String child : List.of("items", "additionalProperties")) {
+            inline(old.path(child), now, child);
+            schema(old.path(child), now.path(child));
+        }
         for (String kind : List.of("oneOf", "anyOf", "allOf")) {
             if (!(now.get(kind) instanceof ArrayNode variants)) {
                 continue;
@@ -128,6 +140,20 @@ final class Retain {
                 position++;
             }
         }
+    }
+
+    /**
+     * OpenRouter often turns an anonymous type into a shared one. The content is the same but the class name would
+     * change, so the released anonymous type stays where it was; the shared type exists in addition.
+     */
+    private void inline(JsonNode old, JsonNode parent, String key) {
+        JsonNode now = parent.path(key);
+        if (!old.has("title") || !old.has("properties") && !old.has("oneOf") && !old.has("anyOf") || !now.has("$ref")) {
+            return;
+        }
+        JsonNode shared = spec.at(now.get("$ref").asText().substring(1)).deepCopy();
+        SpecPrep.name(shared, old.get("title").asText(), true);
+        ((ObjectNode) parent).set(key, shared);
     }
 
     private static String key(JsonNode variant) {

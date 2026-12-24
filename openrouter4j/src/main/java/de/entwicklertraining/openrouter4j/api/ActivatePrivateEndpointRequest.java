@@ -26,6 +26,7 @@ public final class ActivatePrivateEndpointRequest extends OpenRouterRequest<Acti
         super(b);
         this.url = "/private-endpoints/" + Json.segment(b.id) + "/activate" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

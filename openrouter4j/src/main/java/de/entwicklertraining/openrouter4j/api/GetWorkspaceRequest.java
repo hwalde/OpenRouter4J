@@ -26,6 +26,7 @@ public final class GetWorkspaceRequest extends OpenRouterRequest<GetWorkspaceRes
         super(b);
         this.url = "/workspaces/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

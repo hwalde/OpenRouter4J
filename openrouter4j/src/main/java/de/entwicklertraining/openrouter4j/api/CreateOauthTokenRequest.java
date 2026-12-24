@@ -28,6 +28,7 @@ public final class CreateOauthTokenRequest extends OpenRouterRequest<CreateOauth
         this.url = "/oauth/token" + b.query;
         this.form = b.form;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

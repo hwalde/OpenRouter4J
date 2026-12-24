@@ -32,6 +32,7 @@ public final class CreatePresetsResponsesRequest extends OpenRouterRequest<Creat
         this.url = "/presets/" + Json.segment(b.slug) + "/responses" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

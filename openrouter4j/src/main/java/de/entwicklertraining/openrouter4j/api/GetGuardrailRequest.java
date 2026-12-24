@@ -26,6 +26,7 @@ public final class GetGuardrailRequest extends OpenRouterRequest<GetGuardrailRes
         super(b);
         this.url = "/guardrails/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

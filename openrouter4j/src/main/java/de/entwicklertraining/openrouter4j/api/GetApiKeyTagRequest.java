@@ -26,6 +26,7 @@ public final class GetApiKeyTagRequest extends OpenRouterRequest<GetApiKeyTagRes
         super(b);
         this.url = "/api-key-tags/" + Json.segment(b.key) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -26,6 +26,7 @@ public final class ListPrivateEndpointsRequest extends OpenRouterRequest<ListPri
         super(b);
         this.url = "/private-endpoints" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -26,6 +26,7 @@ public final class ListModelsCountRequest extends OpenRouterRequest<ListModelsCo
         super(b);
         this.url = "/models/count" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

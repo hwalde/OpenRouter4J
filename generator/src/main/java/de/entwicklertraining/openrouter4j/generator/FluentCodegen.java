@@ -631,6 +631,11 @@ public final class FluentCodegen extends JavaClientCodegen {
         }).toList();
     }
 
+    /** The code generator reads a {@code ["number", "null"]} parameter as text. */
+    private static boolean isNumber(CodegenParameter p) {
+        return Boolean.TRUE.equals(p.vendorExtensions.get("x-number"));
+    }
+
     private static boolean textualBoolean(CodegenParameter p) {
         return p.allowableValues != null && p.allowableValues.get("values") instanceof Collection<?> values
                 && !values.isEmpty() && Set.of("true", "false").containsAll(values.stream().map(String::valueOf).toList());
@@ -655,7 +660,7 @@ public final class FluentCodegen extends JavaClientCodegen {
         } else if (type.equals("String") && textualBoolean(p)) {
             result.put("overload", "boolean value");
             result.put("overloadValue", "value");
-        } else if (type.equals("String") && String.valueOf(p.example).matches("\\d+(\\.\\d+)?")) {
+        } else if (type.equals("String") && isNumber(p)) {
             result.put("overload", "double value");
             result.put("overloadValue", "java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString()");
         } else if (!type.equals("String") && !type.equals("Upload")) {

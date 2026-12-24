@@ -26,6 +26,7 @@ public final class GetCreditPurchasesSetupGuideRequest extends OpenRouterRequest
         super(b);
         this.url = "/credits/purchases" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

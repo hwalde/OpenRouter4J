@@ -26,6 +26,7 @@ public final class ListScimGroupPolicyAssignmentsRequest extends OpenRouterReque
         super(b);
         this.url = "/guardrails/policies/assignments/scim-groups" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

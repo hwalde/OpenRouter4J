@@ -26,6 +26,7 @@ public final class GetTranscriptionModelRequest extends OpenRouterRequest<GetTra
         super(b);
         this.url = "/audio/transcriptions/models/" + Json.segment(b.author) + "/" + Json.segment(b.slug) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -28,6 +28,7 @@ public final class BulkRemoveWorkspaceMembersRequest extends OpenRouterRequest<B
         this.url = "/workspaces/" + Json.segment(b.id) + "/members/remove" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

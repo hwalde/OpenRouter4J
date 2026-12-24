@@ -26,6 +26,7 @@ public final class ListVaultSecretsRequest extends OpenRouterRequest<ListVaultSe
         super(b);
         this.url = "/vault/secrets" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

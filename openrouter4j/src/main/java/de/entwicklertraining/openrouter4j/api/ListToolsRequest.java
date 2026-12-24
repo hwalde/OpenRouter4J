@@ -26,6 +26,7 @@ public final class ListToolsRequest extends OpenRouterRequest<ListToolsResponse>
         super(b);
         this.url = "/tools" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

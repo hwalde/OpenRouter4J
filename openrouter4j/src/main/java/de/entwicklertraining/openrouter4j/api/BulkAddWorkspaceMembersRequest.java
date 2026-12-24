@@ -28,6 +28,7 @@ public final class BulkAddWorkspaceMembersRequest extends OpenRouterRequest<Bulk
         this.url = "/workspaces/" + Json.segment(b.id) + "/members/add" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

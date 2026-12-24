@@ -26,6 +26,7 @@ public final class GetToolRequest extends OpenRouterRequest<GetToolResponse> {
         super(b);
         this.url = "/tools/" + Json.segment(b.name) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -26,6 +26,7 @@ public final class DeleteObservabilityDestinationRequest extends OpenRouterReque
         super(b);
         this.url = "/observability/destinations/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

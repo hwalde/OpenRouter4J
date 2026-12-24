@@ -26,6 +26,7 @@ public final class ListScimGroupsRequest extends OpenRouterRequest<ListScimGroup
         super(b);
         this.url = "/scim/groups" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

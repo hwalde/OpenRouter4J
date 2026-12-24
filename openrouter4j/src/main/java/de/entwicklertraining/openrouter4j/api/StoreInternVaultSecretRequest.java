@@ -28,6 +28,7 @@ public final class StoreInternVaultSecretRequest extends OpenRouterRequest<Store
         this.url = "/vault/interns/" + Json.segment(b.internId) + "/secrets/" + Json.segment(b.name) + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

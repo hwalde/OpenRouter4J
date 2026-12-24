@@ -26,6 +26,7 @@ public final class GetSpeechModelRequest extends OpenRouterRequest<GetSpeechMode
         super(b);
         this.url = "/audio/speech/models/" + Json.segment(b.author) + "/" + Json.segment(b.slug) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

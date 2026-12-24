@@ -28,6 +28,7 @@ public final class UpdateExternalUserRequest extends OpenRouterRequest<UpdateExt
         this.url = "/external-users/" + Json.segment(b.user) + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

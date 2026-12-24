@@ -26,6 +26,7 @@ public final class ListCapacityPoliciesRequest extends OpenRouterRequest<ListCap
         super(b);
         this.url = "/guardrails/policies/capacity" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

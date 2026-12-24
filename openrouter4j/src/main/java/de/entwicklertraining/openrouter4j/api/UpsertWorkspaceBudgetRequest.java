@@ -28,6 +28,7 @@ public final class UpsertWorkspaceBudgetRequest extends OpenRouterRequest<Upsert
         this.url = "/workspaces/" + Json.segment(b.workspaceRef) + "/budgets/" + Json.segment(b.interval) + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

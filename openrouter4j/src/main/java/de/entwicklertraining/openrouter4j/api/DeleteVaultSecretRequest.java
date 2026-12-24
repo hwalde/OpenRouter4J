@@ -26,6 +26,7 @@ public final class DeleteVaultSecretRequest extends OpenRouterRequest<DeleteVaul
         super(b);
         this.url = "/vault/secrets/" + Json.segment(b.name) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

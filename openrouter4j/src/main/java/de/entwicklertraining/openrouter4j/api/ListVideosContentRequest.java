@@ -26,6 +26,7 @@ public final class ListVideosContentRequest extends OpenRouterRequest<ListVideos
         super(b);
         this.url = "/videos/" + Json.segment(b.jobId) + "/content" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

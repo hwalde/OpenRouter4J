@@ -28,6 +28,7 @@ public final class UpdateShadowRuleRequest extends OpenRouterRequest<UpdateShado
         this.url = "/routing/shadow-rules/" + Json.segment(b.id) + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

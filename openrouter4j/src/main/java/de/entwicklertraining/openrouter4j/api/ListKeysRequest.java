@@ -26,6 +26,7 @@ public final class ListKeysRequest extends OpenRouterRequest<ListKeysResponse> {
         super(b);
         this.url = "/keys" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

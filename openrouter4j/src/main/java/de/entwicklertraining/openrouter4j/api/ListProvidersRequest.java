@@ -26,6 +26,7 @@ public final class ListProvidersRequest extends OpenRouterRequest<ListProvidersR
         super(b);
         this.url = "/providers" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

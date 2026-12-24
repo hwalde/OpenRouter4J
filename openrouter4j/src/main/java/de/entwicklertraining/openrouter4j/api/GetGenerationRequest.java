@@ -26,6 +26,7 @@ public final class GetGenerationRequest extends OpenRouterRequest<GetGenerationR
         super(b);
         this.url = "/generation" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

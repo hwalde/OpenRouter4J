@@ -26,6 +26,7 @@ public final class GetOrganizationSettingsRequest extends OpenRouterRequest<GetO
         super(b);
         this.url = "/organization/settings" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

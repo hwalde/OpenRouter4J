@@ -26,6 +26,7 @@ public final class ListVideosModelsRequest extends OpenRouterRequest<ListVideosM
         super(b);
         this.url = "/videos/models" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

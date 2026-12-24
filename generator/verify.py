@@ -21,6 +21,8 @@ for change in json.loads((GENERATOR / "overlay.json").read_text(encoding="utf-8"
         target = target[key]
     if change["op"] == "remove":
         del target[last]
+    elif change["op"] == "append":
+        target[last].append(change["value"])
     elif last != "x-class":
         target[last] = change["value"]
 SCHEMAS = SPEC["components"]["schemas"]

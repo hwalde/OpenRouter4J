@@ -26,6 +26,7 @@ public final class GetModelRequest extends OpenRouterRequest<GetModelResponse> {
         super(b);
         this.url = "/model/" + Json.segment(b.author) + "/" + Json.segment(b.slug) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

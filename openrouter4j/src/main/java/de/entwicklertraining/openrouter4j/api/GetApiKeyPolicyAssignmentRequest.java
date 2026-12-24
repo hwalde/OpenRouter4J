@@ -26,6 +26,7 @@ public final class GetApiKeyPolicyAssignmentRequest extends OpenRouterRequest<Ge
         super(b);
         this.url = "/guardrails/policies/assignments/api-keys/" + Json.segment(b.hash) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

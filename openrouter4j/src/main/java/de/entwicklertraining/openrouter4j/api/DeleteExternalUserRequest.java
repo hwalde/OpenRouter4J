@@ -26,6 +26,7 @@ public final class DeleteExternalUserRequest extends OpenRouterRequest<DeleteExt
         super(b);
         this.url = "/external-users/" + Json.segment(b.user) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

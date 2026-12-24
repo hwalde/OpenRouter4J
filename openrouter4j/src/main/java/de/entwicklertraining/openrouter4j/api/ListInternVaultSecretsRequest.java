@@ -26,6 +26,7 @@ public final class ListInternVaultSecretsRequest extends OpenRouterRequest<ListI
         super(b);
         this.url = "/vault/interns/" + Json.segment(b.internId) + "/secrets" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

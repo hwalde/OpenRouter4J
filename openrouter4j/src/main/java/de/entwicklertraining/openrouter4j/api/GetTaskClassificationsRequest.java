@@ -44,6 +44,7 @@ public final class GetTaskClassificationsRequest extends OpenRouterRequest<GetTa
         super(b);
         this.url = "/classifications/task" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

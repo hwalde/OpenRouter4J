@@ -28,6 +28,7 @@ public final class CreateApiKeyTagRequest extends OpenRouterRequest<CreateApiKey
         this.url = "/api-key-tags" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

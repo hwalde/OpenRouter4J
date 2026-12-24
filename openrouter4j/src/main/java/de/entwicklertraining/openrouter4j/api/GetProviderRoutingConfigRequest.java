@@ -26,6 +26,7 @@ public final class GetProviderRoutingConfigRequest extends OpenRouterRequest<Get
         super(b);
         this.url = "/routing/provider-configs/" + Json.segment(b.workspaceId) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

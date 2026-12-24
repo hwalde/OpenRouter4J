@@ -26,6 +26,7 @@ public final class ListWorkspaceMembersRequest extends OpenRouterRequest<ListWor
         super(b);
         this.url = "/workspaces/" + Json.segment(b.id) + "/members" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

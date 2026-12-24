@@ -26,6 +26,7 @@ public final class ListImageModelsRequest extends OpenRouterRequest<ListImageMod
         super(b);
         this.url = "/images/models" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

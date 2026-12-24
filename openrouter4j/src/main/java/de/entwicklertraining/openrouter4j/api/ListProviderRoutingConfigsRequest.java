@@ -26,6 +26,7 @@ public final class ListProviderRoutingConfigsRequest extends OpenRouterRequest<L
         super(b);
         this.url = "/routing/provider-configs" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

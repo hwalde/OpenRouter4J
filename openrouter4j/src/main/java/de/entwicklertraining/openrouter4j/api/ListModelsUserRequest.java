@@ -26,6 +26,7 @@ public final class ListModelsUserRequest extends OpenRouterRequest<ListModelsUse
         super(b);
         this.url = "/models/user" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

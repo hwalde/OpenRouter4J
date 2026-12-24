@@ -26,6 +26,7 @@ public final class ListSpeechModelsRequest extends OpenRouterRequest<ListSpeechM
         super(b);
         this.url = "/audio/speech/models" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

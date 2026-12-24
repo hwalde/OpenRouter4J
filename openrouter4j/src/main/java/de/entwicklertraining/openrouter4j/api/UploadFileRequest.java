@@ -28,6 +28,7 @@ public final class UploadFileRequest extends OpenRouterRequest<UploadFileRespons
         this.url = "/files" + b.query;
         this.form = b.form;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

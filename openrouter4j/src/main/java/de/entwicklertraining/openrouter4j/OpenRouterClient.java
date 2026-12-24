@@ -303,6 +303,10 @@ public final class OpenRouterClient extends OpenRouterEndpoints {
      */
     public OpenRouterClient appAttribution(OpenRouterAppAttribution attribution) {
         this.appAttribution = attribution;
+        OpenRouterClient alpha = alphaClient;
+        if (alpha != null) {
+            alpha.appAttribution(attribution);
+        }
         return this;
     }
 

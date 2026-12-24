@@ -28,6 +28,7 @@ public final class BulkAssignKeysToGuardrailRequest extends OpenRouterRequest<Bu
         this.url = "/guardrails/" + Json.segment(b.id) + "/assignments/keys" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

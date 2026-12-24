@@ -26,6 +26,7 @@ public final class ListPresetVersionsRequest extends OpenRouterRequest<ListPrese
         super(b);
         this.url = "/presets/" + Json.segment(b.slug) + "/versions" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

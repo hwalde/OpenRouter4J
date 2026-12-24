@@ -28,6 +28,7 @@ public final class UpdatePrivateProviderRequest extends OpenRouterRequest<Update
         this.url = "/private-providers/" + Json.segment(b.slug) + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

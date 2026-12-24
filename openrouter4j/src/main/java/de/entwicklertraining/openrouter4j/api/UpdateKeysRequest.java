@@ -34,6 +34,7 @@ public final class UpdateKeysRequest extends OpenRouterRequest<UpdateKeysRespons
         this.url = "/keys/" + Json.segment(b.hash) + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

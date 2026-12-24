@@ -32,6 +32,7 @@ public final class CreateImagesRequest extends OpenRouterRequest<CreateImagesRes
         this.url = "/images" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

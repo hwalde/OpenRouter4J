@@ -26,6 +26,7 @@ public final class RestorePresetRequest extends OpenRouterRequest<RestorePresetR
         super(b);
         this.url = "/presets/" + Json.segment(b.slug) + "/restore" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

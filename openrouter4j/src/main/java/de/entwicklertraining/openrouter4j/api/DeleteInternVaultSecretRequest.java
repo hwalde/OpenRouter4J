@@ -26,6 +26,7 @@ public final class DeleteInternVaultSecretRequest extends OpenRouterRequest<Dele
         super(b);
         this.url = "/vault/interns/" + Json.segment(b.internId) + "/secrets/" + Json.segment(b.name) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

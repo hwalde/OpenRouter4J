@@ -26,6 +26,7 @@ public final class ListKeyAssignmentsRequest extends OpenRouterRequest<ListKeyAs
         super(b);
         this.url = "/guardrails/assignments/keys" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -26,6 +26,7 @@ public final class GetMemberPolicyAssignmentRequest extends OpenRouterRequest<Ge
         super(b);
         this.url = "/guardrails/policies/assignments/members/" + Json.segment(b.memberId) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

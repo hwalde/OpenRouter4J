@@ -26,6 +26,7 @@ public final class DeleteAccountPolicyRequest extends OpenRouterRequest<DeleteAc
         super(b);
         this.url = "/guardrails/policies/account/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

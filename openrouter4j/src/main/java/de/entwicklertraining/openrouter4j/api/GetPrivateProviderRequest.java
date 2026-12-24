@@ -26,6 +26,7 @@ public final class GetPrivateProviderRequest extends OpenRouterRequest<GetPrivat
         super(b);
         this.url = "/private-providers/" + Json.segment(b.slug) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

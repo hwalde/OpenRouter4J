@@ -26,6 +26,7 @@ public final class ListContainerFilesRequest extends OpenRouterRequest<ListConta
         super(b);
         this.url = "/containers/" + Json.segment(b.containerId) + "/files" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

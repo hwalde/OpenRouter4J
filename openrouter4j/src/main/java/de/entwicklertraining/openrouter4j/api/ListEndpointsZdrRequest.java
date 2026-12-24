@@ -26,6 +26,7 @@ public final class ListEndpointsZdrRequest extends OpenRouterRequest<ListEndpoin
         super(b);
         this.url = "/endpoints/zdr" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

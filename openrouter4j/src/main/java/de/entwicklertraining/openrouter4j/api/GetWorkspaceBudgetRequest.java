@@ -26,6 +26,7 @@ public final class GetWorkspaceBudgetRequest extends OpenRouterRequest<GetWorksp
         super(b);
         this.url = "/workspaces/" + Json.segment(b.workspaceRef) + "/budgets/" + Json.segment(b.interval) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

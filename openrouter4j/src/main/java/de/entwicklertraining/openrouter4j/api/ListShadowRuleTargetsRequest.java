@@ -26,6 +26,7 @@ public final class ListShadowRuleTargetsRequest extends OpenRouterRequest<ListSh
         super(b);
         this.url = "/routing/shadow-rules/targets" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

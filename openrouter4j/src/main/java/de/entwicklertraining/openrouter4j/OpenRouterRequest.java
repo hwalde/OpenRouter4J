@@ -52,6 +52,28 @@ public abstract class OpenRouterRequest<T extends OpenRouterResponse<?>> extends
     @Override
     public abstract T createResponse(String responseBody);
 
+    /**
+     * Adds the client-level app attribution headers unless this request carries its own. Called at the end of the
+     * constructor of every request, after its own headers are set.
+     *
+     * @param client the client the request is sent with, may be {@code null}
+     */
+    protected final void applyAppAttribution(OpenRouterClient client) {
+        OpenRouterAppAttribution attribution = client == null ? null : client.appAttribution();
+        if (attribution != null) {
+            defaultHeader("HTTP-Referer", attribution.httpReferer());
+            defaultHeader("X-OpenRouter-Title", attribution.appTitle());
+            defaultHeader("X-OpenRouter-Categories",
+                    attribution.categories().isEmpty() ? null : String.join(",", attribution.categories()));
+        }
+    }
+
+    private void defaultHeader(String name, String value) {
+        if (value != null && getAdditionalHeaders().keySet().stream().noneMatch(name::equalsIgnoreCase)) {
+            setHeader(name, value);
+        }
+    }
+
     // Da wir isBinaryResponse, getBodyBytes etc. ggf. überschreiben können,
     // lassen wir sie hier unverändert. Standard-Implementierung reicht oft aus.
 }

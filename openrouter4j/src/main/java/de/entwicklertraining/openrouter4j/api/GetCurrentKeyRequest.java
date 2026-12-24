@@ -26,6 +26,7 @@ public final class GetCurrentKeyRequest extends OpenRouterRequest<GetCurrentKeyR
         super(b);
         this.url = "/key" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

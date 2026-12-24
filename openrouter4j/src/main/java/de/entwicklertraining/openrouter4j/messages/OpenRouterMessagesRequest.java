@@ -242,6 +242,7 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
         this.enforceDistillableText = builder.enforceDistillableText;
         this.zdr = builder.zdr;
         builder.customHeaders.forEach(this::setHeader);
+        applyAppAttribution(builder.client);
     }
 
     /** @return the model id (e.g. {@code anthropic/claude-sonnet-4}) */

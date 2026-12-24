@@ -28,6 +28,7 @@ public final class CreateCreditsPurchasesRequest extends OpenRouterRequest<Creat
         this.url = "/credits/purchases" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override
@@ -80,6 +81,11 @@ public final class CreateCreditsPurchasesRequest extends OpenRouterRequest<Creat
             return header("idempotency-key", value == null ? null : String.valueOf(value));
         }
 
+        /** Header {@code Payment-Authorization}. Machine Payments Protocol credential of the second call. The specification names this header only in its text. */
+        public Builder paymentAuthorization(String value) {
+            return header("Payment-Authorization", value == null ? null : String.valueOf(value));
+        }
+
         /** Sets any request header; {@code null} removes it. */
         public Builder header(String name, String value) {
             if (value == null) {
@@ -108,6 +114,10 @@ public final class CreateCreditsPurchasesRequest extends OpenRouterRequest<Creat
 
                 Json.require(json, "credit_amount_usd");
 
+            }
+
+            if (headers.keySet().stream().noneMatch("idempotency-key"::equalsIgnoreCase)) {
+                throw new IllegalStateException("idempotency-key is required");
             }
 
             return new CreateCreditsPurchasesRequest(this);

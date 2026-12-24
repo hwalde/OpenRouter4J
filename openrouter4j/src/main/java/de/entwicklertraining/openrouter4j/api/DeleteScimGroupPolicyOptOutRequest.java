@@ -26,6 +26,7 @@ public final class DeleteScimGroupPolicyOptOutRequest extends OpenRouterRequest<
         super(b);
         this.url = "/guardrails/policies/assignments/scim-groups/" + Json.segment(b.mappingId) + "/opt-outs" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -26,6 +26,7 @@ public final class ListEmbeddingsModelsRequest extends OpenRouterRequest<ListEmb
         super(b);
         this.url = "/embeddings/models" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

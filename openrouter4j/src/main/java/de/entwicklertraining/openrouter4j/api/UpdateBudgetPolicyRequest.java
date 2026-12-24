@@ -28,6 +28,7 @@ public final class UpdateBudgetPolicyRequest extends OpenRouterRequest<UpdateBud
         this.url = "/guardrails/policies/budget/" + Json.segment(b.id) + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

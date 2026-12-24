@@ -50,6 +50,7 @@ public final class GetAppRankingsRequest extends OpenRouterRequest<GetAppRanking
         super(b);
         this.url = "/datasets/app-rankings" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

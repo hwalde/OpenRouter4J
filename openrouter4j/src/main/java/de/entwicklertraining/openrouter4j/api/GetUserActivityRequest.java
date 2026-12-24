@@ -26,6 +26,7 @@ public final class GetUserActivityRequest extends OpenRouterRequest<GetUserActiv
         super(b);
         this.url = "/activity" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

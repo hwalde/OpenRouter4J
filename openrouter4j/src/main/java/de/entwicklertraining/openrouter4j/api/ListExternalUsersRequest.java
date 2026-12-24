@@ -26,6 +26,7 @@ public final class ListExternalUsersRequest extends OpenRouterRequest<ListExtern
         super(b);
         this.url = "/external-users" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

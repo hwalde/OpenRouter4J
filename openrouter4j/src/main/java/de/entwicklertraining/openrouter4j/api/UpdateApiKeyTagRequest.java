@@ -28,6 +28,7 @@ public final class UpdateApiKeyTagRequest extends OpenRouterRequest<UpdateApiKey
         this.url = "/api-key-tags/" + Json.segment(b.key) + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

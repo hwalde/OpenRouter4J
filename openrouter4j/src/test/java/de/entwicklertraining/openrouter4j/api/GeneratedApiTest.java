@@ -3,6 +3,7 @@ package de.entwicklertraining.openrouter4j.api;
 import com.sun.net.httpserver.HttpServer;
 import de.entwicklertraining.api.base.ApiClientSettings;
 import de.entwicklertraining.api.base.streaming.StreamingResponseHandler;
+import de.entwicklertraining.openrouter4j.OpenRouterAppAttribution;
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
 import de.entwicklertraining.openrouter4j.api.model.*;
 import org.json.JSONArray;
@@ -190,6 +191,10 @@ class GeneratedApiTest {
         events.clear();
         client.responses().model("m").input("hi").stream(recorder(events)).executeWithRetry();
         assertThat(events).containsExactly("{\"a\":1}", "{\"a\":2}", "complete");
+        events.clear();
+        answer = "data: {\"choices\":[{\"delta\":{\"content\":\"x\"}}]}\n\ndata: [DONE]\n\n".getBytes(StandardCharsets.UTF_8);
+        client.chat().completion().model("m").addMessage("user", "hi").stream(recorder(events)).execute();
+        assertThat(events).containsExactly("x", "complete");
     }
 
     private static StreamingResponseHandler<String> recorder(List<String> events) {
@@ -245,6 +250,37 @@ class GeneratedApiTest {
     @Test
     void absentListsReadAsEmpty() {
         assertThat(client.models().execute().data()).isEmpty();
+    }
+
+    @Test
+    void updatesAndActionsWithoutBodyReachTheServer() {
+        client.keys().update("h").disabled(true).execute();
+        assertThat(seenMethod).isEqualTo("PATCH");
+        assertBody(new String(seenBody, StandardCharsets.UTF_8), "{\"disabled\":true}");
+        client.workspaces().upsertBudget("w", "monthly").limitUsd(5).execute();
+        assertThat(seenMethod).isEqualTo("PUT");
+        client.batches().cancel("b").execute();
+        assertThat(seenMethod).isEqualTo("POST");
+        assertThat(seenBody).isEmpty();
+    }
+
+    @Test
+    void numericFiltersTakeNumbers() {
+        assertThat(client.models().minPrice(0.5).build().getRelativeUrl()).isEqualTo("/models?min_price=0.5");
+        assertThat(client.models().minPrice(10).build().getRelativeUrl()).isEqualTo("/models?min_price=10");
+    }
+
+    @Test
+    void clientAppAttributionReachesEveryRequestAndCanBeOverridden() {
+        client.appAttribution(OpenRouterAppAttribution.builder().httpReferer("https://a").appTitle("T").build());
+        assertThat(client.models().build().getAdditionalHeaders())
+                .containsEntry("HTTP-Referer", "https://a").containsEntry("X-OpenRouter-Title", "T");
+        assertThat(client.models().header("http-referer", "https://b").build().getAdditionalHeaders())
+                .containsEntry("http-referer", "https://b").doesNotContainKey("HTTP-Referer");
+        assertThat(client.messages().model("m").maxTokens(1).addMessage("user", "x").build().getAdditionalHeaders())
+                .containsEntry("X-OpenRouter-Title", "T");
+        assertThat(client.responses().model("m").input("x").build().getAdditionalHeaders())
+                .containsEntry("X-OpenRouter-Title", "T");
     }
 
     // ---- typed fields on the handwritten builders ------------------------------------------------------------------

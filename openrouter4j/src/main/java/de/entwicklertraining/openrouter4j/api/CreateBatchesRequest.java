@@ -28,6 +28,7 @@ public final class CreateBatchesRequest extends OpenRouterRequest<CreateBatchesR
         this.url = "/batches" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

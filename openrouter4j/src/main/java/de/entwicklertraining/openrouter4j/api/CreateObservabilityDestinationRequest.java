@@ -28,6 +28,7 @@ public final class CreateObservabilityDestinationRequest extends OpenRouterReque
         this.url = "/observability/destinations" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

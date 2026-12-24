@@ -26,6 +26,7 @@ public final class CancelBatchRequest extends OpenRouterRequest<CancelBatchRespo
         super(b);
         this.url = "/batches/" + Json.segment(b.id) + "/cancel" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

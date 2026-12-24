@@ -89,6 +89,7 @@ public final class {{vendorExtensions.x-class}}Request extends OpenRouterRequest
         this.form = b.form;
 {{/vendorExtensions.x-form}}
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override
@@ -296,6 +297,11 @@ public final class {{vendorExtensions.x-class}}Request extends OpenRouterRequest
 {{#vendorExtensions.x-query}}{{#required}}
             query.require("{{{key}}}");
 {{/required}}{{/vendorExtensions.x-query}}
+{{#vendorExtensions.x-header}}{{#required}}
+            if (headers.keySet().stream().noneMatch("{{{key}}}"::equalsIgnoreCase)) {
+                throw new IllegalStateException("{{{key}}} is required");
+            }
+{{/required}}{{/vendorExtensions.x-header}}
             return new {{vendorExtensions.x-class}}Request(this);
         }
 

@@ -26,6 +26,7 @@ public final class ListGenerationContentRequest extends OpenRouterRequest<ListGe
         super(b);
         this.url = "/generation/content" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

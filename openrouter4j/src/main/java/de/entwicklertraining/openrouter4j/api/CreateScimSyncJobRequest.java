@@ -26,6 +26,7 @@ public final class CreateScimSyncJobRequest extends OpenRouterRequest<CreateScim
         super(b);
         this.url = "/scim/sync-jobs" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

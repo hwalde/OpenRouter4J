@@ -32,6 +32,7 @@ public final class CreatePresetsChatCompletionsRequest extends OpenRouterRequest
         this.url = "/presets/" + Json.segment(b.slug) + "/chat/completions" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

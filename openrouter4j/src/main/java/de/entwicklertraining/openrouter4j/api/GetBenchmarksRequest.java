@@ -26,6 +26,7 @@ public final class GetBenchmarksRequest extends OpenRouterRequest<GetBenchmarksR
         super(b);
         this.url = "/benchmarks" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

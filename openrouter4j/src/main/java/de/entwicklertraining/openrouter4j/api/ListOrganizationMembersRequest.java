@@ -26,6 +26,7 @@ public final class ListOrganizationMembersRequest extends OpenRouterRequest<List
         super(b);
         this.url = "/organization/members" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

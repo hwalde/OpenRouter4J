@@ -10,5 +10,19 @@
     "op": "set",
     "at": "/paths/~1embeddings/post/requestBody/content/application~1json/schema/properties/input/x-class",
     "value": "EmbeddingsInput"
+  },
+  {
+    "reason": "The specification names the Payment-Authorization header only in its description.",
+    "op": "append",
+    "at": "/paths/~1credits~1purchases/post/parameters",
+    "value": {
+      "name": "Payment-Authorization",
+      "in": "header",
+      "required": false,
+      "description": "Machine Payments Protocol credential of the second call. The specification names this header only in its text.",
+      "schema": {
+        "type": "string"
+      }
+    }
   }
 ]

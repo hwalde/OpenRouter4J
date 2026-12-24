@@ -1,6 +1,7 @@
 package de.entwicklertraining.openrouter4j.chat.completion;
 
 import de.entwicklertraining.openrouter4j.api.ChatCompletionFields;
+import de.entwicklertraining.openrouter4j.api.OnceCompleteHandler;
 import de.entwicklertraining.openrouter4j.api.model.Json;
 import de.entwicklertraining.api.base.ApiRequestBuilderBase;
 import de.entwicklertraining.api.base.streaming.SSEStreamProcessor;
@@ -3453,6 +3454,18 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
         public Builder stream(boolean enableStream) {
             this.streamEnabled = enableStream;
             return this;
+        }
+
+        /**
+         * Streams the answer to a handler, which is told exactly once that the stream is complete. A
+         * {@link StreamingToolCallHandler} is passed on unchanged, because the tool-call loop talks to it directly.
+         *
+         * @param handler receives the text as it arrives
+         * @return This builder instance
+         */
+        @Override
+        public Builder stream(StreamingResponseHandler<?> handler) {
+            return super.stream(handler instanceof StreamingToolCallHandler ? handler : OnceCompleteHandler.of(handler));
         }
 
         void setRawJsonStreaming(StreamingResponseHandler<String> handler) {

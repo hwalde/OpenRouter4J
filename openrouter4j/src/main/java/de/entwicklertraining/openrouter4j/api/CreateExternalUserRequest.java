@@ -28,6 +28,7 @@ public final class CreateExternalUserRequest extends OpenRouterRequest<CreateExt
         this.url = "/external-users" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

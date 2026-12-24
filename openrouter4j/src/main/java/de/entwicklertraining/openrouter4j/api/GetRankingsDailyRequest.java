@@ -53,6 +53,7 @@ public final class GetRankingsDailyRequest extends OpenRouterRequest<GetRankings
         super(b);
         this.url = "/datasets/rankings-daily" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

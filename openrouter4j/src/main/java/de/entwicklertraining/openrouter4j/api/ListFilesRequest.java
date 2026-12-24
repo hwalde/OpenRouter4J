@@ -26,6 +26,7 @@ public final class ListFilesRequest extends OpenRouterRequest<ListFilesResponse>
         super(b);
         this.url = "/files" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

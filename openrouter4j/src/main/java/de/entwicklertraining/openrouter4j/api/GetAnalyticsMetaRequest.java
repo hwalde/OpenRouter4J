@@ -26,6 +26,7 @@ public final class GetAnalyticsMetaRequest extends OpenRouterRequest<GetAnalytic
         super(b);
         this.url = "/analytics/meta" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

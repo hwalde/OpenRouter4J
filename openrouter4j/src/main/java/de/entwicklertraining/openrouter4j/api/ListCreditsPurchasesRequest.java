@@ -26,6 +26,7 @@ public final class ListCreditsPurchasesRequest extends OpenRouterRequest<ListCre
         super(b);
         this.url = "/credits/purchases/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

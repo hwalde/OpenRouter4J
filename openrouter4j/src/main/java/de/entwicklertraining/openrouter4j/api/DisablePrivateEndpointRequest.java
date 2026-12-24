@@ -26,6 +26,7 @@ public final class DisablePrivateEndpointRequest extends OpenRouterRequest<Disab
         super(b);
         this.url = "/private-endpoints/" + Json.segment(b.id) + "/disable" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

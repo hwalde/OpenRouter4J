@@ -32,6 +32,7 @@ public final class CreateEmbeddingsRequest extends OpenRouterRequest<CreateEmbed
         this.url = "/embeddings" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

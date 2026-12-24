@@ -26,6 +26,7 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
         super(b);
         this.url = "/models" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override
@@ -149,9 +150,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_price}. Minimum prompt price in $/M tokens. */
+        public Builder minPrice(double value) {
+            query.put("min_price", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_price}. Maximum prompt price in $/M tokens. */
         public Builder maxPrice(String value) {
             query.put("max_price", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_price}. Maximum prompt price in $/M tokens. */
+        public Builder maxPrice(double value) {
+            query.put("max_price", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -203,9 +216,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_output_price}. Minimum completion (output) price in $/M tokens. */
+        public Builder minOutputPrice(double value) {
+            query.put("min_output_price", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_output_price}. Maximum completion (output) price in $/M tokens. */
         public Builder maxOutputPrice(String value) {
             query.put("max_output_price", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_output_price}. Maximum completion (output) price in $/M tokens. */
+        public Builder maxOutputPrice(double value) {
+            query.put("max_output_price", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -239,9 +264,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_intelligence_index}. Minimum Artificial Analysis Intelligence Index score (0-100); unscored models are excluded. */
+        public Builder minIntelligenceIndex(double value) {
+            query.put("min_intelligence_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_intelligence_index}. Maximum Artificial Analysis Intelligence Index score (0-100); unscored models are excluded. */
         public Builder maxIntelligenceIndex(String value) {
             query.put("max_intelligence_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_intelligence_index}. Maximum Artificial Analysis Intelligence Index score (0-100); unscored models are excluded. */
+        public Builder maxIntelligenceIndex(double value) {
+            query.put("max_intelligence_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -251,9 +288,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_coding_index}. Deprecated: Artificial Analysis has retired its Coding Index; no model has a score, so this matches no model. */
+        public Builder minCodingIndex(double value) {
+            query.put("min_coding_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_coding_index}. Deprecated: Artificial Analysis has retired its Coding Index; no model has a score, so this matches no model. */
         public Builder maxCodingIndex(String value) {
             query.put("max_coding_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_coding_index}. Deprecated: Artificial Analysis has retired its Coding Index; no model has a score, so this matches no model. */
+        public Builder maxCodingIndex(double value) {
+            query.put("max_coding_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -263,9 +312,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_agentic_index}. Deprecated: Artificial Analysis has retired its Agentic Index; no model has a score, so this matches no model. */
+        public Builder minAgenticIndex(double value) {
+            query.put("min_agentic_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_agentic_index}. Deprecated: Artificial Analysis has retired its Agentic Index; no model has a score, so this matches no model. */
         public Builder maxAgenticIndex(String value) {
             query.put("max_agentic_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_agentic_index}. Deprecated: Artificial Analysis has retired its Agentic Index; no model has a score, so this matches no model. */
+        public Builder maxAgenticIndex(double value) {
+            query.put("max_agentic_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -275,9 +336,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_finance_and_accounting_index}. Minimum Artificial Analysis Finance &amp; Accounting Index score (0-100); unscored models are excluded. */
+        public Builder minFinanceAndAccountingIndex(double value) {
+            query.put("min_finance_and_accounting_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_finance_and_accounting_index}. Maximum Artificial Analysis Finance &amp; Accounting Index score (0-100); unscored models are excluded. */
         public Builder maxFinanceAndAccountingIndex(String value) {
             query.put("max_finance_and_accounting_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_finance_and_accounting_index}. Maximum Artificial Analysis Finance &amp; Accounting Index score (0-100); unscored models are excluded. */
+        public Builder maxFinanceAndAccountingIndex(double value) {
+            query.put("max_finance_and_accounting_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -287,9 +360,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_strategy_and_ops_index}. Minimum Artificial Analysis Strategy &amp; Ops Index score (0-100); unscored models are excluded. */
+        public Builder minStrategyAndOpsIndex(double value) {
+            query.put("min_strategy_and_ops_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_strategy_and_ops_index}. Maximum Artificial Analysis Strategy &amp; Ops Index score (0-100); unscored models are excluded. */
         public Builder maxStrategyAndOpsIndex(String value) {
             query.put("max_strategy_and_ops_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_strategy_and_ops_index}. Maximum Artificial Analysis Strategy &amp; Ops Index score (0-100); unscored models are excluded. */
+        public Builder maxStrategyAndOpsIndex(double value) {
+            query.put("max_strategy_and_ops_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -299,9 +384,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_legal_index}. Minimum Artificial Analysis Legal Index score (0-100); unscored models are excluded. */
+        public Builder minLegalIndex(double value) {
+            query.put("min_legal_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_legal_index}. Maximum Artificial Analysis Legal Index score (0-100); unscored models are excluded. */
         public Builder maxLegalIndex(String value) {
             query.put("max_legal_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_legal_index}. Maximum Artificial Analysis Legal Index score (0-100); unscored models are excluded. */
+        public Builder maxLegalIndex(double value) {
+            query.put("max_legal_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -311,9 +408,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_healthcare_and_medical_index}. Minimum Artificial Analysis Healthcare &amp; Medical Index score (0-100); unscored models are excluded. */
+        public Builder minHealthcareAndMedicalIndex(double value) {
+            query.put("min_healthcare_and_medical_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_healthcare_and_medical_index}. Maximum Artificial Analysis Healthcare &amp; Medical Index score (0-100); unscored models are excluded. */
         public Builder maxHealthcareAndMedicalIndex(String value) {
             query.put("max_healthcare_and_medical_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_healthcare_and_medical_index}. Maximum Artificial Analysis Healthcare &amp; Medical Index score (0-100); unscored models are excluded. */
+        public Builder maxHealthcareAndMedicalIndex(double value) {
+            query.put("max_healthcare_and_medical_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -323,9 +432,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_engineering_index}. Minimum Artificial Analysis Engineering Index score (0-100); unscored models are excluded. */
+        public Builder minEngineeringIndex(double value) {
+            query.put("min_engineering_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_engineering_index}. Maximum Artificial Analysis Engineering Index score (0-100); unscored models are excluded. */
         public Builder maxEngineeringIndex(String value) {
             query.put("max_engineering_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_engineering_index}. Maximum Artificial Analysis Engineering Index score (0-100); unscored models are excluded. */
+        public Builder maxEngineeringIndex(double value) {
+            query.put("max_engineering_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -335,9 +456,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_economics_index}. Minimum Artificial Analysis Economics Index score (0-100); unscored models are excluded. */
+        public Builder minEconomicsIndex(double value) {
+            query.put("min_economics_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_economics_index}. Maximum Artificial Analysis Economics Index score (0-100); unscored models are excluded. */
         public Builder maxEconomicsIndex(String value) {
             query.put("max_economics_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_economics_index}. Maximum Artificial Analysis Economics Index score (0-100); unscored models are excluded. */
+        public Builder maxEconomicsIndex(double value) {
+            query.put("max_economics_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -347,9 +480,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_cyber_index}. Minimum Artificial Analysis Cyber Index score (0-100); unscored models are excluded. */
+        public Builder minCyberIndex(double value) {
+            query.put("min_cyber_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_cyber_index}. Maximum Artificial Analysis Cyber Index score (0-100); unscored models are excluded. */
         public Builder maxCyberIndex(String value) {
             query.put("max_cyber_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_cyber_index}. Maximum Artificial Analysis Cyber Index score (0-100); unscored models are excluded. */
+        public Builder maxCyberIndex(double value) {
+            query.put("max_cyber_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -359,9 +504,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_openness_index}. Minimum Artificial Analysis Openness Index score (0-100); unscored models are excluded. */
+        public Builder minOpennessIndex(double value) {
+            query.put("min_openness_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_openness_index}. Maximum Artificial Analysis Openness Index score (0-100); unscored models are excluded. */
         public Builder maxOpennessIndex(String value) {
             query.put("max_openness_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_openness_index}. Maximum Artificial Analysis Openness Index score (0-100); unscored models are excluded. */
+        public Builder maxOpennessIndex(double value) {
+            query.put("max_openness_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -371,9 +528,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_multilingual_index}. Minimum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded. */
+        public Builder minMultilingualIndex(double value) {
+            query.put("min_multilingual_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_multilingual_index}. Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded. */
         public Builder maxMultilingualIndex(String value) {
             query.put("max_multilingual_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_multilingual_index}. Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded. */
+        public Builder maxMultilingualIndex(double value) {
+            query.put("max_multilingual_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -383,9 +552,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_decision_index}. Minimum Artificial Analysis Decision Index score (0-100); unscored models are excluded. */
+        public Builder minDecisionIndex(double value) {
+            query.put("min_decision_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_decision_index}. Maximum Artificial Analysis Decision Index score (0-100); unscored models are excluded. */
         public Builder maxDecisionIndex(String value) {
             query.put("max_decision_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_decision_index}. Maximum Artificial Analysis Decision Index score (0-100); unscored models are excluded. */
+        public Builder maxDecisionIndex(double value) {
+            query.put("max_decision_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -395,9 +576,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_coding_agent_index}. Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded. */
+        public Builder minCodingAgentIndex(double value) {
+            query.put("min_coding_agent_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_coding_agent_index}. Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded. */
         public Builder maxCodingAgentIndex(String value) {
             query.put("max_coding_agent_index", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_coding_agent_index}. Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded. */
+        public Builder maxCodingAgentIndex(double value) {
+            query.put("max_coding_agent_index", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 
@@ -407,9 +600,21 @@ public final class GetModelsRequest extends OpenRouterRequest<GetModelsResponse>
             return this;
         }
 
+        /** Query parameter {@code min_tool_success_rate}. Minimum tool-calling success rate, as a fraction in [0, 1] (e.g. 0.9 = 90% of requests finishing with a tool_calls finish reason). */
+        public Builder minToolSuccessRate(double value) {
+            query.put("min_tool_success_rate", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
+            return this;
+        }
+
         /** Query parameter {@code max_tool_success_rate}. Maximum tool-calling success rate, as a fraction in [0, 1]. */
         public Builder maxToolSuccessRate(String value) {
             query.put("max_tool_success_rate", value);
+            return this;
+        }
+
+        /** Query parameter {@code max_tool_success_rate}. Maximum tool-calling success rate, as a fraction in [0, 1]. */
+        public Builder maxToolSuccessRate(double value) {
+            query.put("max_tool_success_rate", java.math.BigDecimal.valueOf(value).stripTrailingZeros().toPlainString());
             return this;
         }
 

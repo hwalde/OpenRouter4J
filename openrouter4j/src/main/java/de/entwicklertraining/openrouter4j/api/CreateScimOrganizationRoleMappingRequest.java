@@ -28,6 +28,7 @@ public final class CreateScimOrganizationRoleMappingRequest extends OpenRouterRe
         this.url = "/scim/organization-role-mappings" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

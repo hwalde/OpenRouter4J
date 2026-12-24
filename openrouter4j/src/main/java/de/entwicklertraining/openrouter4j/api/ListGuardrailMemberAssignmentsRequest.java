@@ -26,6 +26,7 @@ public final class ListGuardrailMemberAssignmentsRequest extends OpenRouterReque
         super(b);
         this.url = "/guardrails/" + Json.segment(b.id) + "/assignments/members" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

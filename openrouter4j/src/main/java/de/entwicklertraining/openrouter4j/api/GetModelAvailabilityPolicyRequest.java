@@ -26,6 +26,7 @@ public final class GetModelAvailabilityPolicyRequest extends OpenRouterRequest<G
         super(b);
         this.url = "/guardrails/policies/model-availability/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

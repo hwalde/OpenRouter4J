@@ -208,6 +208,7 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
         this.enforceDistillableText = builder.enforceDistillableText;
         this.zdr = builder.zdr;
         builder.customHeaders.forEach(this::setHeader);
+        applyAppAttribution(builder.client);
         this.stream = builder.streamRequested();
         this.promptId = builder.promptId;
         this.promptVariables = builder.promptVariables == null ? null : new JSONObject(builder.promptVariables.toString());

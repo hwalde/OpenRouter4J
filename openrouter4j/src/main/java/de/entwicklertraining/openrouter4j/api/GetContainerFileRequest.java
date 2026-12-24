@@ -26,6 +26,7 @@ public final class GetContainerFileRequest extends OpenRouterRequest<GetContaine
         super(b);
         this.url = "/containers/" + Json.segment(b.containerId) + "/files/" + Json.segment(b.fileId) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

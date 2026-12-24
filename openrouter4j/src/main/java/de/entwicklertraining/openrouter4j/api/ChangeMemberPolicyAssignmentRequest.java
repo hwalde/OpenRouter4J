@@ -28,6 +28,7 @@ public final class ChangeMemberPolicyAssignmentRequest extends OpenRouterRequest
         this.url = "/guardrails/policies/assignments/members/" + Json.segment(b.memberId) + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -26,6 +26,7 @@ public final class DeleteBYOKKeyRequest extends OpenRouterRequest<DeleteBYOKKeyR
         super(b);
         this.url = "/byok/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -26,6 +26,7 @@ public final class ListEndpointsRequest extends OpenRouterRequest<ListEndpointsR
         super(b);
         this.url = "/models/" + Json.segment(b.author) + "/" + Json.segment(b.slug) + "/endpoints" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

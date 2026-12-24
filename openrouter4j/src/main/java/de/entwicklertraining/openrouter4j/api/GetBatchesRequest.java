@@ -26,6 +26,7 @@ public final class GetBatchesRequest extends OpenRouterRequest<GetBatchesRespons
         super(b);
         this.url = "/batches/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

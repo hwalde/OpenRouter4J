@@ -28,6 +28,7 @@ public final class UpdateProviderRoutingConfigRequest extends OpenRouterRequest<
         this.url = "/routing/provider-configs/" + Json.segment(b.workspaceId) + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -26,6 +26,7 @@ public final class DeletePrivateEndpointRequest extends OpenRouterRequest<Delete
         super(b);
         this.url = "/private-endpoints/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

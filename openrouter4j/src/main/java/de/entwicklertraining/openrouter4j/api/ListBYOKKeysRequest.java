@@ -26,6 +26,7 @@ public final class ListBYOKKeysRequest extends OpenRouterRequest<ListBYOKKeysRes
         super(b);
         this.url = "/byok" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

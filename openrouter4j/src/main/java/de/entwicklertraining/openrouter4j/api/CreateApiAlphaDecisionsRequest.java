@@ -28,6 +28,7 @@ public final class CreateApiAlphaDecisionsRequest extends OpenRouterRequest<Crea
         this.url = "/decisions" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

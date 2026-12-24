@@ -34,6 +34,7 @@ public final class GetSessionCostRequest extends OpenRouterRequest<GetSessionCos
         super(b);
         this.url = "/datasets/session-cost" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

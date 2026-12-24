@@ -26,6 +26,7 @@ public final class ListImageModelEndpointsRequest extends OpenRouterRequest<List
         super(b);
         this.url = "/images/models/" + Json.segment(b.author) + "/" + Json.segment(b.slug) + "/endpoints" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

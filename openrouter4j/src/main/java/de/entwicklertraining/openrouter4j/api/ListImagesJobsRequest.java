@@ -26,6 +26,7 @@ public final class ListImagesJobsRequest extends OpenRouterRequest<ListImagesJob
         super(b);
         this.url = "/images/jobs/" + Json.segment(b.jobId) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

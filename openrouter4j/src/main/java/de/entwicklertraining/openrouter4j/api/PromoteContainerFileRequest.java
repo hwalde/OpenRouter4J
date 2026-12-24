@@ -26,6 +26,7 @@ public final class PromoteContainerFileRequest extends OpenRouterRequest<Promote
         super(b);
         this.url = "/containers/" + Json.segment(b.containerId) + "/files/" + Json.segment(b.fileId) + "/promote" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.0] - Unreleased
+
+Every endpoint except Chat Completions, Messages and Responses is now generated from the OpenRouter specification. See
+[MIGRATION.md](MIGRATION.md) for the renamed classes.
+
+### Added
+- All 216 operations of the specification, 41 of them new: API key tags, provider and shadow routing, capacity policies, SCIM role mappings and policy assignments, image and speech jobs, batch results and cancellation, file usage, rerank models, feedback and more.
+- Typed setters for every body field of Chat Completions, Messages and Responses that had none.
+- Lambda builders (`provider(p -> p.order("Cohere"))`), one-by-one `add...` methods, `Upload`, `OpenRouterPolling`.
+- Fields OpenRouter removes stay available and are marked deprecated until the next major version.
+
+### Changed
+- Classes of the generated endpoints moved to `api` and `api.model`; the entry points on the client keep their names.
+- `client.decisions()` calls `POST /decisions`; the alpha route is `client.alphaDecisions()`.
+- Requires api-base 2.3.0.
+
+### Removed
+- `client.interns()`: OpenRouter withdrew the endpoints.
+
+### Fixed
+- `PATCH` and `PUT` requests, that is every update, reach the API (with api-base 2.3.0).
+- `messages()` and `responses()` deliver streaming events from `execute()`; `onComplete` is called exactly once.
+- `client.appAttribution(...)` applies to every request.
+
 ## [1.44.0] - 2026-12-24
 ### Added
 - **NEW**: TTS and STT model catalog endpoints (`/audio/speech/models`, `/audio/speech/models/{author}/{slug}`, `/audio/transcriptions/models`, `/audio/transcriptions/models/{author}/{slug}`) - `client.audio()` adds `speechModels()` (`OpenRouterSpeechModelsListRequest` / `OpenRouterSpeechModelsListResponse`), `speechModel(String modelId)` (`OpenRouterSpeechModelGetRequest` / `OpenRouterSpeechModelResponse`), `transcriptionModels()` (`OpenRouterTranscriptionModelsListRequest` / `OpenRouterTranscriptionModelsListResponse`) and `transcriptionModel(String modelId)` (`OpenRouterTranscriptionModelGetRequest` / `OpenRouterTranscriptionModelResponse`). By-id routes split `"author/slug"` on the first slash (matching `client.model(...)`), URL-encode both segments, and reject `null`, blank, malformed ids and `.`/`..` dot segments loudly. Separate typed view families reflect the two distinct schemas: TTS (`OpenRouterSpeechModel`, `OpenRouterSpeechModelEndpoint`, `OpenRouterSpeechInputModality`, `OpenRouterSpeechOutputModality`, `OpenRouterSpeechSupportedParameters`) and STT Models API V2 (`OpenRouterTranscriptionModel`, `OpenRouterTranscriptionModelEndpoint`, `OpenRouterTranscriptionInputModality`, `OpenRouterTranscriptionOutputModality`), all following swallow-and-return-`null`/empty semantics without coercing wrong-typed scalars and exposing raw `json()`. Javadoc documents the widened-envelope trap (top-level `input_modalities`/`output_modalities` union enums and widen ranges across endpoints; callers must inspect `endpoints()` for exact per-provider support). Example: `OpenRouterAudioExample`. Tests: 5 new tests in `OpenRouterAudioTest` (URL/method/no-body/URL-encoding/read-back accessors, loud malformed-id and `.`/`..` dot-segment guards, full TTS and STT list/get response fixtures, malformed/empty swallow legs without coercion, and facade entry points).

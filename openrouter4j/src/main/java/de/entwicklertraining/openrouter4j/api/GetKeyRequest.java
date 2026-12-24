@@ -26,6 +26,7 @@ public final class GetKeyRequest extends OpenRouterRequest<GetKeyResponse> {
         super(b);
         this.url = "/keys/" + Json.segment(b.hash) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

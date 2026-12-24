@@ -32,6 +32,7 @@ public final class CreateRerankRequest extends OpenRouterRequest<CreateRerankRes
         this.url = "/rerank" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

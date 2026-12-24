@@ -26,6 +26,7 @@ public final class ListRerankModelsRequest extends OpenRouterRequest<ListRerankM
         super(b);
         this.url = "/rerank/models" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

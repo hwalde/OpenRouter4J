@@ -26,6 +26,7 @@ public final class ListCreditsPurchasesSKILLMdRequest extends OpenRouterRequest<
         super(b);
         this.url = "/credits/purchases/SKILL.md" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

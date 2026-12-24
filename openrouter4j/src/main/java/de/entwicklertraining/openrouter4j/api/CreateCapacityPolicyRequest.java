@@ -28,6 +28,7 @@ public final class CreateCapacityPolicyRequest extends OpenRouterRequest<CreateC
         this.url = "/guardrails/policies/capacity" + b.query;
         this.body = Json.text(b.whole != null ? b.whole : b.json);
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

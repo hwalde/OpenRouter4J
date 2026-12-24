@@ -26,6 +26,7 @@ public final class GetVideosRequest extends OpenRouterRequest<GetVideosResponse>
         super(b);
         this.url = "/videos/" + Json.segment(b.jobId) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -26,6 +26,7 @@ public final class DeleteFileRequest extends OpenRouterRequest<DeleteFileRespons
         super(b);
         this.url = "/files/" + Json.segment(b.fileId) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -26,6 +26,7 @@ public final class ListScimOrganizationRoleMappingsRequest extends OpenRouterReq
         super(b);
         this.url = "/scim/organization-role-mappings" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

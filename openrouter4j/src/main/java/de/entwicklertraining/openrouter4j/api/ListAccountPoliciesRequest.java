@@ -26,6 +26,7 @@ public final class ListAccountPoliciesRequest extends OpenRouterRequest<ListAcco
         super(b);
         this.url = "/guardrails/policies/account" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

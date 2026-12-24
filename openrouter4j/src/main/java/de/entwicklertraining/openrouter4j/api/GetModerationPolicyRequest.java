@@ -26,6 +26,7 @@ public final class GetModerationPolicyRequest extends OpenRouterRequest<GetModer
         super(b);
         this.url = "/guardrails/policies/moderation/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

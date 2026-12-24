@@ -26,6 +26,7 @@ public final class CreateCoinbaseChargeRequest extends OpenRouterRequest<CreateC
         super(b);
         this.url = "/credits/coinbase" + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

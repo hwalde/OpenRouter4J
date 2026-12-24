@@ -26,6 +26,7 @@ public final class DeletePrivateProviderRequest extends OpenRouterRequest<Delete
         super(b);
         this.url = "/private-providers/" + Json.segment(b.slug) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

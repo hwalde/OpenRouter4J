@@ -26,6 +26,7 @@ public final class DeleteScimOrganizationRoleMappingRequest extends OpenRouterRe
         super(b);
         this.url = "/scim/organization-role-mappings/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

@@ -26,6 +26,7 @@ public final class ListAudioSpeechJobsRequest extends OpenRouterRequest<ListAudi
         super(b);
         this.url = "/audio/speech/jobs/" + Json.segment(b.jobId) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override

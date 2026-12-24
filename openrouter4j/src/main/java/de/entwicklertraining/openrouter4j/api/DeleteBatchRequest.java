@@ -26,6 +26,7 @@ public final class DeleteBatchRequest extends OpenRouterRequest<DeleteBatchRespo
         super(b);
         this.url = "/batches/" + Json.segment(b.id) + b.query;
         b.headers.forEach(this::setHeader);
+        applyAppAttribution(b.client);
     }
 
     @Override
