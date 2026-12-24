@@ -1,30 +1,37 @@
 # OpenRouter4J
 
-OpenRouter4J is a fluent Java client for the [OpenRouter API](https://openrouter.ai/docs). It gives you access to hundreds
-of AI models from Java, type safe and as close to the raw API as possible.
+**Call 480+ AI models from Java through [OpenRouter](https://openrouter.ai). One client, one API key.**
+
+```java
+OpenRouterClient client = new OpenRouterClient();
+
+String answer = client.chat().completion()
+        .model("deepseek/deepseek-v4-flash-0731")
+        .addMessage("user", "Explain Java records in two sentences.")
+        .execute()
+        .assistantMessage();
+```
+
+Want to try Claude, GPT or Gemini instead? Change the model name. No second SDK, no second account. Models differ in what
+they support, such as tools or images, but the Java API you write against stays the same.
 
 > **A word from the author**
 >
-> I created this library because I was looking for a Java library that interacts with the OpenRouter API while staying as close to the raw API as possible. OpenRouter provides a unified API that gives you access to hundreds of AI models (OpenAI, Anthropic, Google, Meta, Mistral, and many more) through a single endpoint. I maintain similar libraries for Gemini, DeepSeek and OpenAI, each in its own repository so usage remains explicit.
-
-Since version 2.0 the library is generated from the OpenRouter specification and covers every documented endpoint.
+> I created this library because I was looking for a Java library that interacts with the OpenRouter API while staying as close to the raw API as possible. I maintain similar libraries for Gemini, DeepSeek and OpenAI, each in its own repository so usage remains explicit.
 
 ## Features
 
-* **The whole API**: chat, embeddings, images, audio, video, files, batches, key management and everything else OpenRouter documents
-* **Tool calling**: the model calls your Java code, the library runs the loop until the final answer is there
-* **Structured outputs**: answers as JSON in the structure you define
-* **Streaming**: read the answer while it is being written, also together with tool calling
-* **Images, PDFs, audio and video** as input
-* **Reasoning**: control how much a model thinks
-* **Provider selection**: choose providers, price limits and data policy, with fallbacks to other models
-* **Web search and other server tools** that run at OpenRouter
-* **Caching** of prompts and responses to save money
-* **Anthropic Messages and OpenAI Responses** format, if you prefer one of those
-* **Retries and clear errors**, including rate limits
-* **Never stuck on an old version**: `set("field", value)` sends fields newer than the library
+* **The whole API, not a subset.** All 216 operations are covered, from chat and embeddings to image generation and key management. The code is generated from OpenRouter's official specification and checked against it
+* **Let the model call your Java code.** You write the method, the library handles the back and forth until the answer is there
+* **Get JSON instead of prose.** Define the structure you want the answer in
+* **Show answers while they are written.** Streaming works for chat, messages and responses, in chat also while the model calls your tools
+* **Send more than text.** Images, PDFs, audio and video
+* **Keep costs under control.** Set price limits, cache prompts and responses, see what each call cost
+* **Survive a provider outage.** Name fallback models or let OpenRouter switch to another provider
+* **Decide where your data goes.** Choose providers by name or by data policy
+* **Don't wait for a release.** If OpenRouter adds a field, send it right away with `set("field", value)`
 
-There is a [runnable example for each feature](openrouter4j-examples/src/main/java/de/entwicklertraining/openrouter4j/examples).
+Pick one and run it: most [examples](openrouter4j-examples/src/main/java/de/entwicklertraining/openrouter4j/examples) only need your API key.
 
 ## Installation
 
@@ -42,7 +49,8 @@ Coming from 1.x? See the [migration guide](MIGRATION.md).
 
 ## Basic Usage
 
-Create a client and use its fluent API. This [example](openrouter4j-examples/src/main/java/de/entwicklertraining/openrouter4j/examples/OpenRouterChatCompletionWithFunctionCallingExample.java) defines a tool the model can call:
+Here the model needs the weather, so it calls your code. You only write the part in `callback`
+([full example](openrouter4j-examples/src/main/java/de/entwicklertraining/openrouter4j/examples/OpenRouterChatCompletionWithFunctionCallingExample.java)):
 
 ```java
 OpenRouterToolDefinition weatherFunction = OpenRouterToolDefinition.builder("get_local_weather")
@@ -66,6 +74,8 @@ System.out.println(resp.assistantMessage());
 ```
 
 ### Any Other Endpoint
+
+Everything else follows the same pattern. If you know the OpenRouter docs, you know the method names:
 
 ```java
 CreateRerankResponse ranking = client.rerank()
@@ -129,12 +139,12 @@ Streaming works together with tools, see the
 
 ### Configuring the Client
 
-The API key is read from the environment variable `OPENROUTER_API_KEY`. You can also pass it in code, together with
-settings for retries and timeouts:
+The API key is read from the environment variable `OPENROUTER_API_KEY`. You can also pass it in code. The settings apply to
+calls you send with `executeWithExponentialBackoff()`, which retries after rate limits and server errors:
 
 ```java
 OpenRouterClient client = new OpenRouterClient(
-        ApiClientSettings.builder().build(),
+        ApiClientSettings.builder().maxRetries(5).build(),
         ApiHttpConfiguration.builder().header("Authorization", "Bearer " + apiKey).build());
 ```
 
