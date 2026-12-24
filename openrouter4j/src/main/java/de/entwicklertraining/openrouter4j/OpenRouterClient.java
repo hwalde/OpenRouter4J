@@ -6,8 +6,12 @@ import de.entwicklertraining.api.base.ApiHttpConfiguration;
 import de.entwicklertraining.openrouter4j.activity.OpenRouterAnalyticsMetaRequest;
 import de.entwicklertraining.openrouter4j.activity.OpenRouterActivityRequest;
 import de.entwicklertraining.openrouter4j.activity.OpenRouterAnalyticsQueryRequest;
+import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechModelGetRequest;
+import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechModelsListRequest;
 import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechRequest;
 import de.entwicklertraining.openrouter4j.audio.OpenRouterSttRequest;
+import de.entwicklertraining.openrouter4j.audio.OpenRouterTranscriptionModelGetRequest;
+import de.entwicklertraining.openrouter4j.audio.OpenRouterTranscriptionModelsListRequest;
 import de.entwicklertraining.openrouter4j.byok.OpenRouterByokCreateRequest;
 import de.entwicklertraining.openrouter4j.byok.OpenRouterByokDeleteRequest;
 import de.entwicklertraining.openrouter4j.byok.OpenRouterByokGetRequest;
@@ -1122,6 +1126,80 @@ public final class OpenRouterClient extends ApiClient {
          */
         public OpenRouterSpeechRequest.Builder speech() {
             return new OpenRouterSpeechRequest.Builder(client);
+        }
+
+        /**
+         * Lists all text-to-speech (TTS) models in the catalog:
+         * {@code GET /audio/speech/models}.
+         *
+         * <p>Each model's top-level {@code input_modalities} and
+         * {@code output_modalities} are the widened union across all serving
+         * endpoints; inspect {@code endpoints()} to see what a specific
+         * provider endpoint actually accepts.
+         *
+         * @return the starting point for the request
+         */
+        public OpenRouterSpeechModelsListRequest.Builder speechModels() {
+            return new OpenRouterSpeechModelsListRequest.Builder(client);
+        }
+
+        /**
+         * Fetches one text-to-speech (TTS) model from the catalog:
+         * {@code GET /audio/speech/models/{author}/{slug}}.
+         *
+         * <p>The model's top-level {@code input_modalities} and
+         * {@code output_modalities} are the widened union across all serving
+         * endpoints; inspect {@code endpoints()} to see what a specific
+         * provider endpoint actually accepts.
+         *
+         * @param modelId the full model id ({@code author/slug}); the first slash splits it
+         * @return the starting point for the request
+         */
+        public OpenRouterSpeechModelGetRequest.Builder speechModel(String modelId) {
+            int slash = modelId != null ? modelId.indexOf('/') : -1;
+            if (modelId == null || modelId.isEmpty() || slash <= 0 || slash == modelId.length() - 1) {
+                throw new IllegalArgumentException(
+                        "modelId must be of the form \"author/slug\", got: " + modelId);
+            }
+            return new OpenRouterSpeechModelGetRequest.Builder(
+                    client, modelId.substring(0, slash), modelId.substring(slash + 1));
+        }
+
+        /**
+         * Lists all speech-to-text (STT) models in the catalog:
+         * {@code GET /audio/transcriptions/models}.
+         *
+         * <p>Each model's top-level Models API V2 {@code input_modalities} and
+         * {@code output_modalities} are the widened union across all serving
+         * endpoints; inspect {@code endpoints()} to see what a specific
+         * provider endpoint actually accepts.
+         *
+         * @return the starting point for the request
+         */
+        public OpenRouterTranscriptionModelsListRequest.Builder transcriptionModels() {
+            return new OpenRouterTranscriptionModelsListRequest.Builder(client);
+        }
+
+        /**
+         * Fetches one speech-to-text (STT) model from the catalog:
+         * {@code GET /audio/transcriptions/models/{author}/{slug}}.
+         *
+         * <p>The model's top-level Models API V2 {@code input_modalities} and
+         * {@code output_modalities} are the widened union across all serving
+         * endpoints; inspect {@code endpoints()} to see what a specific
+         * provider endpoint actually accepts.
+         *
+         * @param modelId the full model id ({@code author/slug}); the first slash splits it
+         * @return the starting point for the request
+         */
+        public OpenRouterTranscriptionModelGetRequest.Builder transcriptionModel(String modelId) {
+            int slash = modelId != null ? modelId.indexOf('/') : -1;
+            if (modelId == null || modelId.isEmpty() || slash <= 0 || slash == modelId.length() - 1) {
+                throw new IllegalArgumentException(
+                        "modelId must be of the form \"author/slug\", got: " + modelId);
+            }
+            return new OpenRouterTranscriptionModelGetRequest.Builder(
+                    client, modelId.substring(0, slash), modelId.substring(slash + 1));
         }
     }
 

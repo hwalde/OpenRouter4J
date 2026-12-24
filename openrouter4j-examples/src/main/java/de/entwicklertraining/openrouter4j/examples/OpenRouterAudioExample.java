@@ -2,9 +2,15 @@ package de.entwicklertraining.openrouter4j.examples;
 
 import de.entwicklertraining.openrouter4j.OpenRouterClient;
 import de.entwicklertraining.openrouter4j.OpenRouterTraceConfig;
+import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechModel;
+import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechModelResponse;
+import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechModelsListResponse;
 import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechRequest;
 import de.entwicklertraining.openrouter4j.audio.OpenRouterSpeechResponse;
 import de.entwicklertraining.openrouter4j.audio.OpenRouterSttResponse;
+import de.entwicklertraining.openrouter4j.audio.OpenRouterTranscriptionModel;
+import de.entwicklertraining.openrouter4j.audio.OpenRouterTranscriptionModelResponse;
+import de.entwicklertraining.openrouter4j.audio.OpenRouterTranscriptionModelsListResponse;
 import org.json.JSONObject;
 
 import java.nio.file.Files;
@@ -104,5 +110,45 @@ public class OpenRouterAudioExample {
         Path out = Path.of("generated-speech.mp3");
         Files.write(out, speech.bytes());
         System.out.println("Wrote " + out.toAbsolutePath() + " (" + speech.length() + " bytes)");
+
+        // 4. Model discovery for TTS and STT: inspect endpoints() rather than
+        //    only the widened top-level envelope to see exact per-provider
+        //    voices, response_format, speed bounds, instructions or diarize.
+        OpenRouterSpeechModelsListResponse ttsModels = client.audio().speechModels().execute();
+        System.out.println("TTS models: " + ttsModels.models().size());
+        OpenRouterSpeechModelResponse ttsModelResp = client.audio()
+                .speechModel("openai/gpt-4o-mini-tts")
+                .execute();
+        OpenRouterSpeechModel ttsModel = ttsModelResp.model();
+        if (ttsModel != null) {
+            System.out.println("TTS model: " + ttsModel.id()
+                    + " endpoints=" + ttsModel.endpoints().size());
+            ttsModel.endpoints().forEach(ep -> {
+                if (!ep.outputModalities().isEmpty()
+                        && ep.outputModalities().get(0).supportedParameters() != null) {
+                    System.out.println("  provider=" + ep.providerSlug()
+                            + " voices=" + ep.outputModalities().get(0).supportedParameters().voices());
+                }
+            });
+        }
+
+        OpenRouterTranscriptionModelsListResponse sttModels = client.audio()
+                .transcriptionModels()
+                .execute();
+        System.out.println("STT models: " + sttModels.models().size());
+        OpenRouterTranscriptionModelResponse sttModelResp = client.audio()
+                .transcriptionModel("openai/whisper-1")
+                .execute();
+        OpenRouterTranscriptionModel sttModel = sttModelResp.model();
+        if (sttModel != null) {
+            System.out.println("STT model: " + sttModel.id()
+                    + " endpoints=" + sttModel.endpoints().size());
+            sttModel.endpoints().forEach(ep -> {
+                if (!ep.outputModalities().isEmpty()) {
+                    System.out.println("  provider=" + ep.providerSlug()
+                            + " diarize=" + (ep.outputModalities().get(0).supportedParameter("diarize") != null));
+                }
+            });
+        }
     }
 }

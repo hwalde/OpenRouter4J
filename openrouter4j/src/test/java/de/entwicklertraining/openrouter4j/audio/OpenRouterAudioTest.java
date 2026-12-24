@@ -764,5 +764,398 @@ class OpenRouterAudioTest {
                 .getRelativeUrl()).isEqualTo("/audio/transcriptions");
         assertThat(client().audio().speech().model("m").input("hi").build()
                 .getRelativeUrl()).isEqualTo("/audio/speech");
+        assertThat(client().audio().speechModels().build()
+                .getRelativeUrl()).isEqualTo("/audio/speech/models");
+        assertThat(client().audio().speechModel("openai/gpt-4o-mini-tts").build()
+                .getRelativeUrl()).isEqualTo("/audio/speech/models/openai/gpt-4o-mini-tts");
+        assertThat(client().audio().transcriptionModels().build()
+                .getRelativeUrl()).isEqualTo("/audio/transcriptions/models");
+        assertThat(client().audio().transcriptionModel("openai/whisper-1").build()
+                .getRelativeUrl()).isEqualTo("/audio/transcriptions/models/openai/whisper-1");
+    }
+
+    // ---------- TTS & STT model catalog ----------
+
+    @Test
+    void audioModelCatalogRoutesUseGetNoBodyAndUrlEncodePathSegments() {
+        OpenRouterSpeechModelsListRequest ttsList = client().audio().speechModels().build();
+        assertThat(ttsList.getRelativeUrl()).isEqualTo("/audio/speech/models");
+        assertThat(ttsList.getHttpMethod()).isEqualTo("GET");
+        assertThat(ttsList.getBody()).isNull();
+
+        OpenRouterSpeechModelGetRequest ttsGet = client().audio()
+                .speechModel("open ai/gpt-4o mini:tts")
+                .build();
+        assertThat(ttsGet.getRelativeUrl()).isEqualTo("/audio/speech/models/open+ai/gpt-4o+mini%3Atts");
+        assertThat(ttsGet.getHttpMethod()).isEqualTo("GET");
+        assertThat(ttsGet.getBody()).isNull();
+        assertThat(ttsGet.author()).isEqualTo("open ai");
+        assertThat(ttsGet.slug()).isEqualTo("gpt-4o mini:tts");
+
+        OpenRouterTranscriptionModelsListRequest sttList = client().audio().transcriptionModels().build();
+        assertThat(sttList.getRelativeUrl()).isEqualTo("/audio/transcriptions/models");
+        assertThat(sttList.getHttpMethod()).isEqualTo("GET");
+        assertThat(sttList.getBody()).isNull();
+
+        OpenRouterTranscriptionModelGetRequest sttGet = client().audio()
+                .transcriptionModel("open ai/whisper 1:v2")
+                .build();
+        assertThat(sttGet.getRelativeUrl()).isEqualTo("/audio/transcriptions/models/open+ai/whisper+1%3Av2");
+        assertThat(sttGet.getHttpMethod()).isEqualTo("GET");
+        assertThat(sttGet.getBody()).isNull();
+        assertThat(sttGet.author()).isEqualTo("open ai");
+        assertThat(sttGet.slug()).isEqualTo("whisper 1:v2");
+
+        OpenRouterSpeechModelGetRequest ttsMultiSlash = client().audio().speechModel("a/b/c").build();
+        assertThat(ttsMultiSlash.getRelativeUrl()).isEqualTo("/audio/speech/models/a/b%2Fc");
+        assertThat(ttsMultiSlash.author()).isEqualTo("a");
+        assertThat(ttsMultiSlash.slug()).isEqualTo("b/c");
+
+        OpenRouterTranscriptionModelGetRequest sttMultiSlash = client().audio().transcriptionModel("a/b/c").build();
+        assertThat(sttMultiSlash.getRelativeUrl()).isEqualTo("/audio/transcriptions/models/a/b%2Fc");
+        assertThat(sttMultiSlash.author()).isEqualTo("a");
+        assertThat(sttMultiSlash.slug()).isEqualTo("b/c");
+    }
+
+    @Test
+    void audioModelCatalogByIdRejectsMalformedIdsAndDotSegmentsLoudly() {
+        for (String invalid : List.of("", "   ", "noslash", "/slug", "author/", " /slug", "author/ ",
+                "./slug", "../slug", "author/.", "author/..")) {
+            assertThatThrownBy(() -> client().audio().speechModel(invalid))
+                    .as("speechModel(%s)", invalid)
+                    .isInstanceOf(IllegalArgumentException.class);
+            assertThatThrownBy(() -> client().audio().transcriptionModel(invalid))
+                    .as("transcriptionModel(%s)", invalid)
+                    .isInstanceOf(IllegalArgumentException.class);
+        }
+        assertThatThrownBy(() -> client().audio().speechModel(null))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> client().audio().transcriptionModel(null))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        assertThatThrownBy(() -> new OpenRouterSpeechModelGetRequest.Builder(client(), null, "slug"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new OpenRouterSpeechModelGetRequest.Builder(client(), "author", "  "))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new OpenRouterSpeechModelGetRequest.Builder(client(), "..", "slug"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new OpenRouterSpeechModelGetRequest.Builder(client(), "author", "."))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new OpenRouterTranscriptionModelGetRequest.Builder(client(), null, "slug"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new OpenRouterTranscriptionModelGetRequest.Builder(client(), "author", "  "))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new OpenRouterTranscriptionModelGetRequest.Builder(client(), ".", "slug"))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new OpenRouterTranscriptionModelGetRequest.Builder(client(), "author", ".."))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void speechModelsListAndGetResponsesParseFullFixture() {
+        String modelJson = """
+                {
+                  "id": "openai/gpt-4o-mini-tts",
+                  "name": "OpenAI: GPT-4o mini TTS",
+                  "description": "Text-to-speech model with steerable delivery.",
+                  "created": 1742428800,
+                  "input_modalities": [
+                    { "type": "text", "max_characters": 10000, "turns": "optional" },
+                    { "type": "audio", "supported_inputs": { "references": { "type": "integer", "min": 1, "max": 3 } } },
+                    { "type": "image", "supported_inputs": { "audio": "required", "references": { "type": "integer", "min": 1, "max": 1 } } },
+                    { "type": "video", "supported_inputs": { "references": { "type": "integer", "min": 1, "max": 1 } } }
+                  ],
+                  "output_modalities": [
+                    {
+                      "type": "speech",
+                      "languages": ["en", "fr", "pt-BR"],
+                      "supported_parameters": {
+                        "instructions": { "type": "unknown" },
+                        "separate_tracks": { "type": "unknown" },
+                        "response_format": { "type": "enum", "values": ["mp3", "pcm"] },
+                        "stream_format": { "type": "enum", "values": ["audio", "sse"] },
+                        "timestamp_granularities": { "type": "enum", "values": ["word", "character"] },
+                        "speed": { "type": "range", "min": 0.25, "max": 4.0 },
+                        "voice": { "type": "enum", "values": ["alloy", "coral"], "references": "excluded" }
+                      }
+                    }
+                  ],
+                  "endpoints": [
+                    {
+                      "provider_name": "OpenAI",
+                      "provider_slug": "openai",
+                      "input_modalities": [{ "type": "text", "max_characters": 4096 }],
+                      "output_modalities": [
+                        {
+                          "type": "speech",
+                          "supported_parameters": {
+                            "response_format": { "type": "enum", "values": ["mp3"] },
+                            "voice": { "type": "enum", "values": ["alloy"] }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+                """;
+
+        OpenRouterSpeechModelsListRequest listReq = client().audio().speechModels().build();
+        OpenRouterSpeechModelsListResponse listResp =
+                listReq.createResponse("{\"data\": [" + modelJson + "]}");
+        assertThat(listResp.models()).hasSize(1);
+
+        OpenRouterSpeechModelGetRequest getReq = client().audio()
+                .speechModel("openai/gpt-4o-mini-tts").build();
+        OpenRouterSpeechModelResponse getResp = getReq.createResponse(modelJson);
+        assertThat(getResp.model()).isNotNull();
+
+        for (OpenRouterSpeechModel model : List.of(listResp.models().get(0), getResp.model())) {
+            assertThat(model.id()).isEqualTo("openai/gpt-4o-mini-tts");
+            assertThat(model.name()).isEqualTo("OpenAI: GPT-4o mini TTS");
+            assertThat(model.description()).isEqualTo("Text-to-speech model with steerable delivery.");
+            assertThat(model.created()).isEqualTo(1742428800L);
+            assertThat(model.json().getString("id")).isEqualTo("openai/gpt-4o-mini-tts");
+
+            assertThat(model.inputModalities()).hasSize(4);
+            OpenRouterSpeechInputModality textIn = model.inputModalities().get(0);
+            assertThat(textIn.type()).isEqualTo("text");
+            assertThat(textIn.maxCharacters()).isEqualTo(10000);
+            assertThat(textIn.turns()).isEqualTo("optional");
+            assertThat(textIn.supportedInputs()).isNull();
+
+            OpenRouterSpeechInputModality audioIn = model.inputModalities().get(1);
+            assertThat(audioIn.type()).isEqualTo("audio");
+            assertThat(audioIn.referenceMin()).isEqualTo(1);
+            assertThat(audioIn.referenceMax()).isEqualTo(3);
+
+            OpenRouterSpeechInputModality imageIn = model.inputModalities().get(2);
+            assertThat(imageIn.type()).isEqualTo("image");
+            assertThat(imageIn.audioRequirement()).isEqualTo("required");
+            assertThat(imageIn.referenceMin()).isEqualTo(1);
+            assertThat(imageIn.referenceMax()).isEqualTo(1);
+
+            OpenRouterSpeechInputModality videoIn = model.inputModalities().get(3);
+            assertThat(videoIn.type()).isEqualTo("video");
+            assertThat(videoIn.referenceMax()).isEqualTo(1);
+            assertThat(videoIn.json().getString("type")).isEqualTo("video");
+
+            assertThat(model.outputModalities()).hasSize(1);
+            OpenRouterSpeechOutputModality out = model.outputModalities().get(0);
+            assertThat(out.type()).isEqualTo("speech");
+            assertThat(out.languages()).containsExactly("en", "fr", "pt-BR");
+            assertThat(out.json().getString("type")).isEqualTo("speech");
+
+            OpenRouterSpeechSupportedParameters params = out.supportedParameters();
+            assertThat(params).isNotNull();
+            assertThat(params.supportsInstructions()).isTrue();
+            assertThat(params.instructions().getString("type")).isEqualTo("unknown");
+            assertThat(params.supportsSeparateTracks()).isTrue();
+            assertThat(params.separateTracks().getString("type")).isEqualTo("unknown");
+            assertThat(params.responseFormats()).containsExactly("mp3", "pcm");
+            assertThat(params.streamFormats()).containsExactly("audio", "sse");
+            assertThat(params.timestampGranularities()).containsExactly("word", "character");
+            assertThat(params.speedMin()).isEqualTo(0.25);
+            assertThat(params.speedMax()).isEqualTo(4.0);
+            assertThat(params.voiceType()).isEqualTo("enum");
+            assertThat(params.voices()).containsExactly("alloy", "coral");
+            assertThat(params.voiceReferences()).isEqualTo("excluded");
+            assertThat(params.json().has("voice")).isTrue();
+
+            assertThat(model.endpoints()).hasSize(1);
+            OpenRouterSpeechModelEndpoint ep = model.endpoints().get(0);
+            assertThat(ep.providerName()).isEqualTo("OpenAI");
+            assertThat(ep.providerSlug()).isEqualTo("openai");
+            assertThat(ep.inputModalities()).hasSize(1);
+            assertThat(ep.inputModalities().get(0).maxCharacters()).isEqualTo(4096);
+            assertThat(ep.outputModalities()).hasSize(1);
+            assertThat(ep.outputModalities().get(0).supportedParameters().voices()).containsExactly("alloy");
+            assertThat(ep.json().getString("provider_slug")).isEqualTo("openai");
+        }
+    }
+
+    @Test
+    void transcriptionModelsListAndGetResponsesParseFullFixture() {
+        String modelJson = """
+                {
+                  "id": "openai/whisper-1",
+                  "name": "OpenAI: Whisper",
+                  "description": "General-purpose speech recognition model.",
+                  "created": 1758000000,
+                  "input_modalities": [
+                    {
+                      "type": "audio",
+                      "supported_inputs": {
+                        "formats": { "type": "enum", "values": ["audio/wav", "audio/mpeg"] },
+                        "sources": { "type": "enum", "values": ["base64", "url"] },
+                        "max_content_size_bytes": { "value": 26214400, "unit": "byte" },
+                        "max_duration_seconds": { "value": 600.5, "unit": "second" }
+                      },
+                      "passthrough_parameters": {
+                        "prompt": { "type": "unknown" }
+                      }
+                    }
+                  ],
+                  "output_modalities": [
+                    {
+                      "type": "transcription",
+                      "streaming": false,
+                      "supported_parameters": {
+                        "response_format": { "type": "enum", "values": ["json", "verbose_json"] },
+                        "timestamp_granularities": {
+                          "type": "array",
+                          "items": { "type": "enum", "values": ["word", "segment"] }
+                        }
+                      },
+                      "passthrough_parameters": {
+                        "temperature": { "type": "range", "min": 0, "max": 1 }
+                      }
+                    }
+                  ],
+                  "endpoints": [
+                    {
+                      "provider_name": "OpenAI",
+                      "provider_slug": "openai",
+                      "input_modalities": [{ "type": "audio" }],
+                      "output_modalities": [
+                        {
+                          "type": "transcription",
+                          "streaming": true,
+                          "supported_parameters": {
+                            "diarize": { "type": "boolean" }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+                """;
+
+        OpenRouterTranscriptionModelsListRequest listReq = client().audio().transcriptionModels().build();
+        OpenRouterTranscriptionModelsListResponse listResp =
+                listReq.createResponse("{\"data\": [" + modelJson + "]}");
+        assertThat(listResp.models()).hasSize(1);
+
+        OpenRouterTranscriptionModelGetRequest getReq = client().audio()
+                .transcriptionModel("openai/whisper-1").build();
+        OpenRouterTranscriptionModelResponse getResp = getReq.createResponse(modelJson);
+        assertThat(getResp.model()).isNotNull();
+
+        for (OpenRouterTranscriptionModel model : List.of(listResp.models().get(0), getResp.model())) {
+            assertThat(model.id()).isEqualTo("openai/whisper-1");
+            assertThat(model.name()).isEqualTo("OpenAI: Whisper");
+            assertThat(model.description()).isEqualTo("General-purpose speech recognition model.");
+            assertThat(model.created()).isEqualTo(1758000000L);
+            assertThat(model.json().getString("id")).isEqualTo("openai/whisper-1");
+
+            assertThat(model.inputModalities()).hasSize(1);
+            OpenRouterTranscriptionInputModality in = model.inputModalities().get(0);
+            assertThat(in.type()).isEqualTo("audio");
+            assertThat(in.formats()).containsExactly("audio/wav", "audio/mpeg");
+            assertThat(in.sources()).containsExactly("base64", "url");
+            assertThat(in.maxContentSizeBytes()).isEqualTo(26214400L);
+            assertThat(in.maxDurationSeconds()).isEqualTo(600.5);
+            assertThat(in.supportedInputs().has("formats")).isTrue();
+            assertThat(in.passthroughParameters().has("prompt")).isTrue();
+            assertThat(in.json().getString("type")).isEqualTo("audio");
+
+            assertThat(model.outputModalities()).hasSize(1);
+            OpenRouterTranscriptionOutputModality out = model.outputModalities().get(0);
+            assertThat(out.type()).isEqualTo("transcription");
+            assertThat(out.streaming()).isFalse();
+            assertThat(out.supportedParameters().has("timestamp_granularities")).isTrue();
+            assertThat(out.supportedParameter("response_format").getString("type")).isEqualTo("enum");
+            assertThat(out.supportedParameter("missing")).isNull();
+            assertThat(out.supportedParameter(null)).isNull();
+            assertThat(out.passthroughParameters().has("temperature")).isTrue();
+            assertThat(out.json().getString("type")).isEqualTo("transcription");
+
+            assertThat(model.endpoints()).hasSize(1);
+            OpenRouterTranscriptionModelEndpoint ep = model.endpoints().get(0);
+            assertThat(ep.providerName()).isEqualTo("OpenAI");
+            assertThat(ep.providerSlug()).isEqualTo("openai");
+            assertThat(ep.inputModalities()).hasSize(1);
+            assertThat(ep.outputModalities()).hasSize(1);
+            assertThat(ep.outputModalities().get(0).streaming()).isTrue();
+            assertThat(ep.outputModalities().get(0).supportedParameter("diarize").getString("type"))
+                    .isEqualTo("boolean");
+            assertThat(ep.json().getString("provider_slug")).isEqualTo("openai");
+        }
+    }
+
+    @Test
+    void audioModelCatalogResponsesSwallowEmptyAndMalformedShapesWithoutCoercion() {
+        OpenRouterSpeechModelsListRequest ttsListReq = client().audio().speechModels().build();
+        assertThat(ttsListReq.createResponse((String) null).models()).isEmpty();
+        assertThat(ttsListReq.createResponse("").models()).isEmpty();
+        assertThat(ttsListReq.createResponse("  \n").models()).isEmpty();
+        assertThat(ttsListReq.createResponse("{\"data\": [\"bad\", 42, {\"id\": 123, \"created\": \"oops\", \"endpoints\": [\"bad\", {\"provider_name\": 9}]}]}").models())
+                .hasSize(1)
+                .first()
+                .satisfies(m -> {
+                    assertThat(m.id()).isNull();
+                    assertThat(m.created()).isNull();
+                    assertThat(m.endpoints()).hasSize(1);
+                    assertThat(m.endpoints().get(0).providerName()).isNull();
+                });
+
+        OpenRouterSpeechModelGetRequest ttsGetReq = client().audio().speechModel("a/b").build();
+        assertThat(ttsGetReq.createResponse((String) null).model()).isNull();
+        assertThat(ttsGetReq.createResponse("  \n").model()).isNull();
+        assertThat(ttsGetReq.createResponse("{}").model()).isNull();
+        OpenRouterSpeechModel badTts = ttsGetReq.createResponse("""
+                {
+                  "id": 999,
+                  "name": true,
+                  "created": "not-a-number",
+                  "input_modalities": ["bad", {"type": 5, "max_characters": "ten"}],
+                  "output_modalities": ["bad", {"type": "speech", "languages": ["en", 42, null], "supported_parameters": {"speed": {"min": "fast", "max": false}, "instructions": "not-object"}}]
+                }
+                """).model();
+        assertThat(badTts).isNotNull();
+        assertThat(badTts.id()).isNull();
+        assertThat(badTts.name()).isNull();
+        assertThat(badTts.created()).isNull();
+        assertThat(badTts.inputModalities()).hasSize(1);
+        assertThat(badTts.inputModalities().get(0).type()).isNull();
+        assertThat(badTts.inputModalities().get(0).maxCharacters()).isNull();
+        assertThat(badTts.outputModalities()).hasSize(1);
+        assertThat(badTts.outputModalities().get(0).languages()).containsExactly("en");
+        OpenRouterSpeechSupportedParameters badParams = badTts.outputModalities().get(0).supportedParameters();
+        assertThat(badParams.supportsInstructions()).isFalse();
+        assertThat(badParams.supportsSeparateTracks()).isFalse();
+        assertThat(badParams.speedMin()).isNull();
+        assertThat(badParams.speedMax()).isNull();
+
+        OpenRouterTranscriptionModelsListRequest sttListReq = client().audio().transcriptionModels().build();
+        assertThat(sttListReq.createResponse((String) null).models()).isEmpty();
+        assertThat(sttListReq.createResponse("{\"data\": \"not-an-array\"}").models()).isEmpty();
+        assertThat(sttListReq.createResponse("{\"data\": [\"bad\", 42, {\"id\": \"a/b\"}]}").models())
+                .hasSize(1);
+
+        OpenRouterTranscriptionModelGetRequest sttGetReq = client().audio().transcriptionModel("a/b").build();
+        assertThat(sttGetReq.createResponse((String) null).model()).isNull();
+        assertThat(sttGetReq.createResponse("").model()).isNull();
+        assertThat(sttGetReq.createResponse("{}").model()).isNull();
+        OpenRouterTranscriptionModel badStt = sttGetReq.createResponse("""
+                {
+                  "id": false,
+                  "created": "nope",
+                  "input_modalities": ["bad", {"type": "audio", "supported_inputs": {"formats": {"values": ["audio/wav", 7]}, "max_content_size_bytes": {"value": "big"}, "max_duration_seconds": {"value": "long"}}}],
+                  "output_modalities": ["bad", {"type": "transcription", "streaming": "yes", "supported_parameters": {"diarize": "not-obj"}}],
+                  "endpoints": ["bad", {"provider_slug": "x"}]
+                }
+                """).model();
+        assertThat(badStt).isNotNull();
+        assertThat(badStt.id()).isNull();
+        assertThat(badStt.created()).isNull();
+        assertThat(badStt.inputModalities()).hasSize(1);
+        assertThat(badStt.inputModalities().get(0).formats()).containsExactly("audio/wav");
+        assertThat(badStt.inputModalities().get(0).maxContentSizeBytes()).isNull();
+        assertThat(badStt.inputModalities().get(0).maxDurationSeconds()).isNull();
+        assertThat(badStt.outputModalities()).hasSize(1);
+        assertThat(badStt.outputModalities().get(0).streaming()).isNull();
+        assertThat(badStt.outputModalities().get(0).supportedParameter("diarize")).isNull();
+        assertThat(badStt.endpoints()).hasSize(1);
+        assertThat(badStt.endpoints().get(0).providerSlug()).isEqualTo("x");
     }
 }
