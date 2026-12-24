@@ -1,0 +1,84 @@
+package de.entwicklertraining.openrouter4j.api.model;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+/**
+ * OpenRouter built-in server tool: read, write, edit, and list workspace files via the Files API. Requires an authenticated request; files come from the API key's workspace (or the default workspace for keys without one).
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class FilesServerTool extends JsonValue {
+
+    private FilesServerTool(Object raw) {
+        super(raw);
+    }
+
+    /** Wraps any JSON value, including shapes the specification does not know yet. */
+    public static FilesServerTool of(Object raw) {
+        return raw == null ? null : new FilesServerTool(Json.wire(raw));
+    }
+
+    static boolean matches(Object raw) {
+        return Json.is(raw, "type", "openrouter:files") && raw != null;
+    }
+
+    /**
+     * Configuration for the openrouter:files server tool
+     *
+     * @return JSON field {@code parameters}, or {@code null} when absent
+     */
+    public Object parameters() {
+        return get("parameters", Json::any);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code type}, or {@code null} when absent
+     */
+    public String type() {
+        return get("type", Json::string);
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /** Fluent builder. Fields that are not set are not sent. */
+    public static final class Builder {
+
+        private final JSONObject json = new JSONObject();
+
+        private Builder() {
+            json.put("type", "openrouter:files");
+        }
+
+        /** Sets {@code parameters}. Configuration for the openrouter:files server tool */
+        public Builder parameters(Object value) {
+            Json.put(json, "parameters", value);
+            return this;
+        }
+
+        /** Sets {@code type}.  */
+        public Builder type(String value) {
+            Json.put(json, "type", value);
+            return this;
+        }
+
+        /** Sets any field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+
+        public FilesServerTool build() {
+
+            Json.require(json, "type");
+
+            return of(json);
+        }
+    }
+}

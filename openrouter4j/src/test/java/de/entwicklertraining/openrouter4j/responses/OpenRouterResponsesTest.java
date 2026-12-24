@@ -65,7 +65,7 @@ class OpenRouterResponsesTest {
         assertThat(request.deferredTools()).isSameAs(control);
 
         OpenRouterResponsesRequest unset = client().responses()
-                .model("openai/gpt-4o").input("x").deferredTools(control).deferredTools(null).build();
+                .model("openai/gpt-4o").input("x").deferredTools(control).deferredTools((de.entwicklertraining.openrouter4j.OpenRouterDeferredToolsControl) null).build();
         assertThat(new JSONObject(unset.getBody()).has("deferred_tools")).isFalse();
         assertThat(unset.deferredTools()).isNull();
     }
@@ -147,7 +147,7 @@ class OpenRouterResponsesTest {
 
         // state 3: explicit JSON null - a different wire state than unset
         OpenRouterResponsesRequest explicitNull = client().responses()
-                .model("openai/gpt-4o").input("x").stop("###").stop(null).build();
+                .model("openai/gpt-4o").input("x").stop("###").stop((String) null).build();
         assertThat(explicitNull.isStopExplicitNull()).isTrue();
         assertThat(explicitNull.stop()).isNull();
         assertThat(explicitNull.stopSequences()).isNull();
@@ -187,7 +187,7 @@ class OpenRouterResponsesTest {
 
         JSONObject nullReplacedByValue = new JSONObject(client().responses()
                 .model("openai/gpt-4o").input("x")
-                .stop(null).addStopSequence("END").build().getBody());
+                .stop((String) null).addStopSequence("END").build().getBody());
         assertThat(nullReplacedByValue.isNull("stop")).isFalse();
         assertThat(nullReplacedByValue.getJSONArray("stop").toList()).containsExactly("END");
 
@@ -205,24 +205,24 @@ class OpenRouterResponsesTest {
         // explicit null -> array / unset / string, and array -> explicit null
         JSONObject nullToArray = new JSONObject(client().responses()
                 .model("openai/gpt-4o").input("x")
-                .stop(null).stopSequences(List.of("END")).build().getBody());
+                .stop((String) null).stopSequences(List.of("END")).build().getBody());
         assertThat(nullToArray.has("stop")).isTrue();
         assertThat(nullToArray.isNull("stop")).isFalse();
         assertThat(nullToArray.getJSONArray("stop").toList()).containsExactly("END");
 
         JSONObject nullToUnset = new JSONObject(client().responses()
                 .model("openai/gpt-4o").input("x")
-                .stop(null).stopSequences(List.of()).build().getBody());
+                .stop((String) null).stopSequences(List.of()).build().getBody());
         assertThat(nullToUnset.has("stop")).isFalse();
 
         JSONObject nullToString = new JSONObject(client().responses()
                 .model("openai/gpt-4o").input("x")
-                .stop(null).stop("###").build().getBody());
+                .stop((String) null).stop("###").build().getBody());
         assertThat(nullToString.getString("stop")).isEqualTo("###");
 
         JSONObject arrayToNull = new JSONObject(client().responses()
                 .model("openai/gpt-4o").input("x")
-                .stopSequences(List.of("END")).stop(null).build().getBody());
+                .stopSequences(List.of("END")).stop((String) null).build().getBody());
         assertThat(arrayToNull.has("stop")).isTrue();
         assertThat(arrayToNull.isNull("stop")).isTrue();
 
@@ -246,12 +246,12 @@ class OpenRouterResponsesTest {
         assertThat(sameForm.getString("stop")).isEqualTo("B");
 
         JSONObject freshNull = new JSONObject(client().responses()
-                .model("openai/gpt-4o").input("x").stop(null).build().getBody());
+                .model("openai/gpt-4o").input("x").stop((String) null).build().getBody());
         assertThat(freshNull.has("stop")).isTrue();
         assertThat(freshNull.isNull("stop")).isTrue();
 
         JSONObject nullToNull = new JSONObject(client().responses()
-                .model("openai/gpt-4o").input("x").stop(null).stop(null).build().getBody());
+                .model("openai/gpt-4o").input("x").stop((String) null).stop((String) null).build().getBody());
         assertThat(nullToNull.has("stop")).isTrue();
         assertThat(nullToNull.isNull("stop")).isTrue();
 
@@ -328,7 +328,7 @@ class OpenRouterResponsesTest {
         assertThat(new JSONObject(client().responses()
                 .model("openai/gpt-4o").input("x")
                 .accessPrograms(OpenRouterAccessPrograms.cyber("standard"))
-                .accessPrograms(null)
+                .accessPrograms((de.entwicklertraining.openrouter4j.OpenRouterAccessPrograms) null)
                 .build().getBody())
                 .has("access_programs")).isFalse();
 

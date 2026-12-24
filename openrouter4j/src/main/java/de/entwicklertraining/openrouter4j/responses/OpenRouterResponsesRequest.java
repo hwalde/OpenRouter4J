@@ -1,5 +1,8 @@
 package de.entwicklertraining.openrouter4j.responses;
 
+import de.entwicklertraining.openrouter4j.api.ResponsesFields;
+import de.entwicklertraining.openrouter4j.api.OnceCompleteHandler;
+import de.entwicklertraining.openrouter4j.api.model.Json;
 import de.entwicklertraining.api.base.ApiRequestBuilderBase;
 import de.entwicklertraining.api.base.streaming.SSEStreamProcessor;
 import de.entwicklertraining.api.base.streaming.StreamingFormat;
@@ -123,6 +126,7 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
     private final OpenRouterPercentileCutoffs preferredMinThroughputCutoffs;
     private final Boolean enforceDistillableText;
     private final Boolean zdr;
+    private final JSONObject specFields; // fields set through the generated typed setters
     private final Boolean stream;
     private final String promptId;
     private final JSONObject promptVariables;
@@ -135,6 +139,7 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
 
     private OpenRouterResponsesRequest(Builder builder) {
         super(builder);
+        this.specFields = new JSONObject(builder.typedFields().toString());
         this.client = builder.client;
         this.inputText = builder.inputText;
         this.inputItems = builder.inputItems == null ? null : List.copyOf(builder.inputItems);
@@ -825,7 +830,7 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
         if (stream) {
             root.put("stream", true);
         }
-        return root.toString();
+        return Json.merged(root, specFields);
     }
 
     @Override
@@ -836,7 +841,7 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
     /**
      * Starting point for building a {@link OpenRouterResponsesRequest}.
      */
-    public static final class Builder extends ApiRequestBuilderBase<Builder, OpenRouterResponsesRequest> {
+    public static final class Builder extends ResponsesFields<Builder, OpenRouterResponsesRequest> {
 
         private final OpenRouterClient client;
         private String inputText;
@@ -906,7 +911,6 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
         private Boolean enforceDistillableText;
         private Boolean zdr;
         private boolean streamEnabled;
-        private StreamingInfo streamingInfo;
         private String promptId;
         private JSONObject promptVariables;
         private OpenRouterImageConfig imageConfig;
@@ -2379,10 +2383,14 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
                     String.class, SSEStreamProcessor.CommonExtractors.RAW_JSON);
             this.streamingInfo = StreamingInfo.builder()
                     .format(StreamingFormat.SERVER_SENT_EVENTS)
-                    .handler(handler)
+                    .handler(OnceCompleteHandler.of(handler))
                     .customProcessor(rawProcessor)
                     .build();
             return this;
+        }
+
+        private JSONObject typedFields() {
+            return specFields;
         }
 
         private boolean streamRequested() {
@@ -2394,7 +2402,7 @@ public final class OpenRouterResponsesRequest extends OpenRouterRequest<OpenRout
             if ((model == null || model.isEmpty()) && (models == null || models.isEmpty())) {
                 throw new IllegalStateException("model (or models) is required for a Responses request");
             }
-            if (inputText == null && (inputItems == null || inputItems.isEmpty())) {
+            if (inputText == null && (inputItems == null || inputItems.isEmpty()) && !specFields.has("input")) {
                 throw new IllegalStateException("input is required for a Responses request");
             }
             if (promptVariables != null && promptVariables.length() > 0 && promptId == null) {

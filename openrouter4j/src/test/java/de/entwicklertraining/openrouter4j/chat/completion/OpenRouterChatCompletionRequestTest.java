@@ -2438,7 +2438,7 @@ class OpenRouterChatCompletionRequestTest {
     void deferredToolsSetThenNullIsUnset() {
         OpenRouterChatCompletionRequest request = baseBuilder()
                 .deferredTools(deferredToolsControl())
-                .deferredTools(null)
+                .deferredTools((de.entwicklertraining.openrouter4j.OpenRouterDeferredToolsControl) null)
                 .build();
 
         assertThat(new JSONObject(request.getBody()).has("deferred_tools")).isFalse();

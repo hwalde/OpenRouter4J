@@ -1,0 +1,296 @@
+package de.entwicklertraining.openrouter4j.api.model;
+
+import java.io.ByteArrayOutputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/** Runtime support of the generated classes. Not meant to be called by applications. */
+public final class Json {
+
+    private Json() {
+    }
+
+    // ---- reading: a value of another JSON type reads as null, never as an exception --------------------------------
+
+    public static Object any(Object value) {
+        return value;
+    }
+
+    public static String string(Object value) {
+        return value instanceof String s ? s : null;
+    }
+
+    public static Boolean bool(Object value) {
+        return value instanceof Boolean b ? b : null;
+    }
+
+    public static Long integer(Object value) {
+        return value instanceof Number n ? Long.valueOf(n.longValue()) : null;
+    }
+
+    public static Double number(Object value) {
+        return value instanceof Number n ? Double.valueOf(n.doubleValue()) : null;
+    }
+
+    public static Upload upload(Object value) {
+        return value instanceof Upload u ? u : null;
+    }
+
+    public static <T> Function<Object, List<T>> list(Function<Object, T> item) {
+        return value -> {
+            if (!(value instanceof JSONArray array)) {
+                return null;
+            }
+            List<T> result = new ArrayList<>();
+            for (Object o : array) {
+                result.add(o == JSONObject.NULL ? null : item.apply(o));
+            }
+            return result;
+        };
+    }
+
+    public static <T> Function<Object, Map<String, T>> map(Function<Object, T> item) {
+        return value -> {
+            if (!(value instanceof JSONObject object)) {
+                return null;
+            }
+            Map<String, T> result = new LinkedHashMap<>();
+            for (String key : object.keySet()) {
+                result.put(key, object.isNull(key) ? null : item.apply(object.get(key)));
+            }
+            return result;
+        };
+    }
+
+    public static <T> T get(JSONObject json, String field, Function<Object, T> reader) {
+        return json.isNull(field) ? null : reader.apply(json.get(field));
+    }
+
+    static <T> T as(Object raw, Predicate<Object> matches, Function<Object, T> reader) {
+        return raw == JSONObject.NULL || !matches.test(raw) ? null : reader.apply(raw);
+    }
+
+    static boolean is(Object raw, String field, String constant) {
+        return raw instanceof JSONObject o && constant.equals(o.opt(field));
+    }
+
+    public static JSONObject object(String text) {
+        return text == null || text.isBlank() ? new JSONObject() : new JSONObject(text);
+    }
+
+    // ---- writing ---------------------------------------------------------------------------------------------------
+
+    /** Converts typed values to the {@code org.json} representation. */
+    public static Object wire(Object value) {
+        if (value == null) {
+            return JSONObject.NULL;
+        }
+        if (value instanceof JsonValue v) {
+            return v.raw();
+        }
+        if (value instanceof Collection<?> c) {
+            JSONArray array = new JSONArray();
+            c.forEach(o -> array.put(wire(o)));
+            return array;
+        }
+        if (value instanceof Map<?, ?> m) {
+            JSONObject object = new JSONObject();
+            m.forEach((k, o) -> object.put(String.valueOf(k), wire(o)));
+            return object;
+        }
+        return value;
+    }
+
+    /** {@code null} means "not set": the field is removed. */
+    public static void put(JSONObject json, String field, Object value) {
+        if (value == null) {
+            json.remove(field);
+        } else {
+            json.put(field, wire(value));
+        }
+    }
+
+    public static void require(JSONObject json, String field) {
+        if (!json.has(field)) {
+            throw new IllegalStateException(field + " is required");
+        }
+    }
+
+    /**
+     * The request body as text: simple values first, then lists and objects, each in alphabetical order. The Batch API
+     * reads its body as a stream and needs the options before the large {@code requests} list.
+     */
+    public static String text(Object body) {
+        if (!(body instanceof JSONObject json)) {
+            return String.valueOf(body);
+        }
+        StringBuilder b = new StringBuilder("{");
+        json.keySet().stream()
+                .sorted(Comparator.comparing((String k) -> container(json.get(k))).thenComparing(Comparator.naturalOrder()))
+                .forEach(k -> b.append(b.length() == 1 ? "" : ",").append(JSONObject.quote(k)).append(':')
+                        .append(JSONObject.valueToString(json.get(k))));
+        return b.append('}').toString();
+    }
+
+    private static boolean container(Object value) {
+        return value instanceof JSONObject || value instanceof JSONArray;
+    }
+
+    /**
+     * Combines a handwritten body with typed fields: lists are appended, objects merged, other values replaced.
+     * Neither argument is changed.
+     */
+    public static String merged(JSONObject body, JSONObject fields) {
+        if (fields.isEmpty()) {
+            return body.toString();
+        }
+        JSONObject result = new JSONObject(body.toString());
+        merge(result, new JSONObject(fields.toString()));
+        return result.toString();
+    }
+
+    private static void merge(JSONObject into, JSONObject from) {
+        for (String key : from.keySet()) {
+            Object value = from.get(key);
+            Object present = into.opt(key);
+            if (present instanceof JSONObject a && value instanceof JSONObject b) {
+                merge(a, b);
+            } else if (present instanceof JSONArray a && value instanceof JSONArray b) {
+                b.forEach(a::put);
+            } else {
+                into.put(key, value);
+            }
+        }
+    }
+
+    /** Moves the objects of a typed list field into a handwritten list, so that both keep one order and one owner. */
+    public static void drain(JSONObject fields, String field, List<JSONObject> into) {
+        if (fields.remove(field) instanceof JSONArray array) {
+            for (Object o : array) {
+                into.add((JSONObject) o);
+            }
+        }
+    }
+
+    // ---- url and forms ---------------------------------------------------------------------------------------------
+
+    public static String segment(String value) {
+        if (value == null || value.isEmpty() || value.equals(".") || value.equals("..")) {
+            throw new IllegalArgumentException("invalid path segment: " + value);
+        }
+        return encode(value).replace("+", "%20");
+    }
+
+    /** The part of {@code author/slug} before the slash. */
+    public static String author(String modelId) {
+        return modelId.substring(0, slash(modelId));
+    }
+
+    /** The part of {@code author/slug} after the slash. */
+    public static String slug(String modelId) {
+        return modelId.substring(slash(modelId) + 1);
+    }
+
+    private static int slash(String modelId) {
+        int slash = modelId == null ? -1 : modelId.indexOf('/');
+        if (slash < 1 || slash == modelId.length() - 1) {
+            throw new IllegalArgumentException("model id must have the form author/slug: " + modelId);
+        }
+        return slash;
+    }
+
+    private static String encode(String value) {
+        return URLEncoder.encode(value, StandardCharsets.UTF_8);
+    }
+
+    /** Query parameters in insertion order. */
+    public static final class Query {
+
+        private final Map<String, String> values = new LinkedHashMap<>();
+
+        public void put(String key, Object value) {
+            if (value == null) {
+                values.remove(key);
+            } else {
+                values.put(key, value instanceof Collection<?> c
+                        ? String.join(",", c.stream().map(String::valueOf).toList()) : String.valueOf(value));
+            }
+        }
+
+        public void require(String key) {
+            if (!values.containsKey(key)) {
+                throw new IllegalStateException(key + " is required");
+            }
+        }
+
+        @Override
+        public String toString() {
+            StringBuilder b = new StringBuilder();
+            values.forEach((k, v) -> b.append(b.isEmpty() ? '?' : '&').append(encode(k)).append('=').append(encode(v)));
+            return b.toString();
+        }
+    }
+
+    /** Form fields, sent as multipart or url-encoded. */
+    public static final class Form {
+
+        private final Map<String, Object> values = new LinkedHashMap<>();
+        private final String boundary = "openrouter4j-" + UUID.randomUUID();
+
+        public void put(String key, Object value) {
+            if (value == null) {
+                values.remove(key);
+            } else {
+                values.put(key, value);
+            }
+        }
+
+        public void require(String key) {
+            if (!values.containsKey(key)) {
+                throw new IllegalStateException(key + " is required");
+            }
+        }
+
+        public String multipartType() {
+            return "multipart/form-data; boundary=" + boundary;
+        }
+
+        /** The url-encoded body, or for multipart a summary without file contents. */
+        public String text(boolean multipart) {
+            StringBuilder b = new StringBuilder();
+            values.forEach((k, v) -> b.append(b.isEmpty() ? "" : "&").append(encode(k)).append('=')
+                    .append(encode(v instanceof Upload u ? u.name() : String.valueOf(v))));
+            return multipart ? "multipart/form-data body: " + b : b.toString();
+        }
+
+        public byte[] multipart() {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            values.forEach((k, v) -> {
+                String head = "--" + boundary + "\r\nContent-Disposition: form-data; name=\"" + k + "\"";
+                byte[] content;
+                if (v instanceof Upload u) {
+                    head += "; filename=\"" + u.name() + "\"\r\nContent-Type: application/octet-stream";
+                    content = u.content();
+                } else {
+                    content = String.valueOf(v).getBytes(StandardCharsets.UTF_8);
+                }
+                out.writeBytes((head + "\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+                out.writeBytes(content);
+                out.writeBytes("\r\n".getBytes(StandardCharsets.UTF_8));
+            });
+            out.writeBytes(("--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
+            return out.toByteArray();
+        }
+    }
+}

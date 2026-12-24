@@ -1,0 +1,305 @@
+{{#operations}}{{#operation}}package de.entwicklertraining.openrouter4j.api;
+
+import de.entwicklertraining.api.base.ApiClient;
+import de.entwicklertraining.api.base.ApiRequest;
+import de.entwicklertraining.api.base.ApiRequestBuilderBase;
+{{#vendorExtensions.x-sse}}
+import de.entwicklertraining.api.base.streaming.SSEStreamProcessor;
+import de.entwicklertraining.api.base.streaming.StreamingFormat;
+import de.entwicklertraining.api.base.streaming.StreamingInfo;
+import de.entwicklertraining.api.base.streaming.StreamingResponseHandler;
+{{/vendorExtensions.x-sse}}
+import de.entwicklertraining.openrouter4j.OpenRouterClient;
+import de.entwicklertraining.openrouter4j.OpenRouterRequest;
+import de.entwicklertraining.openrouter4j.api.model.*;
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+{{#vendorExtensions.x-fields}}
+/**
+ * Every body field of {@code {{vendorExtensions.x-method}} {{{path}}}} as a typed setter, the base of the handwritten builder.
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public abstract class {{vendorExtensions.x-fields}}<B extends {{vendorExtensions.x-fields}}<B, R>, R extends ApiRequest<?>> extends ApiRequestBuilderBase<B, R> {
+
+    /** Fields set through the typed setters of this class. */
+    protected final JSONObject specFields = new JSONObject();
+
+    protected {{vendorExtensions.x-fields}}(ApiClient client) {
+        super(client);
+    }
+
+    @SuppressWarnings("unchecked")
+    private B self() {
+        return (B) this;
+    }
+{{#vendorExtensions.x-body}}{{#vendorExtensions.x-field-setters}}
+
+    /** Sets {@code {{{baseName}}}}. {{{vendorExtensions.x-doc}}} */
+    public B {{vendorExtensions.x-name}}({{{param}}}) {
+        Json.put(specFields, "{{{baseName}}}", {{{value}}});
+        return self();
+    }
+{{/vendorExtensions.x-field-setters}}{{#vendorExtensions.x-nullable}}
+
+    /** Sends an explicit JSON {@code null} for {@code {{{baseName}}}}. */
+    public B {{vendorExtensions.x-name}}Null() {
+        specFields.put("{{{baseName}}}", JSONObject.NULL);
+        return self();
+    }
+{{/vendorExtensions.x-nullable}}{{/vendorExtensions.x-body}}
+
+    /** Sets any body field, for options newer than this library. */
+    public B set(String field, Object value) {
+        Json.put(specFields, field, value);
+        return self();
+    }
+}
+{{/vendorExtensions.x-fields}}{{^vendorExtensions.x-fields}}
+/**
+ * {{{vendorExtensions.x-summary}}}: {@code {{vendorExtensions.x-method}} {{{path}}}}
+ *
+ * <p>{{{vendorExtensions.x-doc}}}
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class {{vendorExtensions.x-class}}Request extends OpenRouterRequest<{{vendorExtensions.x-class}}Response> {
+
+    private final String url;
+{{#vendorExtensions.x-json}}
+    private final String body;
+{{/vendorExtensions.x-json}}
+{{#vendorExtensions.x-form}}
+    private final Json.Form form;
+{{/vendorExtensions.x-form}}
+
+    private {{vendorExtensions.x-class}}Request(Builder b) {
+        super(b);
+        this.url = {{{vendorExtensions.x-url}}} + b.query;
+{{#vendorExtensions.x-json}}
+        this.body = Json.text(b.whole != null ? b.whole : b.json);
+{{/vendorExtensions.x-json}}
+{{#vendorExtensions.x-form}}
+        this.form = b.form;
+{{/vendorExtensions.x-form}}
+        b.headers.forEach(this::setHeader);
+    }
+
+    @Override
+    public String getRelativeUrl() {
+        return url;
+    }
+
+    @Override
+    public String getHttpMethod() {
+        return "{{vendorExtensions.x-method}}";
+    }
+
+    @Override
+    public String getBody() {
+        return {{#vendorExtensions.x-json}}body{{/vendorExtensions.x-json}}{{#vendorExtensions.x-form}}form.text({{#vendorExtensions.x-multipart}}true{{/vendorExtensions.x-multipart}}{{^vendorExtensions.x-multipart}}false{{/vendorExtensions.x-multipart}}){{/vendorExtensions.x-form}}{{^vendorExtensions.x-json}}{{^vendorExtensions.x-form}}null{{/vendorExtensions.x-form}}{{/vendorExtensions.x-json}};
+    }
+{{#vendorExtensions.x-form}}
+
+    @Override
+    public String getContentType() {
+        return {{#vendorExtensions.x-multipart}}form.multipartType(){{/vendorExtensions.x-multipart}}{{^vendorExtensions.x-multipart}}"application/x-www-form-urlencoded"{{/vendorExtensions.x-multipart}};
+    }
+{{#vendorExtensions.x-multipart}}
+
+    @Override
+    public byte[] getBodyBytes() {
+        return form.multipart();
+    }
+{{/vendorExtensions.x-multipart}}
+{{/vendorExtensions.x-form}}
+{{#vendorExtensions.x-binary}}
+
+    @Override
+    public boolean isBinaryResponse() {
+        return true;
+    }
+
+    @Override
+    public {{vendorExtensions.x-class}}Response createResponse(byte[] content) {
+        return new {{vendorExtensions.x-class}}Response(content, this);
+    }
+
+    @Override
+    public {{vendorExtensions.x-class}}Response createResponse(String content) {
+        return createResponse(content == null ? null : content.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+{{/vendorExtensions.x-binary}}
+{{^vendorExtensions.x-binary}}
+
+    @Override
+    public {{vendorExtensions.x-class}}Response createResponse(String responseBody) {
+        return new {{vendorExtensions.x-class}}Response({{#vendorExtensions.x-text}}responseBody{{/vendorExtensions.x-text}}{{#vendorExtensions.x-object}}Json.object(responseBody){{/vendorExtensions.x-object}}, this);
+    }
+{{/vendorExtensions.x-binary}}
+
+    static Builder builder(OpenRouterClient client{{#vendorExtensions.x-path}}, String {{name}}{{/vendorExtensions.x-path}}) {
+        return new Builder(client{{#vendorExtensions.x-path}}, {{name}}{{/vendorExtensions.x-path}});
+    }
+
+    /** Fluent builder. Options that are not set are not sent. */
+    public static final class Builder extends ApiRequestBuilderBase<Builder, {{vendorExtensions.x-class}}Request> {
+
+        private final OpenRouterClient client;
+{{#vendorExtensions.x-path}}
+        private final String {{name}};
+{{/vendorExtensions.x-path}}
+{{#vendorExtensions.x-json}}
+        private final JSONObject json = new JSONObject();
+        private Object whole;
+{{/vendorExtensions.x-json}}
+{{#vendorExtensions.x-form}}
+        private final Json.Form form = new Json.Form();
+{{/vendorExtensions.x-form}}
+        private final Json.Query query = new Json.Query();
+        private final Map<String, String> headers = new java.util.LinkedHashMap<>();
+
+        private Builder(OpenRouterClient client{{#vendorExtensions.x-path}}, String {{name}}{{/vendorExtensions.x-path}}) {
+            super(client);
+            this.client = client;
+{{#vendorExtensions.x-path}}
+            this.{{name}} = {{name}};
+{{/vendorExtensions.x-path}}
+{{#vendorExtensions.x-form-fields}}{{#constant}}
+            form.put("{{{key}}}", {{{constant}}});
+{{/constant}}{{/vendorExtensions.x-form-fields}}
+{{#vendorExtensions.x-body}}{{#vendorExtensions.x-constant}}
+            json.put("{{{baseName}}}", {{{vendorExtensions.x-constant}}});
+{{/vendorExtensions.x-constant}}{{/vendorExtensions.x-body}}
+        }
+{{#vendorExtensions.x-body}}{{#vendorExtensions.x-api-setters}}
+
+        /** Sets {@code {{{baseName}}}}. {{{vendorExtensions.x-doc}}} */
+        public Builder {{vendorExtensions.x-name}}({{{param}}}) {
+            Json.put(json, "{{{baseName}}}", {{{value}}});
+            return this;
+        }
+{{/vendorExtensions.x-api-setters}}{{#vendorExtensions.x-nullable}}
+
+        /** Sends an explicit JSON {@code null} for {@code {{{baseName}}}}. */
+        public Builder {{vendorExtensions.x-name}}Null() {
+            json.put("{{{baseName}}}", JSONObject.NULL);
+            return this;
+        }
+{{/vendorExtensions.x-nullable}}{{/vendorExtensions.x-body}}
+{{#vendorExtensions.x-body-type}}
+
+        /** Sets the whole request body, for example one of the forms the specification allows. */
+        public Builder body({{.}} value) {
+            this.whole = Json.wire(value);
+            return this;
+        }
+{{/vendorExtensions.x-body-type}}
+{{#vendorExtensions.x-form-fields}}
+
+        /** Form field {@code {{{key}}}}. {{{doc}}} */
+        public Builder {{name}}({{{type}}} value) {
+            form.put("{{{key}}}", value);
+            return this;
+        }
+{{/vendorExtensions.x-form-fields}}
+{{#vendorExtensions.x-query}}
+
+        /** Query parameter {@code {{{key}}}}. {{{doc}}} */
+        public Builder {{name}}({{{type}}} value) {
+            query.put("{{{key}}}", value);
+            return this;
+        }
+{{#overload}}
+
+        /** Query parameter {@code {{{key}}}}. {{{doc}}} */
+        public Builder {{name}}({{{overload}}}) {
+            query.put("{{{key}}}", {{{overloadValue}}});
+            return this;
+        }
+{{/overload}}
+{{/vendorExtensions.x-query}}
+{{#vendorExtensions.x-header}}
+
+        /** Header {@code {{{key}}}}. {{{doc}}} */
+        public Builder {{name}}({{{type}}} value) {
+            return header("{{{key}}}", value == null ? null : String.valueOf(value));
+        }
+{{/vendorExtensions.x-header}}
+
+        /** Sets any request header; {@code null} removes it. */
+        public Builder header(String name, String value) {
+            if (value == null) {
+                headers.remove(name);
+            } else {
+                headers.put(name, value);
+            }
+            return this;
+        }
+
+        /** Sets any query parameter, for options newer than this library. */
+        public Builder queryParam(String name, Object value) {
+            query.put(name, value);
+            return this;
+        }
+{{#vendorExtensions.x-json}}
+
+        /** Sets any body field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+{{/vendorExtensions.x-json}}
+{{#vendorExtensions.x-sse}}
+
+        /** Streams the response: the handler receives the JSON text of every server-sent event. */
+        @Override
+        public Builder stream(StreamingResponseHandler<?> handler) {
+            json.put("stream", true);
+            this.streamingInfo = StreamingInfo.builder()
+                    .format(StreamingFormat.SERVER_SENT_EVENTS)
+                    .handler(OnceCompleteHandler.of(handler))
+                    .customProcessor(new SSEStreamProcessor<>(String.class, SSEStreamProcessor.CommonExtractors.RAW_JSON))
+                    .build();
+            return this;
+        }
+{{/vendorExtensions.x-sse}}
+
+        @Override
+        public {{vendorExtensions.x-class}}Request build() {
+{{#vendorExtensions.x-json}}
+            if (whole == null) {
+{{#vendorExtensions.x-body}}{{#required}}
+                Json.require(json, "{{{baseName}}}");
+{{/required}}{{/vendorExtensions.x-body}}
+            }
+{{/vendorExtensions.x-json}}
+{{#vendorExtensions.x-form-fields}}{{#required}}
+            form.require("{{{key}}}");
+{{/required}}{{/vendorExtensions.x-form-fields}}
+{{#vendorExtensions.x-query}}{{#required}}
+            query.require("{{{key}}}");
+{{/required}}{{/vendorExtensions.x-query}}
+            return new {{vendorExtensions.x-class}}Request(this);
+        }
+
+        @Override
+        public {{vendorExtensions.x-class}}Response execute() {
+            return client.sendRequest(build());
+        }
+
+        @Override
+        public {{vendorExtensions.x-class}}Response executeWithRetry() {
+            return client.sendRequestWithRetry(build());
+        }
+
+        @Override
+        public {{vendorExtensions.x-class}}Response executeWithExponentialBackoff() {
+            return client.sendRequestWithExponentialBackoff(build());
+        }
+    }
+}
+{{/vendorExtensions.x-fields}}{{/operation}}{{/operations}}

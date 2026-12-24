@@ -1,0 +1,137 @@
+package de.entwicklertraining.openrouter4j.api.model;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+/**
+ *
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class ResponseOutputTextLogprobsItem extends JsonValue {
+
+    private ResponseOutputTextLogprobsItem(Object raw) {
+        super(raw);
+    }
+
+    /** Wraps any JSON value, including shapes the specification does not know yet. */
+    public static ResponseOutputTextLogprobsItem of(Object raw) {
+        return raw == null ? null : new ResponseOutputTextLogprobsItem(Json.wire(raw));
+    }
+
+    static boolean matches(Object raw) {
+        return raw != null;
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code bytes}, or {@code null} when absent
+     */
+    public List<Long> bytes() {
+        return get("bytes", Json.list(Json::integer));
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code logprob}, or {@code null} when absent
+     */
+    public Double logprob() {
+        return get("logprob", Json::number);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code token}, or {@code null} when absent
+     */
+    public String token() {
+        return get("token", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code top_logprobs}, or {@code null} when absent
+     */
+    public List<ResponseOutputTextLogprobsItemTopLogprobsItem> topLogprobs() {
+        return get("top_logprobs", Json.list(ResponseOutputTextLogprobsItemTopLogprobsItem::of));
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /** Fluent builder. Fields that are not set are not sent. */
+    public static final class Builder {
+
+        private final JSONObject json = new JSONObject();
+
+        private Builder() {
+        }
+
+        /** Sets {@code bytes}.  */
+        public Builder bytes(List<Long> value) {
+            Json.put(json, "bytes", value);
+            return this;
+        }
+
+        /** Sets {@code bytes}.  */
+        public Builder bytes(Long... values) {
+            Json.put(json, "bytes", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sets {@code logprob}.  */
+        public Builder logprob(Double value) {
+            Json.put(json, "logprob", value);
+            return this;
+        }
+
+        /** Sets {@code logprob}.  */
+        public Builder logprob(double value) {
+            Json.put(json, "logprob", value);
+            return this;
+        }
+
+        /** Sets {@code token}.  */
+        public Builder token(String value) {
+            Json.put(json, "token", value);
+            return this;
+        }
+
+        /** Sets {@code top_logprobs}.  */
+        public Builder topLogprobs(List<ResponseOutputTextLogprobsItemTopLogprobsItem> value) {
+            Json.put(json, "top_logprobs", value);
+            return this;
+        }
+
+        /** Sets {@code top_logprobs}.  */
+        public Builder topLogprobs(ResponseOutputTextLogprobsItemTopLogprobsItem... values) {
+            Json.put(json, "top_logprobs", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sets any field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+
+        public ResponseOutputTextLogprobsItem build() {
+
+            Json.require(json, "bytes");
+
+            Json.require(json, "logprob");
+
+            Json.require(json, "token");
+
+            Json.require(json, "top_logprobs");
+
+            return of(json);
+        }
+    }
+}

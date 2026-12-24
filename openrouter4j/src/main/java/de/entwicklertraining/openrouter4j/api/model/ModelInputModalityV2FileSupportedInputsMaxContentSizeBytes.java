@@ -1,0 +1,89 @@
+package de.entwicklertraining.openrouter4j.api.model;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+/**
+ *
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class ModelInputModalityV2FileSupportedInputsMaxContentSizeBytes extends JsonValue {
+
+    private ModelInputModalityV2FileSupportedInputsMaxContentSizeBytes(Object raw) {
+        super(raw);
+    }
+
+    /** Wraps any JSON value, including shapes the specification does not know yet. */
+    public static ModelInputModalityV2FileSupportedInputsMaxContentSizeBytes of(Object raw) {
+        return raw == null ? null : new ModelInputModalityV2FileSupportedInputsMaxContentSizeBytes(Json.wire(raw));
+    }
+
+    static boolean matches(Object raw) {
+        return raw != null;
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code unit}, or {@code null} when absent
+     */
+    public String unit() {
+        return get("unit", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code value}, or {@code null} when absent
+     */
+    public Long value() {
+        return get("value", Json::integer);
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /** Fluent builder. Fields that are not set are not sent. */
+    public static final class Builder {
+
+        private final JSONObject json = new JSONObject();
+
+        private Builder() {
+        }
+
+        /** Sets {@code unit}.  */
+        public Builder unit(String value) {
+            Json.put(json, "unit", value);
+            return this;
+        }
+
+        /** Sets {@code value}.  */
+        public Builder value(Long value) {
+            Json.put(json, "value", value);
+            return this;
+        }
+
+        /** Sets {@code value}.  */
+        public Builder value(long value) {
+            Json.put(json, "value", value);
+            return this;
+        }
+
+        /** Sets any field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+
+        public ModelInputModalityV2FileSupportedInputsMaxContentSizeBytes build() {
+
+            Json.require(json, "value");
+
+            return of(json);
+        }
+    }
+}

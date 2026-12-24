@@ -1,11 +1,7 @@
 package de.entwicklertraining.openrouter4j;
 
-import de.entwicklertraining.openrouter4j.batches.OpenRouterBatchEndpoint;
-import de.entwicklertraining.openrouter4j.batches.OpenRouterBatchItem;
-import de.entwicklertraining.openrouter4j.credits.OpenRouterCreditsRequest;
-import de.entwicklertraining.openrouter4j.extractions.OpenRouterExtractionField;
-import de.entwicklertraining.openrouter4j.extractions.OpenRouterExtractionsRequest;
-import de.entwicklertraining.openrouter4j.models.OpenRouterModelRequest;
+import de.entwicklertraining.openrouter4j.api.*;
+import de.entwicklertraining.openrouter4j.api.model.*;
 import org.json.JSONObject;
 import org.junit.jupiter.api.Test;
 
@@ -26,7 +22,7 @@ class OpenRouterClientEntryPointsTest {
 
     @Test
     void creditsEntryPointProducesTheCreditsRequest() {
-        OpenRouterCreditsRequest request = client().credits().build();
+        GetCreditsRequest request = client().credits().build();
         assertThat(request.getRelativeUrl()).isEqualTo("/credits");
         assertThat(request.getHttpMethod()).isEqualTo("GET");
     }
@@ -47,9 +43,7 @@ class OpenRouterClientEntryPointsTest {
 
         // only the first slash splits: slugs may not contain slashes themselves,
         // and everything after it is the slug
-        OpenRouterModelRequest request = client().model("a/b/c").build();
-        assertThat(request.author()).isEqualTo("a");
-        assertThat(request.slug()).isEqualTo("b/c");
+        assertThat(client().model("a/b/c").build().getRelativeUrl()).isEqualTo("/model/a/b%2Fc");
     }
 
     @Test
@@ -104,10 +98,10 @@ class OpenRouterClientEntryPointsTest {
     @Test
     void rerankEntryPointProducesTheRerankRequest() {
         assertThat(client().rerank()
-                .model("cohere/rerank-v3.5").query("q").addDocument("doc")
+                .model("cohere/rerank-v3.5").query("q").documents("doc")
                 .build().getRelativeUrl()).isEqualTo("/rerank");
         assertThat(client().rerank()
-                .model("cohere/rerank-v3.5").query("q").addDocument("doc")
+                .model("cohere/rerank-v3.5").query("q").documents("doc")
                 .build().getHttpMethod()).isEqualTo("POST");
     }
 
@@ -180,18 +174,6 @@ class OpenRouterClientEntryPointsTest {
     }
 
     @Test
-    void batchesEntryPointsProduceTheBatchRequests() {
-        assertThat(client().batches().list().build().getRelativeUrl()).isEqualTo("/batches");
-        assertThat(client().batches().submit()
-                .endpoint(OpenRouterBatchEndpoint.CHAT_COMPLETIONS)
-                .model("openai/gpt-4o")
-                .addRequest(OpenRouterBatchItem.of("req-1", new JSONObject().put("messages", "x")))
-                .build().getHttpMethod()).isEqualTo("POST");
-        assertThat(client().batches().get("batch_1").build().getRelativeUrl()).isEqualTo("/batches/batch_1");
-        assertThat(client().batches().delete("batch_1").build().getHttpMethod()).isEqualTo("DELETE");
-    }
-
-    @Test
     void workspaceEntryPointsProduceTheManagementRequests() {
         assertThat(client().workspaces().list().build().getRelativeUrl()).isEqualTo("/workspaces");
         assertThat(client().workspaces().create().name("W").slug("w").build().getHttpMethod()).isEqualTo("POST");
@@ -199,8 +181,8 @@ class OpenRouterClientEntryPointsTest {
         assertThat(client().workspaces().update("ws-1").name("N").build().getHttpMethod()).isEqualTo("PATCH");
         assertThat(client().workspaces().delete("ws-1").build().getHttpMethod()).isEqualTo("DELETE");
         assertThat(client().workspaces().members("ws-1").build().getRelativeUrl()).isEqualTo("/workspaces/ws-1/members");
-        assertThat(client().workspaces().addMembers("ws-1").addUserId("u1").build().getRelativeUrl()).isEqualTo("/workspaces/ws-1/members/add");
-        assertThat(client().workspaces().removeMembers("ws-1").addUserId("u1").build().getRelativeUrl()).isEqualTo("/workspaces/ws-1/members/remove");
+        assertThat(client().workspaces().addMembers("ws-1").userIds("u1").build().getRelativeUrl()).isEqualTo("/workspaces/ws-1/members/add");
+        assertThat(client().workspaces().removeMembers("ws-1").userIds("u1").build().getRelativeUrl()).isEqualTo("/workspaces/ws-1/members/remove");
         assertThat(client().workspaces().budgets("ws-1").build().getRelativeUrl()).isEqualTo("/workspaces/ws-1/budgets");
         assertThat(client().workspaces().budget("ws-1", "monthly").build().getRelativeUrl()).isEqualTo("/workspaces/ws-1/budgets/monthly");
         assertThat(client().workspaces().upsertBudget("ws-1", "monthly").limitUsd(10.0).build().getHttpMethod()).isEqualTo("PUT");
@@ -219,87 +201,10 @@ class OpenRouterClientEntryPointsTest {
         assertThat(client().guardrails().memberAssignments("g1").build().getRelativeUrl()).isEqualTo("/guardrails/g1/assignments/members");
         assertThat(client().guardrails().allKeyAssignments().build().getRelativeUrl()).isEqualTo("/guardrails/assignments/keys");
         assertThat(client().guardrails().allMemberAssignments().build().getRelativeUrl()).isEqualTo("/guardrails/assignments/members");
-        assertThat(client().guardrails().assignKeys("g1").addKeyHash("h1").build().getHttpMethod()).isEqualTo("POST");
-        assertThat(client().guardrails().unassignKeys("g1").addKeyHash("h1").build().getRelativeUrl()).isEqualTo("/guardrails/g1/assignments/keys/remove");
-        assertThat(client().guardrails().assignMembers("g1").addMemberUserId("u1").build().getRelativeUrl()).isEqualTo("/guardrails/g1/assignments/members");
-        assertThat(client().guardrails().unassignMembers("g1").addMemberUserId("u1").build().getRelativeUrl()).isEqualTo("/guardrails/g1/assignments/members/remove");
-    }
-
-    @Test
-    void guardrailPoliciesEntryPointsProduceTheManagementRequests() {
-        var budgetConfig = de.entwicklertraining.openrouter4j.guardrailpolicies.OpenRouterGuardrailBudgetPolicyConfig
-                .builder().limitUsd(1.0).resetInterval("daily").includeByokInBudgets(false).build();
-        var policy = de.entwicklertraining.openrouter4j.guardrailpolicies.OpenRouterGuardrailPolicyRequest
-                .budget("N", budgetConfig).build();
-
-        assertThat(client().guardrailPolicies().listAccountPolicies().build().getRelativeUrl())
-                .isEqualTo("/guardrails/policies/account");
-        assertThat(client().guardrailPolicies().createAccountPolicy().policy(policy).build().getHttpMethod())
-                .isEqualTo("POST");
-        assertThat(client().guardrailPolicies().updateAccountPolicy("p1").policy(policy).build().getRelativeUrl())
-                .isEqualTo("/guardrails/policies/account/p1");
-        assertThat(client().guardrailPolicies().deleteAccountPolicy("p1").build().getHttpMethod())
-                .isEqualTo("DELETE");
-
-        assertThat(client().guardrailPolicies().listBudgetPolicies().workspaceId("ws-1").build().getRelativeUrl())
-                .isEqualTo("/guardrails/policies/budget?workspace_id=ws-1");
-        assertThat(client().guardrailPolicies().createBudgetPolicy().name("N").config(budgetConfig)
-                .workspaceId("ws-1").build().getHttpMethod()).isEqualTo("POST");
-        assertThat(client().guardrailPolicies().getBudgetPolicy("p1").workspaceId("ws-1").build().getRelativeUrl())
-                .startsWith("/guardrails/policies/budget/p1");
-        assertThat(client().guardrailPolicies().updateBudgetPolicy("p1").name("N").config(budgetConfig)
-                .workspaceId("ws-1").build().getHttpMethod()).isEqualTo("PUT");
-        assertThat(client().guardrailPolicies().deleteBudgetPolicy("p1").workspaceId("ws-1").build().getRelativeUrl())
-                .startsWith("/guardrails/policies/budget/p1");
-
-        assertThat(client().guardrailPolicies().listModelAvailabilityPolicies().workspaceId("ws-1").build()
-                .getRelativeUrl()).startsWith("/guardrails/policies/model-availability");
-        assertThat(client().guardrailPolicies().createModelAvailabilityPolicy().name("N")
-                .config(de.entwicklertraining.openrouter4j.guardrailpolicies.OpenRouterGuardrailModelAvailabilityPolicyConfig
-                        .builder().build())
-                .workspaceId("ws-1").build().getHttpMethod()).isEqualTo("POST");
-        assertThat(client().guardrailPolicies().getModelAvailabilityPolicy("p1").workspaceId("ws-1").build()
-                .getRelativeUrl()).startsWith("/guardrails/policies/model-availability/p1");
-        assertThat(client().guardrailPolicies().updateModelAvailabilityPolicy("p1").name("N")
-                .config(de.entwicklertraining.openrouter4j.guardrailpolicies.OpenRouterGuardrailModelAvailabilityPolicyConfig
-                        .builder().build())
-                .workspaceId("ws-1").build()
-                .getHttpMethod()).isEqualTo("PUT");
-        assertThat(client().guardrailPolicies().deleteModelAvailabilityPolicy("p1").workspaceId("ws-1").build()
-                .getRelativeUrl()).startsWith("/guardrails/policies/model-availability/p1");
-
-        assertThat(client().guardrailPolicies().listModerationPolicies().workspaceId("ws-1").build()
-                .getRelativeUrl()).startsWith("/guardrails/policies/moderation");
-        assertThat(client().guardrailPolicies().createModerationPolicy().name("N")
-                .config(de.entwicklertraining.openrouter4j.guardrailpolicies.OpenRouterGuardrailModerationPolicyConfig
-                        .builder().build())
-                .workspaceId("ws-1").build().getHttpMethod()).isEqualTo("POST");
-        assertThat(client().guardrailPolicies().getModerationPolicy("p1").workspaceId("ws-1").build()
-                .getRelativeUrl()).startsWith("/guardrails/policies/moderation/p1");
-        assertThat(client().guardrailPolicies().updateModerationPolicy("p1").name("N")
-                .config(de.entwicklertraining.openrouter4j.guardrailpolicies.OpenRouterGuardrailModerationPolicyConfig
-                        .builder().build())
-                .workspaceId("ws-1").build()
-                .getHttpMethod()).isEqualTo("PUT");
-        assertThat(client().guardrailPolicies().deleteModerationPolicy("p1").workspaceId("ws-1").build()
-                .getRelativeUrl()).startsWith("/guardrails/policies/moderation/p1");
-
-        assertThat(client().guardrailPolicies().apiKeyPolicyAssignment("h").workspaceId("ws-1")
-                .policyType("budget").build().getRelativeUrl())
-                .startsWith("/guardrails/policies/assignments/api-keys/h");
-        var expectedAssignment = de.entwicklertraining.openrouter4j.guardrailpolicies.OpenRouterGuardrailPolicyAssignmentState
-                .of(java.util.List.of(), java.util.List.of(), false);
-        assertThat(client().guardrailPolicies().changeApiKeyPolicyAssignment("h").workspaceId("ws-1")
-                .policyType("budget").policyId("p1").assigned(true)
-                .expectedAssignment(expectedAssignment).build().getHttpMethod())
-                .isEqualTo("PUT");
-        assertThat(client().guardrailPolicies().memberPolicyAssignment("u1").workspaceId("ws-1")
-                .policyType("budget").build().getRelativeUrl())
-                .startsWith("/guardrails/policies/assignments/members/u1");
-        assertThat(client().guardrailPolicies().changeMemberPolicyAssignment("u1").workspaceId("ws-1")
-                .policyType("budget").policyId("p1").assigned(false)
-                .expectedAssignment(expectedAssignment).build().getHttpMethod())
-                .isEqualTo("PUT");
+        assertThat(client().guardrails().assignKeys("g1").keyHashes("h1").build().getHttpMethod()).isEqualTo("POST");
+        assertThat(client().guardrails().unassignKeys("g1").keyHashes("h1").build().getRelativeUrl()).isEqualTo("/guardrails/g1/assignments/keys/remove");
+        assertThat(client().guardrails().assignMembers("g1").memberUserIds("u1").build().getRelativeUrl()).isEqualTo("/guardrails/g1/assignments/members");
+        assertThat(client().guardrails().unassignMembers("g1").memberUserIds("u1").build().getRelativeUrl()).isEqualTo("/guardrails/g1/assignments/members/remove");
     }
 
     @Test
@@ -339,11 +244,11 @@ class OpenRouterClientEntryPointsTest {
     @Test
     void externalUsersEntryPointsProduceTheExternalUserRequests() {
         assertThat(client().externalUsers().list().build().getRelativeUrl()).isEqualTo("/external-users");
-        assertThat(client().externalUsers().register("employee_123").build().getHttpMethod()).isEqualTo("POST");
-        assertThat(client().externalUsers().register("employee_123").build().getRelativeUrl()).isEqualTo("/external-users");
+        assertThat(client().externalUsers().register().user("employee_123").build().getHttpMethod()).isEqualTo("POST");
+        assertThat(client().externalUsers().register().user("employee_123").build().getRelativeUrl()).isEqualTo("/external-users");
         assertThat(client().externalUsers().get("employee_123").build().getHttpMethod()).isEqualTo("GET");
         assertThat(client().externalUsers().get("employee_123").build().getRelativeUrl()).isEqualTo("/external-users/employee_123");
-        assertThat(client().externalUsers().update("employee_123", true).build().getHttpMethod()).isEqualTo("PATCH");
+        assertThat(client().externalUsers().update("employee_123").isActive(true).build().getHttpMethod()).isEqualTo("PATCH");
         assertThat(client().externalUsers().deactivate("employee_123").build().getHttpMethod()).isEqualTo("DELETE");
     }
 
@@ -356,27 +261,6 @@ class OpenRouterClientEntryPointsTest {
     }
 
     @Test
-    void internsEntryPointsProduceTheInternRequests() {
-        assertThat(client().interns().list().build().getRelativeUrl()).isEqualTo("/interns");
-        assertThat(client().interns().create("ok-name").build().getHttpMethod()).isEqualTo("POST");
-        assertThat(client().interns().get("i1").build().getRelativeUrl()).isEqualTo("/interns/i1");
-        assertThat(client().interns().update("i1").name("ok-name").build().getHttpMethod()).isEqualTo("PATCH");
-        assertThat(client().interns().delete("i1").build().getHttpMethod()).isEqualTo("DELETE");
-        assertThat(client().interns().provision("i1").build().getRelativeUrl()).isEqualTo("/interns/i1/provision");
-        assertThat(client().interns().suspend("i1").build().getRelativeUrl()).isEqualTo("/interns/i1/suspend");
-        assertThat(client().interns().invoke("i1", "hi").build().getRelativeUrl()).isEqualTo("/interns/i1/invoke");
-        assertThat(client().interns().daemonAccess("i1").build().getRelativeUrl()).isEqualTo("/interns/i1/daemon-access");
-        assertThat(client().interns().connections("i1").build().getRelativeUrl()).isEqualTo("/vault/interns/i1/connections");
-        assertThatThrownBy(() -> client().interns().chat("i1").addUserMessage("x").build())
-                .isInstanceOf(IllegalStateException.class)
-                .hasMessageContaining("only streams");
-        assertThat(client().interns().chat("i1").addUserMessage("x")
-                .stream(new de.entwicklertraining.openrouter4j.interns.OpenRouterInternChatAccumulator(null))
-                .build().getRelativeUrl())
-                .isEqualTo("/interns/i1/chat/completions");
-    }
-
-    @Test
     void privateEndpointsEntryPointsProduceThePrivateEndpointRequests() {
         assertThat(client().privateEndpoints().list().build().getRelativeUrl()).isEqualTo("/private-endpoints");
         assertThat(client().privateEndpoints().list().build().getHttpMethod()).isEqualTo("GET");
@@ -386,7 +270,7 @@ class OpenRouterClientEntryPointsTest {
         assertThat(client().privateEndpoints().get("ep1").build().getRelativeUrl())
                 .isEqualTo("/private-endpoints/ep1");
         assertThat(client().privateEndpoints().update("ep1").build().getHttpMethod()).isEqualTo("PATCH");
-        assertThat(client().privateEndpoints().delete("ep1").draftOnly(true).build().getRelativeUrl())
+        assertThat(client().privateEndpoints().delete("ep1").draftOnly("true").build().getRelativeUrl())
                 .isEqualTo("/private-endpoints/ep1?draft_only=true");
         assertThat(client().privateEndpoints().activate("ep1").build().getRelativeUrl())
                 .isEqualTo("/private-endpoints/ep1/activate");
@@ -394,7 +278,7 @@ class OpenRouterClientEntryPointsTest {
                 .isEqualTo("/private-endpoints/ep1/disable");
         assertThat(client().privateEndpoints().enable("ep1").build().getRelativeUrl())
                 .isEqualTo("/private-endpoints/ep1/enable");
-        assertThat(client().privateEndpoints().validate("ep1", "ws1").build().getRelativeUrl())
+        assertThat(client().privateEndpoints().validate("ep1").workspaceId("ws1").build().getRelativeUrl())
                 .isEqualTo("/private-endpoints/ep1/validate");
     }
 
@@ -409,7 +293,7 @@ class OpenRouterClientEntryPointsTest {
 
     @Test
     void filesAndContainersEntryPointsProduceTheRequests() {
-        assertThat(client().files().upload().fileByBytes(new byte[] {1}, "a.pdf").build().getHttpMethod()).isEqualTo("POST");
+        assertThat(client().files().upload().file(Upload.of(new byte[] {1}, "a.pdf")).build().getHttpMethod()).isEqualTo("POST");
         assertThat(client().files().list().build().getRelativeUrl()).isEqualTo("/files");
         assertThat(client().files().get("f1").build().getRelativeUrl()).isEqualTo("/files/f1");
         assertThat(client().files().delete("f1").build().getHttpMethod()).isEqualTo("DELETE");
@@ -422,10 +306,10 @@ class OpenRouterClientEntryPointsTest {
 
     @Test
     void extractionsEntryPointProducesTheExtractionsRequest() {
-        OpenRouterExtractionsRequest request = client().extractions()
+        CreateApiAlphaExtractionsRequest request = client().extractions()
                 .model("cloudflare/clairic")
                 .state("Invoice INV-2291")
-                .field("invoice_number", OpenRouterExtractionField.text().build())
+                .fields(java.util.Map.of("invoice_number", ExtractionsRequestFieldsValue.of(new JSONObject().put("type", "text"))))
                 .build();
         assertThat(request.getRelativeUrl()).isEqualTo("/extractions");
         assertThat(request.getHttpMethod()).isEqualTo("POST");

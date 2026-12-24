@@ -1,0 +1,93 @@
+package de.entwicklertraining.openrouter4j.api.model;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+/**
+ *
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class McpServerToolRequireApprovalObject extends JsonValue {
+
+    private McpServerToolRequireApprovalObject(Object raw) {
+        super(raw);
+    }
+
+    /** Wraps any JSON value, including shapes the specification does not know yet. */
+    public static McpServerToolRequireApprovalObject of(Object raw) {
+        return raw == null ? null : new McpServerToolRequireApprovalObject(Json.wire(raw));
+    }
+
+    static boolean matches(Object raw) {
+        return raw != null;
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code always}, or {@code null} when absent
+     */
+    public McpServerToolRequireApprovalObjectAlways always() {
+        return get("always", McpServerToolRequireApprovalObjectAlways::of);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code never}, or {@code null} when absent
+     */
+    public McpServerToolRequireApprovalObjectNever never() {
+        return get("never", McpServerToolRequireApprovalObjectNever::of);
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /** Fluent builder. Fields that are not set are not sent. */
+    public static final class Builder {
+
+        private final JSONObject json = new JSONObject();
+
+        private Builder() {
+        }
+
+        /** Sets {@code always}.  */
+        public Builder always(McpServerToolRequireApprovalObjectAlways value) {
+            Json.put(json, "always", value);
+            return this;
+        }
+
+        /** Sets {@code always}.  */
+        public Builder always(UnaryOperator<McpServerToolRequireApprovalObjectAlways.Builder> spec) {
+            Json.put(json, "always", spec.apply(McpServerToolRequireApprovalObjectAlways.builder()).build());
+            return this;
+        }
+
+        /** Sets {@code never}.  */
+        public Builder never(McpServerToolRequireApprovalObjectNever value) {
+            Json.put(json, "never", value);
+            return this;
+        }
+
+        /** Sets {@code never}.  */
+        public Builder never(UnaryOperator<McpServerToolRequireApprovalObjectNever.Builder> spec) {
+            Json.put(json, "never", spec.apply(McpServerToolRequireApprovalObjectNever.builder()).build());
+            return this;
+        }
+
+        /** Sets any field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+
+        public McpServerToolRequireApprovalObject build() {
+
+            return of(json);
+        }
+    }
+}

@@ -1,0 +1,214 @@
+package de.entwicklertraining.openrouter4j.api.model;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+/**
+ * Reasoning output item with signature extension
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class ReasoningItem extends JsonValue {
+
+    private ReasoningItem(Object raw) {
+        super(raw);
+    }
+
+    /** Wraps any JSON value, including shapes the specification does not know yet. */
+    public static ReasoningItem of(Object raw) {
+        return raw == null ? null : new ReasoningItem(Json.wire(raw));
+    }
+
+    static boolean matches(Object raw) {
+        return Json.is(raw, "type", "reasoning") && raw != null;
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code content}, or {@code null} when absent
+     */
+    public List<ReasoningTextContent> content() {
+        return get("content", Json.list(ReasoningTextContent::of));
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code encrypted_content}, or {@code null} when absent
+     */
+    public String encryptedContent() {
+        return get("encrypted_content", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code id}, or {@code null} when absent
+     */
+    public String id() {
+        return get("id", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code status}, or {@code null} when absent
+     */
+    public String status() {
+        return get("status", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code summary}, or {@code null} when absent
+     */
+    public List<ReasoningSummaryText> summary() {
+        return get("summary", Json.list(ReasoningSummaryText::of));
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code type}, or {@code null} when absent
+     */
+    public String type() {
+        return get("type", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code format}, or {@code null} when absent
+     */
+    public String format() {
+        return get("format", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code signature}, or {@code null} when absent
+     */
+    public String signature() {
+        return get("signature", Json::string);
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /** Fluent builder. Fields that are not set are not sent. */
+    public static final class Builder {
+
+        private final JSONObject json = new JSONObject();
+
+        private Builder() {
+            json.put("type", "reasoning");
+        }
+
+        /** Sets {@code content}.  */
+        public Builder content(List<ReasoningTextContent> value) {
+            Json.put(json, "content", value);
+            return this;
+        }
+
+        /** Sets {@code content}.  */
+        public Builder content(ReasoningTextContent... values) {
+            Json.put(json, "content", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code content}. */
+        public Builder contentNull() {
+            json.put("content", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code encrypted_content}.  */
+        public Builder encryptedContent(String value) {
+            Json.put(json, "encrypted_content", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code encrypted_content}. */
+        public Builder encryptedContentNull() {
+            json.put("encrypted_content", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code id}.  */
+        public Builder id(String value) {
+            Json.put(json, "id", value);
+            return this;
+        }
+
+        /** Sets {@code status}.  */
+        public Builder status(String value) {
+            Json.put(json, "status", value);
+            return this;
+        }
+
+        /** Sets {@code summary}.  */
+        public Builder summary(List<ReasoningSummaryText> value) {
+            Json.put(json, "summary", value);
+            return this;
+        }
+
+        /** Sets {@code summary}.  */
+        public Builder summary(ReasoningSummaryText... values) {
+            Json.put(json, "summary", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sets {@code type}.  */
+        public Builder type(String value) {
+            Json.put(json, "type", value);
+            return this;
+        }
+
+        /** Sets {@code format}.  */
+        public Builder format(String value) {
+            Json.put(json, "format", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code format}. */
+        public Builder formatNull() {
+            json.put("format", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code signature}.  */
+        public Builder signature(String value) {
+            Json.put(json, "signature", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code signature}. */
+        public Builder signatureNull() {
+            json.put("signature", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets any field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+
+        public ReasoningItem build() {
+
+            Json.require(json, "id");
+
+            Json.require(json, "summary");
+
+            Json.require(json, "type");
+
+            return of(json);
+        }
+    }
+}

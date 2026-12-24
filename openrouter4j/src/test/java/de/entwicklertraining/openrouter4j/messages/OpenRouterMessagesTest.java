@@ -70,7 +70,7 @@ class OpenRouterMessagesTest {
         assertThat(deferredTools.getJSONObject("search").getString("type")).isEqualTo("regex");
         assertThat(request.deferredTools()).isSameAs(control);
 
-        OpenRouterMessagesRequest unset = minimalBuilder().deferredTools(control).deferredTools(null).build();
+        OpenRouterMessagesRequest unset = minimalBuilder().deferredTools(control).deferredTools((de.entwicklertraining.openrouter4j.OpenRouterDeferredToolsControl) null).build();
         assertThat(new JSONObject(unset.getBody()).has("deferred_tools")).isFalse();
         assertThat(unset.deferredTools()).isNull();
     }

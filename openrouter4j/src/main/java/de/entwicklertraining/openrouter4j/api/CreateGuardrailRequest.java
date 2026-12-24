@@ -1,0 +1,594 @@
+package de.entwicklertraining.openrouter4j.api;
+
+import de.entwicklertraining.api.base.ApiClient;
+import de.entwicklertraining.api.base.ApiRequest;
+import de.entwicklertraining.api.base.ApiRequestBuilderBase;
+import de.entwicklertraining.openrouter4j.OpenRouterClient;
+import de.entwicklertraining.openrouter4j.OpenRouterRequest;
+import de.entwicklertraining.openrouter4j.api.model.*;
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+/**
+ * Create a guardrail: {@code POST /guardrails}
+ *
+ * <p>Create a new guardrail for the authenticated user. A newly created guardrail enforces nothing until it is assigned to API keys or organization members; `workspace_id` places the guardrail in a workspace but does not apply it to that workspace's traffic. To restrict all traffic in a workspace, update the workspace's default guardrail instead. Set `allowed_data_regions` to enforce [In-Region Routing](/docs/guides/features/in-region-routing#enforcing-in-region-routing-with-guardrails): governed requests must arrive through one of the listed OpenRouter domains and are rejected with a 403 otherwise. A workspace-scoped management key creates in its own workspace, which `workspace_id` defaults to; naming another workspace returns 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class CreateGuardrailRequest extends OpenRouterRequest<CreateGuardrailResponse> {
+
+    private final String url;
+    private final String body;
+
+    private CreateGuardrailRequest(Builder b) {
+        super(b);
+        this.url = "/guardrails" + b.query;
+        this.body = Json.text(b.whole != null ? b.whole : b.json);
+        b.headers.forEach(this::setHeader);
+    }
+
+    @Override
+    public String getRelativeUrl() {
+        return url;
+    }
+
+    @Override
+    public String getHttpMethod() {
+        return "POST";
+    }
+
+    @Override
+    public String getBody() {
+        return body;
+    }
+
+    @Override
+    public CreateGuardrailResponse createResponse(String responseBody) {
+        return new CreateGuardrailResponse(Json.object(responseBody), this);
+    }
+
+    static Builder builder(OpenRouterClient client) {
+        return new Builder(client);
+    }
+
+    /** Fluent builder. Options that are not set are not sent. */
+    public static final class Builder extends ApiRequestBuilderBase<Builder, CreateGuardrailRequest> {
+
+        private final OpenRouterClient client;
+        private final JSONObject json = new JSONObject();
+        private Object whole;
+        private final Json.Query query = new Json.Query();
+        private final Map<String, String> headers = new java.util.LinkedHashMap<>();
+
+        private Builder(OpenRouterClient client) {
+            super(client);
+            this.client = client;
+
+        }
+
+        /** Sets {@code allow_provisional_providers}. Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided. */
+        public Builder allowProvisionalProviders(Boolean value) {
+            Json.put(json, "allow_provisional_providers", value);
+            return this;
+        }
+
+        /** Sets {@code allow_provisional_providers}. Whether requests may use provisional providers, whose security practices have not been reviewed by OpenRouter. false excludes them. true and null never override an account that excludes them. Inherits the account setting when not provided. */
+        public Builder allowProvisionalProviders(boolean value) {
+            Json.put(json, "allow_provisional_providers", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code allow_provisional_providers}. */
+        public Builder allowProvisionalProvidersNull() {
+            json.put("allow_provisional_providers", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code allow_safety_retention_google}. Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided. */
+        public Builder allowSafetyRetentionGoogle(Boolean value) {
+            Json.put(json, "allow_safety_retention_google", value);
+            return this;
+        }
+
+        /** Sets {@code allow_safety_retention_google}. Whether ZDR-only requests to google/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided. */
+        public Builder allowSafetyRetentionGoogle(boolean value) {
+            Json.put(json, "allow_safety_retention_google", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code allow_safety_retention_google}. */
+        public Builder allowSafetyRetentionGoogleNull() {
+            json.put("allow_safety_retention_google", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code allow_safety_retention_openai}. Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting. */
+        public Builder allowSafetyRetentionOpenai(Boolean value) {
+            Json.put(json, "allow_safety_retention_openai", value);
+            return this;
+        }
+
+        /** Sets {@code allow_safety_retention_openai}. Whether ZDR-only requests to openai/* models may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. Applies only while OpenAI ZDR is on for the account or this guardrail; otherwise allow_safety_retention_other applies. Follows allow_safety_retention_other when null; on update, null clears a saved choice and omitting the field leaves it unchanged. While the account enforces ZDR for OpenAI or for other models, a guardrail can only be more restrictive than that account setting. */
+        public Builder allowSafetyRetentionOpenai(boolean value) {
+            Json.put(json, "allow_safety_retention_openai", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code allow_safety_retention_openai}. */
+        public Builder allowSafetyRetentionOpenaiNull() {
+            json.put("allow_safety_retention_openai", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code allow_safety_retention_other}. Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided. */
+        public Builder allowSafetyRetentionOther(Boolean value) {
+            Json.put(json, "allow_safety_retention_other", value);
+            return this;
+        }
+
+        /** Sets {@code allow_safety_retention_other}. Whether ZDR-only requests to models outside the named providers (for example open-weight models on Vertex) may also use Safety Retention endpoints, which may retain prompts and responses from any request, only to prevent abuse, and do not use them for training. false allows only ZDR endpoints. A guardrail can only be more restrictive than the account setting. Inherits the account setting when not provided. */
+        public Builder allowSafetyRetentionOther(boolean value) {
+            Json.put(json, "allow_safety_retention_other", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code allow_safety_retention_other}. */
+        public Builder allowSafetyRetentionOtherNull() {
+            json.put("allow_safety_retention_other", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code allowed_data_regions}. Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected. */
+        public Builder allowedDataRegions(List<GuardrailDataRegion> value) {
+            Json.put(json, "allowed_data_regions", value);
+            return this;
+        }
+
+        /** Sets {@code allowed_data_regions}. Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected. */
+        public Builder allowedDataRegions(GuardrailDataRegion... values) {
+            Json.put(json, "allowed_data_regions", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sets {@code allowed_data_regions}. Data regions through which requests governed by this guardrail must arrive. `global` is https://openrouter.ai, `europe` is https://eu.openrouter.ai, and `us` is https://us.openrouter.ai. Requests arriving through any other region are rejected. `null` leaves the ingress region unrestricted. When several guardrails apply (workspace default, member, API key), the effective regions are the intersection of every non-null value. An empty array is rejected. */
+        public Builder allowedDataRegions(String... values) {
+            Json.put(json, "allowed_data_regions", java.util.Arrays.stream(values).map(GuardrailDataRegion::of).toList());
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code allowed_data_regions}. */
+        public Builder allowedDataRegionsNull() {
+            json.put("allowed_data_regions", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code allowed_models}. Array of model identifiers (slug or canonical_slug accepted) */
+        public Builder allowedModels(List<String> value) {
+            Json.put(json, "allowed_models", value);
+            return this;
+        }
+
+        /** Sets {@code allowed_models}. Array of model identifiers (slug or canonical_slug accepted) */
+        public Builder allowedModels(String... values) {
+            Json.put(json, "allowed_models", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code allowed_models}. */
+        public Builder allowedModelsNull() {
+            json.put("allowed_models", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code allowed_providers}. List of allowed provider IDs */
+        public Builder allowedProviders(List<String> value) {
+            Json.put(json, "allowed_providers", value);
+            return this;
+        }
+
+        /** Sets {@code allowed_providers}. List of allowed provider IDs */
+        public Builder allowedProviders(String... values) {
+            Json.put(json, "allowed_providers", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code allowed_providers}. */
+        public Builder allowedProvidersNull() {
+            json.put("allowed_providers", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code content_filter_builtins}. Builtin content filters to apply. Every builtin slug supports "block", "redact", and the detect-only "flag" action. */
+        public Builder contentFilterBuiltins(List<ContentFilterBuiltinEntryInput> value) {
+            Json.put(json, "content_filter_builtins", value);
+            return this;
+        }
+
+        /** Sets {@code content_filter_builtins}. Builtin content filters to apply. Every builtin slug supports "block", "redact", and the detect-only "flag" action. */
+        public Builder contentFilterBuiltins(ContentFilterBuiltinEntryInput... values) {
+            Json.put(json, "content_filter_builtins", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code content_filter_builtins}. */
+        public Builder contentFilterBuiltinsNull() {
+            json.put("content_filter_builtins", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code content_filters}. Custom regex content filters to apply to request messages */
+        public Builder contentFilters(List<ContentFilterEntry> value) {
+            Json.put(json, "content_filters", value);
+            return this;
+        }
+
+        /** Sets {@code content_filters}. Custom regex content filters to apply to request messages */
+        public Builder contentFilters(ContentFilterEntry... values) {
+            Json.put(json, "content_filters", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code content_filters}. */
+        public Builder contentFiltersNull() {
+            json.put("content_filters", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code description}. Description of the guardrail */
+        public Builder description(String value) {
+            Json.put(json, "description", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code description}. */
+        public Builder descriptionNull() {
+            json.put("description", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code enable_free_model_publication}. Whether this guardrail allows free endpoints that publish prompts. */
+        public Builder enableFreeModelPublication(Boolean value) {
+            Json.put(json, "enable_free_model_publication", value);
+            return this;
+        }
+
+        /** Sets {@code enable_free_model_publication}. Whether this guardrail allows free endpoints that publish prompts. */
+        public Builder enableFreeModelPublication(boolean value) {
+            Json.put(json, "enable_free_model_publication", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code enable_free_model_publication}. */
+        public Builder enableFreeModelPublicationNull() {
+            json.put("enable_free_model_publication", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code enable_free_model_training}. Whether this guardrail allows free endpoints that train on request data. */
+        public Builder enableFreeModelTraining(Boolean value) {
+            Json.put(json, "enable_free_model_training", value);
+            return this;
+        }
+
+        /** Sets {@code enable_free_model_training}. Whether this guardrail allows free endpoints that train on request data. */
+        public Builder enableFreeModelTraining(boolean value) {
+            Json.put(json, "enable_free_model_training", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code enable_free_model_training}. */
+        public Builder enableFreeModelTrainingNull() {
+            json.put("enable_free_model_training", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code enable_paid_model_training}. Whether this guardrail allows paid endpoints that train on request data. */
+        public Builder enablePaidModelTraining(Boolean value) {
+            Json.put(json, "enable_paid_model_training", value);
+            return this;
+        }
+
+        /** Sets {@code enable_paid_model_training}. Whether this guardrail allows paid endpoints that train on request data. */
+        public Builder enablePaidModelTraining(boolean value) {
+            Json.put(json, "enable_paid_model_training", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code enable_paid_model_training}. */
+        public Builder enablePaidModelTrainingNull() {
+            json.put("enable_paid_model_training", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code enforce_first_party_harness_models}. Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies. */
+        public Builder enforceFirstPartyHarnessModels(Boolean value) {
+            Json.put(json, "enforce_first_party_harness_models", value);
+            return this;
+        }
+
+        /** Sets {@code enforce_first_party_harness_models}. Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies. */
+        public Builder enforceFirstPartyHarnessModels(boolean value) {
+            Json.put(json, "enforce_first_party_harness_models", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code enforce_first_party_harness_models}. */
+        public Builder enforceFirstPartyHarnessModelsNull() {
+            json.put("enforce_first_party_harness_models", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code enforce_verified_zdr}. Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it. */
+        public Builder enforceVerifiedZdr(Boolean value) {
+            Json.put(json, "enforce_verified_zdr", value);
+            return this;
+        }
+
+        /** Sets {@code enforce_verified_zdr}. Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it. */
+        public Builder enforceVerifiedZdr(boolean value) {
+            Json.put(json, "enforce_verified_zdr", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code enforce_verified_zdr}. */
+        public Builder enforceVerifiedZdrNull() {
+            json.put("enforce_verified_zdr", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code enforce_zdr}. Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request. */
+        public Builder enforceZdr(Boolean value) {
+            Json.put(json, "enforce_zdr", value);
+            return this;
+        }
+
+        /** Sets {@code enforce_zdr}. Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request. */
+        public Builder enforceZdr(boolean value) {
+            Json.put(json, "enforce_zdr", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code enforce_zdr}. */
+        public Builder enforceZdrNull() {
+            json.put("enforce_zdr", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code enforce_zdr_anthropic}. Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided. */
+        public Builder enforceZdrAnthropic(Boolean value) {
+            Json.put(json, "enforce_zdr_anthropic", value);
+            return this;
+        }
+
+        /** Sets {@code enforce_zdr_anthropic}. Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided. */
+        public Builder enforceZdrAnthropic(boolean value) {
+            Json.put(json, "enforce_zdr_anthropic", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code enforce_zdr_anthropic}. */
+        public Builder enforceZdrAnthropicNull() {
+            json.put("enforce_zdr_anthropic", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code enforce_zdr_google}. Whether to enforce zero data retention for Google models. Falls back to enforce_zdr when not provided. */
+        public Builder enforceZdrGoogle(Boolean value) {
+            Json.put(json, "enforce_zdr_google", value);
+            return this;
+        }
+
+        /** Sets {@code enforce_zdr_google}. Whether to enforce zero data retention for Google models. Falls back to enforce_zdr when not provided. */
+        public Builder enforceZdrGoogle(boolean value) {
+            Json.put(json, "enforce_zdr_google", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code enforce_zdr_google}. */
+        public Builder enforceZdrGoogleNull() {
+            json.put("enforce_zdr_google", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code enforce_zdr_openai}. Whether to enforce zero data retention for OpenAI models. Falls back to enforce_zdr when not provided. */
+        public Builder enforceZdrOpenai(Boolean value) {
+            Json.put(json, "enforce_zdr_openai", value);
+            return this;
+        }
+
+        /** Sets {@code enforce_zdr_openai}. Whether to enforce zero data retention for OpenAI models. Falls back to enforce_zdr when not provided. */
+        public Builder enforceZdrOpenai(boolean value) {
+            Json.put(json, "enforce_zdr_openai", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code enforce_zdr_openai}. */
+        public Builder enforceZdrOpenaiNull() {
+            json.put("enforce_zdr_openai", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code enforce_zdr_other}. Whether to enforce zero data retention for models that are not from Anthropic, OpenAI, Google, or xAI. Falls back to enforce_zdr when not provided. */
+        public Builder enforceZdrOther(Boolean value) {
+            Json.put(json, "enforce_zdr_other", value);
+            return this;
+        }
+
+        /** Sets {@code enforce_zdr_other}. Whether to enforce zero data retention for models that are not from Anthropic, OpenAI, Google, or xAI. Falls back to enforce_zdr when not provided. */
+        public Builder enforceZdrOther(boolean value) {
+            Json.put(json, "enforce_zdr_other", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code enforce_zdr_other}. */
+        public Builder enforceZdrOtherNull() {
+            json.put("enforce_zdr_other", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code enforce_zdr_xai}. Whether to enforce zero data retention for xAI models. Falls back to enforce_zdr when not provided. */
+        public Builder enforceZdrXai(Boolean value) {
+            Json.put(json, "enforce_zdr_xai", value);
+            return this;
+        }
+
+        /** Sets {@code enforce_zdr_xai}. Whether to enforce zero data retention for xAI models. Falls back to enforce_zdr when not provided. */
+        public Builder enforceZdrXai(boolean value) {
+            Json.put(json, "enforce_zdr_xai", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code enforce_zdr_xai}. */
+        public Builder enforceZdrXaiNull() {
+            json.put("enforce_zdr_xai", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code ignored_models}. Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry. */
+        public Builder ignoredModels(List<String> value) {
+            Json.put(json, "ignored_models", value);
+            return this;
+        }
+
+        /** Sets {@code ignored_models}. Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry. */
+        public Builder ignoredModels(String... values) {
+            Json.put(json, "ignored_models", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code ignored_models}. */
+        public Builder ignoredModelsNull() {
+            json.put("ignored_models", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code ignored_providers}. List of provider IDs to exclude from routing */
+        public Builder ignoredProviders(List<String> value) {
+            Json.put(json, "ignored_providers", value);
+            return this;
+        }
+
+        /** Sets {@code ignored_providers}. List of provider IDs to exclude from routing */
+        public Builder ignoredProviders(String... values) {
+            Json.put(json, "ignored_providers", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code ignored_providers}. */
+        public Builder ignoredProvidersNull() {
+            json.put("ignored_providers", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code include_byok_in_budgets}. Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend. Defaults to false. */
+        public Builder includeByokInBudgets(Boolean value) {
+            Json.put(json, "include_byok_in_budgets", value);
+            return this;
+        }
+
+        /** Sets {@code include_byok_in_budgets}. Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend. Defaults to false. */
+        public Builder includeByokInBudgets(boolean value) {
+            Json.put(json, "include_byok_in_budgets", value);
+            return this;
+        }
+
+        /** Sets {@code limit_usd}. Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400. */
+        public Builder limitUsd(Double value) {
+            Json.put(json, "limit_usd", value);
+            return this;
+        }
+
+        /** Sets {@code limit_usd}. Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400. */
+        public Builder limitUsd(double value) {
+            Json.put(json, "limit_usd", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code limit_usd}. */
+        public Builder limitUsdNull() {
+            json.put("limit_usd", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code name}. Name for the new guardrail */
+        public Builder name(String value) {
+            Json.put(json, "name", value);
+            return this;
+        }
+
+        /** Sets {@code reset_interval}.  */
+        public Builder resetInterval(GuardrailInterval value) {
+            Json.put(json, "reset_interval", value);
+            return this;
+        }
+
+        /** Sets {@code reset_interval}.  */
+        public Builder resetInterval(String value) {
+            Json.put(json, "reset_interval", GuardrailInterval.of(value));
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code reset_interval}. */
+        public Builder resetIntervalNull() {
+            json.put("reset_interval", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code workspace_id}. The workspace to create the guardrail in. When omitted, an organization management key creates the guardrail in the default workspace (a 400 if that default has been deleted, so pass `workspace_id` explicitly) and a workspace-scoped key creates it in its own workspace. A workspace-scoped key gets a 403 for any other workspace. This only places the guardrail in the workspace; the created guardrail enforces nothing for that workspace's traffic until it is assigned to API keys or members. To restrict all traffic in a workspace, update the workspace's default guardrail instead. */
+        public Builder workspaceId(String value) {
+            Json.put(json, "workspace_id", value);
+            return this;
+        }
+
+        /** Sets any request header; {@code null} removes it. */
+        public Builder header(String name, String value) {
+            if (value == null) {
+                headers.remove(name);
+            } else {
+                headers.put(name, value);
+            }
+            return this;
+        }
+
+        /** Sets any query parameter, for options newer than this library. */
+        public Builder queryParam(String name, Object value) {
+            query.put(name, value);
+            return this;
+        }
+
+        /** Sets any body field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+
+        @Override
+        public CreateGuardrailRequest build() {
+            if (whole == null) {
+
+                Json.require(json, "name");
+
+            }
+
+            return new CreateGuardrailRequest(this);
+        }
+
+        @Override
+        public CreateGuardrailResponse execute() {
+            return client.sendRequest(build());
+        }
+
+        @Override
+        public CreateGuardrailResponse executeWithRetry() {
+            return client.sendRequestWithRetry(build());
+        }
+
+        @Override
+        public CreateGuardrailResponse executeWithExponentialBackoff() {
+            return client.sendRequestWithExponentialBackoff(build());
+        }
+    }
+}

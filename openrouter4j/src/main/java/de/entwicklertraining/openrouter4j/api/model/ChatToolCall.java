@@ -1,0 +1,109 @@
+package de.entwicklertraining.openrouter4j.api.model;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+/**
+ * Tool call made by the assistant
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class ChatToolCall extends JsonValue {
+
+    private ChatToolCall(Object raw) {
+        super(raw);
+    }
+
+    /** Wraps any JSON value, including shapes the specification does not know yet. */
+    public static ChatToolCall of(Object raw) {
+        return raw == null ? null : new ChatToolCall(Json.wire(raw));
+    }
+
+    static boolean matches(Object raw) {
+        return Json.is(raw, "type", "function") && raw != null;
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code function}, or {@code null} when absent
+     */
+    public ChatToolCallFunction function() {
+        return get("function", ChatToolCallFunction::of);
+    }
+
+    /**
+     * Tool call identifier
+     *
+     * @return JSON field {@code id}, or {@code null} when absent
+     */
+    public String id() {
+        return get("id", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code type}, or {@code null} when absent
+     */
+    public String type() {
+        return get("type", Json::string);
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /** Fluent builder. Fields that are not set are not sent. */
+    public static final class Builder {
+
+        private final JSONObject json = new JSONObject();
+
+        private Builder() {
+            json.put("type", "function");
+        }
+
+        /** Sets {@code function}.  */
+        public Builder function(ChatToolCallFunction value) {
+            Json.put(json, "function", value);
+            return this;
+        }
+
+        /** Sets {@code function}.  */
+        public Builder function(UnaryOperator<ChatToolCallFunction.Builder> spec) {
+            Json.put(json, "function", spec.apply(ChatToolCallFunction.builder()).build());
+            return this;
+        }
+
+        /** Sets {@code id}. Tool call identifier */
+        public Builder id(String value) {
+            Json.put(json, "id", value);
+            return this;
+        }
+
+        /** Sets {@code type}.  */
+        public Builder type(String value) {
+            Json.put(json, "type", value);
+            return this;
+        }
+
+        /** Sets any field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+
+        public ChatToolCall build() {
+
+            Json.require(json, "function");
+
+            Json.require(json, "id");
+
+            Json.require(json, "type");
+
+            return of(json);
+        }
+    }
+}

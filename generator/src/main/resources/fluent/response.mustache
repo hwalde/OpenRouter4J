@@ -1,0 +1,73 @@
+{{#operations}}{{#operation}}{{^vendorExtensions.x-fields}}package de.entwicklertraining.openrouter4j.api;
+
+import de.entwicklertraining.openrouter4j.OpenRouterResponse;
+import de.entwicklertraining.openrouter4j.api.model.*;
+import java.util.List;
+import java.util.Map;
+import org.json.JSONObject;
+
+/**
+ * Response of {@code {{vendorExtensions.x-method}} {{{path}}}}.
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class {{vendorExtensions.x-class}}Response extends OpenRouterResponse<{{vendorExtensions.x-class}}Request> {
+{{#vendorExtensions.x-binary}}
+
+    private final byte[] content;
+
+    {{vendorExtensions.x-class}}Response(byte[] content, {{vendorExtensions.x-class}}Request request) {
+        super(new JSONObject(), request);
+        this.content = content == null ? new byte[0] : content;
+    }
+
+    /** @return the raw content */
+    public byte[] bytes() {
+        return content.clone();
+    }
+
+    /** Writes the content to a file. */
+    public java.nio.file.Path saveTo(java.nio.file.Path file) throws java.io.IOException {
+        return java.nio.file.Files.write(file, content);
+    }
+{{/vendorExtensions.x-binary}}
+{{#vendorExtensions.x-text}}
+
+    private final String text;
+
+    {{vendorExtensions.x-class}}Response(String text, {{vendorExtensions.x-class}}Request request) {
+        super(new JSONObject(), request);
+        this.text = text;
+    }
+
+    /** @return the response text */
+    public String text() {
+        return text;
+    }
+{{/vendorExtensions.x-text}}
+{{#vendorExtensions.x-object}}
+
+    {{vendorExtensions.x-class}}Response(JSONObject json, {{vendorExtensions.x-class}}Request request) {
+        super(json, request);
+    }
+{{#vendorExtensions.x-answer}}
+
+    /** @return the whole body as a typed value */
+    public {{.}} body() {
+        return {{.}}.of(json);
+    }
+{{/vendorExtensions.x-answer}}
+{{#vendorExtensions.x-members}}
+
+    /**
+     * {{{vendorExtensions.x-doc}}}
+     *
+     * @return JSON field {@code {{{baseName}}}}, or {@code null} when absent
+     */
+    public {{{vendorExtensions.x-api-type}}} {{vendorExtensions.x-name}}() {
+        return Json.get(json, "{{{baseName}}}", {{{vendorExtensions.x-api-reader}}});
+    }
+{{/vendorExtensions.x-members}}
+{{/vendorExtensions.x-object}}
+}
+{{/vendorExtensions.x-fields}}{{/operation}}{{/operations}}

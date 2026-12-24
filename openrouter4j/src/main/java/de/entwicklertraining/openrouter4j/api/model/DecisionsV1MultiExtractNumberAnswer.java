@@ -1,0 +1,233 @@
+package de.entwicklertraining.openrouter4j.api.model;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+/**
+ *
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class DecisionsV1MultiExtractNumberAnswer extends JsonValue {
+
+    private DecisionsV1MultiExtractNumberAnswer(Object raw) {
+        super(raw);
+    }
+
+    /** Wraps any JSON value, including shapes the specification does not know yet. */
+    public static DecisionsV1MultiExtractNumberAnswer of(Object raw) {
+        return raw == null ? null : new DecisionsV1MultiExtractNumberAnswer(Json.wire(raw));
+    }
+
+    static boolean matches(Object raw) {
+        return Json.is(raw, "type", "multi_extract_number") && raw != null;
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code confidence}, or {@code null} when absent
+     */
+    public Double confidence() {
+        return get("confidence", Json::number);
+    }
+
+    /**
+     * One confidence per item of `value`, in the same order.
+     *
+     * @return JSON field {@code confidences}, or {@code null} when absent
+     */
+    public List<Double> confidences() {
+        return get("confidences", Json.list(Json::number));
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code guess}, or {@code null} when absent
+     */
+    public List<Double> guess() {
+        return get("guess", Json.list(Json::number));
+    }
+
+    /**
+     * Probability that the state contains nothing for this field.
+     *
+     * @return JSON field {@code p_null}, or {@code null} when absent
+     */
+    public Double pNull() {
+        return get("p_null", Json::number);
+    }
+
+    /**
+     * Set to `image` or `document` when the answer was read from an image or a PDF rather than the state text.
+     *
+     * @return JSON field {@code source}, or {@code null} when absent
+     */
+    public String source() {
+        return get("source", Json::string);
+    }
+
+    /**
+     * One span per item of `value`, in the same order; null for an item that has no offsets in the state text: one read from an image or a document, or one the provider returned without offsets that delimit it.
+     *
+     * @return JSON field {@code spans}, or {@code null} when absent
+     */
+    public List<List<Long>> spans() {
+        return get("spans", Json.list(Json.list(Json::integer)));
+    }
+
+    /**
+     * Confidence in the spelling of text read from an image.
+     *
+     * @return JSON field {@code spell_confidence}, or {@code null} when absent
+     */
+    public Double spellConfidence() {
+        return get("spell_confidence", Json::number);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code type}, or {@code null} when absent
+     */
+    public String type() {
+        return get("type", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code value}, or {@code null} when absent
+     */
+    public List<Double> value() {
+        return get("value", Json.list(Json::number));
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /** Fluent builder. Fields that are not set are not sent. */
+    public static final class Builder {
+
+        private final JSONObject json = new JSONObject();
+
+        private Builder() {
+            json.put("type", "multi_extract_number");
+        }
+
+        /** Sets {@code confidence}.  */
+        public Builder confidence(Double value) {
+            Json.put(json, "confidence", value);
+            return this;
+        }
+
+        /** Sets {@code confidence}.  */
+        public Builder confidence(double value) {
+            Json.put(json, "confidence", value);
+            return this;
+        }
+
+        /** Sets {@code confidences}. One confidence per item of `value`, in the same order. */
+        public Builder confidences(List<Double> value) {
+            Json.put(json, "confidences", value);
+            return this;
+        }
+
+        /** Sets {@code confidences}. One confidence per item of `value`, in the same order. */
+        public Builder confidences(Double... values) {
+            Json.put(json, "confidences", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sets {@code guess}.  */
+        public Builder guess(List<Double> value) {
+            Json.put(json, "guess", value);
+            return this;
+        }
+
+        /** Sets {@code guess}.  */
+        public Builder guess(Double... values) {
+            Json.put(json, "guess", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sets {@code p_null}. Probability that the state contains nothing for this field. */
+        public Builder pNull(Double value) {
+            Json.put(json, "p_null", value);
+            return this;
+        }
+
+        /** Sets {@code p_null}. Probability that the state contains nothing for this field. */
+        public Builder pNull(double value) {
+            Json.put(json, "p_null", value);
+            return this;
+        }
+
+        /** Sets {@code source}. Set to `image` or `document` when the answer was read from an image or a PDF rather than the state text. */
+        public Builder source(String value) {
+            Json.put(json, "source", value);
+            return this;
+        }
+
+        /** Sets {@code spans}. One span per item of `value`, in the same order; null for an item that has no offsets in the state text: one read from an image or a document, or one the provider returned without offsets that delimit it. */
+        public Builder spans(List<List<Long>> value) {
+            Json.put(json, "spans", value);
+            return this;
+        }
+
+        /** Sets {@code spell_confidence}. Confidence in the spelling of text read from an image. */
+        public Builder spellConfidence(Double value) {
+            Json.put(json, "spell_confidence", value);
+            return this;
+        }
+
+        /** Sets {@code spell_confidence}. Confidence in the spelling of text read from an image. */
+        public Builder spellConfidence(double value) {
+            Json.put(json, "spell_confidence", value);
+            return this;
+        }
+
+        /** Sets {@code type}.  */
+        public Builder type(String value) {
+            Json.put(json, "type", value);
+            return this;
+        }
+
+        /** Sets {@code value}.  */
+        public Builder value(List<Double> value) {
+            Json.put(json, "value", value);
+            return this;
+        }
+
+        /** Sets {@code value}.  */
+        public Builder value(Double... values) {
+            Json.put(json, "value", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code value}. */
+        public Builder valueNull() {
+            json.put("value", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets any field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+
+        public DecisionsV1MultiExtractNumberAnswer build() {
+
+            Json.require(json, "type");
+
+            Json.require(json, "value");
+
+            return of(json);
+        }
+    }
+}

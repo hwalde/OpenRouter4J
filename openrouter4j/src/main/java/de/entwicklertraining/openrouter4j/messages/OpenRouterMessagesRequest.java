@@ -1,5 +1,8 @@
 package de.entwicklertraining.openrouter4j.messages;
 
+import de.entwicklertraining.openrouter4j.api.MessagesFields;
+import de.entwicklertraining.openrouter4j.api.OnceCompleteHandler;
+import de.entwicklertraining.openrouter4j.api.model.Json;
 import de.entwicklertraining.api.base.ApiRequestBuilderBase;
 import de.entwicklertraining.api.base.streaming.SSEStreamProcessor;
 import de.entwicklertraining.api.base.streaming.StreamingFormat;
@@ -59,6 +62,7 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
     private final Double topP;
     private final Integer topK;
     private final List<String> stopSequences;
+    private final JSONObject specFields; // fields set through the generated typed setters
     private final Boolean stream;
     private final Integer thinkingBudgetTokens;
     private final String thinkingMode;
@@ -175,6 +179,7 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
 
     private OpenRouterMessagesRequest(Builder builder) {
         super(builder);
+        this.specFields = new JSONObject(builder.typedFields().toString());
         this.client = builder.client;
         this.model = builder.model;
         this.maxTokens = builder.maxTokens;
@@ -671,7 +676,7 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
             }
             root.put("provider", providerObj);
         }
-        return root.toString();
+        return Json.merged(root, specFields);
     }
 
     @Override
@@ -683,7 +688,7 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
      * Starting point for building a {@link OpenRouterMessagesRequest}.
      */
     public static final class Builder
-            extends ApiRequestBuilderBase<Builder, OpenRouterMessagesRequest> {
+            extends MessagesFields<Builder, OpenRouterMessagesRequest> {
 
         private static final int MAX_FALLBACKS = 3;
 
@@ -1045,10 +1050,14 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
                     String.class, SSEStreamProcessor.CommonExtractors.RAW_JSON);
             this.streamingInfo = StreamingInfo.builder()
                     .format(StreamingFormat.SERVER_SENT_EVENTS)
-                    .handler(handler)
+                    .handler(OnceCompleteHandler.of(handler))
                     .customProcessor(rawProcessor)
                     .build();
             return this;
+        }
+
+        private JSONObject typedFields() {
+            return specFields;
         }
 
         private boolean streamRequested() {
@@ -2076,7 +2085,7 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
                 throw new IllegalStateException(
                         "maxTokens is required for a messages request (Anthropic semantics)");
             }
-            if (messages == null || messages.isEmpty()) {
+            if ((messages == null || messages.isEmpty()) && !specFields.has("messages")) {
                 throw new IllegalStateException("at least one message is required for a messages request");
             }
             if (models != null && !models.isEmpty() && fallbacks != null && !fallbacks.isEmpty()) {

@@ -1,0 +1,304 @@
+package de.entwicklertraining.openrouter4j.api.model;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+/**
+ *
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class BudgetAccountGuardrailPolicy extends JsonValue {
+
+    private BudgetAccountGuardrailPolicy(Object raw) {
+        super(raw);
+    }
+
+    /** Wraps any JSON value, including shapes the specification does not know yet. */
+    public static BudgetAccountGuardrailPolicy of(Object raw) {
+        return raw == null ? null : new BudgetAccountGuardrailPolicy(Json.wire(raw));
+    }
+
+    static boolean matches(Object raw) {
+        return Json.is(raw, "policy_type", "budget") && raw != null;
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code config}, or {@code null} when absent
+     */
+    public GuardrailBudgetPolicyConfig config() {
+        return get("config", GuardrailBudgetPolicyConfig::of);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code created_at}, or {@code null} when absent
+     */
+    public String createdAt() {
+        return get("created_at", Json::string);
+    }
+
+    /**
+     * Policy ID
+     *
+     * @return JSON field {@code id}, or {@code null} when absent
+     */
+    public String id() {
+        return get("id", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code is_default}, or {@code null} when absent
+     */
+    public Boolean isDefault() {
+        return get("is_default", Json::bool);
+    }
+
+    /**
+     * Kept in sync with a v1 guardrail; saving changes creates an account copy
+     *
+     * @return JSON field {@code is_synced}, or {@code null} when absent
+     */
+    public Boolean isSynced() {
+        return get("is_synced", Json::bool);
+    }
+
+    /**
+     * Synced from a v1 workspace default guardrail
+     *
+     * @return JSON field {@code is_workspace_default_synced}, or {@code null} when absent
+     */
+    public Boolean isWorkspaceDefaultSynced() {
+        return get("is_workspace_default_synced", Json::bool);
+    }
+
+    /**
+     * Policy name
+     *
+     * @return JSON field {@code name}, or {@code null} when absent
+     */
+    public String name() {
+        return get("name", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code opted_out_workspace_ids}, or {@code null} when absent
+     */
+    public List<String> optedOutWorkspaceIds() {
+        return get("opted_out_workspace_ids", Json.list(Json::string));
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code policy_type}, or {@code null} when absent
+     */
+    public String policyType() {
+        return get("policy_type", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code updated_at}, or {@code null} when absent
+     */
+    public String updatedAt() {
+        return get("updated_at", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code workspace_count}, or {@code null} when absent
+     */
+    public Long workspaceCount() {
+        return get("workspace_count", Json::integer);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code workspace_ids}, or {@code null} when absent
+     */
+    public List<String> workspaceIds() {
+        return get("workspace_ids", Json.list(Json::string));
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /** Fluent builder. Fields that are not set are not sent. */
+    public static final class Builder {
+
+        private final JSONObject json = new JSONObject();
+
+        private Builder() {
+            json.put("policy_type", "budget");
+        }
+
+        /** Sets {@code config}.  */
+        public Builder config(GuardrailBudgetPolicyConfig value) {
+            Json.put(json, "config", value);
+            return this;
+        }
+
+        /** Sets {@code config}.  */
+        public Builder config(UnaryOperator<GuardrailBudgetPolicyConfig.Builder> spec) {
+            Json.put(json, "config", spec.apply(GuardrailBudgetPolicyConfig.builder()).build());
+            return this;
+        }
+
+        /** Sets {@code created_at}.  */
+        public Builder createdAt(String value) {
+            Json.put(json, "created_at", value);
+            return this;
+        }
+
+        /** Sets {@code id}. Policy ID */
+        public Builder id(String value) {
+            Json.put(json, "id", value);
+            return this;
+        }
+
+        /** Sets {@code is_default}.  */
+        public Builder isDefault(Boolean value) {
+            Json.put(json, "is_default", value);
+            return this;
+        }
+
+        /** Sets {@code is_default}.  */
+        public Builder isDefault(boolean value) {
+            Json.put(json, "is_default", value);
+            return this;
+        }
+
+        /** Sets {@code is_synced}. Kept in sync with a v1 guardrail; saving changes creates an account copy */
+        public Builder isSynced(Boolean value) {
+            Json.put(json, "is_synced", value);
+            return this;
+        }
+
+        /** Sets {@code is_synced}. Kept in sync with a v1 guardrail; saving changes creates an account copy */
+        public Builder isSynced(boolean value) {
+            Json.put(json, "is_synced", value);
+            return this;
+        }
+
+        /** Sets {@code is_workspace_default_synced}. Synced from a v1 workspace default guardrail */
+        public Builder isWorkspaceDefaultSynced(Boolean value) {
+            Json.put(json, "is_workspace_default_synced", value);
+            return this;
+        }
+
+        /** Sets {@code is_workspace_default_synced}. Synced from a v1 workspace default guardrail */
+        public Builder isWorkspaceDefaultSynced(boolean value) {
+            Json.put(json, "is_workspace_default_synced", value);
+            return this;
+        }
+
+        /** Sets {@code name}. Policy name */
+        public Builder name(String value) {
+            Json.put(json, "name", value);
+            return this;
+        }
+
+        /** Sets {@code opted_out_workspace_ids}.  */
+        public Builder optedOutWorkspaceIds(List<String> value) {
+            Json.put(json, "opted_out_workspace_ids", value);
+            return this;
+        }
+
+        /** Sets {@code opted_out_workspace_ids}.  */
+        public Builder optedOutWorkspaceIds(String... values) {
+            Json.put(json, "opted_out_workspace_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sets {@code policy_type}.  */
+        public Builder policyType(String value) {
+            Json.put(json, "policy_type", value);
+            return this;
+        }
+
+        /** Sets {@code updated_at}.  */
+        public Builder updatedAt(String value) {
+            Json.put(json, "updated_at", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code updated_at}. */
+        public Builder updatedAtNull() {
+            json.put("updated_at", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code workspace_count}.  */
+        public Builder workspaceCount(Long value) {
+            Json.put(json, "workspace_count", value);
+            return this;
+        }
+
+        /** Sets {@code workspace_count}.  */
+        public Builder workspaceCount(long value) {
+            Json.put(json, "workspace_count", value);
+            return this;
+        }
+
+        /** Sets {@code workspace_ids}.  */
+        public Builder workspaceIds(List<String> value) {
+            Json.put(json, "workspace_ids", value);
+            return this;
+        }
+
+        /** Sets {@code workspace_ids}.  */
+        public Builder workspaceIds(String... values) {
+            Json.put(json, "workspace_ids", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sets any field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+
+        public BudgetAccountGuardrailPolicy build() {
+
+            Json.require(json, "config");
+
+            Json.require(json, "created_at");
+
+            Json.require(json, "id");
+
+            Json.require(json, "is_default");
+
+            Json.require(json, "is_synced");
+
+            Json.require(json, "is_workspace_default_synced");
+
+            Json.require(json, "name");
+
+            Json.require(json, "opted_out_workspace_ids");
+
+            Json.require(json, "policy_type");
+
+            Json.require(json, "updated_at");
+
+            Json.require(json, "workspace_count");
+
+            Json.require(json, "workspace_ids");
+
+            return of(json);
+        }
+    }
+}

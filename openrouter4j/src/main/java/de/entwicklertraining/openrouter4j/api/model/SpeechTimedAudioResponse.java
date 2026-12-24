@@ -1,0 +1,127 @@
+package de.entwicklertraining.openrouter4j.api.model;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+/**
+ * JSON response for a request with `timestamp_granularities`: the audio as base64 plus the requested timings.
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class SpeechTimedAudioResponse extends JsonValue {
+
+    private SpeechTimedAudioResponse(Object raw) {
+        super(raw);
+    }
+
+    /** Wraps any JSON value, including shapes the specification does not know yet. */
+    public static SpeechTimedAudioResponse of(Object raw) {
+        return raw == null ? null : new SpeechTimedAudioResponse(Json.wire(raw));
+    }
+
+    static boolean matches(Object raw) {
+        return raw != null;
+    }
+
+    /**
+     * Base64-encoded audio in the format named by `media_type`.
+     *
+     * @return JSON field {@code audio}, or {@code null} when absent
+     */
+    public String audio() {
+        return get("audio", Json::string);
+    }
+
+    /**
+     * Character timings, present when `timestamp_granularities` includes `character`.
+     *
+     * @return JSON field {@code characters}, or {@code null} when absent
+     */
+    public List<SpeechTimestamp> characters() {
+        return get("characters", Json.list(SpeechTimestamp::of));
+    }
+
+    /**
+     * MIME type of the generated audio (for example `audio/mpeg` for mp3 or `audio/pcm;rate=24000;channels=1` for pcm).
+     *
+     * @return JSON field {@code media_type}, or {@code null} when absent
+     */
+    public String mediaType() {
+        return get("media_type", Json::string);
+    }
+
+    /**
+     * Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run.
+     *
+     * @return JSON field {@code words}, or {@code null} when absent
+     */
+    public List<SpeechTimestamp> words() {
+        return get("words", Json.list(SpeechTimestamp::of));
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /** Fluent builder. Fields that are not set are not sent. */
+    public static final class Builder {
+
+        private final JSONObject json = new JSONObject();
+
+        private Builder() {
+        }
+
+        /** Sets {@code audio}. Base64-encoded audio in the format named by `media_type`. */
+        public Builder audio(String value) {
+            Json.put(json, "audio", value);
+            return this;
+        }
+
+        /** Sets {@code characters}. Character timings, present when `timestamp_granularities` includes `character`. */
+        public Builder characters(List<SpeechTimestamp> value) {
+            Json.put(json, "characters", value);
+            return this;
+        }
+
+        /** Sets {@code characters}. Character timings, present when `timestamp_granularities` includes `character`. */
+        public Builder characters(SpeechTimestamp... values) {
+            Json.put(json, "characters", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sets {@code media_type}. MIME type of the generated audio (for example `audio/mpeg` for mp3 or `audio/pcm;rate=24000;channels=1` for pcm). */
+        public Builder mediaType(String value) {
+            Json.put(json, "media_type", value);
+            return this;
+        }
+
+        /** Sets {@code words}. Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run. */
+        public Builder words(List<SpeechTimestamp> value) {
+            Json.put(json, "words", value);
+            return this;
+        }
+
+        /** Sets {@code words}. Word timings, present when `timestamp_granularities` includes `word`. Grouped from character timings by splitting on whitespace, so unspaced scripts (such as Japanese or Chinese) may return one span per unspaced run. */
+        public Builder words(SpeechTimestamp... values) {
+            Json.put(json, "words", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sets any field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+
+        public SpeechTimedAudioResponse build() {
+
+            Json.require(json, "audio");
+
+            Json.require(json, "media_type");
+
+            return of(json);
+        }
+    }
+}

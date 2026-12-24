@@ -1,0 +1,33 @@
+package de.entwicklertraining.openrouter4j.api;
+
+import de.entwicklertraining.openrouter4j.OpenRouterResponse;
+import de.entwicklertraining.openrouter4j.api.model.*;
+import java.util.List;
+import java.util.Map;
+import org.json.JSONObject;
+
+/**
+ * Response of {@code POST /routing/shadow-rules}.
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class CreateShadowRuleResponse extends OpenRouterResponse<CreateShadowRuleRequest> {
+
+    CreateShadowRuleResponse(JSONObject json, CreateShadowRuleRequest request) {
+        super(json, request);
+    }
+
+    /** @return the whole body as a typed value */
+    public ShadowRuleResponse body() {
+        return ShadowRuleResponse.of(json);
+    }
+
+    /**
+     * The shadow rule.
+     *
+     * @return JSON field {@code data}, or {@code null} when absent
+     */
+    public ShadowRule data() {
+        return Json.get(json, "data", ShadowRule::of);
+    }
+}

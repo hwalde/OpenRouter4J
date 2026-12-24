@@ -1,0 +1,14 @@
+{
+  "sendChatCompletionRequest": {
+    "class": "ChatCompletionFields",
+    "builder": "chat/completion/OpenRouterChatCompletionRequest.java"
+  },
+  "createMessages": {
+    "class": "MessagesFields",
+    "builder": "messages/OpenRouterMessagesRequest.java"
+  },
+  "createResponses": {
+    "class": "ResponsesFields",
+    "builder": "responses/OpenRouterResponsesRequest.java"
+  }
+}

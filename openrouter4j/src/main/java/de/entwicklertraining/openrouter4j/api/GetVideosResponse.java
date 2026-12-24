@@ -1,0 +1,123 @@
+package de.entwicklertraining.openrouter4j.api;
+
+import de.entwicklertraining.openrouter4j.OpenRouterResponse;
+import de.entwicklertraining.openrouter4j.api.model.*;
+import java.util.List;
+import java.util.Map;
+import org.json.JSONObject;
+
+/**
+ * Response of {@code GET /videos/{jobId}}.
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class GetVideosResponse extends OpenRouterResponse<GetVideosRequest> {
+
+    GetVideosResponse(JSONObject json, GetVideosRequest request) {
+        super(json, request);
+    }
+
+    /** @return the whole body as a typed value */
+    public VideoGenerationResponse body() {
+        return VideoGenerationResponse.of(json);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code error}, or {@code null} when absent
+     */
+    public String error() {
+        return Json.get(json, "error", Json::string);
+    }
+
+    /**
+     * Unix timestamp in seconds when OpenRouter's stored copy of the outputs stops being available. Present only when that copy exists.
+     *
+     * @return JSON field {@code expires_at}, or {@code null} when absent
+     */
+    public Long expiresAt() {
+        return Json.get(json, "expires_at", Json::integer);
+    }
+
+    /**
+     * The generation ID associated with this video generation job. Available once the job has been processed.
+     *
+     * @return JSON field {@code generation_id}, or {@code null} when absent
+     */
+    public String generationId() {
+        return Json.get(json, "generation_id", Json::string);
+    }
+
+    /**
+     * The video job ID, in the `gen-vid-&lt;timestamp&gt;-&lt;20 alphanumerics&gt;` generation ID format. Pass it as `previous_job_id` to continue the generation.
+     *
+     * @return JSON field {@code id}, or {@code null} when absent
+     */
+    public String id() {
+        return Json.get(json, "id", Json::string);
+    }
+
+    /**
+     * Absolute URL on the job’s OpenRouter regional host. Use it as returned to poll the job with your API key.
+     *
+     * @return JSON field {@code polling_url}, or {@code null} when absent
+     */
+    public String pollingUrl() {
+        return Json.get(json, "polling_url", Json::string);
+    }
+
+    /**
+     * Percent complete, from 0 to 100 and possibly fractional, reported by the provider while `status_detail` is `generating`. Present only for providers that report it, and absent once the job moves to `finalizing`.
+     *
+     * @return JSON field {@code progress}, or {@code null} when absent
+     */
+    public Double progress() {
+        return Json.get(json, "progress", Json::number);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code status}, or {@code null} when absent
+     */
+    public String status() {
+        return Json.get(json, "status", Json::string);
+    }
+
+    /**
+     * The step within `status` for a job that is not finished: `submitting` and `queued_at_provider` under `pending`, `generating` and `finalizing` under `in_progress`. When present, it only moves forward, and steps may be skipped between polls. It is absent once the job is finished and can also be absent mid-job when the step is unknown, so use `status` to tell whether the job is finished.
+     *
+     * @return JSON field {@code status_detail}, or {@code null} when absent
+     */
+    public String statusDetail() {
+        return Json.get(json, "status_detail", Json::string);
+    }
+
+    /**
+     * Absolute URLs on the job’s OpenRouter regional host, one per output. Use the selected URL as returned with your API key in the `Authorization` header. It works while the output is available. Absent when your key or account may see the job’s status but not download its output.
+     *
+     * @return JSON field {@code unsigned_urls}, or {@code null} when absent
+     */
+    public List<String> unsignedUrls() {
+        return Json.get(json, "unsigned_urls", Json.list(Json::string));
+    }
+
+    /**
+     * Signed download URLs for OpenRouter's stored copy of each output, usable without an API key until `expires_at`. Anyone holding a URL can download that output until it expires, so treat it like a secret. Present only when the stored copy exists.
+     *
+     * @return JSON field {@code urls}, or {@code null} when absent
+     */
+    public List<String> urls() {
+        return Json.get(json, "urls", Json.list(Json::string));
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code usage}, or {@code null} when absent
+     */
+    public VideoGenerationUsage usage() {
+        return Json.get(json, "usage", VideoGenerationUsage::of);
+    }
+}

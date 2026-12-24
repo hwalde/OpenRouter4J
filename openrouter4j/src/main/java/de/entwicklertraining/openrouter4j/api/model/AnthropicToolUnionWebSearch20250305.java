@@ -1,0 +1,216 @@
+package de.entwicklertraining.openrouter4j.api.model;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+/**
+ *
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class AnthropicToolUnionWebSearch20250305 extends JsonValue {
+
+    private AnthropicToolUnionWebSearch20250305(Object raw) {
+        super(raw);
+    }
+
+    /** Wraps any JSON value, including shapes the specification does not know yet. */
+    public static AnthropicToolUnionWebSearch20250305 of(Object raw) {
+        return raw == null ? null : new AnthropicToolUnionWebSearch20250305(Json.wire(raw));
+    }
+
+    static boolean matches(Object raw) {
+        return Json.is(raw, "name", "web_search") && Json.is(raw, "type", "web_search_20250305") && raw != null;
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code allowed_domains}, or {@code null} when absent
+     */
+    public List<String> allowedDomains() {
+        return get("allowed_domains", Json.list(Json::string));
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code blocked_domains}, or {@code null} when absent
+     */
+    public List<String> blockedDomains() {
+        return get("blocked_domains", Json.list(Json::string));
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code cache_control}, or {@code null} when absent
+     */
+    public AnthropicCacheControlDirective cacheControl() {
+        return get("cache_control", AnthropicCacheControlDirective::of);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code max_uses}, or {@code null} when absent
+     */
+    public Long maxUses() {
+        return get("max_uses", Json::integer);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code name}, or {@code null} when absent
+     */
+    public String name() {
+        return get("name", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code type}, or {@code null} when absent
+     */
+    public String type() {
+        return get("type", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code user_location}, or {@code null} when absent
+     */
+    public AnthropicWebSearchToolUserLocation userLocation() {
+        return get("user_location", AnthropicWebSearchToolUserLocation::of);
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /** Fluent builder. Fields that are not set are not sent. */
+    public static final class Builder {
+
+        private final JSONObject json = new JSONObject();
+
+        private Builder() {
+            json.put("name", "web_search");
+            json.put("type", "web_search_20250305");
+        }
+
+        /** Sets {@code allowed_domains}.  */
+        public Builder allowedDomains(List<String> value) {
+            Json.put(json, "allowed_domains", value);
+            return this;
+        }
+
+        /** Sets {@code allowed_domains}.  */
+        public Builder allowedDomains(String... values) {
+            Json.put(json, "allowed_domains", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code allowed_domains}. */
+        public Builder allowedDomainsNull() {
+            json.put("allowed_domains", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code blocked_domains}.  */
+        public Builder blockedDomains(List<String> value) {
+            Json.put(json, "blocked_domains", value);
+            return this;
+        }
+
+        /** Sets {@code blocked_domains}.  */
+        public Builder blockedDomains(String... values) {
+            Json.put(json, "blocked_domains", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code blocked_domains}. */
+        public Builder blockedDomainsNull() {
+            json.put("blocked_domains", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code cache_control}.  */
+        public Builder cacheControl(AnthropicCacheControlDirective value) {
+            Json.put(json, "cache_control", value);
+            return this;
+        }
+
+        /** Sets {@code cache_control}.  */
+        public Builder cacheControl(UnaryOperator<AnthropicCacheControlDirective.Builder> spec) {
+            Json.put(json, "cache_control", spec.apply(AnthropicCacheControlDirective.builder()).build());
+            return this;
+        }
+
+        /** Sets {@code max_uses}.  */
+        public Builder maxUses(Long value) {
+            Json.put(json, "max_uses", value);
+            return this;
+        }
+
+        /** Sets {@code max_uses}.  */
+        public Builder maxUses(long value) {
+            Json.put(json, "max_uses", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code max_uses}. */
+        public Builder maxUsesNull() {
+            json.put("max_uses", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code name}.  */
+        public Builder name(String value) {
+            Json.put(json, "name", value);
+            return this;
+        }
+
+        /** Sets {@code type}.  */
+        public Builder type(String value) {
+            Json.put(json, "type", value);
+            return this;
+        }
+
+        /** Sets {@code user_location}.  */
+        public Builder userLocation(AnthropicWebSearchToolUserLocation value) {
+            Json.put(json, "user_location", value);
+            return this;
+        }
+
+        /** Sets {@code user_location}.  */
+        public Builder userLocation(UnaryOperator<AnthropicWebSearchToolUserLocation.Builder> spec) {
+            Json.put(json, "user_location", spec.apply(AnthropicWebSearchToolUserLocation.builder()).build());
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code user_location}. */
+        public Builder userLocationNull() {
+            json.put("user_location", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets any field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+
+        public AnthropicToolUnionWebSearch20250305 build() {
+
+            Json.require(json, "name");
+
+            Json.require(json, "type");
+
+            return of(json);
+        }
+    }
+}

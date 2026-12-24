@@ -1,0 +1,109 @@
+package de.entwicklertraining.openrouter4j.api.model;
+
+import java.util.List;
+import java.util.Map;
+import java.util.function.UnaryOperator;
+import org.json.JSONObject;
+
+/**
+ *
+ *
+ * <p>Generated from the OpenRouter specification, do not edit.
+ */
+public final class AnthropicTextEditorCodeExecutionToolResultError extends JsonValue {
+
+    private AnthropicTextEditorCodeExecutionToolResultError(Object raw) {
+        super(raw);
+    }
+
+    /** Wraps any JSON value, including shapes the specification does not know yet. */
+    public static AnthropicTextEditorCodeExecutionToolResultError of(Object raw) {
+        return raw == null ? null : new AnthropicTextEditorCodeExecutionToolResultError(Json.wire(raw));
+    }
+
+    static boolean matches(Object raw) {
+        return Json.is(raw, "type", "text_editor_code_execution_tool_result_error") && raw != null;
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code error_code}, or {@code null} when absent
+     */
+    public String errorCode() {
+        return get("error_code", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code error_message}, or {@code null} when absent
+     */
+    public String errorMessage() {
+        return get("error_message", Json::string);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code type}, or {@code null} when absent
+     */
+    public String type() {
+        return get("type", Json::string);
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /** Fluent builder. Fields that are not set are not sent. */
+    public static final class Builder {
+
+        private final JSONObject json = new JSONObject();
+
+        private Builder() {
+            json.put("type", "text_editor_code_execution_tool_result_error");
+        }
+
+        /** Sets {@code error_code}.  */
+        public Builder errorCode(String value) {
+            Json.put(json, "error_code", value);
+            return this;
+        }
+
+        /** Sets {@code error_message}.  */
+        public Builder errorMessage(String value) {
+            Json.put(json, "error_message", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code error_message}. */
+        public Builder errorMessageNull() {
+            json.put("error_message", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code type}.  */
+        public Builder type(String value) {
+            Json.put(json, "type", value);
+            return this;
+        }
+
+        /** Sets any field, for options newer than this library. */
+        public Builder set(String field, Object value) {
+            Json.put(json, field, value);
+            return this;
+        }
+
+        public AnthropicTextEditorCodeExecutionToolResultError build() {
+
+            Json.require(json, "error_code");
+
+            Json.require(json, "error_message");
+
+            Json.require(json, "type");
+
+            return of(json);
+        }
+    }
+}

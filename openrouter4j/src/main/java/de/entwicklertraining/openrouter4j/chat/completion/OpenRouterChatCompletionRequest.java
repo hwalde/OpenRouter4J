@@ -1,5 +1,7 @@
 package de.entwicklertraining.openrouter4j.chat.completion;
 
+import de.entwicklertraining.openrouter4j.api.ChatCompletionFields;
+import de.entwicklertraining.openrouter4j.api.model.Json;
 import de.entwicklertraining.api.base.ApiRequestBuilderBase;
 import de.entwicklertraining.api.base.streaming.SSEStreamProcessor;
 import de.entwicklertraining.api.base.streaming.StreamingFormat;
@@ -93,6 +95,7 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
     private final String promptCacheOptionsMode; // prompt_cache_options.mode ("explicit" = only marked blocks are cached)
     private final String promptCacheOptionsTtl; // prompt_cache_options.ttl (e.g. "30m")
     private final String reasoningSummary; // reasoning.summary ("auto", "concise", "detailed")
+    private final JSONObject specFields; // fields set through the generated typed setters
     private final Boolean debugEchoUpstreamBody; // debug.echo_upstream_body (streaming-only)
     private final OpenRouterTraceConfig trace; // trace - observability metadata for broadcast destinations
     private final String sortBy; // provider.sort object form: {"by": ..., "partition": ...}
@@ -212,6 +215,7 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
             OpenRouterDeferredToolsControl deferredTools
     ) {
         super(builder);
+        this.specFields = new JSONObject(builder.typedFields().toString());
         this.client = client;
         this.model = model;
         this.presetSlug = presetSlug;
@@ -995,6 +999,7 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
         b.preferredMinThroughputCutoffs = preferredMinThroughputCutoffs;
         b.zdr = zdr;
         b.streamEnabled = stream;
+        specFields.keySet().forEach(key -> b.set(key, specFields.get(key)));
 
         // Execution settings of the original request
         b.maxExecutionTimeInSeconds(getMaxExecutionTimeInSeconds());
@@ -1436,7 +1441,7 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
             root.put("stream", true);
         }
 
-        return root.toString();
+        return Json.merged(root, specFields);
     }
 
     @Override
@@ -1448,7 +1453,7 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
         return new Builder(client);
     }
 
-    public static final class Builder extends ApiRequestBuilderBase<Builder, OpenRouterChatCompletionRequest> {
+    public static final class Builder extends ChatCompletionFields<Builder, OpenRouterChatCompletionRequest> {
         private final OpenRouterClient client;
         private String model = "deepseek/deepseek-v4-flash-0731";
         private String presetSlug;
@@ -1531,6 +1536,10 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
         private OpenRouterPercentileCutoffs preferredMinThroughputCutoffs;
         private Boolean zdr;
         private boolean streamEnabled;
+
+        private JSONObject typedFields() {
+            return specFields;
+        }
 
         public Builder(OpenRouterClient client) {
             super(client); // Pass client to parent for execute() methods
@@ -3879,6 +3888,7 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
 
         public OpenRouterChatCompletionRequest build() {
             // If streaming is enabled via api-base StreamingInfo, also set the stream flag
+            Json.drain(specFields, "messages", messages);
             boolean shouldStream = streamEnabled || (getStreamingInfo() != null && getStreamingInfo().isEnabled());
 
             OpenRouterChatCompletionRequest request = new OpenRouterChatCompletionRequest(
