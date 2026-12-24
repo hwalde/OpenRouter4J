@@ -877,7 +877,8 @@ public final class OpenRouterClient extends ApiClient {
 
     /**
      * Files API: upload files, list them, read their metadata, download
-     * their content and delete them again (POST/GET/DELETE /files*).
+     * their content, delete them again and read the storage usage
+     * (POST/GET/DELETE /files*).
      *
      * @return the starting point for the Files API requests
      */

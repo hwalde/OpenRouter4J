@@ -4,10 +4,10 @@ import de.entwicklertraining.openrouter4j.OpenRouterClient;
 
 /**
  * Entry point for the Files API: upload files, list them, read their
- * metadata, download their content and delete them again. The response
- * documents negotiate their shape per request ({@code _shape}:
- * {@code "openrouter"}, {@code "openai"} or {@code "anthropic"} - see
- * {@link OpenRouterFile}).
+ * metadata, download their content, delete them again and read the storage
+ * usage against the entity-wide cap. The file documents negotiate their shape
+ * per request ({@code _shape}: {@code "openrouter"}, {@code "openai"} or
+ * {@code "anthropic"} - see {@link OpenRouterFile}).
  */
 public final class OpenRouterFiles {
 
@@ -71,5 +71,21 @@ public final class OpenRouterFiles {
      */
     public OpenRouterFileContentRequest.Builder content(String fileId) {
         return new OpenRouterFileContentRequest.Builder(client, fileId);
+    }
+
+    /**
+     * Reports entity-wide storage usage against the storage cap plus the
+     * authorized workspace's breakdown:
+     * {@code GET /files/usage}.
+     *
+     * <p>{@code used_bytes} and {@code limit_bytes} are entity-wide across all
+     * workspaces ({@code limit_bytes} is {@code null} when uncapped);
+     * {@code workspace} discloses only the authorized workspace and excludes
+     * uploads still in flight.
+     *
+     * @return the starting point for the request
+     */
+    public OpenRouterFileUsageRequest.Builder usage() {
+        return new OpenRouterFileUsageRequest.Builder(client);
     }
 }

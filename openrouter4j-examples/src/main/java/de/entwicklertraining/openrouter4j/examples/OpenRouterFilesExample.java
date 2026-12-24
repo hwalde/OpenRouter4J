@@ -8,6 +8,7 @@ import de.entwicklertraining.openrouter4j.files.OpenRouterFileGetResponse;
 import de.entwicklertraining.openrouter4j.files.OpenRouterFileListRequest;
 import de.entwicklertraining.openrouter4j.files.OpenRouterFileListResponse;
 import de.entwicklertraining.openrouter4j.files.OpenRouterFileUploadResponse;
+import de.entwicklertraining.openrouter4j.files.OpenRouterFileUsageResponse;
 
 import java.nio.charset.StandardCharsets;
 
@@ -15,7 +16,8 @@ import java.nio.charset.StandardCharsets;
  * Demonstrates the Files API: upload a file (POST /files, multipart form,
  * max 100 MB), list the workspace files (GET /files), read the metadata of
  * one file (GET /files/{file_id}), download its content
- * (GET /files/{file_id}/content) and delete it again
+ * (GET /files/{file_id}/content), read the storage usage
+ * (GET /files/usage) and delete the file again
  * (DELETE /files/{file_id} - irreversible). The document shape is
  * negotiated per request via the {@code _shape} field
  * (openrouter / openai / anthropic).
@@ -65,7 +67,19 @@ public class OpenRouterFilesExample {
                 .execute();
         System.out.println("Downloaded " + content.length() + " bytes");
 
-        // 5. Delete the file again (irreversible - guarded so a missing file
+        // 5. Read entity-wide storage usage and the authorized workspace's
+        //    breakdown (limit_bytes is null when uncapped; in-flight uploads
+        //    are not counted). The breakdown covers the caller's default
+        //    workspace; .workspaceId("<workspace-uuid>") selects another one.
+        OpenRouterFileUsageResponse usage = client.files().usage().execute();
+        System.out.println("Storage usage: used=" + usage.usedBytes()
+                + " limit=" + usage.limitBytes()
+                + (usage.workspace() != null
+                        ? " workspaceFiles=" + usage.workspace().fileBytes()
+                                + " workspaceSessions=" + usage.workspace().sessionBytes()
+                        : ""));
+
+        // 6. Delete the file again (irreversible - guarded so a missing file
         //    does not fail the example).
         if (uploadedFile.id() != null) {
             OpenRouterFileDeleteResponse deleted = client.files().delete(uploadedFile.id())
