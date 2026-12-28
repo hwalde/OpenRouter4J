@@ -74,7 +74,7 @@ public final class GetMemberPolicyAssignmentRequest extends OpenRouterRequest<Ge
             return this;
         }
 
-        /** Query parameter {@code policy_type}. Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature. */
+        /** Query parameter {@code policy_type}. Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan. */
         public Builder policyType(String value) {
             query.put("policy_type", value);
             return this;

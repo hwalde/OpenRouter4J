@@ -14,7 +14,7 @@ import org.json.JSONObject;
 /**
  * Update a capacity policy: {@code PUT /guardrails/policies/capacity/{id}}
  *
- * <p>Replace a capacity policy's name and config, and optionally its assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+ * <p>Replace a capacity policy's name and config, and optionally its assignments. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
  *
  * <p>Generated from the OpenRouter specification, do not edit.
  */

@@ -6,7 +6,7 @@ import java.util.function.UnaryOperator;
 import org.json.JSONObject;
 
 /**
- * A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price.
+ * A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price.
  *
  * <p>Generated from the OpenRouter specification, do not edit.
  */
@@ -86,6 +86,15 @@ public final class PricingOverride extends JsonValue {
      */
     public Double minPromptTokens() {
         return get("min_prompt_tokens", Json::number);
+    }
+
+    /**
+     * Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+     *
+     * @return JSON field {@code min_unit_index}, {@code null} (a list or map: empty) when absent
+     */
+    public Double minUnitIndex() {
+        return get("min_unit_index", Json::number);
     }
 
     /**
@@ -181,6 +190,18 @@ public final class PricingOverride extends JsonValue {
         /** Sets {@code min_prompt_tokens}. Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold */
         public Builder minPromptTokens(double value) {
             Json.put(json, "min_prompt_tokens", value);
+            return this;
+        }
+
+        /** Sets {@code min_unit_index}. Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price. */
+        public Builder minUnitIndex(Double value) {
+            Json.put(json, "min_unit_index", value);
+            return this;
+        }
+
+        /** Sets {@code min_unit_index}. Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price. */
+        public Builder minUnitIndex(double value) {
+            Json.put(json, "min_unit_index", value);
             return this;
         }
 

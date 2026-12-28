@@ -26,6 +26,15 @@ public final class PublicZdrEndpoint extends JsonValue {
     }
 
     /**
+     * Provider-specific options this STT endpoint accepts under `provider.options`, keyed by the endpoint's `tag`. Only present on transcription endpoints. Some providers also receive options that are not listed here.
+     *
+     * @return JSON field {@code allowed_passthrough_parameters}, {@code null} (a list or map: empty) when absent
+     */
+    public List<String> allowedPassthroughParameters() {
+        return getList("allowed_passthrough_parameters", Json.list(Json::string));
+    }
+
+    /**
      *
      *
      * @return JSON field {@code context_length}, {@code null} (a list or map: empty) when absent
@@ -278,6 +287,24 @@ public final class PublicZdrEndpoint extends JsonValue {
         private final JSONObject json = new JSONObject();
 
         private Builder() {
+        }
+
+        /** Sets {@code allowed_passthrough_parameters}. Provider-specific options this STT endpoint accepts under `provider.options`, keyed by the endpoint's `tag`. Only present on transcription endpoints. Some providers also receive options that are not listed here. */
+        public Builder allowedPassthroughParameters(List<String> value) {
+            Json.put(json, "allowed_passthrough_parameters", value);
+            return this;
+        }
+
+        /** Sets {@code allowed_passthrough_parameters}. Provider-specific options this STT endpoint accepts under `provider.options`, keyed by the endpoint's `tag`. Only present on transcription endpoints. Some providers also receive options that are not listed here. */
+        public Builder allowedPassthroughParameters(String... values) {
+            Json.put(json, "allowed_passthrough_parameters", java.util.Arrays.asList(values));
+            return this;
+        }
+
+        /** Adds one entry to {@code allowed_passthrough_parameters}. Provider-specific options this STT endpoint accepts under `provider.options`, keyed by the endpoint's `tag`. Only present on transcription endpoints. Some providers also receive options that are not listed here. */
+        public Builder addAllowedPassthroughParameter(String value) {
+            Json.add(json, "allowed_passthrough_parameters", value);
+            return this;
         }
 
         /** Sets {@code context_length}.  */

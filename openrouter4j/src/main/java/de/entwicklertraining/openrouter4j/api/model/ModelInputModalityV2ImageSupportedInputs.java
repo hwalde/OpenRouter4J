@@ -55,6 +55,15 @@ public final class ModelInputModalityV2ImageSupportedInputs extends JsonValue {
     /**
      *
      *
+     * @return JSON field {@code max_pixels}, {@code null} (a list or map: empty) when absent
+     */
+    public ModelInputModalityV2ImageSupportedInputsMaxPixels maxPixels() {
+        return get("max_pixels", ModelInputModalityV2ImageSupportedInputsMaxPixels::of);
+    }
+
+    /**
+     *
+     *
      * @return JSON field {@code max_total_content_size_bytes}, {@code null} (a list or map: empty) when absent
      */
     public ModelInputModalityV2ImageSupportedInputsMaxTotalContentSizeBytes maxTotalContentSizeBytes() {
@@ -142,6 +151,18 @@ public final class ModelInputModalityV2ImageSupportedInputs extends JsonValue {
         /** Sets {@code max_content_size_bytes}.  */
         public Builder maxContentSizeBytes(UnaryOperator<ModelInputModalityV2ImageSupportedInputsMaxContentSizeBytes.Builder> spec) {
             Json.put(json, "max_content_size_bytes", spec.apply(ModelInputModalityV2ImageSupportedInputsMaxContentSizeBytes.builder()).build());
+            return this;
+        }
+
+        /** Sets {@code max_pixels}.  */
+        public Builder maxPixels(ModelInputModalityV2ImageSupportedInputsMaxPixels value) {
+            Json.put(json, "max_pixels", value);
+            return this;
+        }
+
+        /** Sets {@code max_pixels}.  */
+        public Builder maxPixels(UnaryOperator<ModelInputModalityV2ImageSupportedInputsMaxPixels.Builder> spec) {
+            Json.put(json, "max_pixels", spec.apply(ModelInputModalityV2ImageSupportedInputsMaxPixels.builder()).build());
             return this;
         }
 

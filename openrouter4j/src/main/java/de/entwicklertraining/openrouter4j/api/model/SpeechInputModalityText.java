@@ -26,6 +26,15 @@ public final class SpeechInputModalityText extends JsonValue {
     }
 
     /**
+     * The most characters `input` may hold by the limit the provider states, summed over turns. A longer request is rejected before it reaches the provider, except that ElevenLabs accepts up to 10% more. On the model, the highest limit of its endpoints. Absent: no character limit is published, which does not mean the input is unlimited.
+     *
+     * @return JSON field {@code max_characters}, {@code null} (a list or map: empty) when absent
+     */
+    public Long maxCharacters() {
+        return get("max_characters", Json::integer);
+    }
+
+    /**
      * `optional`: `input` may also be a multi-speaker turn array, which cannot be combined with `input_references`. `required`: `input` must be a turn array with at least two distinct voices. Absent: `input` is a string.
      *
      * @return JSON field {@code turns}, {@code null} (a list or map: empty) when absent
@@ -54,6 +63,18 @@ public final class SpeechInputModalityText extends JsonValue {
 
         private Builder() {
             json.put("type", "text");
+        }
+
+        /** Sets {@code max_characters}. The most characters `input` may hold by the limit the provider states, summed over turns. A longer request is rejected before it reaches the provider, except that ElevenLabs accepts up to 10% more. On the model, the highest limit of its endpoints. Absent: no character limit is published, which does not mean the input is unlimited. */
+        public Builder maxCharacters(Long value) {
+            Json.put(json, "max_characters", value);
+            return this;
+        }
+
+        /** Sets {@code max_characters}. The most characters `input` may hold by the limit the provider states, summed over turns. A longer request is rejected before it reaches the provider, except that ElevenLabs accepts up to 10% more. On the model, the highest limit of its endpoints. Absent: no character limit is published, which does not mean the input is unlimited. */
+        public Builder maxCharacters(long value) {
+            Json.put(json, "max_characters", value);
+            return this;
         }
 
         /** Sets {@code turns}. `optional`: `input` may also be a multi-speaker turn array, which cannot be combined with `input_references`. `required`: `input` must be a turn array with at least two distinct voices. Absent: `input` is a string. */

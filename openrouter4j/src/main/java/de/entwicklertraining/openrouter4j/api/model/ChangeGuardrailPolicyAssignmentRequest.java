@@ -53,7 +53,7 @@ public final class ChangeGuardrailPolicyAssignmentRequest extends JsonValue {
     }
 
     /**
-     * Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.
+     * Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.
      *
      * @return JSON field {@code policy_type}, {@code null} (a list or map: empty) when absent
      */
@@ -112,7 +112,7 @@ public final class ChangeGuardrailPolicyAssignmentRequest extends JsonValue {
             return this;
         }
 
-        /** Sets {@code policy_type}. Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature. */
+        /** Sets {@code policy_type}. Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan. */
         public Builder policyType(String value) {
             Json.put(json, "policy_type", value);
             return this;

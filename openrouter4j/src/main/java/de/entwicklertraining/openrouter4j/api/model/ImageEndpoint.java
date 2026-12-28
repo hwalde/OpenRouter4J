@@ -44,7 +44,7 @@ public final class ImageEndpoint extends JsonValue {
     }
 
     /**
-     * Typed inputs the model accepts, following the Models API V2 document.
+     * Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only.
      *
      * @return JSON field {@code input_modalities}, {@code null} (a list or map: empty) when absent
      */
@@ -151,55 +151,55 @@ public final class ImageEndpoint extends JsonValue {
             return this;
         }
 
-        /** Sets {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        /** Sets {@code input_modalities}. Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only. */
         public Builder inputModalities(List<ModelInputModalityV2> value) {
             Json.put(json, "input_modalities", value);
             return this;
         }
 
-        /** Sets {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        /** Sets {@code input_modalities}. Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only. */
         public Builder inputModalities(ModelInputModalityV2... values) {
             Json.put(json, "input_modalities", java.util.Arrays.asList(values));
             return this;
         }
 
-        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        /** Adds one entry to {@code input_modalities}. Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only. */
         public Builder addInputModality(ModelInputModalityV2 value) {
             Json.add(json, "input_modalities", value);
             return this;
         }
 
-        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        /** Adds one entry to {@code input_modalities}. Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only. */
         public Builder addInputModality(ModelInputModalityV2Text value) {
             Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
             return this;
         }
 
-        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        /** Adds one entry to {@code input_modalities}. Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only. */
         public Builder addInputModality(ModelInputModalityV2Image value) {
             Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
             return this;
         }
 
-        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        /** Adds one entry to {@code input_modalities}. Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only. */
         public Builder addInputModality(ModelInputModalityV2Video value) {
             Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
             return this;
         }
 
-        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        /** Adds one entry to {@code input_modalities}. Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only. */
         public Builder addInputModality(ModelInputModalityV2Audio value) {
             Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
             return this;
         }
 
-        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        /** Adds one entry to {@code input_modalities}. Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only. */
         public Builder addInputModality(ModelInputModalityV2File value) {
             Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
             return this;
         }
 
-        /** Adds one entry to {@code input_modalities}. Typed inputs the model accepts, following the Models API V2 document. */
+        /** Adds one entry to {@code input_modalities}. Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only. */
         public Builder addInputModality(ModelInputModalityV2Decisions value) {
             Json.add(json, "input_modalities", ModelInputModalityV2.of(value));
             return this;

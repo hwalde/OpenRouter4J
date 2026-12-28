@@ -14,7 +14,7 @@ import org.json.JSONObject;
 /**
  * Delete a capacity policy: {@code DELETE /guardrails/policies/capacity/{id}}
  *
- * <p>Delete a capacity policy. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+ * <p>Delete a capacity policy. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
  *
  * <p>Generated from the OpenRouter specification, do not edit.
  */

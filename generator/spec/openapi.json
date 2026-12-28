@@ -8445,6 +8445,13 @@
            "null"
           ]
          },
+         "web_fetch_requests": {
+          "description": "Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.",
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
          "web_search_requests": {
           "description": "Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.",
           "type": [
@@ -8840,6 +8847,13 @@
            "null"
           ]
          },
+         "web_fetch_requests": {
+          "description": "Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.",
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
          "web_search_requests": {
           "description": "Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.",
           "type": [
@@ -9158,6 +9172,13 @@
          },
          "tool_calls_requested": {
           "description": "Total number of OpenRouter server-orchestrated tool calls the model requested, across all tool types. Provider-native tools (e.g. native web search) are not counted here.",
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "web_fetch_requests": {
+          "description": "Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.",
           "type": [
            "integer",
            "null"
@@ -9822,6 +9843,13 @@
                  "null"
                 ]
                },
+               "web_fetch_requests": {
+                "description": "Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.",
+                "type": [
+                 "integer",
+                 "null"
+                ]
+               },
                "web_search_requests": {
                 "description": "Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.",
                 "type": [
@@ -9847,6 +9875,13 @@
                },
                "tool_calls_requested": {
                 "description": "Total number of OpenRouter server-orchestrated tool calls the model requested, across all tool types. Provider-native tools (e.g. native web search) are not counted here.",
+                "type": [
+                 "integer",
+                 "null"
+                ]
+               },
+               "web_fetch_requests": {
+                "description": "Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.",
                 "type": [
                  "integer",
                  "null"
@@ -11942,7 +11977,7 @@
       "type": "string"
      },
      "policy_type": {
-      "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
+      "description": "Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.",
       "enum": [
        "budget",
        "model_availability",
@@ -28429,7 +28464,7 @@
       "x-speakeasy-unknown-values": "allow"
      },
      "input_modalities": {
-      "description": "Typed inputs the model accepts, following the Models API V2 document.",
+      "description": "Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only.",
       "items": {
        "$ref": "#/components/schemas/ModelInputModalityV2"
       },
@@ -29646,6 +29681,13 @@
          "null"
         ]
        },
+       "web_fetch_requests": {
+        "description": "Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.",
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
        "web_search_requests": {
         "description": "Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.",
         "type": [
@@ -30040,7 +30082,7 @@
       "type": "string"
      },
      "input_modalities": {
-      "description": "Typed inputs the model accepts, following the Models API V2 document.",
+      "description": "Typed inputs the model accepts, following the Models API V2 document. Input limits cover every endpoint of the model: each is the widest any endpoint accepts, and is absent when an endpoint declares none. One endpoint may accept less; its own limits are behind the endpoints URL.",
       "items": {
        "$ref": "#/components/schemas/ModelInputModalityV2"
       },
@@ -37920,6 +37962,31 @@
           ],
           "type": "object"
          },
+         "max_pixels": {
+          "additionalProperties": false,
+          "description": "Largest accepted pixel count (width x height) of each image",
+          "properties": {
+           "unit": {
+            "enum": [
+             "second",
+             "pixel",
+             "byte",
+             "token",
+             "character"
+            ],
+            "type": "string",
+            "x-speakeasy-unknown-values": "allow"
+           },
+           "value": {
+            "minimum": 1,
+            "type": "integer"
+           }
+          },
+          "required": [
+           "value"
+          ],
+          "type": "object"
+         },
          "max_total_content_size_bytes": {
           "additionalProperties": false,
           "description": "Largest accepted combined size of all decoded images in one request",
@@ -40906,6 +40973,8 @@
           "api_key_name",
           "finish_reason",
           "zdr_enforced",
+          "storage_restricted",
+          "storage_restriction_reasons",
           "input",
           "output",
           "total_cost",
@@ -50183,7 +50252,7 @@
       "type": "string"
      },
      "overrides": {
-      "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.",
+      "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.",
       "items": {
        "$ref": "#/components/schemas/PricingOverride"
       },
@@ -50209,7 +50278,7 @@
     "type": "object"
    },
    "PricingOverride": {
-    "description": "A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price.",
+    "description": "A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price.",
     "example": {
      "completion": "0.00002",
      "min_prompt_tokens": 200000,
@@ -50242,6 +50311,11 @@
      },
      "min_prompt_tokens": {
       "description": "Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold",
+      "format": "double",
+      "type": "number"
+     },
+     "min_unit_index": {
+      "description": "Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.",
       "format": "double",
       "type": "number"
      },
@@ -53466,6 +53540,19 @@
      "uptime_last_5m": 100
     },
     "properties": {
+     "allowed_passthrough_parameters": {
+      "description": "Provider-specific options this STT endpoint accepts under `provider.options`, keyed by the endpoint's `tag`. Only present on transcription endpoints. Some providers also receive options that are not listed here.",
+      "example": [
+       "punctuate",
+       "diarize",
+       "smart_format",
+       "detect_language"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
      "context_length": {
       "type": "integer"
      },
@@ -53685,7 +53772,7 @@
       "type": "string"
      },
      "overrides": {
-      "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.",
+      "description": "Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.",
       "items": {
        "$ref": "#/components/schemas/PricingOverride"
       },
@@ -53818,6 +53905,10 @@
      "max": {
       "format": "double",
       "type": "number"
+     },
+     "max_edge": {
+      "description": "`input_references` only: largest accepted longer side of each reference image, in pixels. Absent when none is declared.",
+      "type": "integer"
      },
      "max_pixels": {
       "description": "`input_references` only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared.",
@@ -56031,7 +56122,7 @@
     "type": "object"
    },
    "ScimGroupPolicyAssignment": {
-    "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or `null` when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the most restrictive policy of each type applies, and when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies. `rate_limit` is `null` unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).",
+    "description": "Guardrail policy attached to a SCIM group mapping for each policy type, or `null` when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the most restrictive policy of each type applies, and when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies. `rate_limit` is `null` unless capacity policies are enabled for the account (included with the Enterprise plan).",
     "example": {
      "budget": "6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f",
      "model_availability": null,
@@ -56717,6 +56808,13 @@
      },
      "tool_calls_requested": {
       "description": "Total number of OpenRouter server-orchestrated tool calls the model requested, across all tool types. Provider-native tools (e.g. native web search) are not counted here.",
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "web_fetch_requests": {
+      "description": "Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.",
       "type": [
        "integer",
        "null"
@@ -57848,6 +57946,11 @@
      {
       "description": "The `input` text.",
       "properties": {
+       "max_characters": {
+        "description": "The most characters `input` may hold by the limit the provider states, summed over turns. A longer request is rejected before it reaches the provider, except that ElevenLabs accepts up to 10% more. On the model, the highest limit of its endpoints. Absent: no character limit is published, which does not mean the input is unlimited.",
+        "example": 10000,
+        "type": "integer"
+       },
        "turns": {
         "description": "`optional`: `input` may also be a multi-speaker turn array, which cannot be combined with `input_references`. `required`: `input` must be a turn array with at least two distinct voices. Absent: `input` is a string.",
         "enum": [
@@ -69974,6 +70077,20 @@
    "post": {
     "description": "Asks a Decisions model typed questions (`noul`, `choice`, `score`, `box`) about the content in `state` and returns one typed answer per question with its probabilities. Images, audio and video go in `state` as `image_url`, `input_audio` and `video_url` parts; PNG and JPEG images can instead go once in `assets` and be referenced by key. Which question types, media parts and asset references an endpoint accepts depends on the provider; a request an endpoint cannot serve fails with `400` before anything is sent upstream. See the [Multimodal Decisions guide](/docs/guides/community/multimodal-decisions) for the per-provider table. Typed fields (text, numbers, dates, lists, estimates, forecasts) come from [`POST /api/alpha/extractions`](/docs/guides/community/extractions), which takes the same envelope with `fields` in place of `questions` (text `state` only; images and PDFs go in `assets`). Alpha: the shape may change.",
     "operationId": "createApiAlphaDecisions",
+    "parameters": [
+     {
+      "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 255,
+       "minLength": 1,
+       "type": "string"
+      },
+      "x-speakeasy-ignore": true
+     }
+    ],
     "requestBody": {
      "content": {
       "application/json": {
@@ -70151,6 +70268,26 @@
       },
       "description": "Not Found - Resource does not exist"
      },
+     "409": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 409,
+          "message": "A request with this Idempotency-Key was already accepted.",
+          "metadata": {
+           "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+           "reason": "idempotency_key_charged"
+          }
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/ConflictResponse"
+        }
+       }
+      },
+      "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+     },
      "413": {
       "content": {
        "application/json": {
@@ -70166,6 +70303,22 @@
        }
       },
       "description": "Payload Too Large - Request payload exceeds size limits"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 422,
+          "message": "Invalid argument"
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/UnprocessableEntityResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity - Semantic validation failure"
      },
      "429": {
       "content": {
@@ -70291,6 +70444,20 @@
    "post": {
     "description": "Extracts, computes, estimates or forecasts typed fields from a state string and image assets using an extraction-style System One model. Alpha: the shape is not stable.",
     "operationId": "createApiAlphaExtractions",
+    "parameters": [
+     {
+      "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 255,
+       "minLength": 1,
+       "type": "string"
+      },
+      "x-speakeasy-ignore": true
+     }
+    ],
     "requestBody": {
      "content": {
       "application/json": {
@@ -70488,6 +70655,26 @@
       },
       "description": "Not Found - Resource does not exist"
      },
+     "409": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 409,
+          "message": "A request with this Idempotency-Key was already accepted.",
+          "metadata": {
+           "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+           "reason": "idempotency_key_charged"
+          }
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/ConflictResponse"
+        }
+       }
+      },
+      "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+     },
      "413": {
       "content": {
        "application/json": {
@@ -70503,6 +70690,22 @@
        }
       },
       "description": "Payload Too Large - Request payload exceeds size limits"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 422,
+          "message": "Invalid argument"
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/UnprocessableEntityResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity - Semantic validation failure"
      },
      "429": {
       "content": {
@@ -71626,6 +71829,20 @@
    "post": {
     "description": "Transcribes audio into text. Accepts base64-encoded audio input as JSON, an OpenAI-style multipart/form-data file upload, or a URL the provider downloads directly, and returns the transcribed text.",
     "operationId": "createAudioTranscriptions",
+    "parameters": [
+     {
+      "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 255,
+       "minLength": 1,
+       "type": "string"
+      },
+      "x-speakeasy-ignore": true
+     }
+    ],
     "requestBody": {
      "content": {
       "application/json": {
@@ -71654,7 +71871,7 @@
           "type": "boolean"
          },
          "file": {
-          "description": "The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB; send larger files as base64 JSON via input_audio, or by URL via source_url. Exactly one of file or source_url is required.",
+          "description": "The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB on buffered/non-offload paths, or up to 70 MB on Durable Object-offloaded providers; send larger files by URL via source_url. Exactly one of file or source_url is required.",
           "format": "binary",
           "type": "string"
          },
@@ -71841,6 +72058,26 @@
       },
       "description": "Not Found - Resource does not exist"
      },
+     "409": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 409,
+          "message": "A request with this Idempotency-Key was already accepted.",
+          "metadata": {
+           "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+           "reason": "idempotency_key_charged"
+          }
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/ConflictResponse"
+        }
+       }
+      },
+      "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+     },
      "413": {
       "content": {
        "application/json": {
@@ -71856,6 +72093,22 @@
        }
       },
       "description": "Payload Too Large - Request payload exceeds size limits"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 422,
+          "message": "Invalid argument"
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/UnprocessableEntityResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity - Semantic validation failure"
      },
      "429": {
       "content": {
@@ -75175,6 +75428,18 @@
     "operationId": "sendChatCompletionRequest",
     "parameters": [
      {
+      "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 255,
+       "minLength": 1,
+       "type": "string"
+      },
+      "x-speakeasy-ignore": true
+     },
+     {
       "description": "Opt-in to surface routing metadata on the response under `openrouter_metadata`. Defaults to `disabled`. The legacy header `X-OpenRouter-Experimental-Metadata` is also accepted for backward compatibility.",
       "example": "enabled",
       "in": "header",
@@ -75418,6 +75683,26 @@
        }
       },
       "description": "Request Timeout - Operation exceeded time limit"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 409,
+          "message": "A request with this Idempotency-Key was already accepted.",
+          "metadata": {
+           "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+           "reason": "idempotency_key_charged"
+          }
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/ConflictResponse"
+        }
+       }
+      },
+      "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
      },
      "413": {
       "content": {
@@ -77881,6 +78166,20 @@
    "post": {
     "description": "Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged; the [Decisions guide](/docs/guides/features/decisions) walks through each question type.\n\n### Question types\n\n| `type` | Answer |\n| --- | --- |\n| `noul` | Probability the statement is true |\n| `predicate` | Same as `noul` |\n| `choice` | Winning key and probabilities |\n| `score` | Expected score and probabilities |\n| `box` | Bounding box in an image |\n| `extract_text` | String |\n| `extract_number` | Number |\n| `extract_date` | ISO date |\n| `extract_time` | Time of day |\n| `extract_datetime` | ISO date and time |\n| `extract_duration` | Length of time |\n| `extract_estimate` | Number or date distribution |\n| `extract_forecast` | One estimate per step |\n| `multi_extract_text` | List of strings |\n| `multi_extract_number` | List of numbers |\n| `multi_extract_date` | List of ISO dates |\n\n`extract_*` and `multi_extract_*` questions take their settings in `criteria`. A value answer's `value` is `null` when the probability of no answer passes `criteria.null_threshold`, and `choice` and `score` answers can omit `probabilities`.\n\n### Mixed requests\n\nA request that mixes value questions with `noul`, `predicate`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both. The answers are merged, usage is summed, and the request succeeds or fails as a whole. See [Mixed requests](/docs/guides/features/decisions#mixed-requests).\n\n### Errors\n\nA question type, setting or asset the endpoint cannot serve fails with `400` before anything is sent upstream. A failed request is not billed. See [Capability errors](/docs/guides/features/decisions#capability-errors).",
     "operationId": "createDecisions",
+    "parameters": [
+     {
+      "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 255,
+       "minLength": 1,
+       "type": "string"
+      },
+      "x-speakeasy-ignore": true
+     }
+    ],
     "requestBody": {
      "content": {
       "application/json": {
@@ -78113,6 +78412,26 @@
       },
       "description": "Not Found - Resource does not exist"
      },
+     "409": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 409,
+          "message": "A request with this Idempotency-Key was already accepted.",
+          "metadata": {
+           "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+           "reason": "idempotency_key_charged"
+          }
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/ConflictResponse"
+        }
+       }
+      },
+      "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+     },
      "413": {
       "content": {
        "application/json": {
@@ -78128,6 +78447,22 @@
        }
       },
       "description": "Payload Too Large - Request payload exceeds size limits"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 422,
+          "message": "Invalid argument"
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/UnprocessableEntityResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity - Semantic validation failure"
      },
      "429": {
       "content": {
@@ -78255,6 +78590,20 @@
    "post": {
     "description": "Submits an embedding request to the embeddings router",
     "operationId": "createEmbeddings",
+    "parameters": [
+     {
+      "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 255,
+       "minLength": 1,
+       "type": "string"
+      },
+      "x-speakeasy-ignore": true
+     }
+    ],
     "requestBody": {
      "content": {
       "application/json": {
@@ -78746,6 +79095,26 @@
       },
       "description": "Request Timeout - Operation exceeded time limit"
      },
+     "409": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 409,
+          "message": "A request with this Idempotency-Key was already accepted.",
+          "metadata": {
+           "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+           "reason": "idempotency_key_charged"
+          }
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/ConflictResponse"
+        }
+       }
+      },
+      "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+     },
      "413": {
       "content": {
        "application/json": {
@@ -78761,6 +79130,22 @@
        }
       },
       "description": "Payload Too Large - Request payload exceeds size limits"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 422,
+          "message": "Invalid argument"
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/UnprocessableEntityResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity - Semantic validation failure"
      },
      "429": {
       "content": {
@@ -84709,12 +85094,12 @@
       }
      },
      {
-      "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
+      "description": "Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.",
       "in": "query",
       "name": "policy_type",
       "required": true,
       "schema": {
-       "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
+       "description": "Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.",
        "enum": [
         "budget",
         "model_availability",
@@ -85008,12 +85393,12 @@
       }
      },
      {
-      "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
+      "description": "Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.",
       "in": "query",
       "name": "policy_type",
       "required": true,
       "schema": {
-       "description": "Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.",
+       "description": "Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.",
        "enum": [
         "budget",
         "model_availability",
@@ -86699,7 +87084,7 @@
   },
   "/guardrails/policies/capacity": {
    "get": {
-    "description": "List the capacity policies in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+    "description": "List the capacity policies in a workspace. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
     "operationId": "listCapacityPolicies",
     "parameters": [
      {
@@ -86789,7 +87174,7 @@
         "example": {
          "error": {
           "code": 403,
-          "message": "Capacity policies are only available to Enterprise customers in the private beta."
+          "message": "Capacity policies are only available on the Enterprise plan."
          }
         },
         "schema": {
@@ -86797,7 +87182,7 @@
         }
        }
       },
-      "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta"
+      "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access"
      },
      "404": {
       "content": {
@@ -86857,7 +87242,7 @@
     }
    },
    "post": {
-    "description": "Create a capacity policy in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+    "description": "Create a capacity policy in a workspace. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
     "operationId": "createCapacityPolicy",
     "requestBody": {
      "content": {
@@ -86918,7 +87303,7 @@
         "example": {
          "error": {
           "code": 403,
-          "message": "Capacity policies are only available to Enterprise customers in the private beta."
+          "message": "Capacity policies are only available on the Enterprise plan."
          }
         },
         "schema": {
@@ -86926,7 +87311,7 @@
         }
        }
       },
-      "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta"
+      "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access"
      },
      "404": {
       "content": {
@@ -86997,7 +87382,7 @@
   },
   "/guardrails/policies/capacity/{id}": {
    "delete": {
-    "description": "Delete a capacity policy. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+    "description": "Delete a capacity policy. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
     "operationId": "deleteCapacityPolicy",
     "parameters": [
      {
@@ -87074,7 +87459,7 @@
         "example": {
          "error": {
           "code": 403,
-          "message": "Capacity policies are only available to Enterprise customers in the private beta."
+          "message": "Capacity policies are only available on the Enterprise plan."
          }
         },
         "schema": {
@@ -87082,7 +87467,7 @@
         }
        }
       },
-      "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta"
+      "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access"
      },
      "404": {
       "content": {
@@ -87140,7 +87525,7 @@
     "x-speakeasy-name-override": "deleteCapacityPolicy"
    },
    "get": {
-    "description": "Get a capacity policy with its member and API key assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+    "description": "Get a capacity policy with its member and API key assignments. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
     "operationId": "getCapacityPolicy",
     "parameters": [
      {
@@ -87217,7 +87602,7 @@
         "example": {
          "error": {
           "code": 403,
-          "message": "Capacity policies are only available to Enterprise customers in the private beta."
+          "message": "Capacity policies are only available on the Enterprise plan."
          }
         },
         "schema": {
@@ -87225,7 +87610,7 @@
         }
        }
       },
-      "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta"
+      "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access"
      },
      "404": {
       "content": {
@@ -87267,7 +87652,7 @@
     "x-speakeasy-name-override": "getCapacityPolicy"
    },
    "put": {
-    "description": "Replace a capacity policy's name and config, and optionally its assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
+    "description": "Replace a capacity policy's name and config, and optionally its assignments. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.",
     "operationId": "updateCapacityPolicy",
     "parameters": [
      {
@@ -87342,7 +87727,7 @@
         "example": {
          "error": {
           "code": 403,
-          "message": "Capacity policies are only available to Enterprise customers in the private beta."
+          "message": "Capacity policies are only available on the Enterprise plan."
          }
         },
         "schema": {
@@ -87350,7 +87735,7 @@
         }
        }
       },
-      "description": "Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta"
+      "description": "Forbidden - Insufficient permissions, or the organization does not have capacity policy access"
      },
      "404": {
       "content": {
@@ -92591,6 +92976,18 @@
     "operationId": "createMessages",
     "parameters": [
      {
+      "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 255,
+       "minLength": 1,
+       "type": "string"
+      },
+      "x-speakeasy-ignore": true
+     },
+     {
       "description": "Opt-in to surface routing metadata on the response under `openrouter_metadata`. Defaults to `disabled`. The legacy header `X-OpenRouter-Experimental-Metadata` is also accepted for backward compatibility.",
       "example": "enabled",
       "in": "header",
@@ -92772,6 +93169,42 @@
        }
       },
       "description": "Not found error"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "message": "A request with this Idempotency-Key was already accepted. First request: gen-xxxxxxxxxxxxxxxxxxxxxxxx.",
+          "type": "api_error"
+         },
+         "request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+         "type": "error"
+        },
+        "schema": {
+         "$ref": "#/components/schemas/AnthropicMessagesErrorResponse"
+        }
+       }
+      },
+      "description": "Repeated Idempotency-Key"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "message": "This Idempotency-Key was already used with a different request.",
+          "type": "invalid_request_error"
+         },
+         "request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+         "type": "error"
+        },
+        "schema": {
+         "$ref": "#/components/schemas/AnthropicMessagesErrorResponse"
+        }
+       }
+      },
+      "description": "Idempotency-Key reused with a different request"
      },
      "429": {
       "content": {
@@ -100955,6 +101388,20 @@
    "post": {
     "description": "Submits a rerank request to the rerank router",
     "operationId": "createRerank",
+    "parameters": [
+     {
+      "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 255,
+       "minLength": 1,
+       "type": "string"
+      },
+      "x-speakeasy-ignore": true
+     }
+    ],
     "requestBody": {
      "content": {
       "application/json": {
@@ -101278,6 +101725,26 @@
       },
       "description": "Not Found - Resource does not exist"
      },
+     "409": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 409,
+          "message": "A request with this Idempotency-Key was already accepted.",
+          "metadata": {
+           "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+           "reason": "idempotency_key_charged"
+          }
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/ConflictResponse"
+        }
+       }
+      },
+      "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+     },
      "413": {
       "content": {
        "application/json": {
@@ -101293,6 +101760,22 @@
        }
       },
       "description": "Payload Too Large - Request payload exceeds size limits"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 422,
+          "message": "Invalid argument"
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/UnprocessableEntityResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity - Semantic validation failure"
      },
      "429": {
       "content": {
@@ -101600,6 +102083,18 @@
     "operationId": "createResponses",
     "parameters": [
      {
+      "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 255,
+       "minLength": 1,
+       "type": "string"
+      },
+      "x-speakeasy-ignore": true
+     },
+     {
       "description": "Opt-in to surface routing metadata on the response under `openrouter_metadata`. Defaults to `disabled`. The legacy header `X-OpenRouter-Experimental-Metadata` is also accepted for backward compatibility.",
       "example": "enabled",
       "in": "header",
@@ -101866,6 +102361,26 @@
        }
       },
       "description": "Request Timeout - Operation exceeded time limit"
+     },
+     "409": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 409,
+          "message": "A request with this Idempotency-Key was already accepted.",
+          "metadata": {
+           "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+           "reason": "idempotency_key_charged"
+          }
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/ConflictResponse"
+        }
+       }
+      },
+      "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
      },
      "413": {
       "content": {
@@ -104908,6 +105423,20 @@
    "post": {
     "description": "Sends state and typed questions to a System One model such as Jev and returns its answers. Compatible with the TypeSafe SDKs. Bare System One model IDs such as `jev-1.13` and `jev-latest` are mapped onto the `typesafe/` namespace.",
     "operationId": "createSystemone",
+    "parameters": [
+     {
+      "description": "Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces.",
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "maxLength": 255,
+       "minLength": 1,
+       "type": "string"
+      },
+      "x-speakeasy-ignore": true
+     }
+    ],
     "requestBody": {
      "content": {
       "application/json": {
@@ -105085,6 +105614,26 @@
       },
       "description": "Not Found - Resource does not exist"
      },
+     "409": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 409,
+          "message": "A request with this Idempotency-Key was already accepted.",
+          "metadata": {
+           "first_request_id": "gen-xxxxxxxxxxxxxxxxxxxxxxxx",
+           "reason": "idempotency_key_charged"
+          }
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/ConflictResponse"
+        }
+       }
+      },
+      "description": "Conflict - A request with this `Idempotency-Key` was already accepted, may have been billed, or has not finished yet. Retrying with the same key does not run it again. `first_request_id` names the first request. Use a new key only to run and pay for another one."
+     },
      "413": {
       "content": {
        "application/json": {
@@ -105100,6 +105649,22 @@
        }
       },
       "description": "Payload Too Large - Request payload exceeds size limits"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "example": {
+         "error": {
+          "code": 422,
+          "message": "Invalid argument"
+         }
+        },
+        "schema": {
+         "$ref": "#/components/schemas/UnprocessableEntityResponse"
+        }
+       }
+      },
+      "description": "Unprocessable Entity - Semantic validation failure"
      },
      "429": {
       "content": {

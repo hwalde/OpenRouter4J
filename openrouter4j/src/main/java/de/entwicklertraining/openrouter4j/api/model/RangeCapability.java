@@ -35,6 +35,15 @@ public final class RangeCapability extends JsonValue {
     }
 
     /**
+     * `input_references` only: largest accepted longer side of each reference image, in pixels. Absent when none is declared.
+     *
+     * @return JSON field {@code max_edge}, {@code null} (a list or map: empty) when absent
+     */
+    public Long maxEdge() {
+        return get("max_edge", Json::integer);
+    }
+
+    /**
      * `input_references` only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared.
      *
      * @return JSON field {@code max_pixels}, {@code null} (a list or map: empty) when absent
@@ -92,6 +101,18 @@ public final class RangeCapability extends JsonValue {
         /** Sets {@code max}.  */
         public Builder max(double value) {
             Json.put(json, "max", value);
+            return this;
+        }
+
+        /** Sets {@code max_edge}. `input_references` only: largest accepted longer side of each reference image, in pixels. Absent when none is declared. */
+        public Builder maxEdge(Long value) {
+            Json.put(json, "max_edge", value);
+            return this;
+        }
+
+        /** Sets {@code max_edge}. `input_references` only: largest accepted longer side of each reference image, in pixels. Absent when none is declared. */
+        public Builder maxEdge(long value) {
+            Json.put(json, "max_edge", value);
             return this;
         }
 

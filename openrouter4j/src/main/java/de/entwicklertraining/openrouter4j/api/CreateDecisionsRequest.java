@@ -311,6 +311,11 @@ public final class CreateDecisionsRequest extends OpenRouterRequest<CreateDecisi
             return this;
         }
 
+        /** Header {@code Idempotency-Key}. Optional key that stops a retry from being billed twice. For 24 hours, repeating it without a cache hit returns a 409 if the first request is still running, was billed, or may have been billed, and a 422 if the request body is different (a 409 with zero data retention). If the first request clearly failed without being billed, the repeat runs. The key is scoped to the organization, workspace, data region, API key and creator. It has no effect in HIPAA workspaces. */
+        public Builder idempotencyKey(String value) {
+            return header("Idempotency-Key", value == null ? null : String.valueOf(value));
+        }
+
         /** Sets any request header; {@code null} removes it. */
         public Builder header(String name, String value) {
             if (value == null) {

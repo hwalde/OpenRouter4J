@@ -2,6 +2,40 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.1.0] - 2026-12-28
+
+Follows the OpenRouter specification of this date.
+
+### Added parameters
+
+- `POST /api/alpha/decisions`: `Idempotency-Key`
+- `POST /api/alpha/extractions`: `Idempotency-Key`
+- `POST /audio/transcriptions`: `Idempotency-Key`
+- `POST /decisions`: `Idempotency-Key`
+- `POST /embeddings`: `Idempotency-Key`
+- `POST /messages`: `Idempotency-Key`
+- `POST /rerank`: `Idempotency-Key`
+- `POST /responses`: `Idempotency-Key`
+- `POST /systemone`: `Idempotency-Key`
+- `POST /chat/completions`: `Idempotency-Key`
+
+### Added fields
+
+- `BatchListItem.usage.server_tool_use.web_fetch_requests`
+- `BatchObject.usage.server_tool_use.web_fetch_requests`
+- `BatchPaymentRequiredResponse.usage.server_tool_use.web_fetch_requests`
+- `BatchResult.response.body.usage.server_tool_use.web_fetch_requests`
+- `BatchResult.response.body.usage.server_tool_use_details.web_fetch_requests`
+- `ImageGenerationUsage.server_tool_use.web_fetch_requests`
+- `ModelInputModalityV2.supported_inputs.max_pixels`
+- `ModelInputModalityV2.supported_inputs.max_pixels.unit`
+- `ModelInputModalityV2.supported_inputs.max_pixels.value`
+- `PricingOverride.min_unit_index`
+- `PublicEndpoint.allowed_passthrough_parameters`
+- `RangeCapability.max_edge`
+- `ServerToolUseDetails.web_fetch_requests`
+- `SpeechInputModality.max_characters`
+
 ## [2.0.0] - 2026-12-24
 
 Every endpoint except Chat Completions, Messages and Responses is now generated from the OpenRouter specification. See

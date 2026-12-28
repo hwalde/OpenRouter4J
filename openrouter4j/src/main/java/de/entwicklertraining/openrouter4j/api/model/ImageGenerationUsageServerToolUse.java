@@ -44,6 +44,15 @@ public final class ImageGenerationUsageServerToolUse extends JsonValue {
     }
 
     /**
+     * Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.
+     *
+     * @return JSON field {@code web_fetch_requests}, {@code null} (a list or map: empty) when absent
+     */
+    public Long webFetchRequests() {
+        return get("web_fetch_requests", Json::integer);
+    }
+
+    /**
      * Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.
      *
      * @return JSON field {@code web_search_requests}, {@code null} (a list or map: empty) when absent
@@ -97,6 +106,24 @@ public final class ImageGenerationUsageServerToolUse extends JsonValue {
         /** Sends an explicit JSON {@code null} for {@code tool_calls_requested}. */
         public Builder toolCallsRequestedNull() {
             json.put("tool_calls_requested", JSONObject.NULL);
+            return this;
+        }
+
+        /** Sets {@code web_fetch_requests}. Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed. */
+        public Builder webFetchRequests(Long value) {
+            Json.put(json, "web_fetch_requests", value);
+            return this;
+        }
+
+        /** Sets {@code web_fetch_requests}. Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed. */
+        public Builder webFetchRequests(long value) {
+            Json.put(json, "web_fetch_requests", value);
+            return this;
+        }
+
+        /** Sends an explicit JSON {@code null} for {@code web_fetch_requests}. */
+        public Builder webFetchRequestsNull() {
+            json.put("web_fetch_requests", JSONObject.NULL);
             return this;
         }
 

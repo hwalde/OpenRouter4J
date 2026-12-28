@@ -14,7 +14,7 @@ import org.json.JSONObject;
 /**
  * Create a capacity policy: {@code POST /guardrails/policies/capacity}
  *
- * <p>Create a capacity policy in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+ * <p>Create a capacity policy in a workspace. Requires capacity policy access, which is included with the Enterprise plan: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
  *
  * <p>Generated from the OpenRouter specification, do not edit.
  */
