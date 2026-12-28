@@ -4,7 +4,7 @@
     release_gate.py update     regenerate from generator/spec/openapi.json, naming new operations
     release_gate.py check      compare the built library with the last release on Maven Central
     release_gate.py version    print the current version
-    release_gate.py prepare    after a successful check: bump the version, write the CHANGELOG entry
+    release_gate.py prepare    after a successful check: bump the version (poms, README), write the CHANGELOG entry
 
 `check` answers with one word on the last line and an exit code:
     additive (0)   only additions since the last release: may be released automatically
@@ -253,6 +253,10 @@ def prepare() -> int:
             text = pom.read_text(encoding="utf-8")
             pom.write_text(text.replace(f"<version>{current}</version>", f"<version>{new_version}</version>", 1),
                            encoding="utf-8")
+    # every version in the README is the dependency snippet; the release preflight refuses a stale one
+    readme = ROOT / "README.md"
+    readme.write_text(re.sub(r"<version>[^<]+</version>", f"<version>{new_version}</version>",
+                             readme.read_text(encoding="utf-8")), encoding="utf-8")
     log = ROOT / "CHANGELOG.md"
     text = log.read_text(encoding="utf-8")
     if f"## [{new_version}]" not in text:
