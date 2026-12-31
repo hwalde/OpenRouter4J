@@ -13,6 +13,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.Locale;
 
 /**
  * Generates a 3D model (alpha API): list the models, submit a job (POST /api/alpha/3d), poll it
@@ -51,16 +52,24 @@ public class OpenRouter3dGenerationExample {
     /**
      * The download URL answers 302 to a short-lived signed URL. The library does not follow
      * redirects, so this uses the JDK client: the key goes to OpenRouter only, never to the
-     * signed URL.
+     * signed URL. The download URL comes from a response, so it is checked before the key is sent.
      */
     private static void download(String url, String apiKey, Path target) throws IOException, InterruptedException {
         HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NEVER).build();
+        URI source = URI.create(url);
+        String host = source.getHost() == null ? "" : source.getHost().toLowerCase(Locale.ROOT);
+        if (!"https".equalsIgnoreCase(source.getScheme())
+                || !(host.equals("openrouter.ai") || host.endsWith(".openrouter.ai"))) {
+            throw new IOException("refusing to send the API key to " + host);
+        }
         HttpResponse<Void> redirect = http.send(
-                HttpRequest.newBuilder(URI.create(url)).header("Authorization", "Bearer " + apiKey).build(),
+                HttpRequest.newBuilder(source).header("Authorization", "Bearer " + apiKey).build(),
                 HttpResponse.BodyHandlers.discarding());
-        String signed = redirect.headers().firstValue("Location")
+        URI signed = redirect.headers().firstValue("Location")
+                .filter(location -> redirect.statusCode() == 302 && location.startsWith("https://"))
+                .map(URI::create)
                 .orElseThrow(() -> new IOException("no download URL, HTTP " + redirect.statusCode()));
-        HttpResponse<Path> file = http.send(HttpRequest.newBuilder(URI.create(signed)).build(),
+        HttpResponse<Path> file = http.send(HttpRequest.newBuilder(signed).build(),
                 HttpResponse.BodyHandlers.ofFile(target));
         if (file.statusCode() != 200) {
             throw new IOException("download failed, HTTP " + file.statusCode());
