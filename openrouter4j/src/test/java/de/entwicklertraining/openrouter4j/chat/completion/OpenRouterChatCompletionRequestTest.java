@@ -3290,4 +3290,53 @@ class OpenRouterChatCompletionRequestTest {
         assertThat(next.presetSlug()).isEqualTo("email-copywriter");
         assertThat(new JSONObject(next.getBody()).getString("preset")).isEqualTo("email-copywriter");
     }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    void verbosityIncludeReasoningAndWebSearchOptionsAreSentOnlyWhenSet() {
+        JSONObject unset = bodyOf(baseBuilder());
+        assertThat(unset.has("verbosity")).isFalse();
+        assertThat(unset.has("include_reasoning")).isFalse();
+        assertThat(unset.has("web_search_options")).isFalse();
+
+        JSONObject body = bodyOf(baseBuilder()
+                .verbosity("max")
+                .includeReasoning(false)
+                .webSearchOptions(options -> options.searchContextSize("high")));
+
+        assertThat(body.getString("verbosity")).isEqualTo("max");
+        assertThat(body.getBoolean("include_reasoning")).isFalse();
+        assertThat(body.getJSONObject("web_search_options").toMap())
+                .containsExactly(Map.entry("search_context_size", "high"));
+        // The legacy flag is sent as is, not translated into the reasoning object.
+        assertThat(body.has("reasoning")).isFalse();
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    void verbosityIncludeReasoningAndWebSearchOptionsSurviveTheToolCallLoops() {
+        OpenRouterChatCompletionRequest initial = baseBuilder()
+                .verbosity("low")
+                .includeReasoning(true)
+                .webSearchOptions(options -> options.searchContextSize("medium"))
+                .build();
+
+        var handler = new OpenRouterChatCompletionCallHandler(new OpenRouterClient());
+        List<JSONObject> messages = List.of(new JSONObject().put("role", "user").put("content", "continue"));
+        OpenRouterChatCompletionRequest next = handler.buildNextRequest(initial, messages);
+        OpenRouterChatCompletionRequest streamed = handler.buildStreamingRequest(initial, messages,
+                new StreamingToolCallAccumulator(new StreamingResponseHandler<String>() {
+                    @Override public void onData(String chunk) { }
+                    @Override public void onComplete() { }
+                    @Override public void onError(Throwable error) { }
+                }));
+
+        for (OpenRouterChatCompletionRequest request : List.of(next, streamed)) {
+            JSONObject body = new JSONObject(request.getBody());
+            assertThat(body.getString("verbosity")).isEqualTo("low");
+            assertThat(body.getBoolean("include_reasoning")).isTrue();
+            assertThat(body.getJSONObject("web_search_options").getString("search_context_size"))
+                    .isEqualTo("medium");
+        }
+    }
 }

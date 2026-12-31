@@ -420,6 +420,38 @@ public abstract class ChatCompletionFields<B extends ChatCompletionFields<B, R>,
         return self();
     }
 
+    /** Sets {@code verbosity}. How verbose the answer is. OpenRouter documents medium as the default; other models may ignore or map the value. */
+    public B verbosity(String value) {
+        Json.put(specFields, "verbosity", value);
+        return self();
+    }
+
+    /** Sets {@code include_reasoning}. Deprecated alias for reasoning.exclude: true stands for reasoning: {}, false for reasoning: {exclude: true}. Prefer reasoning. */
+    @Deprecated
+    public B includeReasoning(Boolean value) {
+        Json.put(specFields, "include_reasoning", value);
+        return self();
+    }
+
+    /** Sets {@code include_reasoning}. Deprecated alias for reasoning.exclude: true stands for reasoning: {}, false for reasoning: {exclude: true}. Prefer reasoning. */
+    @Deprecated
+    public B includeReasoning(boolean value) {
+        Json.put(specFields, "include_reasoning", value);
+        return self();
+    }
+
+    /** Sets {@code web_search_options}.  */
+    public B webSearchOptions(ChatRequestWebSearchOptions value) {
+        Json.put(specFields, "web_search_options", value);
+        return self();
+    }
+
+    /** Sets {@code web_search_options}.  */
+    public B webSearchOptions(UnaryOperator<ChatRequestWebSearchOptions.Builder> spec) {
+        Json.put(specFields, "web_search_options", spec.apply(ChatRequestWebSearchOptions.builder()).build());
+        return self();
+    }
+
     /** Sets any body field, for options newer than this library. */
     public B set(String field, Object value) {
         Json.put(specFields, field, value);

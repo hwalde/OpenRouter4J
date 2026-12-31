@@ -47,6 +47,16 @@ public class OpenRouterChatCompletionWithWebSearchPluginExample {
                 .execute();
         System.out.println("X search answer: " + xSearchResponse.assistantMessage());
 
+        // web_search_options: for models with a web search of their own. It needs no
+        // plugin; search_context_size (low, medium, high) sets how much of the
+        // search result the model reads.
+        OpenRouterChatCompletionResponse nativeSearchResponse = client.chat().completion()
+                .model("perplexity/sonar")
+                .webSearchOptions(options -> options.searchContextSize("low"))
+                .addMessage("user", "What is the latest news about OpenRouter?")
+                .execute();
+        System.out.println("Native search answer: " + nativeSearchResponse.assistantMessage());
+
         // Escape hatch for plugin ids without a typed implementation:
         // OpenRouterPlugin.of("file-parser").withOption("pdf", "engine");
     }

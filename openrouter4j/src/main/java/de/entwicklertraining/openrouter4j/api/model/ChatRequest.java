@@ -413,6 +413,34 @@ public final class ChatRequest extends JsonValue {
         return get("user", Json::string);
     }
 
+    /**
+     * How verbose the answer is. OpenRouter documents medium as the default; other models may ignore or map the value.
+     *
+     * @return JSON field {@code verbosity}, {@code null} (a list or map: empty) when absent
+     */
+    public String verbosity() {
+        return get("verbosity", Json::string);
+    }
+
+    /**
+     * Deprecated alias for reasoning.exclude: true stands for reasoning: {}, false for reasoning: {exclude: true}. Prefer reasoning.
+     *
+     * @return JSON field {@code include_reasoning}, {@code null} (a list or map: empty) when absent
+     */
+    @Deprecated
+    public Boolean includeReasoning() {
+        return get("include_reasoning", Json::bool);
+    }
+
+    /**
+     *
+     *
+     * @return JSON field {@code web_search_options}, {@code null} (a list or map: empty) when absent
+     */
+    public ChatRequestWebSearchOptions webSearchOptions() {
+        return get("web_search_options", ChatRequestWebSearchOptions::of);
+    }
+
     public static Builder builder() {
         return new Builder();
     }
@@ -1372,6 +1400,38 @@ public final class ChatRequest extends JsonValue {
         /** Sets {@code user}. Per-end-user identifier for abuse isolation. Use a stable ID, hash, or pseudonym. When a provider requires a user identity, OpenRouter folds it into the hashed identity sent upstream and never forwards it raw. If omitted, requests use an account-level identity, so provider policy blocks can affect the whole account. */
         public Builder user(String value) {
             Json.put(json, "user", value);
+            return this;
+        }
+
+        /** Sets {@code verbosity}. How verbose the answer is. OpenRouter documents medium as the default; other models may ignore or map the value. */
+        public Builder verbosity(String value) {
+            Json.put(json, "verbosity", value);
+            return this;
+        }
+
+        /** Sets {@code include_reasoning}. Deprecated alias for reasoning.exclude: true stands for reasoning: {}, false for reasoning: {exclude: true}. Prefer reasoning. */
+        @Deprecated
+        public Builder includeReasoning(Boolean value) {
+            Json.put(json, "include_reasoning", value);
+            return this;
+        }
+
+        /** Sets {@code include_reasoning}. Deprecated alias for reasoning.exclude: true stands for reasoning: {}, false for reasoning: {exclude: true}. Prefer reasoning. */
+        @Deprecated
+        public Builder includeReasoning(boolean value) {
+            Json.put(json, "include_reasoning", value);
+            return this;
+        }
+
+        /** Sets {@code web_search_options}.  */
+        public Builder webSearchOptions(ChatRequestWebSearchOptions value) {
+            Json.put(json, "web_search_options", value);
+            return this;
+        }
+
+        /** Sets {@code web_search_options}.  */
+        public Builder webSearchOptions(UnaryOperator<ChatRequestWebSearchOptions.Builder> spec) {
+            Json.put(json, "web_search_options", spec.apply(ChatRequestWebSearchOptions.builder()).build());
             return this;
         }
 

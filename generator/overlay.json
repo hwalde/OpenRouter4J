@@ -24,5 +24,53 @@
         "type": "string"
       }
     }
+  },
+  {
+    "reason": "The parameters page and the reasoning-tokens guide document a top-level verbosity field on Chat Completions. ChatRequest omits it; Responses already has text.verbosity.",
+    "op": "set",
+    "at": "/components/schemas/ChatRequest/properties/verbosity",
+    "value": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "x-speakeasy-unknown-values": "allow",
+      "description": "How verbose the answer is. OpenRouter documents medium as the default; other models may ignore or map the value."
+    }
+  },
+  {
+    "reason": "Chat Completions still accepts the documented legacy field include_reasoning. ChatRequest omits it; the specification only lists the name as a supported_parameters value.",
+    "op": "set",
+    "at": "/components/schemas/ChatRequest/properties/include_reasoning",
+    "value": {
+      "type": "boolean",
+      "deprecated": true,
+      "description": "Deprecated alias for reasoning.exclude: true stands for reasoning: {}, false for reasoning: {exclude: true}. Prefer reasoning."
+    }
+  },
+  {
+    "reason": "The parameters page and the web-search plugin guide document a top-level web_search_options object on Chat Completions. ChatRequest omits it.",
+    "op": "set",
+    "at": "/components/schemas/ChatRequest/properties/web_search_options",
+    "value": {
+      "type": "object",
+      "description": "Options of the native web search of models that can search the web.",
+      "properties": {
+        "search_context_size": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "x-speakeasy-unknown-values": "allow",
+          "description": "How much search context to retrieve."
+        }
+      }
+    }
   }
 ]

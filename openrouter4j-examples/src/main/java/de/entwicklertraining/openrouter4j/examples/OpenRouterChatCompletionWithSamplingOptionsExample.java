@@ -43,5 +43,15 @@ public class OpenRouterChatCompletionWithSamplingOptionsExample {
                 .execute();
 
         System.out.println("OpenRouter says: " + response.assistantMessage());
+
+        // verbosity controls how long and detailed the answer is (low, medium, high,
+        // xhigh, max). Not every model supports it.
+        OpenRouterChatCompletionResponse terse = client.chat().completion()
+                .model("anthropic/claude-haiku-5.5")
+                .addMessage("user", "Why is the sea salty?")
+                .verbosity("low")
+                .execute();
+
+        System.out.println("Short answer: " + terse.assistantMessage());
     }
 }

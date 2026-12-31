@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.0] - 2026-12-31
+
+Chat Completions fields that the OpenRouter documentation describes and the specification leaves out.
+
+### Added
+
+- `client.chat().completion()`: `verbosity(String)` (`low`, `medium`, `high`, `xhigh`, `max`),
+  `webSearchOptions(...)` for models with a web search of their own, and `includeReasoning(boolean)`, deprecated on
+  arrival: it is OpenRouter's legacy alias, `reasoning` replaces it.
+- The same three setters on `client.presets().createPresetsChatCompletions(...)`, and the getters and setters on
+  the `ChatRequest` value type.
+
 ## [2.1.0] - 2026-12-28
 
 Follows the OpenRouter specification of this date.

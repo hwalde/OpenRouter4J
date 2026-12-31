@@ -1026,6 +1026,38 @@ public final class CreatePresetsChatCompletionsRequest extends OpenRouterRequest
             return this;
         }
 
+        /** Sets {@code verbosity}. How verbose the answer is. OpenRouter documents medium as the default; other models may ignore or map the value. */
+        public Builder verbosity(String value) {
+            Json.put(json, "verbosity", value);
+            return this;
+        }
+
+        /** Sets {@code include_reasoning}. Deprecated alias for reasoning.exclude: true stands for reasoning: {}, false for reasoning: {exclude: true}. Prefer reasoning. */
+        @Deprecated
+        public Builder includeReasoning(Boolean value) {
+            Json.put(json, "include_reasoning", value);
+            return this;
+        }
+
+        /** Sets {@code include_reasoning}. Deprecated alias for reasoning.exclude: true stands for reasoning: {}, false for reasoning: {exclude: true}. Prefer reasoning. */
+        @Deprecated
+        public Builder includeReasoning(boolean value) {
+            Json.put(json, "include_reasoning", value);
+            return this;
+        }
+
+        /** Sets {@code web_search_options}.  */
+        public Builder webSearchOptions(ChatRequestWebSearchOptions value) {
+            Json.put(json, "web_search_options", value);
+            return this;
+        }
+
+        /** Sets {@code web_search_options}.  */
+        public Builder webSearchOptions(UnaryOperator<ChatRequestWebSearchOptions.Builder> spec) {
+            Json.put(json, "web_search_options", spec.apply(ChatRequestWebSearchOptions.builder()).build());
+            return this;
+        }
+
         /** Query parameter {@code workspace_id}. Workspace to act in. Also accepted as a `workspace_id` field in a JSON request body. Defaults to the key's workspace for a key limited to one workspace, otherwise to the account's default workspace. */
         public Builder workspaceId(String value) {
             query.put("workspace_id", value);
