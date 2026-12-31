@@ -9,7 +9,7 @@ import java.util.Map;
  * Demonstrates the sampling parameters supported by OpenRouter.
  *
  * Shows frequency_penalty, presence_penalty, repetition_penalty, seed, min_p,
- * top_a, logit_bias, logprobs and top_logprobs. Every parameter is emitted only
+ * top_a, logit_bias, logprobs, top_logprobs and, in a second call, verbosity. Every parameter is emitted only
  * when it is set - unset parameters never appear in the request JSON.
  *
  * Note: min_p, top_a and repetition_penalty are OpenRouter extensions that not
@@ -45,7 +45,8 @@ public class OpenRouterChatCompletionWithSamplingOptionsExample {
         System.out.println("OpenRouter says: " + response.assistantMessage());
 
         // verbosity controls how long and detailed the answer is (low, medium, high,
-        // xhigh, max). Not every model supports it.
+        // xhigh, max). Not every model supports it. On Anthropic models, as here,
+        // OpenRouter sends it as output_config.effort.
         OpenRouterChatCompletionResponse terse = client.chat().completion()
                 .model("anthropic/claude-haiku-5.5")
                 .addMessage("user", "Why is the sea salty?")

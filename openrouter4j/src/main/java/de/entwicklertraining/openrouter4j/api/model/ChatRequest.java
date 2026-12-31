@@ -414,7 +414,7 @@ public final class ChatRequest extends JsonValue {
     }
 
     /**
-     * How verbose the answer is. OpenRouter documents medium as the default; other models may ignore or map the value.
+     * How long and detailed the answer is: low, medium, high, xhigh or max; OpenRouter documents medium as the default. On Anthropic models it is sent as output_config.effort, where xhigh needs Claude 4.7 Opus or later and max Claude 4.6 Opus or later. Not every model supports it, see the model's supported_parameters.
      *
      * @return JSON field {@code verbosity}, {@code null} (a list or map: empty) when absent
      */
@@ -1403,7 +1403,7 @@ public final class ChatRequest extends JsonValue {
             return this;
         }
 
-        /** Sets {@code verbosity}. How verbose the answer is. OpenRouter documents medium as the default; other models may ignore or map the value. */
+        /** Sets {@code verbosity}. How long and detailed the answer is: low, medium, high, xhigh or max; OpenRouter documents medium as the default. On Anthropic models it is sent as output_config.effort, where xhigh needs Claude 4.7 Opus or later and max Claude 4.6 Opus or later. Not every model supports it, see the model's supported_parameters. */
         public Builder verbosity(String value) {
             Json.put(json, "verbosity", value);
             return this;

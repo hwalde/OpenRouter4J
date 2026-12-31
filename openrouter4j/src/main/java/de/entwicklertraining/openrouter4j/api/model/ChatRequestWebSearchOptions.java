@@ -26,7 +26,7 @@ public final class ChatRequestWebSearchOptions extends JsonValue {
     }
 
     /**
-     * How much search context to retrieve.
+     * How much search context to retrieve: low, medium or high.
      *
      * @return JSON field {@code search_context_size}, {@code null} (a list or map: empty) when absent
      */
@@ -46,7 +46,7 @@ public final class ChatRequestWebSearchOptions extends JsonValue {
         private Builder() {
         }
 
-        /** Sets {@code search_context_size}. How much search context to retrieve. */
+        /** Sets {@code search_context_size}. How much search context to retrieve: low, medium or high. */
         public Builder searchContextSize(String value) {
             Json.put(json, "search_context_size", value);
             return this;

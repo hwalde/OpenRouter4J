@@ -12,6 +12,9 @@ import de.entwicklertraining.openrouter4j.chat.completion.OpenRouterChatCompleti
  * to the model as tool calls (server_tool_calls) - you do not register or
  * execute anything client-side. Only the explicitly configured fields are
  * emitted into the plugins array.
+ *
+ * It also shows web_search_options, the setting for models with a web search of
+ * their own, which needs no plugin.
  */
 public class OpenRouterChatCompletionWithWebSearchPluginExample {
 
