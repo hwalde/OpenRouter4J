@@ -64,7 +64,10 @@ public final class ThreeDGenerationRequestProvider extends JsonValue {
     }
 
     /**
-     * Data collection setting.
+     * Data collection setting. If no available model provider meets the requirement, your request will return an error.
+     * - allow: (default) allow providers which store user data non-transiently and may train on it
+     *
+     * - deny: use only providers which do not collect user data.
      *
      * @return JSON field {@code data_collection}, {@code null} (a list or map: empty) when absent
      */
@@ -172,7 +175,10 @@ public final class ThreeDGenerationRequestProvider extends JsonValue {
             return this;
         }
 
-        /** Sets {@code data_collection}. Data collection setting. */
+        /** Sets {@code data_collection}. Data collection setting. If no available model provider meets the requirement, your request will return an error.
+     * - allow: (default) allow providers which store user data non-transiently and may train on it
+     *
+     * - deny: use only providers which do not collect user data. */
         public Builder dataCollection(String value) {
             Json.put(json, "data_collection", value);
             return this;

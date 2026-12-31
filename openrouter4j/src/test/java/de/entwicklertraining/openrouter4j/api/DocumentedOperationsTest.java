@@ -91,6 +91,9 @@ class DocumentedOperationsTest {
         assertThat(body.getJSONArray("stop").toList()).containsExactly("\n");
         assertThat(body.getJSONObject("provider").getJSONArray("order").toList()).containsExactly("Groq");
         assertThat(body.getInt("max_tokens")).isEqualTo(8);
+        assertThat(body.getString("model")).isEqualTo("m");
+        assertThat(body.getString("prompt")).isEqualTo("The capital of France is");
+        assertThat(body.getDouble("temperature")).isZero();
 
         answer = "{\"id\":\"gen-1\",\"object\":\"text_completion\",\"choices\":[{\"index\":0,\"text\":\" Paris.\","
                 + "\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":6,\"completion_tokens\":3,\"total_tokens\":9}}";

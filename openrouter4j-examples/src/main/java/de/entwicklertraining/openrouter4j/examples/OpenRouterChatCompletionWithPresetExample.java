@@ -9,7 +9,8 @@ import de.entwicklertraining.openrouter4j.chat.completion.OpenRouterChatCompleti
  * generation parameters, tools, ...) and the request body overrides them per
  * call. Replace "email-copywriter" with a preset that exists in your account.
  *
- * Two ways to reference a preset, with different model semantics:
+ * Two ways to reference a preset, with different model semantics (the third part of main shows
+ * {@code preset(...)} on {@code client.messages()} and {@code client.responses()}):
  *
  * 1. {@code .model("@preset/email-copywriter")} - the preset chooses the model
  *    as well. An unknown slug fails loudly (404, preset_not_found).
