@@ -422,6 +422,15 @@ public final class ResponsesRequest extends JsonValue {
         return get("user", Json::string);
     }
 
+    /**
+     * Preset reference of the form &#64;preset/{slug}; a bare slug is ignored. Request fields override the preset.
+     *
+     * @return JSON field {@code preset}, {@code null} (a list or map: empty) when absent
+     */
+    public String preset() {
+        return get("preset", Json::string);
+    }
+
     public static Builder builder() {
         return new Builder();
     }
@@ -1513,6 +1522,12 @@ public final class ResponsesRequest extends JsonValue {
         /** Sets {@code user}. A unique identifier representing your end-user, which helps distinguish between different users of your app. This allows your app to identify specific users in case of abuse reports, preventing your entire app from being affected by the actions of individual users. Maximum of 256 characters. */
         public Builder user(String value) {
             Json.put(json, "user", value);
+            return this;
+        }
+
+        /** Sets {@code preset}. Preset reference of the form &#64;preset/{slug}; a bare slug is ignored. Request fields override the preset. */
+        public Builder preset(String value) {
+            Json.put(json, "preset", value);
             return this;
         }
 

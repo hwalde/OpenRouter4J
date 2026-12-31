@@ -1738,4 +1738,15 @@ class OpenRouterResponsesTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("raw");
     }
+
+    @Test
+    void presetIsSentAsReferenceWithoutDoublingThePrefix() {
+        for (String slug : new String[]{"email-copywriter", "@preset/email-copywriter"}) {
+            assertThat(new JSONObject(client().responses().model("m").input("hi").preset(slug).build().getBody()).getString("preset"))
+                    .isEqualTo("@preset/email-copywriter");
+        }
+        assertThat(new JSONObject(client().responses().model("m").input("hi").build().getBody()).has("preset")).isFalse();
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> client().responses().model("m").input("hi").preset("@preset/"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }

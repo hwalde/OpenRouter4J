@@ -14,15 +14,13 @@ import de.entwicklertraining.openrouter4j.chat.completion.OpenRouterChatCompleti
  * 1. {@code .model("@preset/email-copywriter")} - the preset chooses the model
  *    as well. An unknown slug fails loudly (404, preset_not_found).
  *
- * 2. {@code .preset("email-copywriter")} emits the {@code preset} body field.
+ * 2. {@code .preset("email-copywriter")} emits {@code "preset": "@preset/email-copywriter"}.
  *    Per the API the two are shallow-merged: every field present in the
  *    request overrides the preset's stored value, and preset fields not sent
  *    are preserved. Trap: setting a preset does not remove the model from the
  *    request (it carries the explicit {@code .model(...)} or the builder
  *    default), so the preset's model does not apply in this form - set the
- *    model you want explicitly. Second trap:
- *    an unknown slug in the {@code preset} field is silently ignored and the
- *    request runs without the preset.
+ *    model you want explicitly. An unknown slug fails here too (404).
  *
  * The combined form {@code .model("deepseek/deepseek-v4-flash-0731@preset/email-copywriter")}
  * pins a model and applies the preset in one reference.

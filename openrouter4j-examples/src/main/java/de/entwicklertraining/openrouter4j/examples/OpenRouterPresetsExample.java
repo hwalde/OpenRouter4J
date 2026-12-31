@@ -16,9 +16,8 @@ import de.entwicklertraining.openrouter4j.api.model.PresetWithDesignatedVersion;
  * and {@code workspace_id} scoping across preset operations.
  *
  * <p>The read endpoints are the documented way to check a preset slug's
- * existence before sending an inference request: an unknown slug in the
- * {@code preset} body field is silently ignored on inference, while this
- * read API returns 404.
+ * existence before sending an inference request (an inference request with an
+ * unknown slug fails with 404 as well).
  *
  * <p>The create/update routes are NOT inference routes: the request body is
  * stored as a new version of the preset (create-not-infer semantics) and a

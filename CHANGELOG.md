@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.3.0] - 2026-12-31
+
+Operations and fields that the OpenRouter documentation describes and the specification leaves out, and a fix for
+`preset(...)`.
+
+### Added
+
+- 3D Generation API (alpha): `client.threeD().generate()`, `.job(id)` and `.models()`. The content route answers with a
+  redirect the library does not follow, so there is no call for it: `OpenRouter3dGenerationExample` shows the download.
+- `client.completions().create()`: `POST /completions`, the legacy text completion. It does not stream.
+- `client.images().generateOpenAiCompatible()`: the alias `POST /images/generations` of `images().generate()`.
+- `preset(slug)` on `client.messages()` and `client.responses()`, and the `preset` field on the `ChatRequest`,
+  `MessagesRequest` and `ResponsesRequest` value types and the `client.presets().upsertFrom...` builders.
+
+### Fixed
+
+- `client.chat().completion().preset(slug)` sent the bare slug, which OpenRouter ignores: the request ran **without** the
+  preset and without an error. It now sends `@preset/<slug>`. Behaviour changes for existing callers: the preset now
+  applies, and a slug that does not exist fails with 404 (`preset_not_found`).
+
 ## [2.2.0] - 2026-12-31
 
 Chat Completions fields that the OpenRouter documentation describes and the specification leaves out.

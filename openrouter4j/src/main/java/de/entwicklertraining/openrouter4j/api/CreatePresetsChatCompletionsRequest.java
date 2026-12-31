@@ -1058,6 +1058,12 @@ public final class CreatePresetsChatCompletionsRequest extends OpenRouterRequest
             return this;
         }
 
+        /** Sets {@code preset}. Preset reference of the form &#64;preset/{slug}; a bare slug is ignored. Request fields override the preset. */
+        public Builder preset(String value) {
+            Json.put(json, "preset", value);
+            return this;
+        }
+
         /** Query parameter {@code workspace_id}. Workspace to act in. Also accepted as a `workspace_id` field in a JSON request body. Defaults to the key's workspace for a key limited to one workspace, otherwise to the account's default workspace. */
         public Builder workspaceId(String value) {
             query.put("workspace_id", value);

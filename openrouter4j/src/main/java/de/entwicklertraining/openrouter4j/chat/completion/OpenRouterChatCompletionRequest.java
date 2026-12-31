@@ -1127,7 +1127,7 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
             root.put("session_id", sessionId);
         }
         if (presetSlug != null) {
-            root.put("preset", presetSlug);
+            root.put("preset", "@preset/" + presetSlug);
         }
 
         // Tools: client-side function tools and built-in OpenRouter server tools
@@ -1574,7 +1574,10 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
 
         /**
          * Runs the completion against a stored, versioned OpenRouter preset:
-         * emits the {@code preset} body field with the slug. The preset supplies
+         * emits the {@code preset} body field as {@code @preset/<slug>} (a
+         * leading {@code @preset/} you pass yourself is not doubled). The API
+         * ignores a bare slug in this field, which is what versions before
+         * 2.3.0 sent. The preset supplies
          * request defaults centrally (provider routing, system prompt,
          * generation parameters, tools, ...); per the API the two are
          * <b>shallow-merged</b> - every field present in this request overrides
@@ -1598,12 +1601,8 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
          * ("No models provided") for an unknown slug, and whether an existing
          * preset fills in a missing model is not verified.
          * <p>
-         * <b>Trap - an unknown slug is not reported.</b> Observed live
-         * (2026-09-11): a {@code preset} body field naming a preset that does
-         * not exist is ignored and the request is served normally by the
-         * request's model, so a typo in the slug goes unnoticed. The
-         * {@code model("@preset/" + slug)} form fails loudly instead
-         * (404, {@code preset_not_found}).
+         * An unknown slug fails with 404 ({@code preset_not_found}), like the
+         * {@code model("@preset/" + slug)} form.
          * <p>
          * Further traps: streaming and the tool-call loop carry {@code preset}
          * into every follow-up request, so the whole loop stays on the preset.
@@ -1620,10 +1619,11 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
          * @see <a href="https://openrouter.ai/docs/guides/features/presets">Presets</a>
          */
         public Builder preset(String slug) {
-            if (slug == null || slug.isBlank()) {
+            String bare = slug != null && slug.startsWith("@preset/") ? slug.substring("@preset/".length()) : slug;
+            if (bare == null || bare.isBlank()) {
                 throw new IllegalArgumentException("Preset slug must not be blank");
             }
-            this.presetSlug = slug;
+            this.presetSlug = bare;
             return this;
         }
 

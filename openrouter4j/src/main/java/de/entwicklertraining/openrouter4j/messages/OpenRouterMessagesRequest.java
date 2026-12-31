@@ -78,6 +78,7 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
     private final String serviceTier;
     private final String speed;
     private final String sessionId;
+    private final String presetSlug;
     private final String user;
     private final String cacheControlTtl;
     private final List<OpenRouterAnthropicTool> tools;
@@ -205,6 +206,7 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
         this.serviceTier = builder.serviceTier;
         this.speed = builder.speed;
         this.sessionId = builder.sessionId;
+        this.presetSlug = builder.presetSlug;
         this.user = builder.user;
         this.cacheControlTtl = builder.cacheControlTtl;
         this.tools = builder.tools == null ? null : List.copyOf(builder.tools);
@@ -517,6 +519,9 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
         if (speed != null) {
             root.put("speed", speed);
         }
+        if (presetSlug != null) {
+            root.put("preset", "@preset/" + presetSlug);
+        }
         if (sessionId != null) {
             root.put("session_id", sessionId);
         }
@@ -718,6 +723,7 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
         private String serviceTier;
         private String speed;
         private String sessionId;
+        private String presetSlug;
         private String user;
         private String cacheControlTtl;
         private final Map<String, String> customHeaders = new LinkedHashMap<>();
@@ -1328,6 +1334,29 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
          */
         public Builder speed(String speed) {
             this.speed = speed;
+            return this;
+        }
+
+        /**
+         * Runs the request against a stored OpenRouter preset: emits the {@code preset} body field
+         * as {@code @preset/<slug>} (a leading {@code @preset/} you pass yourself is not doubled; the
+         * API ignores a bare slug). Fields set on this request override the preset, the rest
+         * come from it. That includes {@code model}: to let the preset choose the model, pass
+         * {@code "@preset/<slug>"} to the model setter instead. An unknown slug fails with 404
+         * ({@code preset_not_found}).
+         *
+         * <p>JSON field: {@code preset}. Default: unset.
+         *
+         * @param slug the preset slug
+         * @return this builder
+         * @see <a href="https://openrouter.ai/docs/guides/features/presets">Presets</a>
+         */
+        public Builder preset(String slug) {
+            String bare = slug != null && slug.startsWith("@preset/") ? slug.substring("@preset/".length()) : slug;
+            if (bare == null || bare.isBlank()) {
+                throw new IllegalArgumentException("Preset slug must not be blank");
+            }
+            this.presetSlug = bare;
             return this;
         }
 

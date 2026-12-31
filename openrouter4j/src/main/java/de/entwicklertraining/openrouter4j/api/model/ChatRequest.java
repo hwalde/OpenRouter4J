@@ -441,6 +441,15 @@ public final class ChatRequest extends JsonValue {
         return get("web_search_options", ChatRequestWebSearchOptions::of);
     }
 
+    /**
+     * Preset reference of the form &#64;preset/{slug}; a bare slug is ignored. Request fields override the preset.
+     *
+     * @return JSON field {@code preset}, {@code null} (a list or map: empty) when absent
+     */
+    public String preset() {
+        return get("preset", Json::string);
+    }
+
     public static Builder builder() {
         return new Builder();
     }
@@ -1432,6 +1441,12 @@ public final class ChatRequest extends JsonValue {
         /** Sets {@code web_search_options}.  */
         public Builder webSearchOptions(UnaryOperator<ChatRequestWebSearchOptions.Builder> spec) {
             Json.put(json, "web_search_options", spec.apply(ChatRequestWebSearchOptions.builder()).build());
+            return this;
+        }
+
+        /** Sets {@code preset}. Preset reference of the form &#64;preset/{slug}; a bare slug is ignored. Request fields override the preset. */
+        public Builder preset(String value) {
+            Json.put(json, "preset", value);
             return this;
         }
 

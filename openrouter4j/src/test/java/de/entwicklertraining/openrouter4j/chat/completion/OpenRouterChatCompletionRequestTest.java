@@ -3211,7 +3211,7 @@ class OpenRouterChatCompletionRequestTest {
     void presetSlugIsEmittedAsBodyField() {
         JSONObject body = bodyOf(baseBuilder().preset("email-copywriter"));
 
-        assertThat(body.getString("preset")).isEqualTo("email-copywriter");
+        assertThat(body.getString("preset")).isEqualTo("@preset/email-copywriter");
     }
 
     @Test
@@ -3227,7 +3227,7 @@ class OpenRouterChatCompletionRequestTest {
         // merge server-side (request fields win, preset fields fill the rest).
         assertThat(request.getRelativeUrl()).isEqualTo("/chat/completions");
         JSONObject body = new JSONObject(request.getBody());
-        assertThat(body.getString("preset")).isEqualTo("email-copywriter");
+        assertThat(body.getString("preset")).isEqualTo("@preset/email-copywriter");
         assertThat(body.has("model")).isTrue();
         assertThat(body.has("messages")).isTrue();
     }
@@ -3241,7 +3241,7 @@ class OpenRouterChatCompletionRequestTest {
                 .preset("email-copywriter")
                 .addMessage("user", "Hello")
                 .build().getBody());
-        assertThat(defaulted.getString("preset")).isEqualTo("email-copywriter");
+        assertThat(defaulted.getString("preset")).isEqualTo("@preset/email-copywriter");
         assertThat(defaulted.getString("model")).isEqualTo("deepseek/deepseek-v4-flash-0731");
 
         JSONObject presetModel = bodyOf(baseBuilder().model("@preset/email-copywriter"));
@@ -3251,7 +3251,7 @@ class OpenRouterChatCompletionRequestTest {
         // Only an explicit model(null) leaves the key out (as documented on model(String)).
         JSONObject nullModel = bodyOf(baseBuilder().preset("email-copywriter").model(null));
         assertThat(nullModel.has("model")).isFalse();
-        assertThat(nullModel.getString("preset")).isEqualTo("email-copywriter");
+        assertThat(nullModel.getString("preset")).isEqualTo("@preset/email-copywriter");
     }
 
     @Test
@@ -3269,7 +3269,7 @@ class OpenRouterChatCompletionRequestTest {
 
         // The whole loop must stay on the preset.
         assertThat(next.presetSlug()).isEqualTo("email-copywriter");
-        assertThat(new JSONObject(next.getBody()).getString("preset")).isEqualTo("email-copywriter");
+        assertThat(new JSONObject(next.getBody()).getString("preset")).isEqualTo("@preset/email-copywriter");
     }
 
     @Test
@@ -3288,7 +3288,7 @@ class OpenRouterChatCompletionRequestTest {
 
         // The streaming loop must stay on the preset as well.
         assertThat(next.presetSlug()).isEqualTo("email-copywriter");
-        assertThat(new JSONObject(next.getBody()).getString("preset")).isEqualTo("email-copywriter");
+        assertThat(new JSONObject(next.getBody()).getString("preset")).isEqualTo("@preset/email-copywriter");
     }
 
     @Test

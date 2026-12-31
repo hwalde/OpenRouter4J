@@ -1788,4 +1788,15 @@ class OpenRouterMessagesTest {
                 .getBody());
         assertThat(body.getJSONObject("provider").has("sort")).isFalse();
     }
+
+    @Test
+    void presetIsSentAsReferenceWithoutDoublingThePrefix() {
+        for (String slug : new String[]{"email-copywriter", "@preset/email-copywriter"}) {
+            assertThat(new JSONObject(minimalBuilder().preset(slug).build().getBody()).getString("preset"))
+                    .isEqualTo("@preset/email-copywriter");
+        }
+        assertThat(new JSONObject(minimalBuilder().build().getBody()).has("preset")).isFalse();
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> minimalBuilder().preset("@preset/"))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
 }

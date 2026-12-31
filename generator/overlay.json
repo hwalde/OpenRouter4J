@@ -1019,5 +1019,32 @@
         ]
       }
     }
+  },
+  {
+    "reason": "The presets guide documents a top-level preset field (@preset/{slug}) on inference requests, and an unknown reference answers 404 live (2026-12-31). The specification omits it.",
+    "op": "set",
+    "at": "/components/schemas/ChatRequest/properties/preset",
+    "value": {
+      "type": "string",
+      "description": "Preset reference of the form @preset/{slug}; a bare slug is ignored. Request fields override the preset."
+    }
+  },
+  {
+    "reason": "The presets guide documents a top-level preset field (@preset/{slug}) on inference requests, and an unknown reference answers 404 live (2026-12-31). The specification omits it.",
+    "op": "set",
+    "at": "/components/schemas/MessagesRequest/properties/preset",
+    "value": {
+      "type": "string",
+      "description": "Preset reference of the form @preset/{slug}; a bare slug is ignored. Request fields override the preset."
+    }
+  },
+  {
+    "reason": "The presets guide documents a top-level preset field (@preset/{slug}) on inference requests, and an unknown reference answers 404 live (2026-12-31). The specification omits it.",
+    "op": "set",
+    "at": "/components/schemas/ResponsesRequest/properties/preset",
+    "value": {
+      "type": "string",
+      "description": "Preset reference of the form @preset/{slug}; a bare slug is ignored. Request fields override the preset."
+    }
   }
 ]
