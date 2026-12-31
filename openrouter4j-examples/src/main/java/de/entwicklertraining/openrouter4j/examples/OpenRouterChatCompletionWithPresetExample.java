@@ -55,7 +55,7 @@ public class OpenRouterChatCompletionWithPresetExample {
 
         // 3. The Messages and Responses builders take the preset the same way.
         System.out.println(client.messages()
-                .model("anthropic/claude-sonnet-4.5")
+                .model("anthropic/claude-sonnet-4.6")
                 .maxTokens(300)
                 .preset("email-copywriter")
                 .addMessage("user", "Write a subject line for a coffee subscription.")

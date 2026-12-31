@@ -247,7 +247,7 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
         applyAppAttribution(builder.client);
     }
 
-    /** @return the model id (e.g. {@code anthropic/claude-sonnet-4}) */
+    /** @return the model id (e.g. {@code anthropic/claude-sonnet-4.6}) */
     public String model() {
         return model;
     }
@@ -771,7 +771,7 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
 
         /**
          * Sets the required JSON field {@code model} - the Anthropic (or
-         * other) model id (e.g. {@code anthropic/claude-sonnet-4}).
+         * other) model id (e.g. {@code anthropic/claude-sonnet-4.6}).
          *
          * @param model the model id
          * @return this builder

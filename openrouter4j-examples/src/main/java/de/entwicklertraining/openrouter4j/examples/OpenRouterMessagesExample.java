@@ -30,8 +30,8 @@ public class OpenRouterMessagesExample {
 
         // 1. Non-streaming request with a tool definition.
         OpenRouterMessagesResponse response = client.messages()
-                .model("anthropic/claude-sonnet-4.5")
-                .maxTokens(1024)
+                .model("anthropic/claude-sonnet-4.6")
+                .maxTokens(4096) // has to be larger than the thinking budget
                 .system("You are a helpful assistant.")
                 .addMessage("user", "What is the weather in Paris?")
                 .addTool(new OpenRouterAnthropicTool.Builder()
@@ -62,10 +62,7 @@ public class OpenRouterMessagesExample {
                         .triggerInputTokens(150000)
                         .build())
                 // Anthropic server-side safeguards (Anthropic-provider semantics).
-                .safeguards(
-                        OpenRouterSafeguard.of("dangerous_tool_use"),
-                        OpenRouterSafeguard.of("harmful_content",
-                                new JSONObject().put("permission_mode", "auto").put("v", 1)))
+                .safeguards(OpenRouterSafeguard.of("dangerous_tool_use"))
                 // Thinking presentation and cache-prefix binding.
                 .thinking(2048)
                 .thinkingDisplay("summarized")
@@ -138,7 +135,7 @@ public class OpenRouterMessagesExample {
         //    through the client (executeAsync) and completed when the stream
         //    ends.
         OpenRouterMessagesRequest streamingRequest = client.messages()
-                .model("anthropic/claude-sonnet-4.5")
+                .model("anthropic/claude-sonnet-4.6")
                 .maxTokens(1024)
                 .addMessage("user", "Tell me a two-sentence story.")
                 .stream(new StreamingResponseHandler<String>() {
@@ -195,6 +192,16 @@ public class OpenRouterMessagesExample {
                                         "city", new JSONObject().put("type", "string")))
                                 .put("required", new JSONArray().put("city")))
                         .deferLoading(true)
+                        .build())
+                // at least one tool has to be loaded from the start
+                .addTool(new OpenRouterAnthropicTool.Builder()
+                        .name("get_time")
+                        .description("Get the current local time of a city")
+                        .inputSchema(new JSONObject()
+                                .put("type", "object")
+                                .put("properties", new JSONObject().put(
+                                        "city", new JSONObject().put("type", "string")))
+                                .put("required", new JSONArray().put("city")))
                         .build())
                 .addToolAdditionMessage(OpenRouterToolReference.tool("get_weather"))
                 .addToolRemovalMessage(OpenRouterToolReference.tool("get_weather"))
