@@ -30,7 +30,7 @@ public class OpenRouterMessagesExample {
 
         // 1. Non-streaming request with a tool definition.
         OpenRouterMessagesResponse response = client.messages()
-                .model("anthropic/claude-sonnet-4")
+                .model("anthropic/claude-sonnet-4.5")
                 .maxTokens(1024)
                 .system("You are a helpful assistant.")
                 .addMessage("user", "What is the weather in Paris?")
@@ -138,7 +138,7 @@ public class OpenRouterMessagesExample {
         //    through the client (executeAsync) and completed when the stream
         //    ends.
         OpenRouterMessagesRequest streamingRequest = client.messages()
-                .model("anthropic/claude-sonnet-4")
+                .model("anthropic/claude-sonnet-4.5")
                 .maxTokens(1024)
                 .addMessage("user", "Tell me a two-sentence story.")
                 .stream(new StreamingResponseHandler<String>() {

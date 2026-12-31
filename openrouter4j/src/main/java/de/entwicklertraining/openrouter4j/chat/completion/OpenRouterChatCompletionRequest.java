@@ -28,7 +28,7 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
 
     private final OpenRouterClient client;
     private final String model;
-    private final String presetSlug; // preset: <slug> - stored preset whose config merges with this request
+    private final String presetSlug; // preset: @preset/<slug> - stored preset whose config merges with this request
     private final Double temperature;
     private final Integer topK;
     private final Double topP;
