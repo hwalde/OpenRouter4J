@@ -24,6 +24,7 @@
   "createBudgetPolicy": "guardrailPolicies.createBudgetPolicy",
   "createCapacityPolicy": "guardrailPolicies.createCapacityPolicy",
   "createCoinbaseCharge": "creditPurchases.coinbaseCharge",
+  "createCompletion": "completions.create",
   "createCreditsPurchases": "creditPurchases.buy",
   "createDecisions": "decisions",
   "createEmbeddings": "embeddings",

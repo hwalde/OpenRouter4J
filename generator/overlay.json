@@ -566,5 +566,211 @@
         }
       }
     }
+  },
+  {
+    "reason": "POST /completions is live (POST with a prompt answers 200 with object text_completion, 2026-12-31) and the FAQ documents it. The specification has no /completions path.",
+    "op": "set",
+    "at": "/components/schemas/CompletionRequest",
+    "value": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "description": "Model slug. Its endpoints list in the model catalog shows whether it offers /api/v1/completions."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "The text to continue."
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Fallback models, tried in order."
+        },
+        "max_tokens": {
+          "type": "integer",
+          "description": "Upper limit of generated tokens."
+        },
+        "temperature": {
+          "type": "number"
+        },
+        "top_p": {
+          "type": "number"
+        },
+        "top_k": {
+          "type": "integer"
+        },
+        "min_p": {
+          "type": "number"
+        },
+        "top_a": {
+          "type": "number"
+        },
+        "frequency_penalty": {
+          "type": "number"
+        },
+        "presence_penalty": {
+          "type": "number"
+        },
+        "repetition_penalty": {
+          "type": "number"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "stop": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Stop sequences."
+        },
+        "logit_bias": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Token logit bias adjustments."
+        },
+        "user": {
+          "type": "string",
+          "description": "Identifier of your end user."
+        },
+        "provider": {
+          "$ref": "#/components/schemas/ProviderPreferences"
+        }
+      },
+      "required": [
+        "prompt"
+      ]
+    }
+  },
+  {
+    "reason": "POST /completions is live (POST with a prompt answers 200 with object text_completion, 2026-12-31) and the FAQ documents it. The specification has no /completions path.",
+    "op": "set",
+    "at": "/components/schemas/CompletionChoice",
+    "value": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer"
+        },
+        "text": {
+          "type": "string",
+          "description": "The generated continuation."
+        },
+        "reasoning": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finish_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "native_finish_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "logprobs": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "index",
+        "text"
+      ]
+    }
+  },
+  {
+    "reason": "POST /completions is live (POST with a prompt answers 200 with object text_completion, 2026-12-31) and the FAQ documents it. The specification has no /completions path.",
+    "op": "set",
+    "at": "/components/schemas/CompletionResponse",
+    "value": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "object": {
+          "type": "string"
+        },
+        "created": {
+          "type": "integer"
+        },
+        "model": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "system_fingerprint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/CompletionChoice"
+          }
+        },
+        "usage": {
+          "$ref": "#/components/schemas/ChatUsage"
+        }
+      },
+      "required": [
+        "id",
+        "choices"
+      ]
+    }
+  },
+  {
+    "reason": "POST /completions is live (POST with a prompt answers 200 with object text_completion, 2026-12-31) and the FAQ documents it. The specification has no /completions path.",
+    "op": "set",
+    "at": "/paths/~1completions",
+    "value": {
+      "post": {
+        "operationId": "createCompletion",
+        "summary": "Create a text completion (legacy Completions API)",
+        "tags": [
+          "Completions"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompletionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The completion",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompletionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   }
 ]

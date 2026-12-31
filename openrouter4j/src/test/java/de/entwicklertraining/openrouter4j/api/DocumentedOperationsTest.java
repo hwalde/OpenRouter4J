@@ -14,8 +14,8 @@ import java.nio.charset.StandardCharsets;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** The 3D Generation API, which comes from {@code generator/overlay.json}. */
-class Documented3dApiTest {
+/** Operations the specification lacks, which come from {@code generator/overlay.json}. */
+class DocumentedOperationsTest {
 
     private HttpServer server;
     private OpenRouterClient client;
@@ -76,5 +76,22 @@ class Documented3dApiTest {
         var models = client.threeD().models().execute();
         assertThat(seen).isEqualTo("GET /api/alpha/3d/models");
         assertThat(models.data().get(0).pricing().request()).isEqualTo("1.4");
+    }
+
+    @Test
+    void completionSendsThePromptAndReadsTheText() {
+        var builder = client.completions().create()
+                .model("m").prompt("The capital of France is").maxTokens(8).temperature(0).stop("\n")
+                .provider(p -> p.order("Groq"));
+        JSONObject body = new JSONObject(builder.build().getBody());
+        assertThat(body.keySet()).containsExactlyInAnyOrder(
+                "model", "prompt", "max_tokens", "temperature", "stop", "provider");
+
+        answer = "{\"id\":\"gen-1\",\"object\":\"text_completion\",\"choices\":[{\"index\":0,\"text\":\" Paris.\","
+                + "\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":6,\"completion_tokens\":3,\"total_tokens\":9}}";
+        var response = builder.execute();
+        assertThat(seen).isEqualTo("POST /api/v1/completions");
+        assertThat(response.choices().get(0).text()).isEqualTo(" Paris.");
+        assertThat(response.usage().totalTokens()).isEqualTo(9L);
     }
 }

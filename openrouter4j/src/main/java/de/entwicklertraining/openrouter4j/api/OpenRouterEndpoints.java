@@ -363,6 +363,22 @@ public abstract class OpenRouterEndpoints extends ApiClient {
         }
     }
 
+    /** @return the {@code completions} operations */
+    public final CompletionsEndpoints completions() {
+        return new CompletionsEndpoints();
+    }
+
+    /** The {@code completions} operations. */
+    public final class CompletionsEndpoints {
+        private CompletionsEndpoints() {
+        }
+
+        /** Create a text completion (legacy Completions API). {@code POST /completions} */
+        public final CreateCompletionRequest.Builder create() {
+            return CreateCompletionRequest.builder(client());
+        }
+    }
+
     /** @return the {@code containers} operations */
     public final ContainersEndpoints containers() {
         return new ContainersEndpoints();
