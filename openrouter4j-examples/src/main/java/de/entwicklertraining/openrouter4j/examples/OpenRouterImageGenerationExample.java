@@ -83,6 +83,19 @@ public class OpenRouterImageGenerationExample {
                 .markup(m -> m.imageUrl(i -> i.url("data:image/png;base64,iVBOR...")))
                 .build();
         System.out.println("inline markup body: " + inline.getBody());
+        System.out.println("alias path: " + openAiCompatiblePath(client));
+    }
+
+    /**
+     * The same generation through the OpenAI-compatible path POST /images/generations, for gateways
+     * and logs that expect it. Request and response are those of {@code images().generate()}.
+     */
+    static String openAiCompatiblePath(OpenRouterClient client) {
+        return client.images().generateOpenAiCompatible()
+                .model("bytedance-seed/seedream-4.5")
+                .prompt("a red panda astronaut floating in space")
+                .build()
+                .getRelativeUrl();
     }
 
     private static ContentPartImage imageUrl(String url) {

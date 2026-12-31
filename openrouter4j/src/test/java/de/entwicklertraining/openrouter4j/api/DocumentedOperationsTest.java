@@ -94,4 +94,16 @@ class DocumentedOperationsTest {
         assertThat(response.choices().get(0).text()).isEqualTo(" Paris.");
         assertThat(response.usage().totalTokens()).isEqualTo(9L);
     }
+
+    @Test
+    void imagesAliasSendsTheSameRequestToItsOwnPath() {
+        var alias = client.images().generateOpenAiCompatible().model("m").prompt("p").n(2);
+        var plain = client.images().generate().model("m").prompt("p").n(2);
+        assertThat(new JSONObject(alias.build().getBody()).toMap())
+                .isEqualTo(new JSONObject(plain.build().getBody()).toMap());
+
+        answer = "{\"created\":1,\"data\":[]}";
+        alias.execute();
+        assertThat(seen).isEqualTo("POST /api/v1/images/generations");
+    }
 }

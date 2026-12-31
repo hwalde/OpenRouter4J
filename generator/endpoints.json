@@ -31,6 +31,7 @@
   "createExternalUser": "externalUsers.register",
   "createGuardrail": "guardrails.create",
   "createImages": "images.generate",
+  "createImagesGenerations": "images.generateOpenAiCompatible",
   "createImagesJobs": "images.createJob",
   "createKeys": "keys.create",
   "createMessages": "messages",

@@ -828,6 +828,11 @@ public abstract class OpenRouterEndpoints extends ApiClient {
             return CreateImagesRequest.builder(client());
         }
 
+        /** Generate an image (OpenAI-compatible alias). {@code POST /images/generations} */
+        public final CreateImagesGenerationsRequest.Builder generateOpenAiCompatible() {
+            return CreateImagesGenerationsRequest.builder(client());
+        }
+
         /** Poll an image generation job. {@code GET /images/jobs/{jobId}} */
         public final ListImagesJobsRequest.Builder job(String jobId) {
             return ListImagesJobsRequest.builder(client(), jobId);
