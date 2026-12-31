@@ -3215,6 +3215,13 @@ class OpenRouterChatCompletionRequestTest {
     }
 
     @Test
+    void presetPrefixIsNotDoubledAndAnEmptySlugIsRejected() {
+        assertThat(bodyOf(baseBuilder().preset("@preset/email-copywriter")).getString("preset"))
+                .isEqualTo("@preset/email-copywriter");
+        assertThatThrownBy(() -> baseBuilder().preset("@preset/")).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     void presetKeyIsAbsentWhenNotSet() {
         assertThat(bodyOf(baseBuilder()).has("preset")).isFalse();
     }

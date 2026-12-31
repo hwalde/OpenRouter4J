@@ -54,7 +54,9 @@ class DocumentedOperationsTest {
         JSONObject body = new JSONObject(builder.build().getBody());
         assertThat(body.keySet()).containsExactlyInAnyOrder(
                 "model", "image_url", "images", "output_format", "face_count", "enable_pbr");
-        assertThat(body.getJSONArray("images").getJSONObject(0).getString("role")).isEqualTo("back_view");
+        assertThat(body.toMap()).isEqualTo(new JSONObject("{\"model\":\"m\",\"image_url\":\"https://example.com/a.png\","
+                + "\"images\":[{\"url\":\"https://example.com/b.png\",\"role\":\"back_view\"}],"
+                + "\"output_format\":\"glb\",\"face_count\":10000,\"enable_pbr\":true}").toMap());
 
         status = 202;
         answer = "{\"id\":\"j1\",\"generation_id\":\"g1\",\"polling_url\":\"https://example.com/j1\"}";
@@ -86,6 +88,9 @@ class DocumentedOperationsTest {
         JSONObject body = new JSONObject(builder.build().getBody());
         assertThat(body.keySet()).containsExactlyInAnyOrder(
                 "model", "prompt", "max_tokens", "temperature", "stop", "provider");
+        assertThat(body.getJSONArray("stop").toList()).containsExactly("\n");
+        assertThat(body.getJSONObject("provider").getJSONArray("order").toList()).containsExactly("Groq");
+        assertThat(body.getInt("max_tokens")).isEqualTo(8);
 
         answer = "{\"id\":\"gen-1\",\"object\":\"text_completion\",\"choices\":[{\"index\":0,\"text\":\" Paris.\","
                 + "\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":6,\"completion_tokens\":3,\"total_tokens\":9}}";
@@ -102,8 +107,8 @@ class DocumentedOperationsTest {
         assertThat(new JSONObject(alias.build().getBody()).toMap())
                 .isEqualTo(new JSONObject(plain.build().getBody()).toMap());
 
-        answer = "{\"created\":1,\"data\":[]}";
-        alias.execute();
+        answer = "{\"created\":1,\"data\":[{\"b64_json\":\"AA==\"}]}";
+        assertThat(alias.execute().data().get(0).b64Json()).isEqualTo("AA==");
         assertThat(seen).isEqualTo("POST /api/v1/images/generations");
     }
 }
