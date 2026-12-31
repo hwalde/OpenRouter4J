@@ -181,7 +181,7 @@ public class OpenRouterMessagesExample {
         //    defer_loading: true; not supported on Claude Sonnet 5 or models
         //    older than Claude Opus 4.8.
         client.messages()
-                .model("anthropic/claude-opus-4-8")
+                .model("anthropic/claude-opus-4.8")
                 .maxTokens(512)
                 .addTool(new OpenRouterAnthropicTool.Builder()
                         .name("get_weather")
