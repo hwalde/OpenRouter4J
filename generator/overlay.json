@@ -72,5 +72,499 @@
         }
       }
     }
+  },
+  {
+    "reason": "The 3D guide and GET /api/alpha/3d/setup document the 3D Generation API, and the routes answer live (2026-12-31). The specification has no 3D path.",
+    "op": "set",
+    "at": "/components/schemas/ThreeDGenerationRequest",
+    "value": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "description": "Model slug, see the 3D model list."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Text prompt. Send exactly one of prompt and image_url."
+        },
+        "image_url": {
+          "type": "string",
+          "description": "Public HTTPS URL of the input image. Send exactly one of prompt and image_url."
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "Public HTTPS URL of the view."
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "back_view",
+                  "left_view",
+                  "right_view",
+                  "top_view",
+                  "bottom_view"
+                ],
+                "x-speakeasy-unknown-values": "allow",
+                "description": "Which side of the object the image shows."
+              }
+            },
+            "required": [
+              "url",
+              "role"
+            ]
+          },
+          "description": "Additional views of the object, at most five, with image_url."
+        },
+        "output_format": {
+          "type": "string",
+          "enum": [
+            "glb",
+            "obj",
+            "fbx",
+            "usdz",
+            "stl",
+            "usd",
+            "3mf"
+          ],
+          "x-speakeasy-unknown-values": "allow",
+          "description": "Mesh format; omit for the endpoint default."
+        },
+        "enable_pbr": {
+          "type": "boolean",
+          "description": "Physically based materials, where the model lists it."
+        },
+        "face_count": {
+          "type": "integer",
+          "description": "Target number of faces, where the model lists a range."
+        },
+        "seed": {
+          "type": "integer",
+          "description": "Seed, where supported."
+        },
+        "callback_url": {
+          "type": "string",
+          "description": "Public HTTPS URL that receives the 3d.generation.completed or 3d.generation.failed webhook."
+        },
+        "provider": {
+          "type": "object",
+          "properties": {
+            "order": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "only": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ignore": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "allow_fallbacks": {
+              "type": "boolean"
+            },
+            "data_collection": {
+              "type": "string",
+              "enum": [
+                "allow",
+                "deny"
+              ],
+              "x-speakeasy-unknown-values": "allow",
+              "description": "Data collection setting."
+            },
+            "zdr": {
+              "type": "boolean"
+            },
+            "options": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "Provider specific values, keyed by endpoint slug."
+            }
+          },
+          "description": "Provider routing preferences and provider specific passthrough."
+        }
+      },
+      "required": [
+        "model"
+      ]
+    }
+  },
+  {
+    "reason": "The 3D guide and GET /api/alpha/3d/setup document the 3D Generation API, and the routes answer live (2026-12-31). The specification has no 3D path.",
+    "op": "set",
+    "at": "/components/schemas/ThreeDGenerationSubmission",
+    "value": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "generation_id": {
+          "type": "string",
+          "description": "Generation ID for billing and analytics."
+        },
+        "polling_url": {
+          "type": "string",
+          "description": "Absolute URL to poll the job."
+        }
+      },
+      "required": [
+        "id",
+        "generation_id",
+        "polling_url"
+      ]
+    }
+  },
+  {
+    "reason": "The 3D guide and GET /api/alpha/3d/setup document the 3D Generation API, and the routes answer live (2026-12-31). The specification has no 3D path.",
+    "op": "set",
+    "at": "/components/schemas/ThreeDGenerationJob",
+    "value": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "generation_id": {
+          "type": "string",
+          "description": "Generation ID for billing and analytics."
+        },
+        "polling_url": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "queued",
+            "in_progress",
+            "completed",
+            "failed",
+            "expired"
+          ],
+          "x-speakeasy-unknown-values": "allow",
+          "description": "Poll while queued or in_progress."
+        },
+        "status_detail": {
+          "type": "string",
+          "description": "Current stage of a queued or running job."
+        },
+        "error": {
+          "type": "string",
+          "description": "Failure message of a failed job."
+        },
+        "unsigned_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Download URLs of a completed job. They need the API key and answer 302 to a short-lived signed URL."
+        },
+        "expires_at": {
+          "type": "string",
+          "description": "Artifact expiry, ISO 8601."
+        },
+        "expires_at_unix": {
+          "type": "integer",
+          "description": "Artifact expiry, Unix seconds."
+        },
+        "usage": {
+          "type": "object",
+          "properties": {
+            "cost": {
+              "type": "number",
+              "description": "Committed charge in USD."
+            },
+            "is_byok": {
+              "type": "boolean"
+            }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "size_bytes": {
+              "type": "integer"
+            },
+            "triangle_count": {
+              "type": "integer"
+            },
+            "bounds": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "max": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "model",
+        "status",
+        "generation_id",
+        "polling_url"
+      ]
+    }
+  },
+  {
+    "reason": "The 3D guide and GET /api/alpha/3d/setup document the 3D Generation API, and the routes answer live (2026-12-31). The specification has no 3D path.",
+    "op": "set",
+    "at": "/components/schemas/ThreeDModel",
+    "value": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "canonical_slug": {
+          "type": "string"
+        },
+        "hugging_face_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "created": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "input_modalities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "supported_inputs": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "output_modalities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "format": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          }
+        },
+        "max_prompt_characters": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pricing": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Base USD per successful generation; not a quote."
+            },
+            "image_request": {
+              "type": "string",
+              "description": "Base USD per successful generation from an image; not a quote."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        },
+        "supported_parameters": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Typed request parameters across the eligible routes."
+        },
+        "allowed_passthrough_parameters": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    }
+  },
+  {
+    "reason": "The 3D guide and GET /api/alpha/3d/setup document the 3D Generation API, and the routes answer live (2026-12-31). The specification has no 3D path.",
+    "op": "set",
+    "at": "/components/schemas/ThreeDModelsResponse",
+    "value": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ThreeDModel"
+          }
+        }
+      },
+      "required": [
+        "data"
+      ]
+    }
+  },
+  {
+    "reason": "The 3D guide and GET /api/alpha/3d/setup document the 3D Generation API, and the routes answer live (2026-12-31). The specification has no 3D path.",
+    "op": "set",
+    "at": "/paths/~1api~1alpha~13d",
+    "value": {
+      "post": {
+        "operationId": "create3dGeneration",
+        "summary": "Submit a 3D generation job",
+        "tags": [
+          "3D Generation"
+        ],
+        "servers": [
+          {
+            "url": "https://openrouter.ai"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThreeDGenerationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Submit a 3D generation job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThreeDGenerationSubmission"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "reason": "The 3D guide and GET /api/alpha/3d/setup document the 3D Generation API, and the routes answer live (2026-12-31). The specification has no 3D path.",
+    "op": "set",
+    "at": "/paths/~1api~1alpha~13d~1models",
+    "value": {
+      "get": {
+        "operationId": "list3dModels",
+        "summary": "List 3D generation models",
+        "tags": [
+          "3D Generation"
+        ],
+        "servers": [
+          {
+            "url": "https://openrouter.ai"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List 3D generation models",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThreeDModelsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "reason": "The 3D guide and GET /api/alpha/3d/setup document the 3D Generation API, and the routes answer live (2026-12-31). The specification has no 3D path.",
+    "op": "set",
+    "at": "/paths/~1api~1alpha~13d~1{id}",
+    "value": {
+      "get": {
+        "operationId": "get3dGeneration",
+        "summary": "Poll a 3D generation job",
+        "tags": [
+          "3D Generation"
+        ],
+        "servers": [
+          {
+            "url": "https://openrouter.ai"
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Poll a 3D generation job",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThreeDGenerationJob"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   }
 ]

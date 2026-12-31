@@ -1270,6 +1270,32 @@ public abstract class OpenRouterEndpoints extends ApiClient {
         }
     }
 
+    /** @return the {@code threeD} operations */
+    public final ThreeDEndpoints threeD() {
+        return new ThreeDEndpoints();
+    }
+
+    /** The {@code threeD} operations. */
+    public final class ThreeDEndpoints {
+        private ThreeDEndpoints() {
+        }
+
+        /** Submit a 3D generation job. {@code POST /api/alpha/3d} */
+        public final Create3dGenerationRequest.Builder generate() {
+            return Create3dGenerationRequest.builder(alphaClient());
+        }
+
+        /** Poll a 3D generation job. {@code GET /api/alpha/3d/{id}} */
+        public final Get3dGenerationRequest.Builder job(String id) {
+            return Get3dGenerationRequest.builder(alphaClient(), id);
+        }
+
+        /** List 3D generation models. {@code GET /api/alpha/3d/models} */
+        public final List3dModelsRequest.Builder models() {
+            return List3dModelsRequest.builder(alphaClient());
+        }
+    }
+
     /** @return the {@code vault} operations */
     public final VaultEndpoints vault() {
         return new VaultEndpoints();
