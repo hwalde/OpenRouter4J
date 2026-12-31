@@ -26,7 +26,7 @@ public final class ThreeDGenerationRequestProvider extends JsonValue {
     }
 
     /**
-     *
+     * An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.
      *
      * @return JSON field {@code order}, {@code null} (a list or map: empty) when absent
      */
@@ -35,7 +35,7 @@ public final class ThreeDGenerationRequestProvider extends JsonValue {
     }
 
     /**
-     *
+     * List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.
      *
      * @return JSON field {@code only}, {@code null} (a list or map: empty) when absent
      */
@@ -44,7 +44,7 @@ public final class ThreeDGenerationRequestProvider extends JsonValue {
     }
 
     /**
-     *
+     * List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.
      *
      * @return JSON field {@code ignore}, {@code null} (a list or map: empty) when absent
      */
@@ -53,7 +53,9 @@ public final class ThreeDGenerationRequestProvider extends JsonValue {
     }
 
     /**
-     *
+     * Whether to allow backup providers to serve requests
+     * - true: (default) when the primary provider (or your custom providers in "order") is unavailable, use the next best provider.
+     * - false: use only the primary/custom provider, and return the upstream error if it's unavailable.
      *
      * @return JSON field {@code allow_fallbacks}, {@code null} (a list or map: empty) when absent
      */
@@ -71,7 +73,7 @@ public final class ThreeDGenerationRequestProvider extends JsonValue {
     }
 
     /**
-     *
+     * Whether to restrict routing to only ZDR (Zero Data Retention) endpoints. When true, only endpoints that do not retain prompts will be used.
      *
      * @return JSON field {@code zdr}, {@code null} (a list or map: empty) when absent
      */
@@ -100,67 +102,71 @@ public final class ThreeDGenerationRequestProvider extends JsonValue {
         private Builder() {
         }
 
-        /** Sets {@code order}.  */
+        /** Sets {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
         public Builder order(List<String> value) {
             Json.put(json, "order", value);
             return this;
         }
 
-        /** Sets {@code order}.  */
+        /** Sets {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
         public Builder order(String... values) {
             Json.put(json, "order", java.util.Arrays.asList(values));
             return this;
         }
 
-        /** Adds one entry to {@code order}.  */
+        /** Adds one entry to {@code order}. An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message. */
         public Builder addOrder(String value) {
             Json.add(json, "order", value);
             return this;
         }
 
-        /** Sets {@code only}.  */
+        /** Sets {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
         public Builder only(List<String> value) {
             Json.put(json, "only", value);
             return this;
         }
 
-        /** Sets {@code only}.  */
+        /** Sets {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
         public Builder only(String... values) {
             Json.put(json, "only", java.util.Arrays.asList(values));
             return this;
         }
 
-        /** Adds one entry to {@code only}.  */
+        /** Adds one entry to {@code only}. List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request. */
         public Builder addOnly(String value) {
             Json.add(json, "only", value);
             return this;
         }
 
-        /** Sets {@code ignore}.  */
+        /** Sets {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
         public Builder ignore(List<String> value) {
             Json.put(json, "ignore", value);
             return this;
         }
 
-        /** Sets {@code ignore}.  */
+        /** Sets {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
         public Builder ignore(String... values) {
             Json.put(json, "ignore", java.util.Arrays.asList(values));
             return this;
         }
 
-        /** Adds one entry to {@code ignore}.  */
+        /** Adds one entry to {@code ignore}. List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request. */
         public Builder addIgnore(String value) {
             Json.add(json, "ignore", value);
             return this;
         }
 
-        /** Sets {@code allow_fallbacks}.  */
+        /** Sets {@code allow_fallbacks}. Whether to allow backup providers to serve requests
+     * - true: (default) when the primary provider (or your custom providers in "order") is unavailable, use the next best provider.
+     * - false: use only the primary/custom provider, and return the upstream error if it's unavailable. */
         public Builder allowFallbacks(Boolean value) {
             Json.put(json, "allow_fallbacks", value);
             return this;
         }
 
-        /** Sets {@code allow_fallbacks}.  */
+        /** Sets {@code allow_fallbacks}. Whether to allow backup providers to serve requests
+     * - true: (default) when the primary provider (or your custom providers in "order") is unavailable, use the next best provider.
+     * - false: use only the primary/custom provider, and return the upstream error if it's unavailable. */
         public Builder allowFallbacks(boolean value) {
             Json.put(json, "allow_fallbacks", value);
             return this;
@@ -172,13 +178,13 @@ public final class ThreeDGenerationRequestProvider extends JsonValue {
             return this;
         }
 
-        /** Sets {@code zdr}.  */
+        /** Sets {@code zdr}. Whether to restrict routing to only ZDR (Zero Data Retention) endpoints. When true, only endpoints that do not retain prompts will be used. */
         public Builder zdr(Boolean value) {
             Json.put(json, "zdr", value);
             return this;
         }
 
-        /** Sets {@code zdr}.  */
+        /** Sets {@code zdr}. Whether to restrict routing to only ZDR (Zero Data Retention) endpoints. When true, only endpoints that do not retain prompts will be used. */
         public Builder zdr(boolean value) {
             Json.put(json, "zdr", value);
             return this;

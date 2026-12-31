@@ -51,6 +51,21 @@ public class OpenRouterChatCompletionWithPresetExample {
                 .addMessage("user", "Write a two-sentence product announcement for a coffee subscription.")
                 .execute();
         print("preset body field", byField);
+
+        // 3. The Messages and Responses builders take the preset the same way.
+        System.out.println(client.messages()
+                .model("anthropic/claude-sonnet-4")
+                .maxTokens(300)
+                .preset("email-copywriter")
+                .addMessage("user", "Write a subject line for a coffee subscription.")
+                .execute()
+                .text());
+        System.out.println(client.responses()
+                .model("openai/gpt-4o-mini")
+                .preset("email-copywriter")
+                .input("Write a subject line for a coffee subscription.")
+                .execute()
+                .outputText());
     }
 
     private static void print(String label, OpenRouterChatCompletionResponse response) {

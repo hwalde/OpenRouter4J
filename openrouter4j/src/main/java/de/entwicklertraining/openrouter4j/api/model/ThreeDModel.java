@@ -35,7 +35,7 @@ public final class ThreeDModel extends JsonValue {
     }
 
     /**
-     *
+     * Versioned slug of the model.
      *
      * @return JSON field {@code canonical_slug}, {@code null} (a list or map: empty) when absent
      */
@@ -98,7 +98,7 @@ public final class ThreeDModel extends JsonValue {
     }
 
     /**
-     *
+     * Text prompt limit of the default route, or null for models that take no text.
      *
      * @return JSON field {@code max_prompt_characters}, {@code null} (a list or map: empty) when absent
      */
@@ -125,7 +125,7 @@ public final class ThreeDModel extends JsonValue {
     }
 
     /**
-     *
+     * Provider specific keys that may be sent in provider.options of a generation request.
      *
      * @return JSON field {@code allowed_passthrough_parameters}, {@code null} (a list or map: empty) when absent
      */
@@ -151,7 +151,7 @@ public final class ThreeDModel extends JsonValue {
             return this;
         }
 
-        /** Sets {@code canonical_slug}.  */
+        /** Sets {@code canonical_slug}. Versioned slug of the model. */
         public Builder canonicalSlug(String value) {
             Json.put(json, "canonical_slug", value);
             return this;
@@ -241,13 +241,13 @@ public final class ThreeDModel extends JsonValue {
             return this;
         }
 
-        /** Sets {@code max_prompt_characters}.  */
+        /** Sets {@code max_prompt_characters}. Text prompt limit of the default route, or null for models that take no text. */
         public Builder maxPromptCharacters(Long value) {
             Json.put(json, "max_prompt_characters", value);
             return this;
         }
 
-        /** Sets {@code max_prompt_characters}.  */
+        /** Sets {@code max_prompt_characters}. Text prompt limit of the default route, or null for models that take no text. */
         public Builder maxPromptCharacters(long value) {
             Json.put(json, "max_prompt_characters", value);
             return this;
@@ -289,19 +289,19 @@ public final class ThreeDModel extends JsonValue {
             return this;
         }
 
-        /** Sets {@code allowed_passthrough_parameters}.  */
+        /** Sets {@code allowed_passthrough_parameters}. Provider specific keys that may be sent in provider.options of a generation request. */
         public Builder allowedPassthroughParameters(List<String> value) {
             Json.put(json, "allowed_passthrough_parameters", value);
             return this;
         }
 
-        /** Sets {@code allowed_passthrough_parameters}.  */
+        /** Sets {@code allowed_passthrough_parameters}. Provider specific keys that may be sent in provider.options of a generation request. */
         public Builder allowedPassthroughParameters(String... values) {
             Json.put(json, "allowed_passthrough_parameters", java.util.Arrays.asList(values));
             return this;
         }
 
-        /** Adds one entry to {@code allowed_passthrough_parameters}.  */
+        /** Adds one entry to {@code allowed_passthrough_parameters}. Provider specific keys that may be sent in provider.options of a generation request. */
         public Builder addAllowedPassthroughParameter(String value) {
             Json.add(json, "allowed_passthrough_parameters", value);
             return this;

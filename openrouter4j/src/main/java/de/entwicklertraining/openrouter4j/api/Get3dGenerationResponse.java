@@ -59,7 +59,7 @@ public final class Get3dGenerationResponse extends OpenRouterResponse<Get3dGener
     }
 
     /**
-     * Poll while queued or in_progress.
+     * queued, in_progress, completed, failed or expired. Poll while queued or in_progress. A failed or expired job does not throw; check this value and error().
      *
      * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
@@ -86,7 +86,7 @@ public final class Get3dGenerationResponse extends OpenRouterResponse<Get3dGener
     }
 
     /**
-     * Download URLs of a completed job. They need the API key and answer 302 to a short-lived signed URL.
+     * Download URLs of a completed job. They need the API key and answer 302 to a short-lived signed URL. The library does not follow that redirect, see OpenRouter3dGenerationExample.
      *
      * @return JSON field {@code unsigned_urls}, {@code null} (a list or map: empty) when absent
      */

@@ -20,7 +20,8 @@ Operations and fields that the OpenRouter documentation describes and the specif
 
 - `client.chat().completion().preset(slug)` sent the bare slug, which OpenRouter ignores: the request ran **without** the
   preset and without an error. It now sends `@preset/<slug>`. Behaviour changes for existing callers: the preset now
-  applies, and a slug that does not exist fails with 404 (`preset_not_found`).
+  applies, and a slug that does not exist fails with 404 (`preset_not_found`). If you passed `@preset/<slug>` yourself, the
+  request is unchanged, but `presetSlug()` now returns the slug without the prefix.
 
 ## [2.2.0] - 2026-12-31
 

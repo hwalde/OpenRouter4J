@@ -1596,10 +1596,8 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
          * {@code model("deepseek/deepseek-v4-flash-0731@preset/" + slug)} pins
          * the model and applies the preset. Both work verbatim through
          * {@link #model(String)}. An explicit {@code model(null)} leaves the
-         * key out, but that is not a supported way to defer to the preset: a
-         * body without {@code model} was observed to fail with 400
-         * ("No models provided") for an unknown slug, and whether an existing
-         * preset fills in a missing model is not verified.
+         * key out; whether the preset then supplies the model is not verified,
+         * so use {@code model("@preset/" + slug)} instead.
          * <p>
          * An unknown slug fails with 404 ({@code preset_not_found}), like the
          * {@code model("@preset/" + slug)} form.
@@ -1608,9 +1606,8 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
          * into every follow-up request, so the whole loop stays on the preset.
          * The {@code POST /presets/{slug}/chat/completions} endpoint is
          * <b>not</b> an inference route - it creates/updates a preset from a
-         * request body (and needs a management key); it is deliberately not
-         * modelled here. Presets are created/managed in the OpenRouter web UI
-         * or via the management API.
+         * request body and needs a management key, see
+         * {@code client.presets().upsertFromChat(slug)}.
          * <p>
          * JSON field: {@code preset}. Default: unset (the key is not sent).
          *

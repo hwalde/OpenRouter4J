@@ -35,7 +35,7 @@ public final class ThreeDGenerationRequestImagesItem extends JsonValue {
     }
 
     /**
-     * Which side of the object the image shows.
+     * Which side of the object the image shows: back_view, left_view, right_view, top_view or bottom_view.
      *
      * @return JSON field {@code role}, {@code null} (a list or map: empty) when absent
      */
@@ -61,7 +61,7 @@ public final class ThreeDGenerationRequestImagesItem extends JsonValue {
             return this;
         }
 
-        /** Sets {@code role}. Which side of the object the image shows. */
+        /** Sets {@code role}. Which side of the object the image shows: back_view, left_view, right_view, top_view or bottom_view. */
         public Builder role(String value) {
             Json.put(json, "role", value);
             return this;

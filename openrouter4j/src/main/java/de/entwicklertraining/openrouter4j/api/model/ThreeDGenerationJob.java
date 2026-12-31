@@ -62,7 +62,7 @@ public final class ThreeDGenerationJob extends JsonValue {
     }
 
     /**
-     * Poll while queued or in_progress.
+     * queued, in_progress, completed, failed or expired. Poll while queued or in_progress. A failed or expired job does not throw; check this value and error().
      *
      * @return JSON field {@code status}, {@code null} (a list or map: empty) when absent
      */
@@ -89,7 +89,7 @@ public final class ThreeDGenerationJob extends JsonValue {
     }
 
     /**
-     * Download URLs of a completed job. They need the API key and answer 302 to a short-lived signed URL.
+     * Download URLs of a completed job. They need the API key and answer 302 to a short-lived signed URL. The library does not follow that redirect, see OpenRouter3dGenerationExample.
      *
      * @return JSON field {@code unsigned_urls}, {@code null} (a list or map: empty) when absent
      */
@@ -169,7 +169,7 @@ public final class ThreeDGenerationJob extends JsonValue {
             return this;
         }
 
-        /** Sets {@code status}. Poll while queued or in_progress. */
+        /** Sets {@code status}. queued, in_progress, completed, failed or expired. Poll while queued or in_progress. A failed or expired job does not throw; check this value and error(). */
         public Builder status(String value) {
             Json.put(json, "status", value);
             return this;
@@ -187,19 +187,19 @@ public final class ThreeDGenerationJob extends JsonValue {
             return this;
         }
 
-        /** Sets {@code unsigned_urls}. Download URLs of a completed job. They need the API key and answer 302 to a short-lived signed URL. */
+        /** Sets {@code unsigned_urls}. Download URLs of a completed job. They need the API key and answer 302 to a short-lived signed URL. The library does not follow that redirect, see OpenRouter3dGenerationExample. */
         public Builder unsignedUrls(List<String> value) {
             Json.put(json, "unsigned_urls", value);
             return this;
         }
 
-        /** Sets {@code unsigned_urls}. Download URLs of a completed job. They need the API key and answer 302 to a short-lived signed URL. */
+        /** Sets {@code unsigned_urls}. Download URLs of a completed job. They need the API key and answer 302 to a short-lived signed URL. The library does not follow that redirect, see OpenRouter3dGenerationExample. */
         public Builder unsignedUrls(String... values) {
             Json.put(json, "unsigned_urls", java.util.Arrays.asList(values));
             return this;
         }
 
-        /** Adds one entry to {@code unsigned_urls}. Download URLs of a completed job. They need the API key and answer 302 to a short-lived signed URL. */
+        /** Adds one entry to {@code unsigned_urls}. Download URLs of a completed job. They need the API key and answer 302 to a short-lived signed URL. The library does not follow that redirect, see OpenRouter3dGenerationExample. */
         public Builder addUnsignedUrl(String value) {
             Json.add(json, "unsigned_urls", value);
             return this;

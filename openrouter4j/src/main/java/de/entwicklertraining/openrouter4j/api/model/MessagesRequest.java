@@ -306,7 +306,7 @@ public final class MessagesRequest extends JsonValue {
     }
 
     /**
-     * Preset reference of the form &#64;preset/{slug}; a bare slug is ignored. Request fields override the preset.
+     * Preset reference of the form &#64;preset/{slug}; a bare slug is ignored, and the value is sent as given. On inference, request fields override the preset.
      *
      * @return JSON field {@code preset}, {@code null} (a list or map: empty) when absent
      */
@@ -1060,7 +1060,7 @@ public final class MessagesRequest extends JsonValue {
             return this;
         }
 
-        /** Sets {@code preset}. Preset reference of the form &#64;preset/{slug}; a bare slug is ignored. Request fields override the preset. */
+        /** Sets {@code preset}. Preset reference of the form &#64;preset/{slug}; a bare slug is ignored, and the value is sent as given. On inference, request fields override the preset. */
         public Builder preset(String value) {
             Json.put(json, "preset", value);
             return this;

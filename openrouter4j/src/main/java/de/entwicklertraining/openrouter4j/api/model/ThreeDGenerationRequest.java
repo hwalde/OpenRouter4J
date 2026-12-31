@@ -44,7 +44,7 @@ public final class ThreeDGenerationRequest extends JsonValue {
     }
 
     /**
-     * Public HTTPS URL of the input image. Send exactly one of prompt and image_url.
+     * Public HTTPS URL of the input image; the 3D guide also names base64 data:image/ URIs. Send exactly one of prompt and image_url.
      *
      * @return JSON field {@code image_url}, {@code null} (a list or map: empty) when absent
      */
@@ -62,7 +62,7 @@ public final class ThreeDGenerationRequest extends JsonValue {
     }
 
     /**
-     * Mesh format; omit for the endpoint default.
+     * Mesh format: glb, obj, fbx, usdz, stl, usd or 3mf, as far as the model lists it; omit for the endpoint default.
      *
      * @return JSON field {@code output_format}, {@code null} (a list or map: empty) when absent
      */
@@ -139,7 +139,7 @@ public final class ThreeDGenerationRequest extends JsonValue {
             return this;
         }
 
-        /** Sets {@code image_url}. Public HTTPS URL of the input image. Send exactly one of prompt and image_url. */
+        /** Sets {@code image_url}. Public HTTPS URL of the input image; the 3D guide also names base64 data:image/ URIs. Send exactly one of prompt and image_url. */
         public Builder imageUrl(String value) {
             Json.put(json, "image_url", value);
             return this;
@@ -169,7 +169,7 @@ public final class ThreeDGenerationRequest extends JsonValue {
             return this;
         }
 
-        /** Sets {@code output_format}. Mesh format; omit for the endpoint default. */
+        /** Sets {@code output_format}. Mesh format: glb, obj, fbx, usdz, stl, usd or 3mf, as far as the model lists it; omit for the endpoint default. */
         public Builder outputFormat(String value) {
             Json.put(json, "output_format", value);
             return this;

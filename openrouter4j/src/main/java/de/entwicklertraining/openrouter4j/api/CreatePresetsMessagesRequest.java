@@ -810,7 +810,7 @@ public final class CreatePresetsMessagesRequest extends OpenRouterRequest<Create
             return this;
         }
 
-        /** Sets {@code preset}. Preset reference of the form &#64;preset/{slug}; a bare slug is ignored. Request fields override the preset. */
+        /** Sets {@code preset}. Preset reference of the form &#64;preset/{slug}; a bare slug is ignored, and the value is sent as given. On inference, request fields override the preset. */
         public Builder preset(String value) {
             Json.put(json, "preset", value);
             return this;
