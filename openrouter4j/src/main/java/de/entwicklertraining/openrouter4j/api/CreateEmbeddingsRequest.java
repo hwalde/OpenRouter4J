@@ -175,7 +175,7 @@ public final class CreateEmbeddingsRequest extends OpenRouterRequest<CreateEmbed
             return header("Idempotency-Key", value == null ? null : String.valueOf(value));
         }
 
-        /** Header {@code X-OpenRouter-Cache}. true enables response caching for this request; false disables it even when a preset enables caching. */
+        /** Header {@code X-OpenRouter-Cache}. true enables response caching for this request; false disables it even when a preset enables caching. A preset with cache_enabled false wins over this header. Not sent unless set. */
         public Builder xOpenRouterCache(String value) {
             return header("X-OpenRouter-Cache", value == null ? null : String.valueOf(value));
         }
@@ -190,7 +190,7 @@ public final class CreateEmbeddingsRequest extends OpenRouterRequest<CreateEmbed
             return header("X-OpenRouter-Cache-Clear", value == null ? null : String.valueOf(value));
         }
 
-        /** Header {@code x-session-id}. Groups related requests into one session, at most 256 characters. */
+        /** Header {@code x-session-id}. Groups related requests into one session, at most 256 characters. Use this header here rather than sessionId(...): OpenRouter's prompt-caching guide says this endpoint does not accept session_id in the body. Grouping only, no sticky routing. */
         public Builder xSessionId(String value) {
             return header("x-session-id", value == null ? null : String.valueOf(value));
         }

@@ -6,7 +6,7 @@ import java.util.function.UnaryOperator;
 import org.json.JSONObject;
 
 /**
- *
+ * A model usable in a realtime WebSocket session, as available to the API key.
  *
  * <p>Generated from the OpenRouter specification, do not edit.
  */
@@ -62,7 +62,7 @@ public final class RealtimeModel extends JsonValue {
     }
 
     /**
-     *
+     * What the model accepts, by type, for example audio, image or video.
      *
      * @return JSON field {@code input_modalities}, {@code null} (a list or map: empty) when absent
      */
@@ -71,7 +71,7 @@ public final class RealtimeModel extends JsonValue {
     }
 
     /**
-     *
+     * What the model can produce, by type. No guarantee: a model can list text although it rejects text-only replies.
      *
      * @return JSON field {@code output_modalities}, {@code null} (a list or map: empty) when absent
      */
@@ -80,7 +80,7 @@ public final class RealtimeModel extends JsonValue {
     }
 
     /**
-     *
+     * The providers' endpoints for this model.
      *
      * @return JSON field {@code endpoints}, {@code null} (a list or map: empty) when absent
      */
@@ -130,73 +130,73 @@ public final class RealtimeModel extends JsonValue {
             return this;
         }
 
-        /** Sets {@code input_modalities}.  */
+        /** Sets {@code input_modalities}. What the model accepts, by type, for example audio, image or video. */
         public Builder inputModalities(List<RealtimeModality> value) {
             Json.put(json, "input_modalities", value);
             return this;
         }
 
-        /** Sets {@code input_modalities}.  */
+        /** Sets {@code input_modalities}. What the model accepts, by type, for example audio, image or video. */
         public Builder inputModalities(RealtimeModality... values) {
             Json.put(json, "input_modalities", java.util.Arrays.asList(values));
             return this;
         }
 
-        /** Adds one entry to {@code input_modalities}.  */
+        /** Adds one entry to {@code input_modalities}. What the model accepts, by type, for example audio, image or video. */
         public Builder addInputModality(RealtimeModality value) {
             Json.add(json, "input_modalities", value);
             return this;
         }
 
-        /** Adds one entry to {@code input_modalities}.  */
+        /** Adds one entry to {@code input_modalities}. What the model accepts, by type, for example audio, image or video. */
         public Builder addInputModality(UnaryOperator<RealtimeModality.Builder> spec) {
             Json.add(json, "input_modalities", spec.apply(RealtimeModality.builder()).build());
             return this;
         }
 
-        /** Sets {@code output_modalities}.  */
+        /** Sets {@code output_modalities}. What the model can produce, by type. No guarantee: a model can list text although it rejects text-only replies. */
         public Builder outputModalities(List<RealtimeModality> value) {
             Json.put(json, "output_modalities", value);
             return this;
         }
 
-        /** Sets {@code output_modalities}.  */
+        /** Sets {@code output_modalities}. What the model can produce, by type. No guarantee: a model can list text although it rejects text-only replies. */
         public Builder outputModalities(RealtimeModality... values) {
             Json.put(json, "output_modalities", java.util.Arrays.asList(values));
             return this;
         }
 
-        /** Adds one entry to {@code output_modalities}.  */
+        /** Adds one entry to {@code output_modalities}. What the model can produce, by type. No guarantee: a model can list text although it rejects text-only replies. */
         public Builder addOutputModality(RealtimeModality value) {
             Json.add(json, "output_modalities", value);
             return this;
         }
 
-        /** Adds one entry to {@code output_modalities}.  */
+        /** Adds one entry to {@code output_modalities}. What the model can produce, by type. No guarantee: a model can list text although it rejects text-only replies. */
         public Builder addOutputModality(UnaryOperator<RealtimeModality.Builder> spec) {
             Json.add(json, "output_modalities", spec.apply(RealtimeModality.builder()).build());
             return this;
         }
 
-        /** Sets {@code endpoints}.  */
+        /** Sets {@code endpoints}. The providers' endpoints for this model. */
         public Builder endpoints(List<RealtimeEndpoint> value) {
             Json.put(json, "endpoints", value);
             return this;
         }
 
-        /** Sets {@code endpoints}.  */
+        /** Sets {@code endpoints}. The providers' endpoints for this model. */
         public Builder endpoints(RealtimeEndpoint... values) {
             Json.put(json, "endpoints", java.util.Arrays.asList(values));
             return this;
         }
 
-        /** Adds one entry to {@code endpoints}.  */
+        /** Adds one entry to {@code endpoints}. The providers' endpoints for this model. */
         public Builder addEndpoint(RealtimeEndpoint value) {
             Json.add(json, "endpoints", value);
             return this;
         }
 
-        /** Adds one entry to {@code endpoints}.  */
+        /** Adds one entry to {@code endpoints}. The providers' endpoints for this model. */
         public Builder addEndpoint(UnaryOperator<RealtimeEndpoint.Builder> spec) {
             Json.add(json, "endpoints", spec.apply(RealtimeEndpoint.builder()).build());
             return this;

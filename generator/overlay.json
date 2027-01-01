@@ -1073,7 +1073,7 @@
    "name": "X-OpenRouter-Cache",
    "in": "header",
    "required": false,
-   "description": "true enables response caching for this request; false disables it even when a preset enables caching.",
+   "description": "true enables response caching for this request; false disables it even when a preset enables caching. A preset with cache_enabled false wins over this header. Not sent unless set.",
    "schema": {
     "type": "string",
     "enum": [
@@ -1124,7 +1124,7 @@
    "name": "X-OpenRouter-Cache",
    "in": "header",
    "required": false,
-   "description": "true enables response caching for this request; false disables it even when a preset enables caching.",
+   "description": "true enables response caching for this request; false disables it even when a preset enables caching. A preset with cache_enabled false wins over this header. Not sent unless set.",
    "schema": {
     "type": "string",
     "enum": [
@@ -1175,7 +1175,7 @@
    "name": "X-OpenRouter-Cache",
    "in": "header",
    "required": false,
-   "description": "true enables response caching for this request; false disables it even when a preset enables caching.",
+   "description": "true enables response caching for this request; false disables it even when a preset enables caching. A preset with cache_enabled false wins over this header. Not sent unless set.",
    "schema": {
     "type": "string",
     "enum": [
@@ -1226,7 +1226,7 @@
    "name": "X-OpenRouter-Cache",
    "in": "header",
    "required": false,
-   "description": "true enables response caching for this request; false disables it even when a preset enables caching.",
+   "description": "true enables response caching for this request; false disables it even when a preset enables caching. A preset with cache_enabled false wins over this header. Not sent unless set.",
    "schema": {
     "type": "string",
     "enum": [
@@ -1356,7 +1356,7 @@
    "name": "x-session-id",
    "in": "header",
    "required": false,
-   "description": "Groups related requests into one session, at most 256 characters.",
+   "description": "Groups related requests into one session, at most 256 characters. Use this header here rather than sessionId(...): OpenRouter's prompt-caching guide says this endpoint does not accept session_id in the body. Grouping only, no sticky routing.",
    "schema": {
     "type": "string",
     "maxLength": 256
@@ -1371,7 +1371,7 @@
    "name": "x-session-id",
    "in": "header",
    "required": false,
-   "description": "Groups related requests into one session, at most 256 characters.",
+   "description": "Groups related requests into one session, at most 256 characters. Use this header here rather than sessionId(...): OpenRouter's prompt-caching guide says this endpoint does not accept session_id in the body. Grouping only, no sticky routing.",
    "schema": {
     "type": "string",
     "maxLength": 256
@@ -1387,7 +1387,7 @@
     "name": "x-session-id",
     "in": "header",
     "required": false,
-    "description": "Groups related requests into one session, at most 256 characters.",
+    "description": "Groups related requests into one session, at most 256 characters. Use this header here rather than sessionId(...): OpenRouter's prompt-caching guide says this endpoint does not accept session_id in the body. Grouping only, no sticky routing.",
     "schema": {
      "type": "string",
      "maxLength": 256
@@ -1403,7 +1403,7 @@
    "name": "x-session-id",
    "in": "header",
    "required": false,
-   "description": "Groups related requests into one session, at most 256 characters.",
+   "description": "Groups related requests into one session, at most 256 characters. Use this header here rather than sessionId(...): OpenRouter's prompt-caching guide says this endpoint does not accept session_id in the body. Grouping only, no sticky routing.",
    "schema": {
     "type": "string",
     "maxLength": 256
@@ -1418,7 +1418,7 @@
    "name": "x-session-id",
    "in": "header",
    "required": false,
-   "description": "Groups related requests into one session, at most 256 characters.",
+   "description": "Groups related requests into one session, at most 256 characters. Use this header here rather than sessionId(...): OpenRouter's prompt-caching guide says this endpoint does not accept session_id in the body. Grouping only, no sticky routing.",
    "schema": {
     "type": "string",
     "maxLength": 256
@@ -1433,12 +1433,14 @@
    "type": "object",
    "properties": {
     "type": {
-     "type": "string"
+     "type": "string",
+     "description": "The kind of modality, for example audio or text."
     }
    },
    "required": [
     "type"
-   ]
+   ],
+   "description": "One input or output modality. Further fields such as supported_inputs and supported_parameters are in the raw JSON."
   }
  },
  {
@@ -1449,21 +1451,26 @@
    "type": "object",
    "properties": {
     "provider_slug": {
-     "type": "string"
+     "type": "string",
+     "description": "The provider of this endpoint."
     },
     "protocol": {
-     "type": "string"
+     "type": "string",
+     "description": "The provider's native realtime protocol, for example meta_realtime."
     },
     "event_schema": {
-     "type": "string"
+     "type": "string",
+     "description": "The event format to use on the WebSocket, for example openai_realtime. Check it before choosing client events."
     },
     "delegation_modes": {
      "type": "array",
      "items": {
       "type": "string"
-     }
+     },
+     "description": "Who can run delegated work: client (your app) or server (the provider's backend model, whose tokens are billed too)."
     }
-   }
+   },
+   "description": "One provider's realtime endpoint for a model."
   }
  },
  {
@@ -1489,24 +1496,28 @@
      "type": "array",
      "items": {
       "$ref": "#/components/schemas/RealtimeModality"
-     }
+     },
+     "description": "What the model accepts, by type, for example audio, image or video."
     },
     "output_modalities": {
      "type": "array",
      "items": {
       "$ref": "#/components/schemas/RealtimeModality"
-     }
+     },
+     "description": "What the model can produce, by type. No guarantee: a model can list text although it rejects text-only replies."
     },
     "endpoints": {
      "type": "array",
      "items": {
       "$ref": "#/components/schemas/RealtimeEndpoint"
-     }
+     },
+     "description": "The providers' endpoints for this model."
     }
    },
    "required": [
     "id"
-   ]
+   ],
+   "description": "A model usable in a realtime WebSocket session, as available to the API key."
   }
  },
  {
@@ -1525,7 +1536,8 @@
    },
    "required": [
     "data"
-   ]
+   ],
+   "description": "The realtime models available to the API key."
   }
  },
  {

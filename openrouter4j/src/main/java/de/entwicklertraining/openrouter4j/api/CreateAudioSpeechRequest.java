@@ -260,7 +260,7 @@ public final class CreateAudioSpeechRequest extends OpenRouterRequest<CreateAudi
             return this;
         }
 
-        /** Header {@code x-session-id}. Groups related requests into one session, at most 256 characters. */
+        /** Header {@code x-session-id}. Groups related requests into one session, at most 256 characters. Use this header here rather than sessionId(...): OpenRouter's prompt-caching guide says this endpoint does not accept session_id in the body. Grouping only, no sticky routing. */
         public Builder xSessionId(String value) {
             return header("x-session-id", value == null ? null : String.valueOf(value));
         }

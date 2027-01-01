@@ -20,6 +20,12 @@ public class OpenRouterRealtimeModelsExample {
 
         List<RealtimeModel> models = client.realtime().models().execute().data();
         models.forEach(model -> System.out.println("Realtime model: " + model.id()));
+
+        // Filter by feature, here the models that accept video input.
+        models.stream()
+                .filter(model -> model.inputModalities().stream().anyMatch(m -> "video".equals(m.type())))
+                .forEach(model -> System.out.println("Accepts video: " + model.id()));
+
         if (models.isEmpty()) {
             return;
         }
@@ -29,7 +35,8 @@ public class OpenRouterRealtimeModelsExample {
         for (RealtimeEndpoint endpoint : client.realtime().model(id).execute().endpoints()) {
             System.out.println(id + " on " + endpoint.providerSlug()
                     + ": protocol " + endpoint.protocol()
-                    + ", events " + endpoint.eventSchema());
+                    + ", events " + endpoint.eventSchema()
+                    + ", delegation " + endpoint.delegationModes());
         }
     }
 }

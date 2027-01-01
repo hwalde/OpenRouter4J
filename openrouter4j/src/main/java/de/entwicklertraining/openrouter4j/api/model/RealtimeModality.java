@@ -6,7 +6,7 @@ import java.util.function.UnaryOperator;
 import org.json.JSONObject;
 
 /**
- *
+ * One input or output modality. Further fields such as supported_inputs and supported_parameters are in the raw JSON.
  *
  * <p>Generated from the OpenRouter specification, do not edit.
  */
@@ -26,7 +26,7 @@ public final class RealtimeModality extends JsonValue {
     }
 
     /**
-     *
+     * The kind of modality, for example audio or text.
      *
      * @return JSON field {@code type}, {@code null} (a list or map: empty) when absent
      */
@@ -46,7 +46,7 @@ public final class RealtimeModality extends JsonValue {
         private Builder() {
         }
 
-        /** Sets {@code type}.  */
+        /** Sets {@code type}. The kind of modality, for example audio or text. */
         public Builder type(String value) {
             Json.put(json, "type", value);
             return this;

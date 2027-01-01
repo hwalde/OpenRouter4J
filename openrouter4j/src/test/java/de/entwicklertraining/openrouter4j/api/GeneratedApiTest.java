@@ -239,10 +239,40 @@ class GeneratedApiTest {
                 .containsEntry("X-OpenRouter-Cache-TTL", "60")
                 .containsEntry("X-OpenRouter-Cache-Clear", "true");
         assertThat(new JSONObject(request.getBody()).keySet()).containsExactlyInAnyOrder("model", "input");
-        for (var builder : List.of(client.rerank().xSessionId("s-2").model("m").query("q").addDocument("d").build(),
-                client.audio().speech().xSessionId("s-2").model("m").input("i").voice("v").build())) {
-            assertThat(builder.getAdditionalHeaders()).containsEntry("x-session-id", "s-2");
+        for (var other : List.of(client.rerank().xSessionId("s-2").model("m").query("q").addDocument("d").build(),
+                client.audio().speech().xSessionId("s-2").model("m").input("i").voice("v").build(),
+                client.audio().transcriptions().xSessionId("s-2").model("m").inputAudio(de.entwicklertraining.openrouter4j.api.model.STTInputAudio.of(java.util.Map.of("data", "a", "format", "wav"))).build(),
+                client.videos().generate().xSessionId("s-2").model("m").prompt("p").build(),
+                client.images().generate().xSessionId("s-2").model("m").prompt("p").build(),
+                client.images().generateOpenAiCompatible().xSessionId("s-2").model("m").prompt("p").build())) {
+            assertThat(other.getAdditionalHeaders()).containsEntry("x-session-id", "s-2");
         }
+    }
+
+    @Test
+    void sessionAndCacheHeadersAreAbsentUnlessSet() {
+        String[] names = {"x-session-id", "X-OpenRouter-Cache", "X-OpenRouter-Cache-TTL", "X-OpenRouter-Cache-Clear"};
+        assertThat(client.embeddings().model("m").input("hi").build().getAdditionalHeaders()).doesNotContainKeys(names);
+        assertThat(client.embeddings().model("m").input("hi").xSessionId("s").xSessionId(null)
+                .xOpenRouterCacheTTL(60L).xOpenRouterCacheTTL(null).build().getAdditionalHeaders())
+                .doesNotContainKeys(names);
+        for (var other : List.of(client.rerank().model("m").query("q").addDocument("d").build(),
+                client.audio().speech().model("m").input("i").voice("v").build(),
+                client.audio().transcriptions().model("m").inputAudio(de.entwicklertraining.openrouter4j.api.model.STTInputAudio.of(java.util.Map.of("data", "a", "format", "wav"))).build(),
+                client.videos().generate().model("m").prompt("p").build(),
+                client.images().generate().model("m").prompt("p").build(),
+                client.images().generateOpenAiCompatible().model("m").prompt("p").build())) {
+            assertThat(other.getAdditionalHeaders()).doesNotContainKeys(names);
+        }
+    }
+
+    @Test
+    void messagesStreamCompletesOnceWhenDoneFollowsMessageStop() {
+        answerType = "text/event-stream";
+        answer = "data: {\"type\":\"message_stop\"}\n\ndata: [DONE]\n\n".getBytes(StandardCharsets.UTF_8);
+        List<String> events = new ArrayList<>();
+        client.messages().model("m").maxTokens(5).addMessage("user", "hi").stream(recorder(events)).execute();
+        assertThat(events).containsExactly("{\"type\":\"message_stop\"}", "complete");
     }
 
     @Test

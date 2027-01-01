@@ -6,7 +6,7 @@ import java.util.function.UnaryOperator;
 import org.json.JSONObject;
 
 /**
- *
+ * The realtime models available to the API key.
  *
  * <p>Generated from the OpenRouter specification, do not edit.
  */

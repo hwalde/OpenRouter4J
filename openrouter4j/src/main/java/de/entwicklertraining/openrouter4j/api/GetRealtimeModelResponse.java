@@ -59,7 +59,7 @@ public final class GetRealtimeModelResponse extends OpenRouterResponse<GetRealti
     }
 
     /**
-     *
+     * What the model accepts, by type, for example audio, image or video.
      *
      * @return JSON field {@code input_modalities}, {@code null} (a list or map: empty) when absent
      */
@@ -68,7 +68,7 @@ public final class GetRealtimeModelResponse extends OpenRouterResponse<GetRealti
     }
 
     /**
-     *
+     * What the model can produce, by type. No guarantee: a model can list text although it rejects text-only replies.
      *
      * @return JSON field {@code output_modalities}, {@code null} (a list or map: empty) when absent
      */
@@ -77,7 +77,7 @@ public final class GetRealtimeModelResponse extends OpenRouterResponse<GetRealti
     }
 
     /**
-     *
+     * The providers' endpoints for this model.
      *
      * @return JSON field {@code endpoints}, {@code null} (a list or map: empty) when absent
      */
