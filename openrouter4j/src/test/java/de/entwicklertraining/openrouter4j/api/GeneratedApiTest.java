@@ -208,6 +208,59 @@ class GeneratedApiTest {
         assertThat(events).containsExactly("x", "complete");
     }
 
+    @Test
+    void messagesStreamCompletesAtMessageStopWithoutDoneSentinel() {
+        answerType = "text/event-stream";
+        String delta = "{\"type\":\"content_block_delta\",\"delta\":{\"type\":\"text_delta\",\"text\":\"message_stop\"}}";
+        String stop = "{\"type\":\"message_stop\"}";
+        answer = ("event: content_block_delta\ndata: " + delta + "\n\nevent: message_stop\ndata: " + stop + "\n\n")
+                .getBytes(StandardCharsets.UTF_8);
+        List<String> events = new ArrayList<>();
+        client.messages().model("m").maxTokens(5).addMessage("user", "hi").stream(recorder(events)).execute();
+        assertThat(events).hasSize(3).endsWith(stop, "complete");
+        assertThat(new JSONObject(events.get(0)).similar(new JSONObject(delta))).isTrue();
+    }
+
+    @Test
+    void messagesStreamCutOffBeforeMessageStopStillFails() {
+        answerType = "text/event-stream";
+        answer = "data: {\"type\":\"message_delta\"}\n\n".getBytes(StandardCharsets.UTF_8);
+        List<String> events = new ArrayList<>();
+        client.messages().model("m").maxTokens(5).addMessage("user", "hi").stream(recorder(events)).execute();
+        assertThat(events).containsExactly("{\"type\":\"message_delta\"}", "error");
+    }
+
+    @Test
+    void sessionAndCacheHeadersAreSentAsHeaders() {
+        var request = client.embeddings().model("m").input("hi").xSessionId("s-1")
+                .xOpenRouterCache("true").xOpenRouterCacheTTL(60L).xOpenRouterCacheClear("true").build();
+        assertThat(request.getAdditionalHeaders()).containsEntry("x-session-id", "s-1")
+                .containsEntry("X-OpenRouter-Cache", "true")
+                .containsEntry("X-OpenRouter-Cache-TTL", "60")
+                .containsEntry("X-OpenRouter-Cache-Clear", "true");
+        assertThat(new JSONObject(request.getBody()).keySet()).containsExactlyInAnyOrder("model", "input");
+        for (var builder : List.of(client.rerank().xSessionId("s-2").model("m").query("q").addDocument("d").build(),
+                client.audio().speech().xSessionId("s-2").model("m").input("i").voice("v").build())) {
+            assertThat(builder.getAdditionalHeaders()).containsEntry("x-session-id", "s-2");
+        }
+    }
+
+    @Test
+    void realtimeModelsAreListedAndLookedUpOnTheAlphaBase() {
+        answer = ("{\"data\":[{\"id\":\"openai/r\",\"input_modalities\":[{\"type\":\"audio\"}],"
+                + "\"endpoints\":[{\"provider_slug\":\"p\",\"protocol\":\"x\",\"event_schema\":\"e\","
+                + "\"delegation_modes\":[\"client\"]}]}]}").getBytes(StandardCharsets.UTF_8);
+        var model = client.realtime().models().execute().data().get(0);
+        assertThat(seenUri).isEqualTo("/api/alpha/realtime/models");
+        assertThat(model.inputModalities().get(0).type()).isEqualTo("audio");
+        assertThat(model.endpoints().get(0).eventSchema()).isEqualTo("e");
+        assertThat(model.endpoints().get(0).delegationModes()).containsExactly("client");
+
+        answer = "{\"id\":\"openai/r\"}".getBytes(StandardCharsets.UTF_8);
+        assertThat(client.realtime().model("openai/r").execute().id()).isEqualTo("openai/r");
+        assertThat(seenUri).isEqualTo("/api/alpha/realtime/models/openai/r");
+    }
+
     private static StreamingResponseHandler<String> recorder(List<String> events) {
         return new StreamingResponseHandler<>() {
             @Override

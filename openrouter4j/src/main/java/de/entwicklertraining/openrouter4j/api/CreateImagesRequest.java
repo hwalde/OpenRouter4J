@@ -296,6 +296,11 @@ public final class CreateImagesRequest extends OpenRouterRequest<CreateImagesRes
             return this;
         }
 
+        /** Header {@code x-session-id}. Groups related requests into one session, at most 256 characters. A session_id in the body wins when both are sent. */
+        public Builder xSessionId(String value) {
+            return header("x-session-id", value == null ? null : String.valueOf(value));
+        }
+
         /** Sets any request header; {@code null} removes it. */
         public Builder header(String name, String value) {
             if (value == null) {

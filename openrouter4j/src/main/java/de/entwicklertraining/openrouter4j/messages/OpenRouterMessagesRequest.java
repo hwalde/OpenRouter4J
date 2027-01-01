@@ -4,7 +4,6 @@ import de.entwicklertraining.openrouter4j.api.MessagesFields;
 import de.entwicklertraining.openrouter4j.api.OnceCompleteHandler;
 import de.entwicklertraining.openrouter4j.api.model.Json;
 import de.entwicklertraining.api.base.ApiRequestBuilderBase;
-import de.entwicklertraining.api.base.streaming.SSEStreamProcessor;
 import de.entwicklertraining.api.base.streaming.StreamingFormat;
 import de.entwicklertraining.api.base.streaming.StreamingInfo;
 import de.entwicklertraining.api.base.streaming.StreamingResponseHandler;
@@ -1047,18 +1046,18 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
          * {@code content_block_delta}, {@code content_block_stop},
          * {@code message_delta}, {@code message_stop}, {@code ping} and
          * {@code error}. The body automatically carries {@code stream: true}.
+         * The stream is complete at {@code message_stop}: {@code onComplete}
+         * follows that event.
          *
          * @param handler the streaming event handler
          * @return this builder
          */
         @Override
         public Builder stream(StreamingResponseHandler<?> handler) {
-            SSEStreamProcessor<String> rawProcessor = new SSEStreamProcessor<>(
-                    String.class, SSEStreamProcessor.CommonExtractors.RAW_JSON);
             this.streamingInfo = StreamingInfo.builder()
                     .format(StreamingFormat.SERVER_SENT_EVENTS)
                     .handler(OnceCompleteHandler.of(handler))
-                    .customProcessor(rawProcessor)
+                    .customProcessor(new MessagesStreamProcessor())
                     .build();
             return this;
         }

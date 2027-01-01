@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.4.0] - 2027-01-01
+
+Routes and headers that the OpenRouter documentation describes and the specification leaves out, and a fix for
+Messages streaming.
+
+### Added
+
+- Realtime model listing (alpha): `client.realtime().models()` and `.model(id)`. The realtime WebSocket itself is not
+  covered.
+- Request header `x-session-id` as `xSessionId(...)` on `client.embeddings()`, `.rerank()`, `.audio().speech()`,
+  `.audio().transcriptions()`, `.videos().generate()`, `.images().generate()` and `.images().generateOpenAiCompatible()`.
+- Response-cache headers on `client.embeddings()`: `xOpenRouterCache(...)`, `xOpenRouterCacheTTL(...)` and
+  `xOpenRouterCacheClear(...)`.
+
+### Fixed
+
+- `client.messages()...stream(handler)` reported "Stream ended without completion signal" through `onError` after a
+  complete answer. The stream is now complete at `message_stop`, and `onComplete` follows that event. A stream that
+  stops earlier still fails.
+
 ## [2.3.0] - 2026-12-31
 
 Operations and fields that the OpenRouter documentation describes and the specification leaves out, and a fix for

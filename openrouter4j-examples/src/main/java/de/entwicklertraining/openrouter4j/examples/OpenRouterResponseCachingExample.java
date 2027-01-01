@@ -7,9 +7,11 @@ import de.entwicklertraining.openrouter4j.chat.completion.OpenRouterChatCompleti
  * Demonstrates OpenRouter-level <b>response caching</b> (POST /chat/completions
  * with the {@code X-OpenRouter-Cache} header family): identical requests are
  * answered from cache with zeroed usage counters and no billing. The same three
- * builder methods exist on {@code client.responses()}, {@code client.messages()}
- * and {@code client.embeddings()}, plus the generic {@code header(name, value)}
- * escape hatch for headers the library does not type.
+ * builder methods exist on {@code client.responses()} and {@code client.messages()},
+ * plus the generic {@code header(name, value)} escape hatch for headers the library
+ * does not type. {@code client.embeddings()} names them after the headers:
+ * {@code xOpenRouterCache}, {@code xOpenRouterCacheTTL} and
+ * {@code xOpenRouterCacheClear}.
  */
 public class OpenRouterResponseCachingExample {
 

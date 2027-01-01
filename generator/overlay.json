@@ -1064,5 +1064,548 @@
       "type": "string",
       "description": "Preset reference of the form @preset/{slug}; a bare slug is ignored, and the value is sent as given. On inference, request fields override the preset."
     }
+  },
+ {
+  "reason": "The response-caching guide documents X-OpenRouter-Cache on POST /chat/completions. The specification omits the header.",
+  "op": "append",
+  "at": "/paths/~1chat~1completions/post/parameters",
+  "value": {
+   "name": "X-OpenRouter-Cache",
+   "in": "header",
+   "required": false,
+   "description": "true enables response caching for this request; false disables it even when a preset enables caching.",
+   "schema": {
+    "type": "string",
+    "enum": [
+     "true",
+     "false"
+    ]
+   }
   }
+ },
+ {
+  "reason": "The response-caching guide documents X-OpenRouter-Cache-TTL on POST /chat/completions. The specification omits the header.",
+  "op": "append",
+  "at": "/paths/~1chat~1completions/post/parameters",
+  "value": {
+   "name": "X-OpenRouter-Cache-TTL",
+   "in": "header",
+   "required": false,
+   "description": "Cache lifetime in seconds, 1-86400, default 300.",
+   "schema": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 86400
+   }
+  }
+ },
+ {
+  "reason": "The response-caching guide documents X-OpenRouter-Cache-Clear on POST /chat/completions. The specification omits the header.",
+  "op": "append",
+  "at": "/paths/~1chat~1completions/post/parameters",
+  "value": {
+   "name": "X-OpenRouter-Cache-Clear",
+   "in": "header",
+   "required": false,
+   "description": "true forces a fresh response and replaces the cache entry. No effect unless caching is enabled.",
+   "schema": {
+    "type": "string",
+    "enum": [
+     "true"
+    ]
+   }
+  }
+ },
+ {
+  "reason": "The response-caching guide documents X-OpenRouter-Cache on POST /responses. The specification omits the header.",
+  "op": "append",
+  "at": "/paths/~1responses/post/parameters",
+  "value": {
+   "name": "X-OpenRouter-Cache",
+   "in": "header",
+   "required": false,
+   "description": "true enables response caching for this request; false disables it even when a preset enables caching.",
+   "schema": {
+    "type": "string",
+    "enum": [
+     "true",
+     "false"
+    ]
+   }
+  }
+ },
+ {
+  "reason": "The response-caching guide documents X-OpenRouter-Cache-TTL on POST /responses. The specification omits the header.",
+  "op": "append",
+  "at": "/paths/~1responses/post/parameters",
+  "value": {
+   "name": "X-OpenRouter-Cache-TTL",
+   "in": "header",
+   "required": false,
+   "description": "Cache lifetime in seconds, 1-86400, default 300.",
+   "schema": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 86400
+   }
+  }
+ },
+ {
+  "reason": "The response-caching guide documents X-OpenRouter-Cache-Clear on POST /responses. The specification omits the header.",
+  "op": "append",
+  "at": "/paths/~1responses/post/parameters",
+  "value": {
+   "name": "X-OpenRouter-Cache-Clear",
+   "in": "header",
+   "required": false,
+   "description": "true forces a fresh response and replaces the cache entry. No effect unless caching is enabled.",
+   "schema": {
+    "type": "string",
+    "enum": [
+     "true"
+    ]
+   }
+  }
+ },
+ {
+  "reason": "The response-caching guide documents X-OpenRouter-Cache on POST /messages. The specification omits the header.",
+  "op": "append",
+  "at": "/paths/~1messages/post/parameters",
+  "value": {
+   "name": "X-OpenRouter-Cache",
+   "in": "header",
+   "required": false,
+   "description": "true enables response caching for this request; false disables it even when a preset enables caching.",
+   "schema": {
+    "type": "string",
+    "enum": [
+     "true",
+     "false"
+    ]
+   }
+  }
+ },
+ {
+  "reason": "The response-caching guide documents X-OpenRouter-Cache-TTL on POST /messages. The specification omits the header.",
+  "op": "append",
+  "at": "/paths/~1messages/post/parameters",
+  "value": {
+   "name": "X-OpenRouter-Cache-TTL",
+   "in": "header",
+   "required": false,
+   "description": "Cache lifetime in seconds, 1-86400, default 300.",
+   "schema": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 86400
+   }
+  }
+ },
+ {
+  "reason": "The response-caching guide documents X-OpenRouter-Cache-Clear on POST /messages. The specification omits the header.",
+  "op": "append",
+  "at": "/paths/~1messages/post/parameters",
+  "value": {
+   "name": "X-OpenRouter-Cache-Clear",
+   "in": "header",
+   "required": false,
+   "description": "true forces a fresh response and replaces the cache entry. No effect unless caching is enabled.",
+   "schema": {
+    "type": "string",
+    "enum": [
+     "true"
+    ]
+   }
+  }
+ },
+ {
+  "reason": "The response-caching guide documents X-OpenRouter-Cache on POST /embeddings. The specification omits the header.",
+  "op": "append",
+  "at": "/paths/~1embeddings/post/parameters",
+  "value": {
+   "name": "X-OpenRouter-Cache",
+   "in": "header",
+   "required": false,
+   "description": "true enables response caching for this request; false disables it even when a preset enables caching.",
+   "schema": {
+    "type": "string",
+    "enum": [
+     "true",
+     "false"
+    ]
+   }
+  }
+ },
+ {
+  "reason": "The response-caching guide documents X-OpenRouter-Cache-TTL on POST /embeddings. The specification omits the header.",
+  "op": "append",
+  "at": "/paths/~1embeddings/post/parameters",
+  "value": {
+   "name": "X-OpenRouter-Cache-TTL",
+   "in": "header",
+   "required": false,
+   "description": "Cache lifetime in seconds, 1-86400, default 300.",
+   "schema": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 86400
+   }
+  }
+ },
+ {
+  "reason": "The response-caching guide documents X-OpenRouter-Cache-Clear on POST /embeddings. The specification omits the header.",
+  "op": "append",
+  "at": "/paths/~1embeddings/post/parameters",
+  "value": {
+   "name": "X-OpenRouter-Cache-Clear",
+   "in": "header",
+   "required": false,
+   "description": "true forces a fresh response and replaces the cache entry. No effect unless caching is enabled.",
+   "schema": {
+    "type": "string",
+    "enum": [
+     "true"
+    ]
+   }
+  }
+ },
+ {
+  "reason": "The prompt-caching guide documents the x-session-id request header. The specification names it only in session_id descriptions and never declares it as a parameter.",
+  "op": "append",
+  "at": "/paths/~1chat~1completions/post/parameters",
+  "value": {
+   "name": "x-session-id",
+   "in": "header",
+   "required": false,
+   "description": "Groups related requests into one session, at most 256 characters. A session_id in the body wins when both are sent.",
+   "schema": {
+    "type": "string",
+    "maxLength": 256
+   }
+  }
+ },
+ {
+  "reason": "The prompt-caching guide documents the x-session-id request header. The specification names it only in session_id descriptions and never declares it as a parameter.",
+  "op": "append",
+  "at": "/paths/~1responses/post/parameters",
+  "value": {
+   "name": "x-session-id",
+   "in": "header",
+   "required": false,
+   "description": "Groups related requests into one session, at most 256 characters. A session_id in the body wins when both are sent.",
+   "schema": {
+    "type": "string",
+    "maxLength": 256
+   }
+  }
+ },
+ {
+  "reason": "The prompt-caching guide documents the x-session-id request header. The specification names it only in session_id descriptions and never declares it as a parameter.",
+  "op": "append",
+  "at": "/paths/~1messages/post/parameters",
+  "value": {
+   "name": "x-session-id",
+   "in": "header",
+   "required": false,
+   "description": "Groups related requests into one session, at most 256 characters. A session_id in the body wins when both are sent.",
+   "schema": {
+    "type": "string",
+    "maxLength": 256
+   }
+  }
+ },
+ {
+  "reason": "The prompt-caching guide documents the x-session-id request header. The specification names it only in session_id descriptions and never declares it as a parameter.",
+  "op": "set",
+  "at": "/paths/~1images/post/parameters",
+  "value": [
+   {
+    "name": "x-session-id",
+    "in": "header",
+    "required": false,
+    "description": "Groups related requests into one session, at most 256 characters. A session_id in the body wins when both are sent.",
+    "schema": {
+     "type": "string",
+     "maxLength": 256
+    }
+   }
+  ]
+ },
+ {
+  "reason": "The prompt-caching guide documents the x-session-id request header. The specification names it only in session_id descriptions and never declares it as a parameter.",
+  "op": "set",
+  "at": "/paths/~1images~1generations/post/parameters",
+  "value": [
+   {
+    "name": "x-session-id",
+    "in": "header",
+    "required": false,
+    "description": "Groups related requests into one session, at most 256 characters. A session_id in the body wins when both are sent.",
+    "schema": {
+     "type": "string",
+     "maxLength": 256
+    }
+   }
+  ]
+ },
+ {
+  "reason": "The prompt-caching guide documents the x-session-id request header. The specification names it only in session_id descriptions and never declares it as a parameter.",
+  "op": "append",
+  "at": "/paths/~1embeddings/post/parameters",
+  "value": {
+   "name": "x-session-id",
+   "in": "header",
+   "required": false,
+   "description": "Groups related requests into one session, at most 256 characters.",
+   "schema": {
+    "type": "string",
+    "maxLength": 256
+   }
+  }
+ },
+ {
+  "reason": "The prompt-caching guide documents the x-session-id request header. The specification names it only in session_id descriptions and never declares it as a parameter.",
+  "op": "append",
+  "at": "/paths/~1rerank/post/parameters",
+  "value": {
+   "name": "x-session-id",
+   "in": "header",
+   "required": false,
+   "description": "Groups related requests into one session, at most 256 characters.",
+   "schema": {
+    "type": "string",
+    "maxLength": 256
+   }
+  }
+ },
+ {
+  "reason": "The prompt-caching guide documents the x-session-id request header. The specification names it only in session_id descriptions and never declares it as a parameter.",
+  "op": "set",
+  "at": "/paths/~1audio~1speech/post/parameters",
+  "value": [
+   {
+    "name": "x-session-id",
+    "in": "header",
+    "required": false,
+    "description": "Groups related requests into one session, at most 256 characters.",
+    "schema": {
+     "type": "string",
+     "maxLength": 256
+    }
+   }
+  ]
+ },
+ {
+  "reason": "The prompt-caching guide documents the x-session-id request header. The specification names it only in session_id descriptions and never declares it as a parameter.",
+  "op": "append",
+  "at": "/paths/~1audio~1transcriptions/post/parameters",
+  "value": {
+   "name": "x-session-id",
+   "in": "header",
+   "required": false,
+   "description": "Groups related requests into one session, at most 256 characters.",
+   "schema": {
+    "type": "string",
+    "maxLength": 256
+   }
+  }
+ },
+ {
+  "reason": "The prompt-caching guide documents the x-session-id request header. The specification names it only in session_id descriptions and never declares it as a parameter.",
+  "op": "append",
+  "at": "/paths/~1videos/post/parameters",
+  "value": {
+   "name": "x-session-id",
+   "in": "header",
+   "required": false,
+   "description": "Groups related requests into one session, at most 256 characters.",
+   "schema": {
+    "type": "string",
+    "maxLength": 256
+   }
+  }
+ },
+ {
+  "reason": "The realtime guide documents the realtime model listing and it answers 200 live (2026-12-31). The specification omits it.",
+  "op": "set",
+  "at": "/components/schemas/RealtimeModality",
+  "value": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "type"
+   ]
+  }
+ },
+ {
+  "reason": "The realtime guide documents the realtime model listing and it answers 200 live (2026-12-31). The specification omits it.",
+  "op": "set",
+  "at": "/components/schemas/RealtimeEndpoint",
+  "value": {
+   "type": "object",
+   "properties": {
+    "provider_slug": {
+     "type": "string"
+    },
+    "protocol": {
+     "type": "string"
+    },
+    "event_schema": {
+     "type": "string"
+    },
+    "delegation_modes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ {
+  "reason": "The realtime guide documents the realtime model listing and it answers 200 live (2026-12-31). The specification omits it.",
+  "op": "set",
+  "at": "/components/schemas/RealtimeModel",
+  "value": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "created": {
+     "type": "integer"
+    },
+    "input_modalities": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RealtimeModality"
+     }
+    },
+    "output_modalities": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RealtimeModality"
+     }
+    },
+    "endpoints": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RealtimeEndpoint"
+     }
+    }
+   },
+   "required": [
+    "id"
+   ]
+  }
+ },
+ {
+  "reason": "The realtime guide documents the realtime model listing and it answers 200 live (2026-12-31). The specification omits it.",
+  "op": "set",
+  "at": "/components/schemas/RealtimeModelsResponse",
+  "value": {
+   "type": "object",
+   "properties": {
+    "data": {
+     "type": "array",
+     "items": {
+      "$ref": "#/components/schemas/RealtimeModel"
+     }
+    }
+   },
+   "required": [
+    "data"
+   ]
+  }
+ },
+ {
+  "reason": "The realtime guide documents the realtime model listing and it answers 200 live (2026-12-31). The specification omits it.",
+  "op": "set",
+  "at": "/paths/~1api~1alpha~1realtime~1models",
+  "value": {
+   "get": {
+    "operationId": "listRealtimeModels",
+    "summary": "List realtime models",
+    "tags": [
+     "Realtime"
+    ],
+    "servers": [
+     {
+      "url": "https://openrouter.ai"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "List realtime models",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RealtimeModelsResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "reason": "The realtime guide documents the realtime model listing and it answers 200 live (2026-12-31). The specification omits it.",
+  "op": "set",
+  "at": "/paths/~1api~1alpha~1realtime~1models~1{author}~1{slug}",
+  "value": {
+   "get": {
+    "operationId": "getRealtimeModel",
+    "summary": "Get a realtime model",
+    "tags": [
+     "Realtime"
+    ],
+    "servers": [
+     {
+      "url": "https://openrouter.ai"
+     }
+    ],
+    "parameters": [
+     {
+      "name": "author",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Get a realtime model",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RealtimeModel"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
 ]

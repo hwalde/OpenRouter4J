@@ -285,6 +285,11 @@ public final class CreateVideosRequest extends OpenRouterRequest<CreateVideosRes
             return header("Idempotency-Key", value == null ? null : String.valueOf(value));
         }
 
+        /** Header {@code x-session-id}. Groups related requests into one session, at most 256 characters. */
+        public Builder xSessionId(String value) {
+            return header("x-session-id", value == null ? null : String.valueOf(value));
+        }
+
         /** Sets any request header; {@code null} removes it. */
         public Builder header(String name, String value) {
             if (value == null) {

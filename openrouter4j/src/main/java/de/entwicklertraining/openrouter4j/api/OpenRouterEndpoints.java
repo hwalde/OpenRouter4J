@@ -1153,6 +1153,32 @@ public abstract class OpenRouterEndpoints extends ApiClient {
         }
     }
 
+    /** @return the {@code realtime} operations */
+    public final RealtimeEndpoints realtime() {
+        return new RealtimeEndpoints();
+    }
+
+    /** The {@code realtime} operations. */
+    public final class RealtimeEndpoints {
+        private RealtimeEndpoints() {
+        }
+
+        /** Get a realtime model. {@code GET /api/alpha/realtime/models/{author}/{slug}} */
+        public final GetRealtimeModelRequest.Builder model(String author, String slug) {
+            return GetRealtimeModelRequest.builder(alphaClient(), author, slug);
+        }
+
+        /** Get a realtime model. {@code GET /api/alpha/realtime/models/{author}/{slug}} */
+        public final GetRealtimeModelRequest.Builder model(String modelId) {
+            return GetRealtimeModelRequest.builder(alphaClient(), Json.author(modelId), Json.slug(modelId));
+        }
+
+        /** List realtime models. {@code GET /api/alpha/realtime/models} */
+        public final ListRealtimeModelsRequest.Builder models() {
+            return ListRealtimeModelsRequest.builder(alphaClient());
+        }
+    }
+
     /** @return the {@code scim} operations */
     public final ScimEndpoints scim() {
         return new ScimEndpoints();

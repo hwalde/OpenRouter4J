@@ -175,6 +175,26 @@ public final class CreateEmbeddingsRequest extends OpenRouterRequest<CreateEmbed
             return header("Idempotency-Key", value == null ? null : String.valueOf(value));
         }
 
+        /** Header {@code X-OpenRouter-Cache}. true enables response caching for this request; false disables it even when a preset enables caching. */
+        public Builder xOpenRouterCache(String value) {
+            return header("X-OpenRouter-Cache", value == null ? null : String.valueOf(value));
+        }
+
+        /** Header {@code X-OpenRouter-Cache-TTL}. Cache lifetime in seconds, 1-86400, default 300. */
+        public Builder xOpenRouterCacheTTL(Long value) {
+            return header("X-OpenRouter-Cache-TTL", value == null ? null : String.valueOf(value));
+        }
+
+        /** Header {@code X-OpenRouter-Cache-Clear}. true forces a fresh response and replaces the cache entry. No effect unless caching is enabled. */
+        public Builder xOpenRouterCacheClear(String value) {
+            return header("X-OpenRouter-Cache-Clear", value == null ? null : String.valueOf(value));
+        }
+
+        /** Header {@code x-session-id}. Groups related requests into one session, at most 256 characters. */
+        public Builder xSessionId(String value) {
+            return header("x-session-id", value == null ? null : String.valueOf(value));
+        }
+
         /** Sets any request header; {@code null} removes it. */
         public Builder header(String name, String value) {
             if (value == null) {

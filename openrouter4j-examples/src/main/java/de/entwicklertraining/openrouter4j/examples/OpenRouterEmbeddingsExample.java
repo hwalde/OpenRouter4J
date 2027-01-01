@@ -47,8 +47,12 @@ public class OpenRouterEmbeddingsExample {
                 .inputType("search_document")
                 // Broadcast trace metadata (the embeddings request also has user(...)).
                 .trace(t -> t.traceId("embedding-jobs"))
-                // Observability grouping key - never sent to the provider.
-                .sessionId("embedding-session-42")
+                // Observability grouping key, sent as the header x-session-id -
+                // never sent to the provider.
+                .xSessionId("embedding-session-42")
+                // Response caching (header X-OpenRouter-Cache), for one hour.
+                .xOpenRouterCache("true")
+                .xOpenRouterCacheTTL(3600L)
                 .execute();
 
         System.out.println("Model:            " + response.model());
