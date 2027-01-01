@@ -22,7 +22,7 @@ public class OpenRouterResponseCachingExample {
         // with a 10-minute TTL (header X-OpenRouter-Cache-TTL: 600, default 300).
         // The FIRST identical request is a MISS: stored and billed normally.
         OpenRouterChatCompletionResponse miss = client.chat().completion()
-                .model("google/gemini-2.5-flash")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .addMessage("user", "What is 2+2? Answer with the number only.")
                 .responseCache(true)
                 .responseCacheTtl(600)
@@ -35,7 +35,7 @@ public class OpenRouterResponseCachingExample {
         // not the same as sending its default - build the repeat the same way.
         // The response id/created reflect the NEW cache-hit generation record.
         OpenRouterChatCompletionResponse hit = client.chat().completion()
-                .model("google/gemini-2.5-flash")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .addMessage("user", "What is 2+2? Answer with the number only.")
                 .responseCache(true)
                 .responseCacheTtl(600)
@@ -47,7 +47,7 @@ public class OpenRouterResponseCachingExample {
         // When you need a fresh answer, force a cache refresh
         // (X-OpenRouter-Cache-Clear: true - only this one cache entry is cleared):
         OpenRouterChatCompletionResponse fresh = client.chat().completion()
-                .model("google/gemini-2.5-flash")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .addMessage("user", "What is 2+2? Answer with the number only.")
                 .responseCache(true)
                 .responseCacheClear(true)
@@ -62,7 +62,7 @@ public class OpenRouterResponseCachingExample {
         // X-OpenRouter-Cache* names the LAST builder call wins - here the hatch
         // deliberately overrides the typed responseCacheTtl(600) value:
         OpenRouterChatCompletionResponse custom = client.chat().completion()
-                .model("google/gemini-2.5-flash")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .addMessage("user", "What is 2+2? Answer with the number only.")
                 .responseCache(true)
                 .responseCacheTtl(600)

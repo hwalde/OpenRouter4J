@@ -90,7 +90,7 @@ public class OpenRouterEmbeddingsExample {
         // EmbeddingsModel.inputModalities(); a text-only embedding model
         // answers HTTP 400.
         CreateEmbeddingsResponse multimodal = client.embeddings()
-                .model("google/embeddinggemma-300m")
+                .model("google/gemini-embedding-2")
                 .input(items(
                         item(imageUrl("https://example.com/photo.png"), text("what is shown in this image?")),
                         item(text("a plain text item alongside"))))
@@ -116,7 +116,7 @@ public class OpenRouterEmbeddingsExample {
         // Media parts (input_audio / input_video / input_file) carry a data URI
         // plus the format and mix freely with text in one item.
         CreateEmbeddingsResponse videoItem = client.embeddings()
-                .model("google/embeddinggemma-300m")
+                .model("google/gemini-embedding-2")
                 .input(items(item(
                         text("summarize this clip"),
                         EmbeddingsInputWithContentListItemContentItem.of(ContentPartInputVideo.builder()
@@ -128,7 +128,7 @@ public class OpenRouterEmbeddingsExample {
         // The verbatim hatch: of(...) also takes plain lists and maps, for part
         // shapes newer than this library - shown here with an input_audio part.
         CreateEmbeddingsResponse audioItem = client.embeddings()
-                .model("google/embeddinggemma-300m")
+                .model("google/gemini-embedding-2")
                 .input(EmbeddingsInput.of(List.of(Map.of("content", List.of(Map.of(
                         "type", "input_audio",
                         "input_audio", Map.of(

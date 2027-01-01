@@ -27,7 +27,7 @@ public class OpenRouterChatCompletionWithPredictionExample {
                 """;
 
         OpenRouterChatCompletionResponse response = client.chat().completion()
-                .model("mistralai/codestral-2508") // only non-OpenAI model supporting prediction (documented exception)
+                .model("openai/gpt-4o-mini") // only OpenAI GPT-4o models support prediction (documented exception)
                 .addMessage("user", """
                         Rewrite this Java class so it greets in German instead of English.
                         Keep the structure identical:
@@ -36,6 +36,9 @@ public class OpenRouterChatCompletionWithPredictionExample {
                 // The model will mostly re-emit the original code - giving it as a
                 // prediction lets supported models reuse it and answer faster.
                 .prediction(originalCode)
+                // Not every endpoint of the model accepts a prediction; without this
+                // it could be dropped silently.
+                .requireParameters(true)
                 .execute();
 
         System.out.println("Rewritten class:");

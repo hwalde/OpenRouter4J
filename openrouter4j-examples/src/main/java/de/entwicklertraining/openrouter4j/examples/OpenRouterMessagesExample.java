@@ -135,7 +135,7 @@ public class OpenRouterMessagesExample {
         //    through the client (executeAsync) and completed when the stream
         //    ends.
         OpenRouterMessagesRequest streamingRequest = client.messages()
-                .model("anthropic/claude-sonnet-4.6")
+                .model("anthropic/claude-haiku-5.5")
                 .maxTokens(1024)
                 .addMessage("user", "Tell me a two-sentence story.")
                 .stream(new StreamingResponseHandler<String>() {

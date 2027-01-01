@@ -2,6 +2,30 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.4.1] - 2027-01-01
+
+Examples only: model ids that left the OpenRouter catalog or have a much cheaper successor were replaced. The library
+itself is unchanged, including the default model of the chat builder.
+
+### Changed
+
+- Gone from the catalog: `google/gemini-2.5-flash` (response caching) is now `deepseek/deepseek-v4-flash-0731`,
+  `google/embeddinggemma-300m` is `google/gemini-embedding-2`, `openai/gpt-4o-mini-tts` (speech model lookup) is
+  `mistralai/voxtral-mini-tts-2603`, `mistralai/codestral-2508` (prediction) is `openai/gpt-4o-mini`, `x-ai/grok-4`
+  is `x-ai/grok-4.7`.
+- Cheaper: `openai/gpt-4o`, `openai/gpt-4o-mini`, `openai/gpt-4.1` and one `anthropic/claude-sonnet-4.6` call (presets) are now
+  `deepseek/deepseek-v4-flash-0731`, and `openai/gpt-6-luna` in the Responses requests that show access programs and
+  prompt cache options, `apply_patch` and the OpenAI-native tools. The batch example now pins the provider `deepinfra` instead of `openai`.
+  `anthropic/claude-haiku-4.5` (tool search) is `anthropic/claude-haiku-5.5`, `bytedance-seed/seedream-4.5` is
+  `bytedance-seed/seedream-5-0-flash`. The plain Messages streaming call moved from `anthropic/claude-sonnet-4.6` to
+  `anthropic/claude-haiku-5.5`.
+- The prediction example also sets `requireParameters(true)`, because not every endpoint of the model accepts a
+  prediction.
+- Video generation: `google/veo-3.1` is now `google/gemini-omni-1.2-flash`, which is cheaper and lists the continuation
+  task the example shows.
+- `require_parameters` example: `minimax/minimax-m3` now has endpoints with structured outputs, so the expected 404
+  is shown with `inclusionai/ling-3.2-air`.
+
 ## [2.4.0] - 2027-01-01
 
 Routes and headers that the OpenRouter documentation describes and the specification leaves out, and a fix for

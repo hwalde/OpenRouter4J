@@ -61,7 +61,7 @@ public class OpenRouterDeferredToolsExample {
         //    and client.messages() - the wire key is deferred_tools on all three.
         //    The chat tool-call loop carries it into every follow-up turn.
         OpenRouterChatCompletionResponse response = client.chat().completion()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .addMessage("user", "Create an issue about the flaky login test")
                 .addTool(directTool)
                 .addTool(deferredTool)

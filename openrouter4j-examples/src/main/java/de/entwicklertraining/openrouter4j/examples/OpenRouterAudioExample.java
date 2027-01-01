@@ -122,7 +122,7 @@ public class OpenRouterAudioExample {
         //    voices, response_format, speed bounds, instructions or diarize.
         List<SpeechModelResponse> ttsModels = client.audio().speechModels().execute().data();
         System.out.println("TTS models: " + ttsModels.size());
-        GetSpeechModelResponse ttsModel = client.audio().speechModel("openai/gpt-4o-mini-tts").execute();
+        GetSpeechModelResponse ttsModel = client.audio().speechModel("mistralai/voxtral-mini-tts-2603").execute();
         System.out.println("TTS model: " + ttsModel.id()
                 + " endpoints=" + ttsModel.endpoints().size());
         ttsModel.endpoints().forEach(ep -> ep.outputModalities().forEach(output -> {

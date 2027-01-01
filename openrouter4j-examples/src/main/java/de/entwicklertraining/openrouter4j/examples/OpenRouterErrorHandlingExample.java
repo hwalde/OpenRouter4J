@@ -26,7 +26,7 @@ public class OpenRouterErrorHandlingExample {
 
         try {
             OpenRouterChatCompletionResponse response = client.chat().completion()
-                    .model("openai/gpt-4o-mini")
+                    .model("deepseek/deepseek-v4-flash-0731")
                     .addMessage("user", "Say hello.")
                     .execute();
             System.out.println("Answer: " + response.assistantMessage());

@@ -38,14 +38,14 @@ public class OpenRouterBatchExample {
         // of the batch's endpoint. A body may omit "model" to inherit
         // the batch-level model; a body that sets its own model must match.
         OpenRouterChatCompletionRequest secondQuestion = client.chat().completion()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .addMessage("user", "What is a batch API?")
                 .build();
 
         BatchObject batch = client.batches().submit()
                 .endpoint("/v1/chat/completions")
-                .model("openai/gpt-4o")
-                .provider(p -> p.only("openai"))
+                .model("deepseek/deepseek-v4-flash-0731")
+                .provider(p -> p.only("deepinfra"))
                 // Optional webhook on the terminal batch status
                 // (batch.completed/failed/cancelled/expired) - best-effort
                 // delivery, so the polling below stays the fallback.

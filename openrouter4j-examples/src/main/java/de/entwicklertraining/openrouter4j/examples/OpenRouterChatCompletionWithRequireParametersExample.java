@@ -16,7 +16,7 @@ import de.entwicklertraining.openrouter4j.chat.completion.OpenRouterChatCompleti
  * Two cases are shown:
  *   1. deepseek/deepseek-v4-flash-0731 with requireParameters(true): only schema-capable
  *      endpoints are eligible, so the response is guaranteed schema-conformant JSON.
- *   2. minimax/minimax-m3 with requireParameters(true): NO endpoint of this model
+ *   2. inclusionai/ling-3.2-air with requireParameters(true): NO endpoint of this model
  *      supports structured_outputs, so OpenRouter answers with HTTP 404
  *      ("No endpoints found that can handle the requested parameters").
  */
@@ -48,10 +48,10 @@ public class OpenRouterChatCompletionWithRequireParametersExample {
 
         // Case 2: model WITHOUT any schema-capable endpoint -> expected HTTP 404
         System.out.println();
-        System.out.println("=== Case 2: minimax/minimax-m3 + requireParameters(true) (expected 404) ===");
+        System.out.println("=== Case 2: inclusionai/ling-3.2-air + requireParameters(true) (expected 404) ===");
         try {
             client.chat().completion()
-                    .model("minimax/minimax-m3")
+                    .model("inclusionai/ling-3.2-air")
                     .requireParameters(true)
                     .responseSchema(recipeSchema)
                     .responseMimeType("application/json")
@@ -59,7 +59,7 @@ public class OpenRouterChatCompletionWithRequireParametersExample {
                     .execute();
             System.out.println("Unexpected: the call succeeded although no endpoint supports structured_outputs.");
         } catch (ApiClient.HTTP_404_NotFoundException e) {
-            System.out.println("Expected 404: no endpoint of minimax/minimax-m3 supports structured_outputs.");
+            System.out.println("Expected 404: no endpoint of inclusionai/ling-3.2-air supports structured_outputs.");
             System.out.println("OpenRouter message: " + e.getMessage());
             System.out.println("=> Without requireParameters(true) this request would NOT fail -");
             System.out.println("   the schema would be silently ignored instead.");

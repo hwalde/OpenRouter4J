@@ -32,7 +32,7 @@ public class OpenRouterVideoGenerationExample {
 
         // 2. Submit the job. The submission response is 202 (pending).
         CreateVideosResponse submitted = client.videos().generate()
-                .model("google/veo-3.1")
+                .model("google/gemini-omni-1.2-flash")
                 .prompt("A serene mountain landscape at sunset, time-lapse clouds")
                 .aspectRatio("16:9")
                 .resolution("720p")
@@ -58,13 +58,13 @@ public class OpenRouterVideoGenerationExample {
         }
 
         // 3b. Continuation: chain a new job to the finished one via
-        //     previous_job_id (extend or remix an earlier generation).
-        CreateVideosResponse remixed = client.videos().generate()
-                .model("google/veo-3.1")
+        //     previous_job_id (here it extends the earlier video).
+        CreateVideosResponse extended = client.videos().generate()
+                .model("google/gemini-omni-1.2-flash")
                 .prompt("The same mountain landscape as dawn breaks, storm clouds rolling in")
                 .previousJobId(finished.id())
                 .execute();
-        System.out.println("continuation job " + remixed.id() + " status: " + remixed.status());
+        System.out.println("continuation job " + extended.id() + " status: " + extended.status());
 
         // 4. Download the raw video bytes (typically mp4). A multi-output job
         // can address each generated video with index(0), index(1), ...

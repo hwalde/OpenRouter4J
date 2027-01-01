@@ -55,14 +55,14 @@ public class OpenRouterChatCompletionWithPresetExample {
 
         // 3. The Messages and Responses builders take the preset the same way.
         System.out.println(client.messages()
-                .model("anthropic/claude-sonnet-4.6")
-                .maxTokens(300)
+                .model("deepseek/deepseek-v4-flash-0731")
+                .maxTokens(2000) // leaves room for reasoning tokens before the answer
                 .preset("email-copywriter")
                 .addMessage("user", "Write a subject line for a coffee subscription.")
                 .execute()
                 .text());
         System.out.println(client.responses()
-                .model("openai/gpt-4o-mini")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .preset("email-copywriter")
                 .input("Write a subject line for a coffee subscription.")
                 .execute()

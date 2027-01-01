@@ -55,7 +55,7 @@ public class OpenRouterPresetsExample {
         // preset should use.
         PresetWithDesignatedVersion stored = client.presets()
                 .upsertFromChat(slug)
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .messages(ChatMessages.of(ChatSystemMessage.builder().content("You are a terse assistant.").build()))
                 .temperature(0.3)
                 .execute()

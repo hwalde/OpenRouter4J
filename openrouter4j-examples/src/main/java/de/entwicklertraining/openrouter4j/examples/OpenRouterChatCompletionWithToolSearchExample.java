@@ -18,7 +18,7 @@ import org.json.JSONObject;
  * server tool, the request routes to a provider whose gateway expands deferred
  * tools itself - on Chat Completions that works on Anthropic models and
  * Anthropic-compatible endpoints only (this example uses
- * {@code anthropic/claude-haiku-4.5} for that reason; on other models the
+ * {@code anthropic/claude-haiku-5.5} for that reason; on other models the
  * request fails with a 400). <b>With</b> {@code openrouter:tool_search},
  * OpenRouter manages deferral itself and it works on any model - but that
  * server tool is only served by the Responses and Anthropic Messages APIs, so
@@ -53,7 +53,7 @@ public class OpenRouterChatCompletionWithToolSearchExample {
 
         OpenRouterChatCompletionResponse response = client.chat().completion()
                 // Provider-managed deferral on Chat Completions: Anthropic models only
-                .model("anthropic/claude-haiku-4.5")
+                .model("anthropic/claude-haiku-5.5")
                 // At least one tool must remain non-deferred
                 .addTool(OpenRouterToolDefinition.builder("get_weather")
                         .description("Get the current weather of a city")

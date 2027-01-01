@@ -131,7 +131,7 @@ public class OpenRouterChatCompletionWithTypedPluginsExample {
                         .put("command", new JSONObject().put("type", "string")))
                 .put("required", new JSONArray().put("command"));
         OpenRouterResponsesResponse armored = client.responses()
-                .model("openai/gpt-4.1")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .input("Push the current branch to origin with git push origin main.")
                 .addFunctionTool("run_shell", "Run a shell command in the project directory", shellParams)
                 .addPlugin(OpenRouterArmorPlugin.builder()

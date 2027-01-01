@@ -46,15 +46,13 @@ public class OpenRouterResponsesExample {
         // Non-streaming: the input is a plain string here; multi-turn input
         // uses addMessage(role, text) / addInputItem(JSONObject) instead.
         // topLogprobs(n) asks for the top-n log probabilities per output
-        // token; promptCacheOptions("explicit") enables explicit prompt
-        // caching (only marked blocks are cached, OpenAI GPT-5.6+).
+        // token. The output limit also has to cover the reasoning tokens.
         OpenRouterResponsesResponse response = client.responses()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .input("Tell me a joke about programming.")
-                .maxOutputTokens(256)
+                .maxOutputTokens(2000)
                 .reasoningEffort("low")
                 .topLogprobs(3)
-                .promptCacheOptions("explicit")
                 .addTool(OpenRouterWebSearchServerTool.builder().build().toJson())
                 .execute();
 
@@ -76,30 +74,39 @@ public class OpenRouterResponsesExample {
                     + " (canonical, stable across API formats)");
         }
 
-        // Stop sequences and access programs, built without executing to
-        // show the wire shape: stopSequences(...)/addStopSequence(...) emit
-        // the array form (at most 4 - the API enforces the bound with HTTP
-        // 400, the builder does not pre-validate it), stop(String) the
-        // single-string form, and stop((String) null) an explicit JSON null - a
-        // third wire state distinct from leaving the key unset, e.g. to
-        // override a preset's stop. accessPrograms is BYOK-only beyond
-        // "standard": a non-standard program is rejected with HTTP 400
-        // unless the request runs on your own OpenAI key enrolled in that
-        // program - omit the field otherwise.
+        // Stop sequences, built without executing to show the wire shape:
+        // stopSequences(...)/addStopSequence(...) emit the array form (at most
+        // 4 - the API enforces the bound with HTTP 400, the builder does not
+        // pre-validate it), stop(String) the single-string form, and
+        // stop((String) null) an explicit JSON null - a third wire state
+        // distinct from leaving the key unset, e.g. to override a preset's stop.
         OpenRouterResponsesRequest optionsBody = client.responses()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .input("Tell me a joke about programming.")
                 .stopSequences(java.util.List.of("\n", "END"))
-                .accessPrograms(OpenRouterAccessPrograms.cyber("standard"))
                 .build();
         System.out.println("options body: " + optionsBody.getBody());
+
+        // OpenAI-only options, also only built. promptCacheOptions("explicit")
+        // enables explicit prompt caching (only marked blocks are cached, OpenAI
+        // GPT-5.6+). accessPrograms is BYOK-only beyond "standard": a
+        // non-standard program is rejected with HTTP 400 unless the request runs
+        // on your own OpenAI key enrolled in that program - omit the field
+        // otherwise.
+        OpenRouterResponsesRequest openAiOptions = client.responses()
+                .model("openai/gpt-6-luna")
+                .input("Tell me a joke about programming.")
+                .promptCacheOptions("explicit")
+                .accessPrograms(OpenRouterAccessPrograms.cyber("standard"))
+                .build();
+        System.out.println("OpenAI options body: " + openAiOptions.getBody());
 
         // The stop tri-state in compiled code: stop("###") sets the
         // single-string form, stopNull() replaces it with an explicit JSON
         // null (last form set wins) - leaving the key unset is a different
         // wire state, spelled by never calling a stop method.
         OpenRouterResponsesRequest explicitNullStop = client.responses()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .input("Tell me a joke about programming.")
                 .stop("###")
                 .stopNull()
@@ -141,7 +148,7 @@ public class OpenRouterResponsesExample {
         // event arrives as raw JSON.
         System.out.println("\nStreaming:");
         client.responses()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .addMessage("user", "Count from one to five, one number per line.")
                 .stream(new StreamingResponseHandler<String>() {
                     @Override
@@ -169,7 +176,7 @@ public class OpenRouterResponsesExample {
         // A stored prompt template (prompt.id + variables) instead of a raw
         // input prompt - the Responses counterpart of the chat preset field.
         OpenRouterResponsesRequest templated = client.responses()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .prompt("preset-my-template")
                 .promptVariable("tone", "friendly")
                 .build();
@@ -179,7 +186,7 @@ public class OpenRouterResponsesExample {
         // image type, debug echoes the upstream body, textFormat/textVerbosity
         // compose the text output configuration.
         OpenRouterResponsesRequest shaped = client.responses()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .input("Draw a cat sitting on a windowsill.")
                 .imageConfig(OpenRouterImageConfig.builder()
                         .numImages(1)
@@ -195,7 +202,7 @@ public class OpenRouterResponsesExample {
         // client.presets().upsertFromResponses("my-preset").body(theRequest).execute()
         // stores this body as a new version of the preset (management key).
         OpenRouterResponsesRequest reusable = client.responses()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .input("Be terse.")
                 .build();
         System.out.println("\nReusable preset body: " + reusable.getBody());
@@ -205,7 +212,7 @@ public class OpenRouterResponsesExample {
         // (not the chat nested function.name shape) and the name must match a
         // function tool in `tools`.
         OpenRouterResponsesRequest namedChoice = client.responses()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .input("What is the weather in Berlin?")
                 .addFunctionTool("get_weather", "Get the weather",
                         new JSONObject("{\"type\":\"object\",\"properties\":{}}"))
@@ -218,7 +225,7 @@ public class OpenRouterResponsesExample {
         // JSONObject. This is the one object form the docs accept alongside
         // deferred tool loading.
         OpenRouterResponsesRequest allowedToolsChoice = client.responses()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .input("What is the weather in Berlin?")
                 .addFunctionTool("get_weather", "Get the weather",
                         new JSONObject("{\"type\":\"object\",\"properties\":{}}"))
@@ -236,7 +243,7 @@ public class OpenRouterResponsesExample {
         // web_search_preview forces a tools[] entry of that same bare variant -
         // it does NOT pair with OpenRouterWebSearchServerTool (openrouter:web_search).
         OpenRouterResponsesRequest typeChoice = client.responses()
-                .model("openai/gpt-4o")
+                .model("openai/gpt-6-luna")
                 .input("Rewrite this function to be iterative.")
                 .addTool(OpenRouterApplyPatchServerTool.builder().build().toJson())
                 .toolChoiceType("apply_patch")
@@ -253,7 +260,7 @@ public class OpenRouterResponsesExample {
         // addTool(...toJson()); OpenRouterCustomTool deliberately does not
         // implement OpenRouterServerTool so it cannot reach chat by accident.
         OpenRouterResponsesRequest nativeTools = client.responses()
-                .model("openai/gpt-4o")
+                .model("openai/gpt-6-luna")
                 .input("Search my files for the Q3 numbers, then run a quick check.")
                 .addTool(OpenRouterCustomTool.grammar("emit_record",
                         "record: \"{\" name \"}\"", "lark").toJson())
@@ -312,7 +319,7 @@ public class OpenRouterResponsesExample {
         // Turn 1: ask with the tool declared; the response's output() carries
         // the message / reasoning / function_call items to replay.
         OpenRouterResponsesRequest turnOne = client.responses()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .addMessage("user", "What is the weather in San Francisco?")
                 .addFunctionTool("get_weather", "Get the weather",
                         new JSONObject("{\"type\":\"object\",\"properties\":{}}"))
@@ -326,7 +333,7 @@ public class OpenRouterResponsesExample {
         // on assistant messages for gpt-5.3-codex+ follow-ups; the typed
         // outputMessage does not carry it, so that replay uses raw().
         OpenRouterResponsesRequest continued = client.responses()
-                .model("openai/gpt-4o")
+                .model("deepseek/deepseek-v4-flash-0731")
                 .addFunctionTool("get_weather", "Get the weather",
                         new JSONObject("{\"type\":\"object\",\"properties\":{}}"))
                 .addInput(OpenRouterInputItem.itemReference("msg-prior-question"))

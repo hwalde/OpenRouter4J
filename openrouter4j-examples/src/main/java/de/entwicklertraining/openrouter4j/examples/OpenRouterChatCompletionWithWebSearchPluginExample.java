@@ -37,7 +37,7 @@ public class OpenRouterChatCompletionWithWebSearchPluginExample {
         // x_search: X (Twitter) search alongside native web search (only used
         // with native provider search on SpaceXAI/Grok models, billed separately).
         OpenRouterChatCompletionResponse xSearchResponse = client.chat().completion()
-                .model("x-ai/grok-4")
+                .model("x-ai/grok-4.7")
                 .addPlugin(OpenRouterWebSearchPlugin.builder()
                         .engine("native")
                         .xSearch(OpenRouterWebSearchServerTool.XSearchOptions.builder()

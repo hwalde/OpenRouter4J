@@ -34,7 +34,7 @@ public class OpenRouterImageGenerationExample {
         // 2. Generate an image. Per-endpoint capabilities and pricing of a
         //    model are available via client.images().modelEndpoints("author/slug").
         CreateImagesResponse response = client.images().generate()
-                .model("bytedance-seed/seedream-4.5")
+                .model("bytedance-seed/seedream-5-0-flash")
                 .prompt("a red panda astronaut floating in space, studio lighting")
                 .aspectRatio("16:9")
                 .outputFormat("png")
@@ -92,7 +92,7 @@ public class OpenRouterImageGenerationExample {
      */
     static String openAiCompatiblePath(OpenRouterClient client) {
         return client.images().generateOpenAiCompatible()
-                .model("bytedance-seed/seedream-4.5")
+                .model("bytedance-seed/seedream-5-0-flash")
                 .prompt("a red panda astronaut floating in space")
                 .build()
                 .getRelativeUrl();
