@@ -178,6 +178,10 @@ public final class OpenRouterToolDefinition {
          * request also sends the {@code x-anthropic-beta} value
          * {@code structured-outputs-2025-11-13}: set
          * {@code anthropicBeta("structured-outputs-2025-11-13")} on the request builder.
+         * With the header, Claude also requires {@code additionalProperties: false}
+         * in the schema and answers 400 without it. This builder cannot set that
+         * key: give a strict Claude tool as JSON, through
+         * {@code OpenRouterMessagesRequest.Builder#addTool(org.json.JSONObject)}.
          * <p>
          * Note: like every tool, a strict tool can still be silently unsupported by
          * individual endpoints - combine with

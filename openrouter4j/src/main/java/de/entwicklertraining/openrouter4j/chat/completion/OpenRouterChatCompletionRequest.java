@@ -2584,8 +2584,10 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
          * <p>
          * Traps: without {@code structured-outputs-2025-11-13} OpenRouter removes
          * {@code strict: true} from tools on Claude and routes normally, with no
-         * error. Values that are not on OpenRouter's allowlist for the serving
-         * provider are dropped silently as well.
+         * error. With it, Claude requires {@code additionalProperties: false} in
+         * the schema of a strict tool and answers 400 without it. Values that are
+         * not on OpenRouter's allowlist for the serving provider are dropped
+         * silently as well.
          * <p>
          * Each call replaces the earlier value, also one set through
          * {@link #header(String, String)} under the same lower-case name. Calling
