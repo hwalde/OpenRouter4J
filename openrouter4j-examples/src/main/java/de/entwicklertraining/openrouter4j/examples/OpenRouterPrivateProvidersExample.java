@@ -23,8 +23,9 @@ import java.util.List;
  * endpoints are recorded as retaining no prompts, training on none and
  * publishing none.
  *
- * Without the entitlement the list route answers 404
- * ({@code OpenRouterNotFoundException}), not 401 or 403 (seen live, 2027-01).
+ * A key without access can get 404 ({@code OpenRouterNotFoundException}) from
+ * the list route instead of 401 or 403 (seen live with an ordinary key,
+ * 2027-01).
  */
 public class OpenRouterPrivateProvidersExample {
 

@@ -21,7 +21,7 @@ they support, such as tools or images, but the Java API you write against stays 
 
 ## Features
 
-* **The whole API, not a subset.** All 224 operations are covered, from chat and embeddings to image generation and key management. The code is generated from OpenRouter's official specification and checked against it
+* **The whole API, not a subset.** All 216 operations are covered, from chat and embeddings to image generation and key management. The code is generated from OpenRouter's official specification and checked against it
 * **Let the model call your Java code.** You write the method, the library handles the back and forth until the answer is there
 * **Get JSON instead of prose.** Define the structure you want the answer in
 * **Show answers while they are written.** Streaming works for chat, messages and responses, in chat also while the model calls your tools

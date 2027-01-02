@@ -29,6 +29,29 @@ class OpenRouterUnspecifiedHeadersTest {
     }
 
     @Test
+    void anthropicBetaIsNotSentUnlessAsked() {
+        assertThat(client.chat().completion().model("m").addMessage("user", "hi")
+                .build().getAdditionalHeaders()).doesNotContainKey(BETA);
+        assertThat(client.messages().model("m").maxTokens(1).addMessage("user", "hi")
+                .build().getAdditionalHeaders()).doesNotContainKey(BETA);
+        assertThat(client.responses().model("m").input("hi")
+                .build().getAdditionalHeaders()).doesNotContainKey(BETA);
+    }
+
+    @Test
+    void anthropicBetaReplacesAnEarlierValue() {
+        assertThat(client.chat().completion().model("m").addMessage("user", "hi")
+                .header(BETA, "a").anthropicBeta("b").anthropicBeta("c").build().getAdditionalHeaders())
+                .containsEntry(BETA, "c");
+        assertThat(client.messages().model("m").maxTokens(1).addMessage("user", "hi")
+                .header(BETA, "a").anthropicBeta("b").anthropicBeta("c").build().getAdditionalHeaders())
+                .containsEntry(BETA, "c");
+        assertThat(client.responses().model("m").input("hi")
+                .header(BETA, "a").anthropicBeta("b").anthropicBeta("c").build().getAdditionalHeaders())
+                .containsEntry(BETA, "c");
+    }
+
+    @Test
     void anthropicBetaWithoutValuesRemovesTheHeader() {
         Map<String, String> chat = client.chat().completion().model("m").addMessage("user", "hi")
                 .anthropicBeta("a").anthropicBeta().build().getAdditionalHeaders();
@@ -44,11 +67,15 @@ class OpenRouterUnspecifiedHeadersTest {
 
     @Test
     void anthropicBetaRejectsBlankNamesAndLineBreaks() {
-        var builder = client.chat().completion();
+        var chat = client.chat().completion();
+        var messages = client.messages();
+        var responses = client.responses();
 
-        assertThatThrownBy(() -> builder.anthropicBeta("a", " ")).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> builder.anthropicBeta((String) null)).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> builder.anthropicBeta("a\r\nX: y")).isInstanceOf(IllegalArgumentException.class);
+        for (String[] bad : new String[][] {{"a", " "}, {null}, {"a\r\nX: y"}}) {
+            assertThatThrownBy(() -> chat.anthropicBeta(bad)).isInstanceOf(IllegalArgumentException.class);
+            assertThatThrownBy(() -> messages.anthropicBeta(bad)).isInstanceOf(IllegalArgumentException.class);
+            assertThatThrownBy(() -> responses.anthropicBeta(bad)).isInstanceOf(IllegalArgumentException.class);
+        }
     }
 
     @Test
@@ -77,6 +104,19 @@ class OpenRouterUnspecifiedHeadersTest {
                 .doesNotContainKey(VISIBILITY);
         assertThat(client.responses().model("m").input("hi").build().getAdditionalHeaders())
                 .doesNotContainKey(VISIBILITY);
+        assertThat(client.messages().model("m").maxTokens(1).addMessage("user", "hi").build().getAdditionalHeaders())
+                .doesNotContainKey(VISIBILITY);
+        assertThat(client.providerApi().members("p").build().getAdditionalHeaders())
+                .doesNotContainKey(VISIBILITY);
+    }
+
+    @Test
+    void aCustomHeaderWinsOverTheHiddenDefault() {
+        client.appAttribution(OpenRouterAppAttribution.builder().hidden(true).build());
+
+        assertThat(client.chat().completion().model("m").addMessage("user", "hi")
+                .header(VISIBILITY, "public").build().getAdditionalHeaders())
+                .containsEntry(VISIBILITY, "public");
     }
 
     @Test

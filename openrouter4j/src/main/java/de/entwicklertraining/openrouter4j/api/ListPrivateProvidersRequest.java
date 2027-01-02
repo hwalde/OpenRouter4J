@@ -14,7 +14,7 @@ import org.json.JSONObject;
 /**
  * List private providers: {@code GET /private-providers}
  *
- * <p>List the organization's private providers. Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+ * <p>List the organization's private providers. Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required. A key without access can get 404 instead of 401 or 403 (seen live, 2027-01).
  *
  * <p>Generated from the OpenRouter specification, do not edit.
  */

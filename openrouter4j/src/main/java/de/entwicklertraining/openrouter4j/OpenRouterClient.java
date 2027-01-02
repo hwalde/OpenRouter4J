@@ -325,6 +325,11 @@ public final class OpenRouterClient extends OpenRouterEndpoints {
      * @param attribution the attribution data, or {@code null} to remove a previously
      *        configured client-level attribution
      * @return this client instance
+     * <p>
+     * Also the only typed way to hide a new app: with
+     * {@code OpenRouterAppAttribution.Builder#hidden(boolean)} every request sends
+     * {@code X-OpenRouter-App-Visibility: hidden}, including a Chat Completions
+     * request that overrides {@code httpReferer}.
      */
     public OpenRouterClient appAttribution(OpenRouterAppAttribution attribution) {
         this.appAttribution = attribution;

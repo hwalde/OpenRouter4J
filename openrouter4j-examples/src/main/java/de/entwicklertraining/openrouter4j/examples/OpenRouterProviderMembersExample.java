@@ -19,7 +19,8 @@ public class OpenRouterProviderMembersExample {
         String slug = args.length > 0 ? args[0] : "my-provider";
 
         try {
-            // OpenRouter publishes no response schema for this route, so read the JSON
+            // Not modelled: read the JSON. Each entry has an id, the role (owner or
+            // member), email, is_current_user and organization
             System.out.println(client.providerApi().members(slug).execute().getJson().toString(2));
         } catch (OpenRouterPermissionDeniedException e) {
             System.out.println("This key does not belong to the provider " + slug);

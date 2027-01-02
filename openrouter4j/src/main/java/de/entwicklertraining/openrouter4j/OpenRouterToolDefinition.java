@@ -180,8 +180,12 @@ public final class OpenRouterToolDefinition {
          * {@code anthropicBeta("structured-outputs-2025-11-13")} on the request builder.
          * With the header, Claude also requires {@code additionalProperties: false}
          * in the schema and answers 400 without it. This builder cannot set that
-         * key: give a strict Claude tool as JSON, through
-         * {@code OpenRouterMessagesRequest.Builder#addTool(org.json.JSONObject)}.
+         * key. On Chat Completions give such a tool as JSON with
+         * {@code tools(ChatFunctionTool.of(json))} and send the request with
+         * {@code client.sendRequest(builder.build())}: such a tool has no
+         * callback, so you answer the tool call yourself, and {@code execute()}
+         * would fail with "Unknown tool requested". On Messages and Responses use
+         * {@code addTool(org.json.JSONObject)}.
          * <p>
          * Note: like every tool, a strict tool can still be silently unsupported by
          * individual endpoints - combine with

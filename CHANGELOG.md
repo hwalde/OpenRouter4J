@@ -10,17 +10,18 @@ Headers and a route that the OpenRouter documentation describes and the specific
 
 - `anthropicBeta(String...)` on `client.chat().completion()`, `client.messages()` and `client.responses()`: the request
   header `x-anthropic-beta`. Without `structured-outputs-2025-11-13` OpenRouter removes `strict` from tools on Claude
-  and reports no error.
+  and reports no error. The header name is also the constant `OpenRouterRequest.HEADER_ANTHROPIC_BETA`.
 - `OpenRouterAppAttribution.Builder.hidden(boolean)`: sends `X-OpenRouter-App-Visibility: hidden`, so that a **new** app
-  is not listed publicly. It only counts on the first request of the app.
+  is not listed publicly. It only counts on the first request of the app. With it come the getter `hidden()` and the constant
+  `OpenRouterRequest.HEADER_APP_VISIBILITY`.
 - `client.providerApi().members(slug)`: `GET /providers/{provider_slug}/members`, the team of a model provider. The
-  documentation publishes no response schema, so the answer is read through `getJson()`. Not verified with a provider key.
+  response is not modelled, because its schema is only served to provider keys: read it through `getJson()`. Not verified with a provider key.
   The other routes of the Provider API are not covered.
 
 ### Changed
 
-- `client.privateProviders()`: the documentation of the example now says that the list route answers 404 to a key
-  without the private endpoints entitlement.
+- `client.privateProviders().list()`: the javadoc and the example now say that a key without access can get 404 instead
+  of 401 or 403.
 
 ## [2.4.1] - 2027-01-01
 

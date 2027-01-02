@@ -496,6 +496,9 @@ public final class OpenRouterNamespaceTool {
              * is emitted; {@code null} unsets the field. On Claude models
              * OpenRouter removes {@code strict} without an error unless the request
              * also sends {@code anthropicBeta("structured-outputs-2025-11-13")}.
+             * With that header Claude also requires
+             * {@code additionalProperties: false} in {@code parameters} and answers
+             * 400 without it.
              *
              * @param strict {@code true}, {@code false}, or {@code null} to unset
              * @return this builder

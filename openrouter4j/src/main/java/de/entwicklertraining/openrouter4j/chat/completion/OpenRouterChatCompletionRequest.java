@@ -2587,7 +2587,11 @@ public final class OpenRouterChatCompletionRequest extends OpenRouterRequest<Ope
          * error. With it, Claude requires {@code additionalProperties: false} in
          * the schema of a strict tool and answers 400 without it. Values that are
          * not on OpenRouter's allowlist for the serving provider are dropped
-         * silently as well.
+         * silently as well. {@link de.entwicklertraining.openrouter4j.OpenRouterToolDefinition}
+         * cannot set that key: pass such a tool with
+         * {@code tools(ChatFunctionTool.of(json))} and send the request with
+         * {@code client.sendRequest(builder.build())}, because {@code execute()}
+         * fails on a tool call for a tool without a callback.
          * <p>
          * Each call replaces the earlier value, also one set through
          * {@link #header(String, String)} under the same lower-case name. Calling

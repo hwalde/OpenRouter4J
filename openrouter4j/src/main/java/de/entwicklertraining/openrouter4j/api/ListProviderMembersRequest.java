@@ -14,7 +14,7 @@ import org.json.JSONObject;
 /**
  * List provider team members: {@code GET /providers/{provider_slug}/members}
  *
- * <p>Lists everyone with access to the provider and their role. Only for model providers: the API key must belong to an account that owns the provider or is a member of it, other keys get 403. The guide publishes no response schema, so read the answer through getJson().
+ * <p>Lists everyone with access to the provider and their role. Only for model providers: the API key must belong to an account that owns the provider or is a member of it, other keys get 403. The response is not modelled, because the full schema is only served to provider keys (GET /providers/{provider_slug}/openapi). The guide describes for each entry an id (needed to remove a member), the role (owner or member), email (missing on a row that stands for the organization itself), is_current_user and organization. Read them through getJson(). See https://openrouter.ai/docs/guides/providers/provider-api
  *
  * <p>Generated from the OpenRouter specification, do not edit.
  */
