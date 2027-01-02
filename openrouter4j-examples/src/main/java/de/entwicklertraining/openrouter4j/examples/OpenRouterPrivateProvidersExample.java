@@ -22,6 +22,9 @@ import java.util.List;
  * creation and the data policy is fixed by OpenRouter - a private provider's
  * endpoints are recorded as retaining no prompts, training on none and
  * publishing none.
+ *
+ * Without the entitlement the list route answers 404
+ * ({@code OpenRouterNotFoundException}), not 401 or 403 (seen live, 2027-01).
  */
 public class OpenRouterPrivateProvidersExample {
 

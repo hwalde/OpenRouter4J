@@ -1122,6 +1122,22 @@ public abstract class OpenRouterEndpoints extends ApiClient {
         }
     }
 
+    /** @return the {@code providerApi} operations */
+    public final ProviderApiEndpoints providerApi() {
+        return new ProviderApiEndpoints();
+    }
+
+    /** The {@code providerApi} operations. */
+    public final class ProviderApiEndpoints {
+        private ProviderApiEndpoints() {
+        }
+
+        /** List provider team members. {@code GET /providers/{provider_slug}/members} */
+        public final ListProviderMembersRequest.Builder members(String providerSlug) {
+            return ListProviderMembersRequest.builder(client(), providerSlug);
+        }
+    }
+
     /** @return the {@code providerRouting} operations */
     public final ProviderRoutingEndpoints providerRouting() {
         return new ProviderRoutingEndpoints();

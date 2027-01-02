@@ -174,6 +174,11 @@ public final class OpenRouterToolDefinition {
          * distinct from {@code response_format.json_schema.strict} of structured
          * outputs.
          * <p>
+         * On Claude models OpenRouter removes this flag without an error unless the
+         * request also sends the {@code x-anthropic-beta} value
+         * {@code structured-outputs-2025-11-13}: set
+         * {@code anthropicBeta("structured-outputs-2025-11-13")} on the request builder.
+         * <p>
          * Note: like every tool, a strict tool can still be silently unsupported by
          * individual endpoints - combine with
          * {@code OpenRouterChatCompletionRequest.Builder#requireParameters(Boolean)}

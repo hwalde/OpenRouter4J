@@ -16,6 +16,9 @@ import java.util.List;
  *       {@code X-OpenRouter-Title}.)</li>
  *   <li>{@code X-OpenRouter-Categories} - comma-separated marketplace categories,
  *       at most 2 per request.</li>
+ *   <li>{@code X-OpenRouter-App-Visibility: hidden} - only when
+ *       {@link Builder#hidden(boolean)} is set: keeps a <em>new</em> app off the
+ *       public lists.</li>
  * </ul>
  *
  * <p>An instance can be configured once on the {@link OpenRouterClient} (then it is
@@ -32,11 +35,13 @@ public final class OpenRouterAppAttribution {
     private final String httpReferer;
     private final String appTitle;
     private final List<String> categories;
+    private final boolean hidden;
 
     private OpenRouterAppAttribution(Builder builder) {
         this.httpReferer = builder.httpReferer;
         this.appTitle = builder.appTitle;
         this.categories = List.copyOf(builder.categories);
+        this.hidden = builder.hidden;
     }
 
     /**
@@ -74,6 +79,13 @@ public final class OpenRouterAppAttribution {
     }
 
     /**
+     * @return {@code true} when {@code X-OpenRouter-App-Visibility: hidden} is sent
+     */
+    public boolean hidden() {
+        return hidden;
+    }
+
+    /**
      * @return a new builder for {@code OpenRouterAppAttribution}
      */
     public static Builder builder() {
@@ -87,6 +99,7 @@ public final class OpenRouterAppAttribution {
         private String httpReferer;
         private String appTitle;
         private final List<String> categories = new ArrayList<>();
+        private boolean hidden;
 
         private Builder() {
         }
@@ -94,6 +107,9 @@ public final class OpenRouterAppAttribution {
         /**
          * Sets the app URL sent as {@code HTTP-Referer} - the primary identifier
          * for the OpenRouter leaderboards.
+         * <p>
+         * The first request with a new URL creates a <b>public</b> app unless
+         * {@link #hidden(boolean)} is set on that very request.
          *
          * @param httpReferer the app URL
          * @return this builder
@@ -166,6 +182,28 @@ public final class OpenRouterAppAttribution {
                         "At most " + MAX_CATEGORIES + " categories are allowed per request, got "
                                 + categories.size());
             }
+        }
+
+        /**
+         * Asks OpenRouter to create the app hidden: it stays out of the public
+         * rankings, the app marketplace and the public app pages, while your own
+         * analytics still show its usage.
+         * <p>
+         * Header: {@code X-OpenRouter-App-Visibility: hidden}. Default:
+         * {@code false} (no header).
+         * <p>
+         * Traps: it only counts on the request that creates the app, which is the
+         * first one with a new {@code HTTP-Referer}; an existing app keeps its
+         * visibility. The app becomes public once another account sends traffic
+         * for it, for example users who bring their own keys.
+         *
+         * @param hidden {@code true} to send the header
+         * @return this builder
+         * @see <a href="https://openrouter.ai/docs/app-attribution">App attribution</a>
+         */
+        public Builder hidden(boolean hidden) {
+            this.hidden = hidden;
+            return this;
         }
 
         /**

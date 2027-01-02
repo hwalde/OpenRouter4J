@@ -1972,6 +1972,41 @@ public final class OpenRouterMessagesRequest extends OpenRouterRequest<OpenRoute
         }
 
         /**
+         * Requests Anthropic beta features for Claude models.
+         * <p>
+         * Header: {@code x-anthropic-beta}, the values joined with commas. Default:
+         * unset. Documented values: {@code "interleaved-thinking-2025-05-14"}
+         * (thinking interleaved with regular output) and
+         * {@code "structured-outputs-2025-11-13"} (strict tool use).
+         * <p>
+         * Traps: without {@code structured-outputs-2025-11-13} OpenRouter removes
+         * {@code strict: true} from tools on Claude and routes normally, with no
+         * error. Values that are not on OpenRouter's allowlist for the serving
+         * provider are dropped silently as well.
+         * <p>
+         * Each call replaces the earlier value, also one set through
+         * {@link #header(String, String)} under the same lower-case name. Calling
+         * it without values, or with {@code null}, removes the header.
+         *
+         * @param features the beta feature names
+         * @return this builder
+         * @throws IllegalArgumentException if a name is {@code null}, blank or
+         *         contains CR or LF
+         * @see <a href="https://openrouter.ai/docs/guides/routing/provider-selection">Provider selection</a>
+         */
+        public Builder anthropicBeta(String... features) {
+            if (features == null || features.length == 0) {
+                return header(OpenRouterRequest.HEADER_ANTHROPIC_BETA, null);
+            }
+            for (String feature : features) {
+                if (feature == null || feature.isBlank()) {
+                    throw new IllegalArgumentException("Beta feature names must not be blank");
+                }
+            }
+            return header(OpenRouterRequest.HEADER_ANTHROPIC_BETA, String.join(",", features));
+        }
+
+        /**
          * Sends an arbitrary HTTP header with this request - the escape hatch for
          * headers the library does not type. A {@code null} value removes a
          * previously set header of that name again. Names and values must not

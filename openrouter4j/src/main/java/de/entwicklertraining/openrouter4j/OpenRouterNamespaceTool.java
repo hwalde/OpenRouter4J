@@ -493,7 +493,9 @@ public final class OpenRouterNamespaceTool {
             /**
              * Sets {@code strict}: whether the model's arguments must adhere
              * strictly to {@code parameters}. {@code false} is a set option and
-             * is emitted; {@code null} unsets the field.
+             * is emitted; {@code null} unsets the field. On Claude models
+             * OpenRouter removes {@code strict} without an error unless the request
+             * also sends {@code anthropicBeta("structured-outputs-2025-11-13")}.
              *
              * @param strict {@code true}, {@code false}, or {@code null} to unset
              * @return this builder

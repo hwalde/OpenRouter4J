@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.5.0] - 2027-01-02
+
+Headers and a route that the OpenRouter documentation describes and the specification leaves out.
+
+### Added
+
+- `anthropicBeta(String...)` on `client.chat().completion()`, `client.messages()` and `client.responses()`: the request
+  header `x-anthropic-beta`. Without `structured-outputs-2025-11-13` OpenRouter removes `strict` from tools on Claude
+  and reports no error.
+- `OpenRouterAppAttribution.Builder.hidden(boolean)`: sends `X-OpenRouter-App-Visibility: hidden`, so that a **new** app
+  is not listed publicly. It only counts on the first request of the app.
+- `client.providerApi().members(slug)`: `GET /providers/{provider_slug}/members`, the team of a model provider. The
+  documentation publishes no response schema, so the answer is read through `getJson()`. Not verified with a provider key.
+  The other routes of the Provider API are not covered.
+
+### Changed
+
+- `client.privateProviders()`: the documentation of the example now says that the list route answers 404 to a key
+  without the private endpoints entitlement.
+
 ## [2.4.1] - 2027-01-01
 
 Examples only: model ids that left the OpenRouter catalog or have a much cheaper successor were replaced. The library

@@ -30,6 +30,20 @@ public abstract class OpenRouterRequest<T extends OpenRouterResponse<?>> extends
      */
     public static final String HEADER_RESPONSE_CACHE_TTL = "X-OpenRouter-Cache-TTL";
 
+    /**
+     * Header {@code x-anthropic-beta}: comma-separated Anthropic beta features for
+     * Claude models. OpenRouter forwards only the values on its allowlist for the
+     * serving provider and drops the others without an error.
+     */
+    public static final String HEADER_ANTHROPIC_BETA = "x-anthropic-beta";
+
+    /**
+     * Header {@code X-OpenRouter-App-Visibility}: {@code hidden} creates a new app
+     * hidden from the public lists, see
+     * {@link OpenRouterAppAttribution.Builder#hidden(boolean)}.
+     */
+    public static final String HEADER_APP_VISIBILITY = "X-OpenRouter-App-Visibility";
+
     protected <Y extends ApiRequestBuilderBase<?, ?>> OpenRouterRequest(Y builder) {
         super(builder);
     }
@@ -65,6 +79,7 @@ public abstract class OpenRouterRequest<T extends OpenRouterResponse<?>> extends
             defaultHeader("X-OpenRouter-Title", attribution.appTitle());
             defaultHeader("X-OpenRouter-Categories",
                     attribution.categories().isEmpty() ? null : String.join(",", attribution.categories()));
+            defaultHeader(HEADER_APP_VISIBILITY, attribution.hidden() ? "hidden" : null);
         }
     }
 

@@ -172,6 +172,7 @@
   "listPresets": "presets.list",
   "listPrivateEndpoints": "privateEndpoints.list",
   "listPrivateProviders": "privateProviders.list",
+  "listProviderMembers": "providerApi.members",
   "listProviderRoutingConfigs": "providerRouting.list",
   "listProviders": "providers",
   "listRealtimeModels": "realtime.models",
